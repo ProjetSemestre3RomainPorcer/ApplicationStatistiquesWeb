@@ -22,3 +22,14 @@ services:
     volumes:
       - ./SQL/:/docker-entrypoint-initdb.d
     command: --character-set-server=utf8mb4 --collation-server=utf8mb4_general_ci
+  app_statistiques_phpmyadmin:
+    image: phpmyadmin:5.2.1-apache
+    env_file:
+      - .env
+    environment:
+      MYSQL_ROOT_PASSWORD: '${MYSQL_ROOT_PASSWORD}'
+      MYSQL_USER: '${MYSQL_USER}'
+      MYSQL_PASSWORD: '${MYSQL_PASSWORD}'
+      PMA_HOST: app_statistiques_db
+    ports:
+      - '6060:80'
