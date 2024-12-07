@@ -1,0 +1,27 @@
+{
+    "name": "sae301/applicationstatistiquesweb",
+    "config": {
+        "vendor-dir": "app_statistiques/lib/vendor"
+    },
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/the-yasmf-project/yasmf"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "controllers\\": "app_statistiques/controllers",
+            "services\\": "app_statistiques/services",
+            "application\\": "app_statistiques/application"
+        }
+    },
+    "require": {
+        "php": ">=8.0",
+        "phpunit/phpunit": "10.0.*",
+        "phpstan/phpstan": "1.10.*",
+        "vlucas/phpdotenv": "5.6.*",
+        "ext-pdo": "*",
+        "yasmf/yasmf": ">=1.6.1"
+    }
+}
