@@ -5,6 +5,7 @@
     --secondary: #D9D9D9;
 
     --text: black;
+    --text-hover: #494949;
     --danger: #FF4500;
 
     --background: #fcfcfc;
@@ -20,7 +21,7 @@ body {
 }
 a {
     color: var(--primary);
-    text-decoration: none;
+    text-decoration: none!important;
 }
 a:hover {
     color: var(--primary-hover);
@@ -36,3 +37,65 @@ a:hover {
 ::-webkit-scrollbar-thumb {
     background: var(--primary);
 }
+
+/* ======================================== */
+
+/* Menu de navigation */
+header {
+    background: transparent;
+    padding: 13px 5px 13px 5px;
+    border-bottom: solid #F5F5F5 2px;
+}
+
+/* Logo de l'application */
+header .navbar-brand {
+    font-size: 20px;
+    color: var(--text);
+    font-weight: bold;
+} 
+header .navbar-brand:hover {
+    color: var(--text-hover);
+} 
+header .navbar-brand img {
+    margin-top: -5px; /* pour corriger l'alignement */
+    height: 40px;
+    width: 40px;
+    margin-right: 10px;
+}
+
+/* Burger menu pour mobile */
+header .navbar-toggler {
+    border: none;
+    outline: 0;
+}
+header .hamburger {
+    display: block;
+    cursor: pointer;
+    z-index: 900;
+}
+header .hamburger .bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    margin: 5px auto;
+    background-color: var(--primary);
+    transition: all 0.3s ease-in-out;
+    -webkit-transition: all 0.3s ease-in-out;
+}
+/* Animation au clic */
+header .navbar-toggler[aria-expanded="true"] .bar:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+header .navbar-toggler[aria-expanded="true"] .bar:nth-child(2) {
+    opacity: 0;
+}
+header .navbar-toggler[aria-expanded="true"] .bar:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+/* Navbar */
+header .navbar-nav a {
+    color: var(--text);
+}
+
+/* ======================================== */

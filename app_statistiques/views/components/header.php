@@ -1,0 +1,80 @@
+<?php
+    $isAdmin = true; // STUB
+    // TODO isAdmin passé en variable
+?>
+
+<!-- Menu de navigation -->
+<header class="mb-5 navbar navbar-expand-md">
+    <div class="container-fluid">
+        <!-- Logo de l'application -->
+        <a class="navbar-brand" href="index.php?controller=Home">
+            <img src="/app_statistiques/static/images/logo.png"
+                alt="Logo de l'application statistiques" draggable="false">
+                
+            <?php echo $_ENV["nomApplication"]; ?>
+        </a>
+
+        <!-- Burger menu pour la version mobile -->
+        <button data-bs-toggle="collapse" class="navbar-toggler" data-bs-target="#menu">
+            <div class="hamburger">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+        </button>
+
+        <!-- Menu pour rediriger vers les pages -->
+        <div class="collapse navbar-collapse justify-content-end" id="menu">
+            <ul class="nav navbar-nav gap-1 gap-sm-3 gap-md-4">
+                <li class="nav-item">
+                    <a class="nav-link" href="index.php?controller=Home">Accueil</a>
+                </li>
+                <?php if ($isAdmin) { ?>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.php?controller=Comptes">
+                            Comptes
+                        </a>
+                    </li>
+                <?php } ?>
+                <li class="nav-item">
+                    <a class="nav-link" href="index.php?controller=Salles">
+                        Salles
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="index.php?controller=Reservations">
+                        Réservations
+                    </a>
+                </li>
+
+                <!-- Documentations -->
+                <?php if ($isAdmin) { /* accès aux deux documentations */ ?>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button"
+                           data-bs-toggle="dropdown" aria-expanded="false">
+                           Aide
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li>
+                                <a class="dropdown-item" href="#">
+                                    Documentation utilisateur
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="#">
+                                    Documentation administrateur
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                <?php } else { /* employé non administrateur */ ?> 
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Aide</a>
+                    </li>
+                <?php } ?>
+            </ul>
+
+            <!-- TODO logo une fois connecté en menu déroulant ! -->
+        </div>
+    </div>
+</header>
