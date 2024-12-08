@@ -97,5 +97,8 @@ header .navbar-toggler[aria-expanded="true"] .bar:nth-child(3) {
 header .navbar-nav a {
     color: var(--text);
 }
+header .nav-link.active { /* page courante */
+    color: var(--primary)!important;
+}
 
 /* ======================================== */

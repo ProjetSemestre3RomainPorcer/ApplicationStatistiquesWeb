@@ -1,6 +1,10 @@
 <?php
+    use yasmf\HttpHelper;
+
     $isAdmin = true; // STUB
     // TODO isAdmin passé en variable
+
+    $currentControler = HttpHelper::getParam("controller") ?: "Home";
 ?>
 
 <!-- Menu de navigation -->
@@ -27,22 +31,28 @@
         <div class="collapse navbar-collapse justify-content-end" id="menu">
             <ul class="nav navbar-nav gap-1 gap-sm-3 gap-md-4">
                 <li class="nav-item">
-                    <a class="nav-link" href="index.php?controller=Home">Accueil</a>
+                    <a class="nav-link <?= $currentControler == "Home" ? "active" : "" ?>"
+                       href="index.php?controller=Home">
+                        Accueil
+                    </a>
                 </li>
                 <?php if ($isAdmin) { ?>
                     <li class="nav-item">
-                        <a class="nav-link" href="index.php?controller=Comptes">
+                        <a class="nav-link <?= $currentControler == "Comptes" ? "active" : "" ?>"
+                           href="index.php?controller=Comptes">
                             Comptes
                         </a>
                     </li>
                 <?php } ?>
                 <li class="nav-item">
-                    <a class="nav-link" href="index.php?controller=Salles">
+                    <a class="nav-link <?= $currentControler == "Salles" ? "active" : "" ?>"
+                       href="index.php?controller=Salles">
                         Salles
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="index.php?controller=Reservations">
+                    <a class="nav-link <?= $currentControler == "Reservations" ? "active" : "" ?>"
+                       href="index.php?controller=Reservations">
                         Réservations
                     </a>
                 </li>
