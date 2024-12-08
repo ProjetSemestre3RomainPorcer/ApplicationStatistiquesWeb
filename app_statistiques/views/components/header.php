@@ -10,7 +10,7 @@
 ?>
 
 <!-- Menu de navigation -->
-<header class="mb-5 navbar navbar-expand-md">
+<header class="mb-5 navbar navbar-expand-lg">
     <div class="container-fluid">
         <!-- Logo de l'application -->
         <a class="navbar-brand" href="index.php?controller=Home">
