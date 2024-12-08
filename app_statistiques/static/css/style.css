@@ -100,5 +100,32 @@ header .navbar-nav a {
 header .nav-link.active { /* page courante */
     color: var(--primary)!important;
 }
+header .dropdown-divider {
+    opacity: .4;
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+/* Logo de l'utilisateur */
+header .user-logo {
+    height: 38px;
+    width: 38px;
+    border-radius: 50%;
+    text-align: center;
+    align-content: center;
+    color: var(--background)!important;
+    background-color: var(--primary);
+    cursor: pointer;
+    margin-right: 1rem;
+}
+header .user-logo::after {
+    color: var(--text)!important;
+    margin-left: .35em;
+}
+header .dropdown-text {
+    display: block;
+    width: 100%;
+    padding: var(--bs-dropdown-item-padding-y) var(--bs-dropdown-item-padding-x);
+}
 
 /* ======================================== */
