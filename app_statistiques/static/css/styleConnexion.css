@@ -9,7 +9,7 @@
     --danger: #FF4500;
 
     --background: #fcfcfc;
-    --inner-background: #e2e2e2;
+    --inner-background: #F4F5F5;
 }
 
 html {
@@ -28,12 +28,30 @@ html {
 .connexion-zone {
     
     height: 70%;
-    width: 70%;
+    width: 33%;
 
+    border-radius: 30px;
+    background-color: var(--inner-background);
+
+    align-items: center;
+}
+
+.alignment {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+input {
+    width: 80%!important;
+}
+
+.btn-connexion {
+    font-size: 30px;
     border-radius: 20px;
-
-    border-color: var(--inner-background);
-    border-style: solid;
-    border-width: 1px;
-    box-shadow: inset 0px 0px 10px var(--inner-background);
+    width: 45%;
+    height: 60px;
+    border-width: 0px;
+    background-color: var(--primary);
+    color: var(--inner-background);
 }
