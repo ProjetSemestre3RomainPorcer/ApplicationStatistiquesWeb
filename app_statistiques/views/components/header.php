@@ -7,7 +7,7 @@
 <header class="mb-5 navbar navbar-expand-md">
     <div class="container-fluid">
         <!-- Logo de l'application -->
-        <a class="navbar-brand" href="index.php?controller=Home">
+        <a class="navbar-brand" href="index.php?controller=Connexion">
             <img src="/app_statistiques/static/images/logo.png"
                 alt="Logo de l'application statistiques" draggable="false">
                 

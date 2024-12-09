@@ -2,6 +2,7 @@
 namespace application;
 
 use controllers\HomeController;
+use controllers\PageConnexionController;
 use services\UsersService;
 use yasmf\ComponentFactory;
 use yasmf\NoControllerAvailableForNameException;
@@ -25,6 +26,7 @@ class DefaultComponentFactory implements ComponentFactory {
     public function buildControllerByName(string $controller_name): mixed {
         return match ($controller_name) {
             "Home" => $this->buildHomeController(),
+            "Connexion" => $this->buildPageConnexionController(),
             default => throw new NoControllerAvailableForNameException($controller_name)
         };
     }
@@ -45,5 +47,9 @@ class DefaultComponentFactory implements ComponentFactory {
     /** @return HomeController le contrôleur de la page d'accueil */
     private function buildHomeController(): HomeController {
         return new HomeController();
+    }
+
+    private function buildPageConnexionController(): PageConnexionController {
+        return new PageConnexionController();
     }
 }
