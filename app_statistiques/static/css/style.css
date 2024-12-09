@@ -118,6 +118,7 @@ header .user-logo {
     background-color: var(--primary);
     cursor: pointer;
     margin-right: 1rem;
+    padding-left: 7px;
 }
 header .user-logo::after {
     color: var(--text)!important;
