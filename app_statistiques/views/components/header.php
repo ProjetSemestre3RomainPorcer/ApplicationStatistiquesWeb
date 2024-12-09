@@ -1,10 +1,16 @@
 <?php
+    use yasmf\HttpHelper;
+
+    $prenomUtilisateur = "Antoine"; // STUB
+    $nomUtilisateur = "Mcx"; // STUB
     $isAdmin = true; // STUB
-    // TODO isAdmin passé en variable
+    // TODO isAdmin, prénom et nom passé en variable
+
+    $currentControler = HttpHelper::getParam("controller") ?: "Home";
 ?>
 
 <!-- Menu de navigation -->
-<header class="mb-5 navbar navbar-expand-md">
+<header class="mb-5 navbar navbar-expand-lg">
     <div class="container-fluid">
         <!-- Logo de l'application -->
         <a class="navbar-brand" href="index.php?controller=Connexion">
@@ -27,22 +33,28 @@
         <div class="collapse navbar-collapse justify-content-end" id="menu">
             <ul class="nav navbar-nav gap-1 gap-sm-3 gap-md-4">
                 <li class="nav-item">
-                    <a class="nav-link" href="index.php?controller=Home">Accueil</a>
+                    <a class="nav-link <?= $currentControler == "Home" ? "active" : "" ?>"
+                       href="index.php?controller=Home">
+                        Accueil
+                    </a>
                 </li>
                 <?php if ($isAdmin) { ?>
                     <li class="nav-item">
-                        <a class="nav-link" href="index.php?controller=Comptes">
+                        <a class="nav-link <?= $currentControler == "Comptes" ? "active" : "" ?>"
+                           href="index.php?controller=Comptes">
                             Comptes
                         </a>
                     </li>
                 <?php } ?>
                 <li class="nav-item">
-                    <a class="nav-link" href="index.php?controller=Salles">
+                    <a class="nav-link <?= $currentControler == "Salles" ? "active" : "" ?>"
+                       href="index.php?controller=Salles">
                         Salles
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="index.php?controller=Reservations">
+                    <a class="nav-link <?= $currentControler == "Reservations" ? "active" : "" ?>"
+                       href="index.php?controller=Reservations">
                         Réservations
                     </a>
                 </li>
@@ -72,9 +84,33 @@
                         <a class="nav-link" href="#">Aide</a>
                     </li>
                 <?php } ?>
-            </ul>
 
-            <!-- TODO logo une fois connecté en menu déroulant ! -->
+                <!-- Logo de l'utilisateur et bouton de déconnexion -->
+                <div class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle user-logo" href="#" role="button"
+                       data-bs-toggle="dropdown" aria-expanded="false">
+                        <?php
+                            // Initiales de l'utilisateur
+                            echo strtoupper(substr($prenomUtilisateur, 0, 1));
+                            echo strtoupper(substr($nomUtilisateur, 0, 1));
+                        ?>
+                    </a>
+                    
+                    <!-- Actions de l'utilisateur -->
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li class="dropdown-text">
+                            <?= $prenomUtilisateur . " " . $nomUtilisateur ?>
+                        </li>
+                        <li class="dropdown-divider"></li>
+                        <li>
+                            <a class="dropdown-item text-danger"
+                               href="index.php?controller=Authentification&action=deconnexion">
+                                Se déconnecter
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </ul>
         </div>
     </div>
 </header>
