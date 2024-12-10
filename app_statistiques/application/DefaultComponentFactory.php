@@ -2,7 +2,7 @@
 namespace application;
 
 use controllers\HomeController;
-use services\UsersService;
+use services\ReservationsService;
 use yasmf\ComponentFactory;
 use yasmf\NoControllerAvailableForNameException;
 use yasmf\NoServiceAvailableForNameException;
@@ -13,8 +13,8 @@ use yasmf\NoServiceAvailableForNameException;
  * @autor Groupe S3
  */
 class DefaultComponentFactory implements ComponentFactory {
-    // TODO implémenter le modèle
-    // private ?UsersService $usersService = null;
+
+    private ?ReservationsService $reservationsService = null;
 
     /**
      * @param string $controller_name le nom du contrôleur à instancier
@@ -37,13 +37,24 @@ class DefaultComponentFactory implements ComponentFactory {
      */
     public function buildServiceByName(string $service_name): mixed {
         return match($service_name) {
-            // "Users" => $this->buildUsersService(), TODO
+            "Reservations" => $this->buildReservationsService(),
             default => throw new NoServiceAvailableForNameException($service_name)
         };
     }
 
+    /**
+     * @return ReservationsService service contenant les traitements
+     *         des réservations
+     */
+    private function buildReservationsService(): ReservationsService {
+        if ($this->reservationsService == null) {
+            $this->reservationsService = new ReservationsService();
+        }
+        return $this->reservationsService;
+    }
+
     /** @return HomeController le contrôleur de la page d'accueil */
     private function buildHomeController(): HomeController {
-        return new HomeController();
+        return new HomeController($this->buildReservationsService());
     }
 }
