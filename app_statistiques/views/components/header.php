@@ -13,7 +13,7 @@
 <header class="mb-5 navbar navbar-expand-lg">
     <div class="container-fluid">
         <!-- Logo de l'application -->
-        <a class="navbar-brand" href="index.php?controller=Connexion">
+        <a class="navbar-brand" href="index.php?controller=ABRACADABRA">
             <img src="/app_statistiques/static/images/logo.png"
                 alt="Logo de l'application statistiques" draggable="false">
                 

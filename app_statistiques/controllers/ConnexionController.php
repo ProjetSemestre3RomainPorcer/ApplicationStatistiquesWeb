@@ -1,0 +1,51 @@
+<?php
+namespace controllers;
+
+use PDOException;
+use services\ComptesServices;
+use yasmf\HttpHelper;
+use yasmf\View;
+
+/**
+ * Contrôleur par défaut gérant la page d'accueil des utilisateurs
+ * connectés.
+ * 
+ * @autor Groupe S3
+ */
+class ConnexionController {
+
+
+    private ComptesServices $comptesServices;
+
+    public function __construct(ComptesServices $comptesServices) {
+        $this->comptesServices = $comptesServices;
+    }
+
+    /**
+     * Action par défaut pour afficher la page.
+     *
+     * @return View la vue par défaut avec la page d'accueil
+     */
+    public function index($pdo): View {
+        try {
+            $login = HttpHelper::getParam("login");
+            $password = HttpHelper::getParam("password");
+
+            if ($login != null && $password != null) {
+                $isLogged = $this->comptesServices->authentification($pdo, $login, $password);
+                if ($isLogged) {
+                    session_start();
+                    $_SESSION["login"] = $login;
+                    $view = new View("views/home");
+                    return $view;
+                }
+            }
+    
+            $view = new View("views/pageConnexion");
+            $view->setVar('login', $login);
+            return $view;
+        } catch (PDOException $e) {
+            throw new PDOException($e->getMessage());
+        }
+    }
+}

@@ -1,5 +1,6 @@
 
 
+
 <!DOCTYPE html>
 <html lang="fr">
     <head>
@@ -19,22 +20,22 @@
     <body>
         <?php include("components/header.php"); ?>
         <div class="main container-fluid">
-            <div class="connexion-zone row">
+            <form class="connexion-zone row" method="POST" action="index.php?controller=Connexion">
                 <div class="col-12 alignment">
                     <h1>Connexion</h1>
                 </div>
                 <div class="col-12 alignment">
                     <label for=""><h2>Identifiant</h2></label>
-                    <input type="text" class="form-control">
+                    <input type="text" class="form-control" name= "login" value="<?php echo $login ?>">
                 </div>
                 <div class="col-12 alignment">
                     <label for=""><h2>Mot de passe</h2></label>
-                    <input type="password" class="form-control">
+                    <input type="password" class="form-control" name= "password">
                 </div>
                 <div class="col-12 alignment">
-                    <button class="btn-connexion">Se connecter</button>
+                    <button class="btn-connexion" type="submit">Se connecter</button>
                 </div>
-            </div>
+            </form>
             <br>
             <br>
         </div>

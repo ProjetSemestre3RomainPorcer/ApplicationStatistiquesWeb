@@ -2,8 +2,8 @@
 namespace application;
 
 use controllers\HomeController;
-use controllers\PageConnexionController;
-use services\UsersService;
+use controllers\ConnexionController;
+use services\ComptesServices;
 use yasmf\ComponentFactory;
 use yasmf\NoControllerAvailableForNameException;
 use yasmf\NoServiceAvailableForNameException;
@@ -15,7 +15,7 @@ use yasmf\NoServiceAvailableForNameException;
  */
 class DefaultComponentFactory implements ComponentFactory {
     // TODO implémenter le modèle
-    // private ?UsersService $usersService = null;
+    private ?ComptesServices $comptesService = null;
 
     /**
      * @param string $controller_name le nom du contrôleur à instancier
@@ -26,7 +26,7 @@ class DefaultComponentFactory implements ComponentFactory {
     public function buildControllerByName(string $controller_name): mixed {
         return match ($controller_name) {
             "Home" => $this->buildHomeController(),
-            "Connexion" => $this->buildPageConnexionController(),
+            "Connexion" => $this->buildConnexionController(),
             default => throw new NoControllerAvailableForNameException($controller_name)
         };
     }
@@ -39,9 +39,19 @@ class DefaultComponentFactory implements ComponentFactory {
      */
     public function buildServiceByName(string $service_name): mixed {
         return match($service_name) {
-            // "Users" => $this->buildUsersService(), TODO
+            "Comptes" => $this->buildComptesServices(),
             default => throw new NoServiceAvailableForNameException($service_name)
         };
+    }
+
+    /**
+     * @return ComptesServices
+     */
+    private function buildComptesServices(): ComptesServices {
+        if ($this->comptesService == null) {
+            $this->comptesService = new ComptesServices();
+        }
+        return $this->comptesService;
     }
 
     /** @return HomeController le contrôleur de la page d'accueil */
@@ -49,7 +59,7 @@ class DefaultComponentFactory implements ComponentFactory {
         return new HomeController();
     }
 
-    private function buildPageConnexionController(): PageConnexionController {
-        return new PageConnexionController();
+    private function buildConnexionController(): ConnexionController {
+        return new ConnexionController($this->buildServiceByName("Comptes"));
     }
 }

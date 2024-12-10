@@ -1,6 +1,6 @@
 <?php
     require $_SERVER[ 'DOCUMENT_ROOT' ] . PREFIX_TO_RELATIVE_PATH . '/lib/vendor/autoload.php';
-
+    session_start();
     use yasmf\HttpHelper;
 ?>
 
@@ -23,6 +23,7 @@
 
         <div class="container">
             <h1>Hello World</h1>
+            <?php echo $_SESSION["login"]; ?>
         </div>
     </body>
 </html>
