@@ -1,0 +1,42 @@
+<?php
+namespace controllers;
+
+use PDO;
+use services\ComptesService;
+use yasmf\HttpHelper;
+use yasmf\View;
+
+/**
+ * Contrôleur gérant la consultation, l'ajout, la modification et
+ * la suppression de comptes utilisateurs.
+ * 
+ * @autor Groupe S3
+ */
+class ComptesController {
+
+    private ComptesService $comptesService;
+
+    /**
+     * Créé un nouveau contrôleur gérant les comptes utilisateurs.
+     * @param ComptesService $comptesService le modèle
+     */
+    public function __construct(ComptesService $comptesService) {
+        $this->comptesService = $comptesService;
+    }
+
+    /**
+     * Action par défaut pour afficher la page de consultation
+     * des comptes utilisateurs.
+     *
+     * @param PDO $pdo l'objet PDO lié à la base de données
+     * @return View la vue de la page de consultation
+     */
+    public function index(PDO $pdo): View {
+        $vue = new View("views/gestionComptes/consultationUtilisateurs");
+
+        /* Récupération des comptes */
+        $vue->setVar("comptes", $this->comptesService->getComptes($pdo));
+
+        return $vue;
+    }
+}

@@ -3,21 +3,21 @@
 <html lang="fr">
     <head>
         <meta charset="UTF-8">
-        <link rel="stylesheet" href="../../S3/Uniform_test_2024_2025_V3/www/outils/bootstrap-5.3.2-dist/css/bootstrap.min.css">
-        <link rel="stylesheet" href="../../S3/Uniform_test_2024_2025_V3/www/outils/fontawesome-free-6.5.1-web/css/all.css">
-        <link rel="stylesheet" href="style.css">
+        <title><?= $_ENV["nomApplication"] ?> - Utilisateurs</title>
 
-        <title>Consultation des utilisateurs</title>
+        <!-- Feuille CSS -->
+        <link rel="stylesheet" href="/app_statistiques/static/css/style.css">
+
+        <!-- Frameworks -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     </head>
-    <body>
-        <div class="container-fluid">
 
-            <!-- Header à mettre ici -->
-            <div class="header-placeholder">
-                placeholder du header | Supprimer ce code une fois le header codé
-            </div>
-            <!-- Header à mettre ici -->
-            <br>
+    <body>
+        <?php include '../components/header.php'; ?>
+
+        <div class="container">
             <div class="main">
                 <div class="col-12 main-title">
                     <h2>Consultation des utilisateurs</h2>
@@ -127,10 +127,11 @@
                         </tbody>
                     </table>
                 </form>
-
             </div>
+
             <br>
             <br>
+
             <footer class="row">
                 <div class="col-3">Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati, sed? Numquam saepe optio commodi iste consequatur eveniet voluptas velit consectetur veritatis aliquam laboriosam omnis, odio eum reprehenderit amet ipsum dolores!</div>
                 <div class="col-3">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Vel vero soluta suscipit, voluptatum, sed voluptates voluptate ipsum, eos ipsa inventore neque nulla cumque adipisci sequi dicta totam sint impedit. Dicta.</div>

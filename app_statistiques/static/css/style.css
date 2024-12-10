@@ -155,12 +155,7 @@ header .dropdown-text {
 
 /* ======================================== */
 
-/* Style pour la page de consultation des utilisateurs */
-.header-placeholder {
-    height: 60px;
-    background-color: antiquewhite;
-}
-
+/* Pages de consultation */
 .main {
     background-color: var(--background);
     font-family: "Nunito Sans", sans-serif;
@@ -225,12 +220,6 @@ input {
 
 .filter-btn {
     align-content: center;
-}
-
-footer {
-    margin: 0;
-    background-color: var(--app-deep-grey);
-    justify-content: space-between;
 }
 
 .primary-btn-style:hover {
