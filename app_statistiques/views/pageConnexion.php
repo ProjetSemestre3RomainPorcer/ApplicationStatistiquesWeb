@@ -20,7 +20,7 @@
     <body>
         <?php include("components/header.php"); ?>
         <div class="main container-fluid">
-            <form class="connexion-zone row" method="POST" action="index.php?controller=Connexion">
+            <form class="connexion-zone row" method="POST" action="index.php?controller=Authentification">
                 <div class="col-12 alignment">
                     <h1>Connexion</h1>
                 </div>
