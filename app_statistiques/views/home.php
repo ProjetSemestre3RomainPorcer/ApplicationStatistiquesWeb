@@ -9,9 +9,20 @@
     <head>
         <meta charset="UTF-8">
         <title><?= $_ENV["nomApplication"] ?> - Accueil</title>
+
+        <!-- Feuille CSS -->
+        <link rel="stylesheet" href="/app_statistiques/static/css/style.css">
+
+        <!-- Frameworks -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     </head>
 
     <body>
-        <h1>Hello World</h1>
+        <?php include 'components/header.php'; ?>
+
+        <div class="container">
+            <h1>Hello World</h1>
+        </div>
     </body>
 </html>
