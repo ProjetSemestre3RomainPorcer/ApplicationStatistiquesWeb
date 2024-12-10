@@ -12,7 +12,7 @@ use yasmf\View;
  * 
  * @autor Groupe S3
  */
-class ConnexionController {
+class AuthentificationController {
 
 
     private ComptesServices $comptesServices;
