@@ -2,6 +2,9 @@
     require $_SERVER[ 'DOCUMENT_ROOT' ] . PREFIX_TO_RELATIVE_PATH . '/lib/vendor/autoload.php';
 
     use yasmf\HttpHelper;
+
+    $prenomUtilisateur = "Antoine"; // STUB
+    $nomUtilisateur = "Mcx"; // STUB
 ?>
 
 <!DOCTYPE html>
@@ -15,6 +18,7 @@
 
         <!-- Frameworks -->
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     </head>
 
@@ -22,7 +26,75 @@
         <?php include 'components/header.php'; ?>
 
         <div class="container">
-            <h1>Hello World</h1>
+            <!-- Message de bienvenue -->
+            <h1>
+                Bonjour
+                <span class="fst-italic"><?= $prenomUtilisateur ?> <?= $nomUtilisateur ?></span>,
+            </h1>
+
+            <!-- Bouton d'accès rapide à l'ajout de réservations -->
+            <div class="mt-3 mt-md-5 pt-md-5">
+                <a href="index.php?controller=Reservations&action=ajouter" class="btn btn-primary">
+                    <i class="fa-solid fa-plus"></i>
+                    Nouvelle réservation
+                </a>
+            </div>
+
+            <!-- Tableau des réservations de l'utilisateur à venir  -->
+            <div class="mt-4">
+                <h2>Vos réservations à venir</h2>
+                <table class="table">
+                    <!-- En-tête du tableau -->
+                    <thead>
+                        <tr>
+                            <th>Identifiant</th>
+                            <th>Salle</th>
+                            <th>Employé</th>
+                            <th>Activité</th>
+                            <th>Date</th>
+                            <th>Heure de début</th>
+                            <th>Heure de fin</th>
+                            <th>Détail</th>
+                            <th>Intervenant</th>
+                            <th>Organisme</th>
+                        </tr>
+                    </thead>
+
+                    <!-- Données du tableau -->
+                    <?php
+                        if (!isset($recherche) || $recherche->rowCount() == 0) {
+                            /* Aucune réservation */
+                            echo "<tbody><tr>";
+                            echo "    <td colspan='10'>Aucune réservation à venir.</td>";
+                            echo "</tr></tbody>";
+                        } else {
+                            /* Affichage des réservations futures */
+                            echo "<tbody>";
+                            while ($ligne = $recherche->fetch()) {
+                                echo "<tr>";
+                                echo "    <td>" . $ligne["id"] . "</td>";
+                                echo "    <td>" . $ligne["nom"] . "</td>";
+                                echo "    <td>" . $ligne["identiteEmploye"] . "</td>";
+                                echo "    <td>" . $ligne["nomActivite"] . "</td>";
+                                echo "    <td>" . $ligne["date"] . "</td>";
+                                echo "    <td>" . $ligne["heureDebut"] . "</td>";
+                                echo "    <td>" . $ligne["heureFin"] . "</td>";
+                                echo "    <td>" . $ligne["detail"] . "</td>";
+                                echo "    <td>" . $ligne["identiteIntervenant"] . "</td>";
+                                echo "    <td>" . $ligne["organisme"] . "</td>";
+                                echo "</tr>";
+                            }
+                            echo "</tbody>";
+
+                            /* Nombre de résultats dans le footer */
+                            echo "<tfoot><tr>";
+                            echo "    <td colspan='10'>" . $recherche->rowCount();
+                            echo " réservation(s) trouvé(s)</td>";
+                            echo "</tr></tfoot>";
+                        }
+                    ?>
+                </table>
+            </div>
         </div>
     </body>
 </html>

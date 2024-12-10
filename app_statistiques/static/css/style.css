@@ -1,7 +1,7 @@
 /* Variables CSS du site */
 :root {
     --primary: #394EAC;
-    --primary-hover: #4157b8;
+    --primary-hover: #445cc4;
     --secondary: #D9D9D9;
 
     --text: black;
@@ -25,6 +25,18 @@ a {
 }
 a:hover {
     color: var(--primary-hover);
+}
+
+.btn-primary {
+    background-color: var(--primary)!important;
+}
+.btn-primary:hover {
+    background-color: var(--primary-hover)!important;
+}
+
+/* Tableaux */
+tfoot {
+    text-align: center;
 }
 
 /* Scrollbar */
