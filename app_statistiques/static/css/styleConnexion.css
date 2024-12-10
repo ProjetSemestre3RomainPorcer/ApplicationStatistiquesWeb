@@ -17,9 +17,17 @@ html {
     height: 100%;
 }
 
+h1 {
+    font-size: 30px;
+}
+
+h2 {
+    font-size: 25px;
+}
+
 .main {
     width: 100%;
-    height: 100%;
+    height: 70%;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -27,10 +35,10 @@ html {
 
 .connexion-zone {
     
-    height: 70%;
-    width: 33%;
+    height: 100%;
+    width: 50%;
 
-    border-radius: 30px;
+    border-radius: 20px;
     background-color: var(--inner-background);
 
     align-items: center;
@@ -47,11 +55,17 @@ input {
 }
 
 .btn-connexion {
-    font-size: 30px;
-    border-radius: 20px;
-    width: 45%;
-    height: 60px;
+    font-size: 22.5px;
+    border-radius: 10px;
+    width: 40%;
+    height: 40px;
     border-width: 0px;
     background-color: var(--primary);
     color: var(--inner-background);
+}
+
+@media (max-width: 600px) {
+    .connexion-zone {
+        width: 100%;
+    }
 }
