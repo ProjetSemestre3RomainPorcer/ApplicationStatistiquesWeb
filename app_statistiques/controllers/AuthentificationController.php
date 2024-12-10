@@ -36,16 +36,32 @@ class AuthentificationController {
                 if ($isLogged) {
                     session_start();
                     $_SESSION["login"] = $login;
+                    
+                    $userData = $this->comptesServices->getUserInformations($pdo, $login);
+
+                    $_SESSION["name"] = $userData["nom"];
+                    $_SESSION["surname"] = $userData["prenom"];
+                    $_SESSION["role"] = $userData["nomRole"];
+
                     $view = new View("views/home");
                     return $view;
                 }
             }
-    
+
+
+
             $view = new View("views/pageConnexion");
             $view->setVar('login', $login);
             return $view;
         } catch (PDOException $e) {
             throw new PDOException($e->getMessage());
         }
+    }
+
+    public function deconnexion($pdo): View {
+        session_destroy();
+
+        $view = new View("views/pageConnexion");
+        return $view;
     }
 }

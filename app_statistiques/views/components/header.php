@@ -1,9 +1,10 @@
 <?php
     use yasmf\HttpHelper;
 
-    $prenomUtilisateur = "Antoine"; // STUB
-    $nomUtilisateur = "Mcx"; // STUB
-    $isAdmin = true; // STUB
+
+    $prenomUtilisateur = $_SESSION["surname"]; 
+    $nomUtilisateur = $_SESSION["name"]; 
+    $isAdmin = $_SESSION["role"] == "Admin" ? 1 : 0; // 1 <=> YES | 0 <=> NO
     // TODO isAdmin, prénom et nom passé en variable
 
     $currentControler = HttpHelper::getParam("controller") ?: "Home";
@@ -85,6 +86,7 @@
                     </li>
                 <?php } ?>
 
+                <?php if (isset($_SESSION["name"])) { ?>
                 <!-- Logo de l'utilisateur et bouton de déconnexion -->
                 <div class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle user-logo" href="#" role="button"
@@ -110,6 +112,14 @@
                         </li>
                     </ul>
                 </div>
+                <?php } else { ?>
+
+                <div class="nav-item">
+                    <a class="nav-link" href="index.php?controller=Authentification">
+                        Se connecter
+                    </a>
+                </div>
+                <?php } ?>
             </ul>
         </div>
     </div>

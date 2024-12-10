@@ -3,7 +3,6 @@ namespace controllers;
 
 use yasmf\View;
 
-session_start();
 
 /**
  * Contrôleur par défaut gérant la page d'accueil des utilisateurs
