@@ -27,7 +27,7 @@ h2 {
 
 .main {
     width: 100%;
-    height: 70%;
+    height: 60%;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -57,14 +57,14 @@ input {
 .btn-connexion {
     font-size: 22.5px;
     border-radius: 10px;
-    width: 40%;
+    width: 40%; 
     height: 40px;
     border-width: 0px;
     background-color: var(--primary);
     color: var(--inner-background);
 }
 
-@media (max-width: 600px) {
+@media (max-width: 800px) {
     .connexion-zone {
         width: 100%;
     }

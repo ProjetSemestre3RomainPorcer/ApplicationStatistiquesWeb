@@ -1,8 +1,4 @@
-<?php 
 
-require("components/header.php");
-
-?>
 
 <!DOCTYPE html>
 <html lang="fr">
@@ -21,6 +17,7 @@ require("components/header.php");
 
     </head>
     <body>
+        <?php include("components/header.php"); ?>
         <div class="main container-fluid">
             <div class="connexion-zone row">
                 <div class="col-12 alignment">
@@ -38,6 +35,9 @@ require("components/header.php");
                     <button class="btn-connexion">Se connecter</button>
                 </div>
             </div>
+            <br>
+            <br>
         </div>
+        <?php include("components/footer.php"); ?>
     </body>
 </html>
