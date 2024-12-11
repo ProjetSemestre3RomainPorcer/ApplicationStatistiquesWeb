@@ -1,6 +1,7 @@
 <?php
 namespace application;
 
+use controllers\ErreurController;
 use controllers\HomeController;
 use controllers\AuthentificationController;
 use services\ComptesServices;
@@ -27,6 +28,7 @@ class DefaultComponentFactory implements ComponentFactory {
         return match ($controller_name) {
             "Home" => $this->buildHomeController(),
             "Authentification" => $this->buildAuthentificationController(),
+            "Erreur" => $this->buildErreurController(),
             default => throw new NoControllerAvailableForNameException($controller_name)
         };
     }
@@ -59,6 +61,12 @@ class DefaultComponentFactory implements ComponentFactory {
         return new HomeController();
     }
 
+    /** @return HomeController le contrôleur de la page d'accueil */
+    private function buildErreurController(): ErreurController {
+        return new ErreurController();
+    }
+
+    
     private function buildAuthentificationController(): AuthentificationController {
         return new AuthentificationController($this->buildServiceByName("Comptes"));
     }

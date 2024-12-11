@@ -25,7 +25,13 @@ class AuthentificationController {
      *
      * @return View la vue par défaut avec la page d'accueil
      */
-    public function index($pdo): View {
+    public function index($pdo = null): View {
+        
+        // Vérifie si la BDD est connecté
+        if ($pdo == null) {
+            return new View("views/erreur");
+        }
+
         session_start();
 
         if (isset($_SESSION["login"])) {
@@ -62,7 +68,7 @@ class AuthentificationController {
 
             return $view;
         } catch (PDOException $e) {
-            throw new PDOException($e->getMessage());
+            return new View("views/erreur.php");
         }
     }
 
@@ -71,7 +77,13 @@ class AuthentificationController {
      * @param mixed $pdo demandé par YASMF 
      * @return View la vue à générer
      */
-    public function deconnexion($pdo): View {
+    public function deconnexion($pdo = null): View {
+
+        // Vérifie si la BDD est connecté
+        if ($pdo == null) {
+            return new View("views/erreur");
+        }
+    
         $view = new View("views/deconnexion");
         return $view;
     }
