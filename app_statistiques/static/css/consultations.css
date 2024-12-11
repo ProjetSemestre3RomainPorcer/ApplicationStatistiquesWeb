@@ -35,10 +35,9 @@ input {
 /* Boutons d'actions */
 .trash-can {
     border-width: 0px;
-    border-radius: 10px;
-    width: 40px;
+    width: 40px; /* pour pouvoir cliquer autour du bouton */
     height: 40px;
-    font-size: 27px;
+    font-size: 26px;
     transition: 0.1s ease-in;
     color: var(--danger);
     background-color: var(--background);
@@ -49,15 +48,13 @@ input {
 
 .pen {
     border-width: 0px;
-    border-radius: 10px;
-    width: 40px;
+    width: 40px; /* pour pouvoir cliquer autour du bouton */
     height: 40px;
-    border-width: 0px;
-    font-size: 27px;
+    font-size: 26px;
     transition: 0.1s ease-in;
-    color: var(--pen-color);
+    color: var(--primary);
     background-color: var(--background);
 }
 .pen:hover {
-    color: var(--pen-color-hover);
+    color: var(--primary-hover);
 }
