@@ -48,4 +48,19 @@ class ComptesController {
 
         return $vue;
     }
+
+    /**
+     * Suppression des filtres de la consultation des utilisateurs.
+     * 
+     * @param PDO $pdo l'objet PDO lié à la base de données
+     * @return View la page de consultation des utilisateurs
+     */
+    public function viderFiltres(PDO $pdo): View {
+        /* Suppression des filtres */
+        $_POST["employeeName"] = null;
+        $_POST["employeeSurname"] = null;
+
+        /* Récupération de la vue */
+        return $this->index($pdo);
+    }
 }

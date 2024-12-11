@@ -1,4 +1,9 @@
-<?php use yasmf\HttpHelper; ?>
+<?php
+    use yasmf\HttpHelper;
+
+    $employeeName = HttpHelper::getParam('employeeName');
+    $employeeSurname = HttpHelper::getParam('employeeSurname');
+?>
 
 <!DOCTYPE html>
 <html lang="fr">
@@ -32,14 +37,14 @@
                         <label for="name-filter" class="me-3 me-sm-2">Nom :</label>
                         <input type="text" name="employeeName"
                                placeholder="ex: Doe" class="form-control"
-                               value="<?= htmlspecialchars(HttpHelper::getParam('employeeName')) ?>">
+                               value="<?= htmlspecialchars($employeeName) ?>">
                     </div>
 
                     <div>
                         <label for="surname-filter" class="me-2">Prénom :</label>
                         <input type="text" name="employeeSurname"
                                placeholder="ex: John" class="form-control"
-                               value="<?= htmlspecialchars(HttpHelper::getParam('employeeSurname')) ?>">
+                               value="<?= htmlspecialchars($employeeSurname) ?>">
                     </div>
 
                     <!-- Bouton d'actions sur les filtres -->
@@ -50,7 +55,9 @@
                         </div>
                         <div>
                             <label></label> <!-- Label vide pour alignement -->
-                            <button class="btn btn-secondary">Supprimer</button>
+                            <a class="btn btn-secondary" href="index.php?controller=Comptes&action=viderFiltres">
+                                Supprimer
+                            </a>
                         </div>
                     </div>
                 </form>
