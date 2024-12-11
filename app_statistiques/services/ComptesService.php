@@ -25,7 +25,7 @@ class ComptesService {
                                string $employeeName = "",
                                string $employeeSurname = ""): ?PDOStatement {
 
-        $sql = "SELECT login, nomRole, nom, prenom, telephone
+        $sql = "SELECT login, Utilisateur.id, nomRole, nom, prenom, telephone
                 FROM Utilisateur
                 INNER JOIN RoleUtilisateur
                 ON Utilisateur.roleUtilisateur = RoleUtilisateur.id

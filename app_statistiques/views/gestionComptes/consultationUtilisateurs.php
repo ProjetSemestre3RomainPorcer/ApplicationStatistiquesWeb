@@ -1,6 +1,9 @@
 <?php
     use yasmf\HttpHelper;
 
+    $urlController = "index.php?controller=Comptes";
+
+    /* Filtres de la recherche */
     $employeeName = HttpHelper::getParam('employeeName');
     $employeeSurname = HttpHelper::getParam('employeeSurname');
 ?>
@@ -31,7 +34,7 @@
             <div class="row mt-3 mt-sm-4 mt-md-5">
                 <!-- Formulaire des filtres -->
                 <form class="d-flex flex-column flex-md-row gap-2 gap-sm-4 gap-md-5"
-                      action="index.php?controller=Comptes" method="POST">
+                      action="<?= $urlController ?>" method="POST">
 
                     <div>
                         <label for="name-filter" class="me-3 me-sm-2">Nom :</label>
@@ -55,7 +58,7 @@
                         </div>
                         <div>
                             <label></label> <!-- Label vide pour alignement -->
-                            <a class="btn btn-secondary" href="index.php?controller=Comptes&action=viderFiltres">
+                            <a class="btn btn-secondary" href="<?= $urlController ?>&action=viderFiltres">
                                 Supprimer
                             </a>
                         </div>
@@ -80,9 +83,17 @@
                                 <td><?= $compte["nom"] ?></td>
                                 <td><?= $compte["prenom"] ?></td>
                                 <td><?= $compte["telephone"] ?></td>
+
+                                <!-- Actions -->
                                 <td class="text-center">
-                                    <a class="fa-regular fa-pen-to-square pen"></a>
-                                    <a class="fa-regular fa-trash-can trash-can"></a>
+                                    <!-- Modification du compte -->
+                                    <a class="fa-regular fa-pen-to-square pen"
+                                       href="<?= $urlController ?>&action=modifier&userId=<?= $compte["id"] ?>">
+                                    </a>
+                                    <!-- Suppression du compte -->
+                                    <a class="fa-regular fa-trash-can trash-can"
+                                       href="<?= $urlController ?>&action=supprimer&userId=<?= $compte["id"] ?>">
+                                    </a>
                                 </td>
                             </tr>
                         <?php } ?>

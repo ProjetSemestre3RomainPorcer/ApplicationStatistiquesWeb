@@ -32,6 +32,8 @@ class ComptesController {
      * @return View la vue de la page de consultation
      */
     public function index(PDO $pdo): View {
+        // TODO vérification admin
+
         $vue = new View("views/gestionComptes/consultationUtilisateurs");
 
         $employeeName = HttpHelper::getParam('employeeName') ?: "";
