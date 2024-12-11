@@ -49,6 +49,17 @@ h2 {
     align-items: center;
 }
 
+.user-input {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    width: 100%;
+}
+
+.connexion-zone .fa-user, .connexion-zone .fa-lock {
+    font-size: 25px;
+}
+
 .alignment {
     display: flex;
     align-items: center;

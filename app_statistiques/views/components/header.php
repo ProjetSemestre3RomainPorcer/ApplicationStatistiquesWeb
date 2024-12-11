@@ -3,7 +3,7 @@
 
     $prenomUtilisateur = $_SESSION["surname"]; 
     $nomUtilisateur = $_SESSION["name"]; 
-    $isAdmin = $_SESSION["role"] == "Admin" ? 1 : 0; // 1 <=> YES | 0 <=> NO
+    $isAdmin = $_SESSION["role"] == "ADMIN" ? 1 : 0; // 1 <=> YES | 0 <=> NO
     $currentController = HttpHelper::getParam("controller") ?: "Home";
 ?>
 
@@ -19,13 +19,13 @@
         </a>
 
         <!-- Burger menu pour la version mobile -->
-        <button data-bs-toggle="collapse" class="navbar-toggler" data-bs-target="#menu">
+        <div data-bs-toggle="collapse" class="navbar-toggler" data-bs-target="#menu">
             <div class="hamburger">
                 <div class="bar"></div>
                 <div class="bar"></div>
                 <div class="bar"></div>
             </div>
-        </button>
+        </div>
 
         <!-- Menu pour rediriger vers les pages -->
         <div class="collapse navbar-collapse justify-content-end" id="menu">
@@ -84,45 +84,41 @@
                 <?php } ?>
 
                 <?php if (isset($_SESSION["name"])) { ?>
-                <!-- Logo de l'utilisateur et bouton de déconnexion -->
-                <div class="nav-item dropdown">
-                    <div class="nav-user dropdown-toggle"  href="#" role="button"
-                    data-bs-toggle="dropdown" aria-expanded="false">
-                        <a class="nav-link user-logo">
-                            <?php
-                                // Initiales de l'utilisateur
-                                echo strtoupper(substr($prenomUtilisateur, 0, 1));
-                                echo strtoupper(substr($nomUtilisateur, 0, 1));
-                            ?>
+                    <!-- Logo de l'utilisateur et bouton de déconnexion -->
+                    <li class="nav-item dropdown">
+                        <div class="nav-user dropdown-toggle" role="button"
+                             data-bs-toggle="dropdown" aria-expanded="false">
+                            <span class="nav-link user-logo">
+                                <?php
+                                    // Initiales de l'utilisateur
+                                    echo strtoupper(substr($prenomUtilisateur, 0, 1));
+                                    echo strtoupper(substr($nomUtilisateur, 0, 1));
+                                ?>
+                            </span>
+                        </div>
+                        
+                        <!-- Actions de l'utilisateur -->
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li class="dropdown-text">
+                                <i class="fa-solid fa-user me-2"></i>
+                                <?= $prenomUtilisateur . " " . $nomUtilisateur ?>
+                            </li>
+                            <li class="dropdown-divider"></li>
+                            <li>
+                                <a class="dropdown-item text-danger"
+                                   href="index.php?controller=Authentification&action=deconnexion">
+                                    <i class="fa-solid fa-right-from-bracket me-2"></i>
+                                    Se déconnecter
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                <?php } else { ?>
+                    <div class="nav-item">
+                        <a class="nav-link" href="index.php?controller=Authentification">
+                            Se connecter
                         </a>
                     </div>
-
-                    
-                    <!-- Actions de l'utilisateur -->
-                    <ul class="dropdown-menu dropdown-menu-end">
-                        <li class="dropdown-text">
-                            <i class="fa-solid fa-user me-2"></i>
-
-                            <?= $prenomUtilisateur . " " . $nomUtilisateur ?>
-                        </li>
-                        <li class="dropdown-divider"></li>
-                        <li>
-                            <a class="dropdown-item text-danger"
-                               href="index.php?controller=Authentification&action=deconnexion">
-                               <i class="fa-solid fa-right-from-bracket me-2"></i>
-                                Se déconnecter
-
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-                <?php } else { ?>
-
-                <div class="nav-item">
-                    <a class="nav-link" href="index.php?controller=Authentification">
-                        Se connecter
-                    </a>
-                </div>
                 <?php } ?>
             </ul>
         </div>

@@ -31,15 +31,21 @@
                 </div>
                 <div class="col-12 alignment">
                     <label for="login">
-                        <h2><i class="fa-solid fa-user"></i> Identifiant</h2>
+                        <h2>Identifiant</h2>
                     </label>
-                    <input type="text" class="form-control" id="login" name="login" value="<?php echo $login ?>">
+                    <div class="user-input">
+                        <i class="fa-solid fa-user"></i>
+                        <input type="text" class="form-control" id="login" name="login" value="<?php echo $login ?>">
+                    </div>
                 </div>
                 <div class="col-12 alignment">
                     <label for="password">
-                        <h2><i class="fa-solid fa-lock"></i> Mot de passe</h2>
+                        <h2>Mot de passe</h2>
                     </label>
-                    <input type="password" class="form-control" id="password" name="password">
+                    <div class="user-input">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" class="form-control " id="password" name="password">
+                    </div>
                 </div>
                 <div class="col-12 alignment">
                     <button class="btn-connexion" type="submit">Se connecter</button>
