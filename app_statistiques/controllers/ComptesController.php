@@ -34,8 +34,8 @@ class ComptesController {
     public function index(PDO $pdo): View {
         $vue = new View("views/gestionComptes/consultationUtilisateurs");
 
-        $employeeName = HttpHelper::getParam('employeeName');
-        $employeeSurname = HttpHelper::getParam('employeeSurname');
+        $employeeName = HttpHelper::getParam('employeeName') ?: "";
+        $employeeSurname = HttpHelper::getParam('employeeSurname') ?: "";
 
         /* Récupération des comptes */
         $comptes
