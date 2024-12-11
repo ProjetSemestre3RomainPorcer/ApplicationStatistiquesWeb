@@ -31,7 +31,16 @@
             <!-- Titre de la page -->
             <h1 class="col-12">Consultation des utilisateurs</h1>
 
-            <div class="row mt-3 mt-sm-4 mt-md-5">
+            <!-- Bouton d'accès à l'ajout de comptes -->
+            <div class="col-12 mt-3 mt-sm-4 mt-md-5">
+                <a href="index.php?controller=Comptes&action=creer"
+                   class="btn btn-primary">
+                    <i class="fa-solid fa-plus"></i>
+                    Créer un compte
+                </a>
+            </div>
+
+            <div class="row mt-3 mt-md-4">
                 <!-- Formulaire des filtres -->
                 <form class="d-flex flex-column flex-md-row gap-2 gap-sm-4 gap-md-5"
                       action="<?= $urlController ?>" method="POST">
@@ -58,14 +67,15 @@
                         </div>
                         <div>
                             <label></label> <!-- Label vide pour alignement -->
-                            <a class="btn btn-secondary" href="<?= $urlController ?>&action=viderFiltres">
-                                Supprimer
+                            <a class="btn btn-secondary"
+                               href="<?= $urlController ?>&action=viderFiltres">
+                                Supprimer les filtres
                             </a>
                         </div>
                     </div>
                 </form>
 
-                <table class="table table-bordered mt-2 mt-md-4">
+                <table class="table table-bordered mt-2 mt-md-3">
                     <!-- En-tête du tableau -->
                     <thead>
                         <tr>
