@@ -1,0 +1,72 @@
+<?php
+    require $_SERVER[ 'DOCUMENT_ROOT' ] . PREFIX_TO_RELATIVE_PATH . '/lib/vendor/autoload.php';
+
+    use yasmf\HttpHelper;
+?>
+
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <title><?= $_ENV["nomApplication"] ?> - Création Utilisateur</title>
+
+        <!-- Feuilles CSS -->
+        <link rel="stylesheet" href="/app_statistiques/static/css/style.css">
+        <link rel="stylesheet" href="/app_statistiques/static/css/creationUtilisateur.css">
+
+        <!-- Frameworks -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    </head>
+
+    <body>
+        <!-- Affichage de la barre de navigation -->
+        <?php include "views/components/header.php";?>
+
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <h1>Création d'un utilisateur</h1>
+                    <!-- Zone de création de l'utilisateur -->
+                    <form>
+                        <div class="row zoneCreation p-3">
+                            <!-- Champs de saisie -->
+                            <div class="col-4">
+                                <label for="name" name="Nom">Nom</label><br>
+                                <input type="text" name="name" placeholder="ex: Kam"/>
+                            </div>
+                            <div class="col-4">
+                                <label for="firstname" name="Prénom">Prénom</label><br>
+                                <input type="text" name="firstname" placeholder="ex: Casimir"/>
+                            </div>
+                            <div class="col-4">
+                                <label for="phone" name="Téléphone">N° de Téléphone</label><br>
+                                <input type="text" name="phone" placeholder="ex: 0123456789"/>
+                            </div><br><br><br><br><br>
+                            <div class="col-12">
+                                <label for="password" name="Mot de passe">Mot de passe</label><br>
+                                <input type="password" name="password" placeholder="ex: camion*12"/>
+                            </div><br><br><br><br><br>
+
+                            <!-- Boutons radio -->
+                            <div class="col-2 form-check custom-radio">
+                                <input type="radio" id="user" name="role" class="form-check-input" value="USER" checked />
+                                <label for="user">Utilisateur</label>
+                            </div>
+                            <div class="col-2 form-check custom-radio">
+                                <input type="radio" id="admin" name="role" class="form-check-input" value="ADMIN" />
+                                <label for="admin">Administrateur</label>
+                            </div><br><br><br><br><br>
+
+                                <!-- Bouton de validation -->
+                            <div class="col-12 text-end">
+                                <input type="submit" value="Annuler" name ="cancel" class="boutonAnnuler"/>&nbsp;&nbsp;
+                                <input type="submit" value="Créer" name ="create" class="bouton"/>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

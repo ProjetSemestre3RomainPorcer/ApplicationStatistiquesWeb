@@ -1,0 +1,47 @@
+.zoneCreation{
+    background-color: rgb(241, 241, 241);
+    border-radius: 20px;
+}
+
+.bouton {
+    width:200px;
+    height:50px;
+    border-radius: 10px;
+    background-color: var(--primary);
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    border-color: var(--primary);
+}
+
+.boutonAnnuler {
+    width:200px;
+    height:50px;
+    border-radius: 10px;
+    background-color: var(--secondary);
+    color: black;
+    font-size: 20px;
+    font-weight: bold;
+    border-color: var(--secondary);
+}
+
+label {
+    font-size: 18px;
+}
+
+.custom-radio .form-check-input:checked{
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+/*
+input[type="radio"] {
+    scale: 1.4;
+    background-color: red;
+
+}
+
+input[type="radio"]:checked {
+
+}
+*/
