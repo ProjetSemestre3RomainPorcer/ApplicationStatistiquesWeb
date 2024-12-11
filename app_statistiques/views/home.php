@@ -43,7 +43,7 @@
             <!-- Tableau des réservations de l'utilisateur à venir  -->
             <div class="mt-4">
                 <h2>Vos réservations à venir</h2>
-                <table class="table">
+                <table class="table table-bordered">
                     <!-- En-tête du tableau -->
                     <thead>
                         <tr>
