@@ -34,9 +34,17 @@ class ComptesController {
     public function index(PDO $pdo): View {
         $vue = new View("views/gestionComptes/consultationUtilisateurs");
 
+        $employeeName = HttpHelper::getParam('employeeName');
+        $employeeSurname = HttpHelper::getParam('employeeSurname');
+
         /* Récupération des comptes */
-        $vue->setVar("comptes", $this->comptesService->getComptes($pdo));
+        $comptes
+        = $this->comptesService->getComptes($pdo, $employeeName, $employeeSurname);
+        $vue->setVar("comptes", $comptes);
+        
         // FIXME en cas de null : page d'erreur
+
+        // TODO vider les filtres si suppression demandée
 
         return $vue;
     }

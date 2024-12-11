@@ -1,3 +1,4 @@
+<?php use yasmf\HttpHelper; ?>
 
 <!DOCTYPE html>
 <html lang="fr">
@@ -25,22 +26,27 @@
             <div class="row mt-3 mt-sm-4 mt-md-5">
                 <!-- Formulaire des filtres -->
                 <form class="d-flex flex-column flex-md-row gap-2 gap-sm-4 gap-md-5"
-                      action="consultationUtilisateurs.php" method="POST">
+                      action="index.php?controller=Comptes" method="POST">
+
                     <div>
                         <label for="name-filter" class="me-3 me-sm-2">Nom :</label>
-                        <input type="text" name="employe-name" placeholder="ex: Doe" class="form-control">
+                        <input type="text" name="employeeName"
+                               placeholder="ex: Doe" class="form-control"
+                               value="<?= htmlspecialchars(HttpHelper::getParam('employeeName')) ?>">
                     </div>
 
                     <div>
                         <label for="surname-filter" class="me-2">Prénom :</label>
-                        <input type="text" name="employe-surname" placeholder="ex: John" class="form-control">
+                        <input type="text" name="employeeSurname"
+                               placeholder="ex: John" class="form-control"
+                               value="<?= htmlspecialchars(HttpHelper::getParam('employeeSurname')) ?>">
                     </div>
 
                     <!-- Bouton d'actions sur les filtres -->
                     <div class="d-flex flex-row gap-3 align-content-center ml-0 ml-md-2 mb-5">
                         <div>
                             <label></label> <!-- Label vide pour alignement -->
-                            <button class="btn btn-primary">Appliquer</button>
+                            <button type="submit" class="btn btn-primary">Appliquer</button>
                         </div>
                         <div>
                             <label></label> <!-- Label vide pour alignement -->
