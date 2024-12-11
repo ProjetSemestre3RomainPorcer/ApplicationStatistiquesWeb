@@ -2,7 +2,8 @@
 namespace application;
 
 use controllers\HomeController;
-use services\UsersService;
+use controllers\ComptesController;
+use services\ComptesService;
 use yasmf\ComponentFactory;
 use yasmf\NoControllerAvailableForNameException;
 use yasmf\NoServiceAvailableForNameException;
@@ -14,7 +15,7 @@ use yasmf\NoServiceAvailableForNameException;
  */
 class DefaultComponentFactory implements ComponentFactory {
     // TODO implémenter le modèle
-    // private ?UsersService $usersService = null;
+    private ?ComptesService $comptesService = null;
 
     /**
      * @param string $controller_name le nom du contrôleur à instancier
@@ -25,6 +26,7 @@ class DefaultComponentFactory implements ComponentFactory {
     public function buildControllerByName(string $controller_name): mixed {
         return match ($controller_name) {
             "Home" => $this->buildHomeController(),
+            "Comptes" => $this->buildComptesController(),
             default => throw new NoControllerAvailableForNameException($controller_name)
         };
     }
@@ -37,13 +39,28 @@ class DefaultComponentFactory implements ComponentFactory {
      */
     public function buildServiceByName(string $service_name): mixed {
         return match($service_name) {
-            // "Users" => $this->buildUsersService(), TODO
+            "Comptes" => $this->buildComptesService(),
             default => throw new NoServiceAvailableForNameException($service_name)
         };
+    }
+
+    private function buildComptesService() {
+        if ($this->comptesService == null) {
+            $this->comptesService = new ComptesService();
+        }
+        $this->comptesService;
     }
 
     /** @return HomeController le contrôleur de la page d'accueil */
     private function buildHomeController(): HomeController {
         return new HomeController();
+    }
+
+    /** 
+     * @return ComptesController le contrôleur de la page 
+     * de création d'utilisateur 
+     */
+    private function buildComptesController(): ComptesController {
+        return new ComptesController($this->buildComptesService());
     }
 }
