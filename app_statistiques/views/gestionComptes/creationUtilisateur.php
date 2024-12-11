@@ -41,11 +41,15 @@
                             </div>
                             <div class="col-4">
                                 <label for="phone" name="Téléphone">N° de Téléphone</label><br>
-                                <input type="text" name="phone" placeholder="ex: 0123456789"/>
+                                <input type="text" name="phone" placeholder="ex: 0781890933"/>
                             </div><br><br><br><br><br>
-                            <div class="col-12">
+                            <div class="col-4">
+                                <label for="login" name="Identifiant">Identifiant</label><br>
+                                <input type="text" name="login" placeholder="ex: kamc"/>
+                            </div>
+                            <div class="col-8">
                                 <label for="password" name="Mot de passe">Mot de passe</label><br>
-                                <input type="password" name="password" placeholder="ex: camion*12"/>
+                                <input type="password" name="password" placeholder="Entrez le mot de passe"/>
                             </div><br><br><br><br><br>
 
                             <!-- Boutons radio -->
