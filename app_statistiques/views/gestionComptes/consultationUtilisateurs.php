@@ -97,11 +97,11 @@
                                 <!-- Actions -->
                                 <td class="text-center">
                                     <!-- Modification du compte -->
-                                    <a class="fa-regular fa-pen-to-square pen"
+                                    <a class="fa-regular fa-pen-to-square"
                                        href="<?= $urlController ?>&action=modifier&userId=<?= $compte["id"] ?>">
                                     </a>
                                     <!-- Suppression du compte -->
-                                    <a class="fa-regular fa-trash-can trash-can"
+                                    <a class="fa-regular fa-trash-can"
                                        href="<?= $urlController ?>&action=supprimer&userId=<?= $compte["id"] ?>">
                                     </a>
                                 </td>
