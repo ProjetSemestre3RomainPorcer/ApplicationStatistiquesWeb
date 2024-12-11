@@ -14,7 +14,6 @@ use yasmf\View;
  */
 class AuthentificationController {
 
-
     private ComptesServices $comptesServices;
 
     public function __construct(ComptesServices $comptesServices) {
@@ -27,6 +26,7 @@ class AuthentificationController {
      * @return View la vue par défaut avec la page d'accueil
      */
     public function index($pdo): View {
+        session_start();
         try {
             $login = HttpHelper::getParam("login");
             $password = HttpHelper::getParam("password");
@@ -34,7 +34,6 @@ class AuthentificationController {
             if ($login != null && $password != null) {
                 $isLogged = $this->comptesServices->authentification($pdo, $login, $password);
                 if ($isLogged) {
-                    session_start();
                     $_SESSION["login"] = $login;
                     
                     $userData = $this->comptesServices->getUserInformations($pdo, $login);
@@ -44,14 +43,15 @@ class AuthentificationController {
                     $_SESSION["role"] = $userData["nomRole"];
 
                     $view = new View("views/home");
-                    return $view;
+                } else {
+                    $view = new View("views/pageConnexion");
+                    $view->setVar('login', $login);
                 }
+            } else {
+                $view = new View(relativePath: "views/pageConnexion");
+                $view->setVar('login', $login);
             }
 
-
-
-            $view = new View("views/pageConnexion");
-            $view->setVar('login', $login);
             return $view;
         } catch (PDOException $e) {
             throw new PDOException($e->getMessage());
@@ -59,9 +59,7 @@ class AuthentificationController {
     }
 
     public function deconnexion($pdo): View {
-        session_destroy();
-
-        $view = new View("views/pageConnexion");
+        $view = new View("views/deconnexion");
         return $view;
     }
 }

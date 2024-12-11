@@ -18,6 +18,11 @@ class HomeController {
      * @return View la vue par défaut avec la page d'accueil
      */
     public function index(): View {
+        session_start();
+        if (!isset($_SESSION["name"])) {
+            header("Location: index.php?controller=Authentification");
+            exit;
+        }    
         return new View("views/home");
     }
 }

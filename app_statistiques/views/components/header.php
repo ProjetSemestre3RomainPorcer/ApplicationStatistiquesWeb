@@ -1,13 +1,10 @@
 <?php
     use yasmf\HttpHelper;
 
-
     $prenomUtilisateur = $_SESSION["surname"]; 
     $nomUtilisateur = $_SESSION["name"]; 
     $isAdmin = $_SESSION["role"] == "Admin" ? 1 : 0; // 1 <=> YES | 0 <=> NO
-    // TODO isAdmin, prénom et nom passé en variable
-
-    $currentControler = HttpHelper::getParam("controller") ?: "Home";
+    $currentController = HttpHelper::getParam("controller") ?: "Home";
 ?>
 
 <!-- Menu de navigation -->
@@ -34,27 +31,27 @@
         <div class="collapse navbar-collapse justify-content-end" id="menu">
             <ul class="nav navbar-nav gap-1 gap-sm-3 gap-md-4">
                 <li class="nav-item">
-                    <a class="nav-link <?= $currentControler == "Home" ? "active" : "" ?>"
+                    <a class="nav-link <?= $currentController == "Home" ? "active" : "" ?>"
                        href="index.php?controller=Home">
                         Accueil
                     </a>
                 </li>
                 <?php if ($isAdmin) { ?>
                     <li class="nav-item">
-                        <a class="nav-link <?= $currentControler == "Comptes" ? "active" : "" ?>"
+                        <a class="nav-link <?= $currentController == "Comptes" ? "active" : "" ?>"
                            href="index.php?controller=Comptes">
                             Comptes
                         </a>
                     </li>
                 <?php } ?>
                 <li class="nav-item">
-                    <a class="nav-link <?= $currentControler == "Salles" ? "active" : "" ?>"
+                    <a class="nav-link <?= $currentController == "Salles" ? "active" : "" ?>"
                        href="index.php?controller=Salles">
                         Salles
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link <?= $currentControler == "Reservations" ? "active" : "" ?>"
+                    <a class="nav-link <?= $currentController == "Reservations" ? "active" : "" ?>"
                        href="index.php?controller=Reservations">
                         Réservations
                     </a>

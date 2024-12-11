@@ -1,7 +1,7 @@
 <?php
     require $_SERVER[ 'DOCUMENT_ROOT' ] . PREFIX_TO_RELATIVE_PATH . '/lib/vendor/autoload.php';
-    session_start();
     use yasmf\HttpHelper;
+  
 ?>
 
 <!DOCTYPE html>
@@ -19,6 +19,9 @@
     </head>
 
     <body>
+        <script>
+            history.pushState({}, "", "index.php?controller=Home");
+        </script>
         <?php include 'components/header.php'; ?>
 
         <div class="container">

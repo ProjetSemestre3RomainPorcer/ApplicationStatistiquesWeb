@@ -3,8 +3,6 @@ namespace services;
 
 use PDO;
 use PDOException;
-
-session_start();
 class ComptesServices {
 
 
