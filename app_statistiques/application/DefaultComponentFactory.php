@@ -44,11 +44,11 @@ class DefaultComponentFactory implements ComponentFactory {
         };
     }
 
-    private function buildComptesService() {
+    private function buildComptesService(): ComptesService {
         if ($this->comptesService == null) {
             $this->comptesService = new ComptesService();
         }
-        $this->comptesService;
+        return $this->comptesService;
     }
 
     /** @return HomeController le contrôleur de la page d'accueil */

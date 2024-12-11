@@ -12,19 +12,72 @@ use PDOStatement;
 class ComptesService {
 
     /**
-     * Récupère la liste des comptes utilisateurs.
-     *
+     * Crée un compte utilisateur
      * @param PDO $pdo l'objet pdo
-     * @return PDOStatement les comptes utilisateurs de l'application
+     * @param string $login l'identifiant de l'utilisateur
+     * @param string $pwd le mot de passe de l'utilisateur
+     * @param string $role le role de l'utilisateur
+     * @param string $nom le nom de l'utilisateur
+     * @param string $prenom le prénom de l'utilisateur
+     * @param string $tel le numéro de téléphone de l'utilisateur
+     * @return Boolean True si l'insertion à réussi, False sinon
      */
-    public function creerUtilisateur(PDO $pdo, string $login, string $pwd): PDOStatement {
-        $sql = "INSERT INTO Utilisateur (login, password) 
-                VALUES (:login, :password)";
+    public function creerUtilisateur(PDO $pdo, string $login, string $pwd,
+                                            string $role, string $nom,
+                                            string $prenom, ?string $tel): Boolean {
+        
+        $idPersonne = ComptesService::creerPersonne($pdo, $nom, $prenom, $tel, 0);
+        if ($idPersonne == -1) {
+            return False;
+        } // else
+        
+        try {
+            $sql = "INSERT INTO Utilisateur (login, password, roleUtilisateur,
+                                             idPersonne) 
+                    VALUES (:login, :password, 
+                    (SELECT id FROM RoleUtilisateur WHERE nomRole LIKE :role), 
+                    :idPersonne)";
 
-        $stmt = $pdo->prepare($sql);
-        $stmt->execute([ ":login"    => $login,
-                        ":password" => $pwd    ]);
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute([ 'login'      => $login,
+                             'password'   => sha1($pwd),
+                             'role'       => $role,
+                             'idPersonne' => $idPersonne ]);
+            
+            return True;
+        } catch (PDOException $e){
+            // Erreur lors de l'insertion
+        }
+        return False;
+        
+    }
 
-        return $stmt;
+    /** 
+     * Crée une personne
+     * @param PDO $pdo l'objet pdo
+     * @param string $nom le nom de la personne
+     * @param string $prenom le prénom de la personne
+     * @param string $tel le numéro de téléphone de la personne
+     * @param int $estExterne 0 si la personne est interne, 1 si
+     *            la personne est externe
+     * @return string l'id de la personne ou -1 si la création a échouée
+     */
+    private static function creerPersonne(PDO $pdo, string $nom, string $prenom,
+                                   ?string $tel, int $estExterne): string {
+        $idPersonne = -1;
+        try {
+            $sql ="INSERT INTO Personne (nom, prenom, telephone, estExterne) 
+                    VALUES (:nom, :prenom, :telephone, :estExterne)";
+
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute([ 'nom'        => $nom,
+                             'prenom'     => $prenom,
+                             'telephone'  => $tel,
+                             'estExterne' => $estExterne ]);
+            $idPersonne = $pdo->lastInsertId();
+        } catch(PDOException $e) {
+            // return -1;
+        }
+        return $idPersonne;
     }
 }

@@ -1,6 +1,8 @@
 <?php
     require $_SERVER[ 'DOCUMENT_ROOT' ] . PREFIX_TO_RELATIVE_PATH . '/lib/vendor/autoload.php';
 
+    
+
     use yasmf\HttpHelper;
 ?>
 
@@ -28,7 +30,7 @@
                 <div class="col-12">
                     <h1>Création d'un utilisateur</h1>
                     <!-- Zone de création de l'utilisateur -->
-                    <form>
+                    <form method="post" action="http://localhost:8080/app_statistiques/index.php?controller=Comptes">
                         <div class="row zoneCreation p-3">
                             <!-- Champs de saisie -->
                             <h2>Informations personnelles</h2>
@@ -47,7 +49,7 @@
                             <h2>Informations connexion</h2>
                             <div class="col-4">
                                 <label for="login" name="Identifiant">Identifiant</label><br>
-                                <input type="text" name="login" placeholder="ex: kamc"/>
+                                <input type="text" name="login" placeholder="ex: kamc" value=""/>
                             </div>
                             <div class="col-8 mb-5">
                                 <label for="password" name="Mot de passe">Mot de passe</label><br>
