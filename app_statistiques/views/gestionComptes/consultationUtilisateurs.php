@@ -32,7 +32,7 @@
             <h1 class="col-12">Consultation des utilisateurs</h1>
 
             <!-- Bouton d'accès à l'ajout de comptes -->
-            <div class="col-12 mt-3 mt-sm-4 mt-md-5">
+            <div class="col-12 mt-4 mt-sm-5">
                 <a href="index.php?controller=Comptes&action=creer"
                    class="btn btn-primary">
                     <i class="fa-solid fa-plus"></i>
@@ -40,9 +40,9 @@
                 </a>
             </div>
 
-            <div class="row mt-3 mt-md-4">
+            <div class="row mt-4">
                 <!-- Formulaire des filtres -->
-                <form class="d-flex flex-column flex-md-row gap-2 gap-sm-4 gap-md-5"
+                <form class="d-flex flex-column flex-lg-row flex-md-wrap flex-lg-nowrap gap-4 gap-xl-5"
                       action="<?= $urlController ?>" method="POST">
 
                     <div>
