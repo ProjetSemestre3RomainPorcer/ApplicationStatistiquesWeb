@@ -32,29 +32,22 @@ class ComptesController {
     public function index(PDO $pdo): View {
         $view = new View("views/gestionComptes/creationUtilisateur");
 
-        $nom = HttpHelper::getParam("name") == NULL 
-               ? "" 
-               : HttpHelper::getParam("name");
+        $nom = HttpHelper::getParam("name") ?: "";
 
-        $prenom = HttpHelper::getParam("firstname") == NULL
-                  ? ""
-                  : HttpHelper::getParam("firstname");
+        $prenom = HttpHelper::getParam("firstname")
+                  ?: "";
 
-        $telephone = HttpHelper::getParam("phone") == NULL 
-                     ? null
-                     : HttpHelper::getParam("phone");
+        $telephone = HttpHelper::getParam("phone") 
+                     ?: null;
 
-        $login = HttpHelper::getParam("login") == NULL
-                 ? ""
-                 : HttpHelper::getParam("login");
+        $login = HttpHelper::getParam("login")
+                 ?: "";
 
-        $pwd = HttpHelper::getParam("password") == NULL
-               ? ""
-               : HttpHelper::getParam("password");
+        $pwd = HttpHelper::getParam("password")
+               ?: "";
 
-        $role = HttpHelper::getParam("role") == NULL
-                ? ""
-                : HttpHelper::getParam("role");
+        $role = HttpHelper::getParam("role")
+                ?: "";
         
         $isUserCree = false;
         if ($nom != "" && $prenom != "" && $login != "" && $pwd != "" 
