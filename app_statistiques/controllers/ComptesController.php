@@ -44,8 +44,6 @@ class ComptesController {
         
         // FIXME en cas de null : page d'erreur
 
-        // TODO vider les filtres si suppression demandée
-
         return $vue;
     }
 
