@@ -37,6 +37,9 @@ a:hover {
 }
 
 /* Tableaux */
+td {
+    align-content: center;
+}
 tfoot {
     text-align: center;
 }
