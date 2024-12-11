@@ -3,6 +3,7 @@ namespace services;
 
 use PDO;
 use PDOStatement;
+use PDOException;
 
 /**
  * Contient les traitements liés aux comptes utilisateurs.
@@ -18,7 +19,7 @@ class ComptesService {
      * @param PDO $pdo l'objet pdo
      * @return PDOStatement les comptes utilisateurs de l'application
      */
-    public function getComptes(PDO $pdo): PDOStatement {
+    public function getComptes(PDO $pdo): ?PDOStatement {
         $sql = "SELECT login, nomRole, nom, prenom, telephone
                 FROM Utilisateur
                 INNER JOIN RoleUtilisateur
@@ -26,9 +27,13 @@ class ComptesService {
                 INNER JOIN Personne
                 ON idPersonne = Personne.id;";
 
-        $stmt = $pdo->prepare($sql);
-        $stmt->execute();
-
-        return $stmt;
+        try {
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute();
+    
+            return $stmt;
+        } catch (PDOException $pbExecution) {
+            return null;
+        }
     }
 }
