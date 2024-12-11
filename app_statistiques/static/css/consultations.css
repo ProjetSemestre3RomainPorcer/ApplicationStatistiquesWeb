@@ -34,9 +34,11 @@ input {
 
 /* Boutons d'actions */
 .trash-can {
+    cursor: pointer;
+    align-content: center;
     border-width: 0px;
-    width: 40px; /* pour pouvoir cliquer autour du bouton */
-    height: 40px;
+    width: 32px; /* pour pouvoir cliquer autour du bouton */
+    height: 32px;
     font-size: 26px;
     transition: 0.1s ease-in;
     color: var(--danger);
@@ -47,9 +49,11 @@ input {
 }
 
 .pen {
+    cursor: pointer;
+    align-content: center;
     border-width: 0px;
-    width: 40px; /* pour pouvoir cliquer autour du bouton */
-    height: 40px;
+    width: 32px; /* pour pouvoir cliquer autour du bouton */
+    height: 32px;
     font-size: 26px;
     transition: 0.1s ease-in;
     color: var(--primary);
