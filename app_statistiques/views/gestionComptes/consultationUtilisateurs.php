@@ -66,7 +66,7 @@
                             <td>Doe</td>
                             <td>John</td>
                             <td>0606060606</td>
-                            <td>
+                            <td class="text-center">
                                 <button class="fa-regular fa-pen-to-square pen"></button>
                                 <button class="fa-regular fa-trash-can trash-can"></button>
                             </td>
