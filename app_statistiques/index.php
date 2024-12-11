@@ -6,7 +6,6 @@ use application\DefaultComponentFactory;
 use yasmf\DataSource;
 use yasmf\Router;
 
-session_start();
 
 /* Chargement du fichier .env */
 $dotenv = Dotenv\Dotenv::createImmutable(__DIR__ . '/../');

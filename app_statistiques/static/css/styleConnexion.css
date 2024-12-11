@@ -33,6 +33,11 @@ h2 {
     align-items: center;
 }
 
+.text-error {
+    color: var(--danger);
+    font-style: italic;
+}
+
 .connexion-zone {
     
     height: 100%;

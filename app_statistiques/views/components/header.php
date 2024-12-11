@@ -11,7 +11,7 @@
 <header class="mb-5 navbar navbar-expand-lg">
     <div class="container-fluid">
         <!-- Logo de l'application -->
-        <a class="navbar-brand" href="index.php?controller=Authentification">
+        <a class="navbar-brand" href="index.php?controller=Home">
             <img src="/app_statistiques/static/images/logo.png"
                 alt="Logo de l'application statistiques" draggable="false">
                 
@@ -98,13 +98,17 @@
                     <!-- Actions de l'utilisateur -->
                     <ul class="dropdown-menu dropdown-menu-end">
                         <li class="dropdown-text">
+                            <i class="fa-solid fa-user me-2"></i>
+
                             <?= $prenomUtilisateur . " " . $nomUtilisateur ?>
                         </li>
                         <li class="dropdown-divider"></li>
                         <li>
                             <a class="dropdown-item text-danger"
                                href="index.php?controller=Authentification&action=deconnexion">
+                               <i class="fa-solid fa-right-from-bracket me-2"></i>
                                 Se déconnecter
+
                             </a>
                         </li>
                     </ul>

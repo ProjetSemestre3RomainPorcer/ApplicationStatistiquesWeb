@@ -27,11 +27,17 @@ class AuthentificationController {
      */
     public function index($pdo): View {
         session_start();
+
+        if (isset($_SESSION["login"])) {
+            $view = new View("views/home");
+            return $view;
+        }
+
         try {
             $login = HttpHelper::getParam("login");
             $password = HttpHelper::getParam("password");
 
-            if ($login != null && $password != null) {
+            if ($login != null || $password != null) {
                 $isLogged = $this->comptesServices->authentification($pdo, $login, $password);
                 if ($isLogged) {
                     $_SESSION["login"] = $login;
@@ -44,12 +50,14 @@ class AuthentificationController {
 
                     $view = new View("views/home");
                 } else {
-                    $view = new View("views/pageConnexion");
+                    $view = new View("views/connexion");
                     $view->setVar('login', $login);
+                    $view->setVar('erreur', value: "Identifiant ou mot de passe incorrects");
                 }
             } else {
-                $view = new View(relativePath: "views/pageConnexion");
+                $view = new View(relativePath: "views/connexion");
                 $view->setVar('login', $login);
+                // $view->setVar('erreur', value: "Identifiant ou mot de passe incorrects");
             }
 
             return $view;
@@ -58,6 +66,11 @@ class AuthentificationController {
         }
     }
 
+    /**
+     * Effectue la déconnexion
+     * @param mixed $pdo demandé par YASMF 
+     * @return View la vue à générer
+     */
     public function deconnexion($pdo): View {
         $view = new View("views/deconnexion");
         return $view;
