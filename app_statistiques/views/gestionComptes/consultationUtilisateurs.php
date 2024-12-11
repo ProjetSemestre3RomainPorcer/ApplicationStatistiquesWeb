@@ -62,21 +62,25 @@
 
                     <!-- Données -->
                     <tbody class="table-group-divider">
-                        <tr>
-                            <td>Doe</td>
-                            <td>John</td>
-                            <td>0606060606</td>
-                            <td class="text-center">
-                                <button class="fa-regular fa-pen-to-square pen"></button>
-                                <button class="fa-regular fa-trash-can trash-can"></button>
-                            </td>
-                        </tr>
+                        <?php while ($compte = $comptes->fetch()) { ?>
+                            <tr>
+                                <td><?= $compte["nom"] ?></td>
+                                <td><?= $compte["prenom"] ?></td>
+                                <td><?= $compte["telephone"] ?></td>
+                                <td class="text-center">
+                                    <a class="fa-regular fa-pen-to-square pen"></a>
+                                    <a class="fa-regular fa-trash-can trash-can"></a>
+                                </td>
+                            </tr>
+                        <?php } ?>
                     </tbody>
 
                     <!-- Nombre de résultats -->
                      <tfoot>
                         <tr>
-                            <td colspan="4">1 utilisateur(s) trouvé(s)</td>
+                            <td colspan="4">
+                                <?= $comptes->rowCount() ?> utilisateur(s) trouvé(s)
+                            </td>
                         </tr>
                      </tfoot>
                 </table>

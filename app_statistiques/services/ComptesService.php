@@ -25,7 +25,8 @@ class ComptesService {
                 INNER JOIN RoleUtilisateur
                 ON Utilisateur.roleUtilisateur = RoleUtilisateur.id
                 INNER JOIN Personne
-                ON idPersonne = Personne.id;";
+                ON idPersonne = Personne.id
+                ORDER BY nom, prenom;";
 
         try {
             $stmt = $pdo->prepare($sql);

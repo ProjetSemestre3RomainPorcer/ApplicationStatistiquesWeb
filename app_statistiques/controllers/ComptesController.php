@@ -36,6 +36,7 @@ class ComptesController {
 
         /* Récupération des comptes */
         $vue->setVar("comptes", $this->comptesService->getComptes($pdo));
+        // FIXME en cas de null : page d'erreur
 
         return $vue;
     }
