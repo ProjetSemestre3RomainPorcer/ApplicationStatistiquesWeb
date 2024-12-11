@@ -28,23 +28,23 @@
                       action="consultationUtilisateurs.php" method="POST">
                     <div>
                         <label for="name-filter" class="me-3 me-sm-2">Nom :</label>
-                        <input type="text" name="employe-name">
+                        <input type="text" name="employe-name" placeholder="ex: Doe" class="form-control">
                     </div>
 
                     <div>
                         <label for="surname-filter" class="me-2">Prénom :</label>
-                        <input type="text" name="employe-surname">
+                        <input type="text" name="employe-surname" placeholder="ex: John" class="form-control">
                     </div>
 
                     <!-- Bouton d'actions sur les filtres -->
                     <div class="d-flex flex-row gap-3 align-content-center ml-0 ml-md-2 mb-5">
                         <div>
                             <label></label> <!-- Label vide pour alignement -->
-                            <button class="primary-btn">Appliquer</button>
+                            <button class="btn btn-primary">Appliquer</button>
                         </div>
                         <div>
                             <label></label> <!-- Label vide pour alignement -->
-                            <button class="secondary-btn">Supprimer</button>
+                            <button class="btn btn-secondary">Supprimer</button>
                         </div>
                     </div>
                 </form>

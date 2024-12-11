@@ -1,6 +1,7 @@
 /* Variables CSS du site */
 :root {
     --primary: #394EAC;
+    --primary-shadow: #394eac55;
     --primary-hover: #445cc4;
     --secondary: #D9D9D9;
     --secondary-hover: #cbcbcb;
@@ -29,13 +30,6 @@ a:hover {
     color: var(--primary-hover);
 }
 
-.btn-primary {
-    background-color: var(--primary)!important;
-}
-.btn-primary:hover {
-    background-color: var(--primary-hover)!important;
-}
-
 /* Tableaux */
 table {
     --bs-table-border-color: var(--text)!important;
@@ -61,6 +55,40 @@ td {
 }
 tfoot {
     text-align: center;
+}
+
+/* Formulaires */
+.btn {
+    padding: .3rem .75rem!important;
+}
+.btn-primary { /* boutons d'actions */
+    background-color: var(--primary)!important;
+    font-weight: 700!important;
+    --bs-btn-border-color: var(--primary)!important;
+}
+.btn-primary:hover {
+    background-color: var(--primary-hover)!important;
+}
+.btn-secondary { /* boutons secondaires */
+    background-color: var(--secondary)!important;
+    color: var(--text)!important;
+    font-weight: 700!important;
+    --bs-btn-border-color: var(--secondary)!important;
+}
+.btn-secondary:hover {
+    background-color: var(--secondary-hover)!important;
+}
+
+.form-control { /* champs pour les saisies */
+    width: auto!important;
+    display: initial!important; /* pour pouvoir l'afficher en ligne */
+    padding: .3rem .7rem!important;
+    background-color: var(--secondary)!important;
+}
+.form-control:focus {
+    border-color: var(--primary)!important;
+    background-color: var(--secondary)!important;
+    box-shadow: 0 0 0 .2rem #394eac8a!important;
 }
 
 /* Scrollbar */
