@@ -31,6 +31,7 @@
                     <form>
                         <div class="row zoneCreation p-3">
                             <!-- Champs de saisie -->
+                            <h2>Informations personnelles</h2>
                             <div class="col-4">
                                 <label for="name" name="Nom">Nom</label><br>
                                 <input type="text" name="name" placeholder="ex: Kam"/>
@@ -39,28 +40,30 @@
                                 <label for="firstname" name="Prénom">Prénom</label><br>
                                 <input type="text" name="firstname" placeholder="ex: Casimir"/>
                             </div>
-                            <div class="col-4">
+                            <div class="col-4 mb-5">
                                 <label for="phone" name="Téléphone">N° de Téléphone</label><br>
                                 <input type="text" name="phone" placeholder="ex: 0781890933"/>
-                            </div><br><br><br><br><br>
+                            </div>
+                            <h2>Informations connexion</h2>
                             <div class="col-4">
                                 <label for="login" name="Identifiant">Identifiant</label><br>
                                 <input type="text" name="login" placeholder="ex: kamc"/>
                             </div>
-                            <div class="col-8">
+                            <div class="col-8 mb-5">
                                 <label for="password" name="Mot de passe">Mot de passe</label><br>
                                 <input type="password" name="password" placeholder="Entrez le mot de passe"/>
-                            </div><br><br><br><br><br>
+                            </div>
 
                             <!-- Boutons radio -->
-                            <div class="col-2 form-check custom-radio">
+                            <h2>Catégorie</h2>
+                            <div class="col-2 form-check custom-radio ms-3">
                                 <input type="radio" id="user" name="role" class="form-check-input" value="USER" checked />
                                 <label for="user">Utilisateur</label>
                             </div>
                             <div class="col-2 form-check custom-radio">
                                 <input type="radio" id="admin" name="role" class="form-check-input" value="ADMIN" />
                                 <label for="admin">Administrateur</label>
-                            </div><br><br><br><br><br>
+                            </div>
 
                                 <!-- Bouton de validation -->
                             <div class="col-12 text-end">
