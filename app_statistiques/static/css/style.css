@@ -65,6 +65,7 @@ tfoot {
     background-color: var(--primary)!important;
     font-weight: 700!important;
     --bs-btn-border-color: var(--primary)!important;
+    --bs-btn-hover-border-color: var(--primary-hover)!important;
 }
 .btn-primary:hover {
     background-color: var(--primary-hover)!important;
@@ -74,6 +75,7 @@ tfoot {
     color: var(--text)!important;
     font-weight: 700!important;
     --bs-btn-border-color: var(--secondary)!important;
+    --bs-btn-hover-border-color: var(--secondary-hover)!important;
 }
 .btn-secondary:hover {
     background-color: var(--secondary-hover)!important;
