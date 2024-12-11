@@ -1,26 +1,20 @@
-@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&family=Roboto:ital,wght@0,100;0,300;0,400;1,100;1,300&display=swap');
-
-
 /* Variables CSS du site */
 :root {
     --primary: #394EAC;
     --primary-hover: #445cc4;
     --secondary: #D9D9D9;
+    --secondary-hover: #CCCCCC;
 
     --text: black;
     --text-hover: #494949;
-    --danger: #FF4500;
+    --danger: #e81919;
+    --danger-hover: #cb2222;
 
     --background: #fcfcfc;
 
-
     /* Valeurs pour la page de consultation des utilisateurs */
-    --secondary-hover: #CCCCCC;
-    --text-hover: #494949;
-    --danger: #FF4500;
     --pen-color: #60C7C1;
-    --trash-can-color: rgb(218, 39, 39);
-    --trash-can-color-hover: rgb(172, 44, 44);
+    --pen-color-hover: #5edcd6;
 }
 
 /* Styles par défaut */
@@ -77,7 +71,7 @@ header .navbar-brand {
     color: var(--text);
     font-weight: bold;
 } 
-header .navbar-brand:hover {
+header .navbar-brand    :hover {
     color: var(--text-hover);
 } 
 header .navbar-brand img {
@@ -154,87 +148,3 @@ header .dropdown-text {
 }
 
 /* ======================================== */
-
-/* Pages de consultation */
-.main {
-    background-color: var(--background);
-    font-family: "Nunito Sans", sans-serif;
-    font-optical-sizing: auto;
-    font-weight: 500;
-    font-style: normal;
-}
-
-input {
-    background-color: var(--secondary);
-    border-radius: 6px;
-    border-width: 0px;
-}
-
-.primary-btn-style {
-    background-color: var(--secondary);
-    border-width: 0px;
-    border-radius: 6px;
-    width: 100px;
-    font-weight: 700;
-    transition: 0.15s ease-in-out;
-}
-
-.secondary-btn-style {
-    background-color: var(--primary);
-    color: whitesmoke;
-    border-width: 0px;
-    border-radius: 6px;
-    width: 100px;
-    font-weight: 650;
-    transition: 0.15s ease-in-out;
-}
-
-.trash-can {
-    border-width: 0px;
-    border-radius: 10px;
-    width: 40px;
-    height: 40px;
-    background-color: var(--background);
-    font-size: 27px;
-    color: var(--trash-can-color);
-    
-    transition: 0.1s ease-in;
-}
-
-.pen {
-    border-width: 0px;
-    border-radius: 10px;
-    width: 40px;
-    height: 40px;
-    border-width: 0px;
-    background-color: var(--background);
-    font-size: 27px;
-    color: var(--pen-color);
-    transition: 0.1s ease-in;
-}
-
-.results {
-    width: 90%;
-    border-radius: 30px;
-}
-
-.filter-btn {
-    align-content: center;
-}
-
-.primary-btn-style:hover {
-    background-color: var(--secondary);
-}
-.secondary-btn-style:hover {
-    background-color: var(--deep-primary);
-}
-
-.trash-can:hover {
-    color: var(--background);
-    background-color: var(--trash-can-color-hover);
-}
-
-.pen:hover {
-    color: var(--background);
-    background-color: var(--pen-color);
-}

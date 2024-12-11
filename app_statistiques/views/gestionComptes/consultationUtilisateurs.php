@@ -5,8 +5,9 @@
         <meta charset="UTF-8">
         <title><?= $_ENV["nomApplication"] ?> - Utilisateurs</title>
 
-        <!-- Feuille CSS -->
+        <!-- Feuilles CSS -->
         <link rel="stylesheet" href="/app_statistiques/static/css/style.css">
+        <link rel="stylesheet" href="/app_statistiques/static/css/consultations.css">
 
         <!-- Frameworks -->
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
@@ -15,128 +16,73 @@
     </head>
 
     <body>
-        <?php include '../components/header.php'; ?>
+        <?php include 'views/components/header.php'; ?>
 
         <div class="container">
-            <div class="main">
-                <div class="col-12 main-title">
-                    <h2>Consultation des utilisateurs</h2>
-                </div>
-                <br>
-                <form class="row" action="pageConsultationUtilisateurs.php" method="post">
+            <!-- Titre de la page -->
+            <h1 class="col-12">Consultation des utilisateurs</h1>
 
-                    <div class="col-md-3">
-                        <label for="name-filter">Nom : &nbsp;&nbsp;</label>
-                        <input type="text" name="employe-name" id="name-filter">
+            <div class="row mt-3 mt-sm-4 mt-md-5">
+                <!-- Formulaire des filtres -->
+                <form class="d-flex flex-column flex-md-row gap-2 gap-sm-4 gap-md-5"
+                      action="consultationUtilisateurs.php" method="POST">
+                    <div>
+                        <label for="name-filter" class="me-3">Nom :</label>
+                        <input type="text" name="employe-name">
                     </div>
 
-                    <!--Evite de coller les éléments quand la page
-                        est utilisé sur mobile / tablette
-                        -->
-                    <br class="col d-md-none d-sm-block d-block">
-                    <br class="col d-md-none d-sm-block d-block">
-                    <div class="col-md-3">
-                        <label for="surname-filter">Prénom : &nbsp;&nbsp;</label>
-                        <input type="text" name="employe-surname" id="surname-filter">
-                    </div>
-    
-                        <!--Evite de coller les éléments quand la page
-                            est utilisé sur mobile / tablette
-                            -->
-                    <br class="col d-md-none d-sm-block d-block">
-                    <br class="col d-md-none d-sm-block d-block">
-
-                    <div class="col-6 filter-btn">
-                        <button class="secondary-btn-style">Appliquer</button>
-                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                        <!--Evite de coller les éléments quand la page
-                            est utilisé sur mobile / tablette
-                            -->
-                        <br class="col d-md-none d-sm-block d-block">
-                        <br class="col d-md-none d-sm-block d-block">
-
-                        <button class="primary-btn-style">Supprimer</button>
-                        <br>
-                        <br>
-                        <br>
-
+                    <div>
+                        <label for="surname-filter" class="me-2">Prénom :</label>
+                        <input type="text" name="employe-surname">
                     </div>
 
-                    <table class="table table-bordered">
-                        <thead class="thead-light">
-                            <tr>
-                                <th scope="col" style="width: 25%;">Nom</th>
-                                <th scope="col" style="width: 25%;">Prénom</th>
-                                <th scope="col" style="width: 20%;">N° de téléphone</th>
-                                <th scope="col" style="width: 15%;"></th>
-                            </tr>
-                        </thead>
-                        <tbody class="table-group-divider">
-                            <tr>
-                                <td scope="row">Doe</td>
-                                <td scope="row">John</td>
-                                <td scope="row">0606060606</td>
-                                <td scope="row">
-                                    <button class="fa-regular fa-pen-to-square pen"></button>
-                                    <button class="fa-regular fa-trash-can trash-can"></button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td scope="row"></td>
-                                <td scope="row"></td>
-                                <td scope="row"></td>
-                                <td scope="row">
-                                    <button class="fa-regular fa-pen-to-square pen"></button>
-                                    <button class="fa-regular fa-trash-can trash-can"></button>
-                                </td>                        </tr>
-                            <tr>
-                                <td scope="row"></td>
-                                <td scope="row"></td>
-                                <td scope="row"></td>
-                                <td scope="row">
-                                    <button class="fa-regular fa-pen-to-square pen"></button>
-                                    <button class="fa-regular fa-trash-can trash-can"></button>
-                                </td>                        </tr>
-                            <tr>
-                                <td scope="row"></td>
-                                <td scope="row"></td>
-                                <td scope="row"></td>
-                                <td scope="row">
-                                    <button class="fa-regular fa-pen-to-square pen"></button>
-                                    <button class="fa-regular fa-trash-can trash-can"></button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td scope="row"></td>
-                                <td scope="row"></td>
-                                <td scope="row"></td>
-                                <td scope="row">
-                                    <button class="fa-regular fa-pen-to-square pen"></button>
-                                    <button class="fa-regular fa-trash-can trash-can"></button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td scope="row"></td>
-                                <td scope="row"></td>
-                                <td scope="row"></td>
-                                <td scope="row">
-                                    <button class="fa-regular fa-pen-to-square pen"></button>
-                                    <button class="fa-regular fa-trash-can trash-can"></button>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
+                    <!-- Bouton d'actions sur les filtres -->
+                    <div class="d-flex flex-row gap-3 align-content-center ml-0 ml-md-2 mb-5">
+                        <div>
+                            <label></label> <!-- Label vide pour alignement -->
+                            <button class="primary-btn">Appliquer</button>
+                        </div>
+                        <div>
+                            <label></label> <!-- Label vide pour alignement -->
+                            <button class="secondary-btn">Supprimer</button>
+                        </div>
+                    </div>
                 </form>
+
+                <table class="table table-bordered mt-2 mt-md-4">
+                    <!-- En-tête du tableau -->
+                    <thead class="thead-light">
+                        <tr>
+                            <th style="width: 25%;">Nom</th>
+                            <th style="width: 25%;">Prénom</th>
+                            <th style="width: 20%;">N° de téléphone</th>
+                            <th style="width: 10%;">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <!-- Données -->
+                    <tbody class="table-group-divider">
+                        <tr>
+                            <td>Doe</td>
+                            <td>John</td>
+                            <td>0606060606</td>
+                            <td>
+                                <button class="fa-regular fa-pen-to-square pen"></button>
+                                <button class="fa-regular fa-trash-can trash-can"></button>
+                            </td>
+                        </tr>
+                    </tbody>
+
+                    <!-- Nombre de résultats -->
+                     <tfoot>
+                        <tr>
+                            <td colspan="4">1 utilisateur(s) trouvé(s)</td>
+                        </tr>
+                     </tfoot>
+                </table>
             </div>
-
-            <br>
-            <br>
-
-            <footer class="row">
-                <div class="col-3">Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati, sed? Numquam saepe optio commodi iste consequatur eveniet voluptas velit consectetur veritatis aliquam laboriosam omnis, odio eum reprehenderit amet ipsum dolores!</div>
-                <div class="col-3">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Vel vero soluta suscipit, voluptatum, sed voluptates voluptate ipsum, eos ipsa inventore neque nulla cumque adipisci sequi dicta totam sint impedit. Dicta.</div>
-                <div class="col-3">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Voluptates, voluptatum eligendi vel explicabo odio id voluptatem hic et nesciunt delectus veritatis itaque! Aliquid, nam aspernatur hic officiis illo culpa tempora.</div>
-            </footer>
         </div>
+
+        <!-- TODO footer -->
     </body>
 </html>

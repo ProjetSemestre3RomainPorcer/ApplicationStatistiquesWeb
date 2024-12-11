@@ -1,0 +1,63 @@
+/* ===== Pages de consultation */
+
+input {
+    background-color: var(--secondary);
+    border-radius: 6px;
+    border-width: 0px;
+}
+
+/* Boutons des filtres */
+.primary-btn {
+    background-color: var(--primary);
+    color: white;
+    border-width: 0px;
+    border-radius: 6px;
+    width: 100px;
+    font-weight: 700;
+    transition: 0.15s ease-in-out;
+}
+.primary-btn:hover {
+    background-color: var(--primary-hover);
+}
+
+.secondary-btn {
+    background-color: var(--secondary);
+    border-width: 0px;
+    border-radius: 6px;
+    width: 100px;
+    font-weight: 650;
+    transition: 0.15s ease-in-out;
+}
+.secondary-btn:hover {
+    background-color: var(--secondary-hover);
+}
+
+/* Boutons d'actions */
+.trash-can {
+    border-width: 0px;
+    border-radius: 10px;
+    width: 40px;
+    height: 40px;
+    font-size: 27px;
+    transition: 0.1s ease-in;
+    color: var(--danger);
+    background-color: var(--background);
+}
+.trash-can:hover {
+    color: var(--danger-hover);
+}
+
+.pen {
+    border-width: 0px;
+    border-radius: 10px;
+    width: 40px;
+    height: 40px;
+    border-width: 0px;
+    font-size: 27px;
+    transition: 0.1s ease-in;
+    color: var(--pen-color);
+    background-color: var(--background);
+}
+.pen:hover {
+    color: var(--pen-color-hover);
+}
