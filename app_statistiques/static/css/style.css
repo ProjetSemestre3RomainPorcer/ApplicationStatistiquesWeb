@@ -117,8 +117,6 @@ header .user-logo {
     color: var(--background)!important;
     background-color: var(--primary);
     cursor: pointer;
-    margin-right: 1rem;
-    padding-left: 7px;
 }
 header .user-logo::after {
     color: var(--text)!important;
@@ -129,7 +127,10 @@ header .dropdown-text {
     width: 100%;
     padding: var(--bs-dropdown-item-padding-y) var(--bs-dropdown-item-padding-x);
 }
-
+header .nav-user {
+    display: flex!important;
+    align-items: center;
+}
 
 .footer-container {
     position: absolute;

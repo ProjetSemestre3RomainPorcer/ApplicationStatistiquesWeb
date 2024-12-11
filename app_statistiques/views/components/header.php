@@ -86,14 +86,17 @@
                 <?php if (isset($_SESSION["name"])) { ?>
                 <!-- Logo de l'utilisateur et bouton de déconnexion -->
                 <div class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle user-logo" href="#" role="button"
-                       data-bs-toggle="dropdown" aria-expanded="false">
-                        <?php
-                            // Initiales de l'utilisateur
-                            echo strtoupper(substr($prenomUtilisateur, 0, 1));
-                            echo strtoupper(substr($nomUtilisateur, 0, 1));
-                        ?>
-                    </a>
+                    <div class="nav-user dropdown-toggle"  href="#" role="button"
+                    data-bs-toggle="dropdown" aria-expanded="false">
+                        <a class="nav-link user-logo">
+                            <?php
+                                // Initiales de l'utilisateur
+                                echo strtoupper(substr($prenomUtilisateur, 0, 1));
+                                echo strtoupper(substr($nomUtilisateur, 0, 1));
+                            ?>
+                        </a>
+                    </div>
+
                     
                     <!-- Actions de l'utilisateur -->
                     <ul class="dropdown-menu dropdown-menu-end">
