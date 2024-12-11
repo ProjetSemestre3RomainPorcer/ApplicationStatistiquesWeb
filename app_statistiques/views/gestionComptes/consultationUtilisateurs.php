@@ -27,7 +27,7 @@
                 <form class="d-flex flex-column flex-md-row gap-2 gap-sm-4 gap-md-5"
                       action="consultationUtilisateurs.php" method="POST">
                     <div>
-                        <label for="name-filter" class="me-3">Nom :</label>
+                        <label for="name-filter" class="me-3 me-sm-2">Nom :</label>
                         <input type="text" name="employe-name">
                     </div>
 
@@ -51,7 +51,7 @@
 
                 <table class="table table-bordered mt-2 mt-md-4">
                     <!-- En-tête du tableau -->
-                    <thead class="thead-light">
+                    <thead>
                         <tr>
                             <th style="width: 25%;">Nom</th>
                             <th style="width: 25%;">Prénom</th>
