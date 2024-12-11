@@ -2,6 +2,7 @@
 namespace application;
 
 use controllers\HomeController;
+use controllers\MentionsLegalesController;
 use services\UsersService;
 use yasmf\ComponentFactory;
 use yasmf\NoControllerAvailableForNameException;
@@ -25,6 +26,7 @@ class DefaultComponentFactory implements ComponentFactory {
     public function buildControllerByName(string $controller_name): mixed {
         return match ($controller_name) {
             "Home" => $this->buildHomeController(),
+            "MentionsLegales" => $this->buildMentionsLegalesController(),
             default => throw new NoControllerAvailableForNameException($controller_name)
         };
     }
@@ -45,5 +47,10 @@ class DefaultComponentFactory implements ComponentFactory {
     /** @return HomeController le contrôleur de la page d'accueil */
     private function buildHomeController(): HomeController {
         return new HomeController();
+    }
+
+    /** @return MentionsLegalesController le contrôleur de la page des mentions légales */
+    private function buildMentionsLegalesController(): MentionsLegalesController {
+        return new MentionsLegalesController();
     }
 }
