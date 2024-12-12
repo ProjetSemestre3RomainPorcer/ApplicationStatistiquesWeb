@@ -3,6 +3,7 @@ namespace services;
 
 use PDO;
 use PDOStatement;
+use PDOException;
 
 /**
  * Contient les traitements liés aux comptes utilisateurs.
@@ -43,13 +44,11 @@ class ComptesService {
                              'password'   => sha1($pwd),
                              'role'       => $role,
                              'idPersonne' => $idPersonne ]);
-            
-            return true;
         } catch (PDOException $e){
             // Erreur lors de l'insertion
+            return false;
         }
-        return false;
-        
+        return true;
     }
 
     /** 
@@ -76,7 +75,7 @@ class ComptesService {
                              'estExterne' => $estExterne ]);
             $idPersonne = $pdo->lastInsertId();
         } catch(PDOException $e) {
-            // return -1;
+            return $idPersonne; // -1
         }
         return $idPersonne;
     }

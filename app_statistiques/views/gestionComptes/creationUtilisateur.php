@@ -1,9 +1,14 @@
 <?php
-    require $_SERVER[ 'DOCUMENT_ROOT' ] . PREFIX_TO_RELATIVE_PATH . '/lib/vendor/autoload.php';
-
-    
+    require $_SERVER[ 'DOCUMENT_ROOT' ] . PREFIX_TO_RELATIVE_PATH . '/lib/vendor/autoload.php';  
 
     use yasmf\HttpHelper;
+
+    /* Déclaration des variables des champs du formulaire */
+    $nom = "";
+    $prenom = "";
+    $tel = "";
+    $login = "";
+    $role = "";
 ?>
 
 <!DOCTYPE html>
@@ -37,6 +42,12 @@
                                 echo '<p>La création de l\'utilisateur a réussie</p>';
                             } else {
                                 echo '<p>La création de l\'utilisateur a échouée</p>';
+                                $nom = $_POST['name'];
+                                $prenom = $_POST['firstname'];
+                                $tel = $_POST['phone'];
+                                $login = $_POST['login'];
+                                $role = $_POST['role'];
+                                
                             }
                             echo '</div>';
                         }
@@ -51,20 +62,20 @@
                             <h2>Informations personnelles</h2>
                             <div class="col-4">
                                 <label for="name" name="Nom">Nom</label><br>
-                                <input type="text" name="name" placeholder="ex: Kam"/>
+                                <input type="text" name="name" value="<?=$nom;?>" placeholder="ex: Kam"/>
                             </div>
                             <div class="col-4">
                                 <label for="firstname" name="Prénom">Prénom</label><br>
-                                <input type="text" name="firstname" placeholder="ex: Casimir"/>
+                                <input type="text" name="firstname" value="<?=$prenom;?>" placeholder="ex: Casimir"/>
                             </div>
                             <div class="col-4 mb-5">
                                 <label for="phone" name="Téléphone">N° de Téléphone</label><br>
-                                <input type="text" name="phone" placeholder="ex: 0781890933"/>
+                                <input type="text" name="phone" value="<?=$tel;?>" placeholder="ex: 0781890933"/>
                             </div>
                             <h2>Informations connexion</h2>
                             <div class="col-4">
                                 <label for="login" name="Identifiant">Identifiant</label><br>
-                                <input type="text" name="login" placeholder="ex: kamc" value=""/>
+                                <input type="text" name="login" value="<?=$login;?>" placeholder="ex: kamc" value=""/>
                             </div>
                             <div class="col-8 mb-5">
                                 <label for="password" name="Mot de passe">Mot de passe</label><br>
