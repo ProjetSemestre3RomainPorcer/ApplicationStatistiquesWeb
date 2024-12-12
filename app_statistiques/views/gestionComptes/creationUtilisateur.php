@@ -29,8 +29,23 @@
             <div class="row">
                 <div class="col-12">
                     <h1>Création d'un utilisateur</h1>
+                    <!-- Affichage de la réussite ou de l'échec de la création d'un utilisateur -->
+                    <?php
+                        if (isset($isUserCree)) {
+                            echo '<div class="col-12">';
+                            if ($isUserCree == true) {
+                                echo '<p>La création de l\'utilisateur a réussie</p>';
+                            } else {
+                                echo '<p>La création de l\'utilisateur a échouée</p>';
+                            }
+                            echo '</div>';
+                        }
+                        
+                    ?>
                     <!-- Zone de création de l'utilisateur -->
                     <form method="post" action="index.php?controller=Comptes">
+                        <!-- Permet de vérifier s'il s'agit du 1er lancement de la page ou de l'envoi du formulaire -->
+                        <input type="text" name="creation" value="creationLancee" hidden  />
                         <div class="row zoneCreation p-3">
                             <!-- Champs de saisie -->
                             <h2>Informations personnelles</h2>

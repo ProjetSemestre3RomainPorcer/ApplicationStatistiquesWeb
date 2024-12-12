@@ -47,17 +47,19 @@ class ComptesController {
 
         $role = htmlentities(HttpHelper::getParam("role"),ENT_QUOTES)
                 ?: "";
-        
+                
         $isUserCree = false;
+
         if ($nom != "" && $prenom != "" && $login != "" && $pwd != "" 
             && $role != "") {
             $isUserCree = $this->comptesService->creerUtilisateur($pdo, $login,
                                                         $pwd, $role, $nom, $prenom,
                                                         $telephone);
+        } elseif (HttpHelper::getParam("creation") != "creationLancee") {
+            $isUserCree = NULL;
         }
 
         $view->setVar("isUserCree",$isUserCree);
-        $view->setVar("controller",$isUserCree);
         return $view;
     }
 
