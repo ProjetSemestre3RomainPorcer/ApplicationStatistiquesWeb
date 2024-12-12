@@ -60,7 +60,9 @@ function showDeletePopup(event) {
     btnConfirmation.addEventListener("click", function() {
 
         /* Redirection lors du clique sur la page voulue */
-        window.location.href = "index.php?Controller=Comptes&action=delete&userId=" + currrentUserId;
+        window.location.href 
+        = "index.php?controller=Comptes&action=deleteUser&userId=" 
+          + currrentUserId;
     });
 
     /* Affichage de la pop-up */

@@ -63,4 +63,13 @@ class ComptesController {
         /* Récupération de la vue */
         return $this->index($pdo);
     }
+    
+    public function deleteUser($pdo) {
+        /* Suppression d'un utilisateur */
+
+        $this->comptesService->deleteComptes($pdo);
+        
+        /* Renvoi de la vue initiale */
+        return $this->index($pdo);
+    }
 }

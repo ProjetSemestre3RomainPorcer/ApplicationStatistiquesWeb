@@ -4,6 +4,7 @@ namespace services;
 use PDO;
 use PDOStatement;
 use PDOException;
+use yasmf\HttpHelper;
 
 /**
  * Contient les traitements liés aux comptes utilisateurs.
@@ -66,6 +67,20 @@ class ComptesService {
     
             return $stmt;
         } catch (PDOException $pbExecution) {
+            return null;
+        }
+    }
+
+    public function deleteComptes(PDO $pdo) {
+        
+        try {
+            $userId = HttpHelper::getParam("userId") ?: "";
+
+            $sql = "DELETE FROM Utilisateur WHERE id = :id";
+            $stmt = $pdo->prepare($sql);
+            $stmt->bindParam("id", $userId);
+            $stmt->execute();
+        } catch (PDOException $pbRequete) {
             return null;
         }
     }
