@@ -3,7 +3,7 @@
 
     $prenomUtilisateur = $_SESSION["surname"]; 
     $nomUtilisateur = $_SESSION["name"]; 
-    $isAdmin = $_SESSION["role"] == "ADMIN" ? 1 : 0; // 1 <=> YES | 0 <=> NO
+    $isAdmin = $_SESSION["role"] == "ADMIN" ? 1 : 0; // 1 <=> ADMIN | 0 <=> USER
     $currentController = HttpHelper::getParam("controller") ?: "Home";
 ?>
 
