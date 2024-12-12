@@ -29,7 +29,7 @@
                         <br>Nous somme désolés pour la gêne occasionnée, merci de votre compréhension !
                     </div>
                     <p class="col-12 msg-erreur mt-3">
-                        Erreur <?= $codeErreur?> - <?= $nomErreur ?>;
+                        Erreur <?= $codeErreur?> - <?= $nomErreur ?>
                     </p>
                 </div>
             </div>

@@ -29,7 +29,10 @@ class AuthentificationController {
         
         // Vérifie si la BDD est connecté
         if ($pdo == null) {
-            return new View("views/erreur");
+            $view = new View("views/erreur");
+            $view->setVar("codeErreur", "503");
+            $view->setVar("nomErreur", "Base de donnée injoignable");
+            return $view;
         }
 
         session_start();
@@ -68,7 +71,10 @@ class AuthentificationController {
 
             return $view;
         } catch (PDOException $e) {
-            return new View("views/erreur.php");
+            $view = new View("views/erreur");
+            $view->setVar("codeErreur", "500");
+            $view->setVar("nomErreur", "Connexion interrompue");
+            return $view;
         }
     }
 
@@ -81,7 +87,10 @@ class AuthentificationController {
 
         // Vérifie si la BDD est connecté
         if ($pdo == null) {
-            return new View("views/erreur");
+            $view = new View("views/erreur");
+            $view->setVar("codeErreur", "500");
+            $view->setVar("nomErreur", "Serveur indisponible");
+            return $view;
         }
     
         $view = new View("views/deconnexion");
