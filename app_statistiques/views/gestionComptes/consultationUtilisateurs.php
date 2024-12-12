@@ -90,9 +90,9 @@
                     <tbody class="table-group-divider">
                         <?php while ($compte = $comptes->fetch()) { ?>
                             <tr>
-                                <td><?= $compte["nom"] ?></td>
-                                <td><?= $compte["prenom"] ?></td>
-                                <td><?= $compte["telephone"] ?></td>
+                                <td><?= htmlspecialchars($compte["nom"]) ?></td>
+                                <td><?= htmlspecialchars($compte["prenom"]) ?></td>
+                                <td><?= htmlspecialchars($compte["telephone"]) ?></td>
 
                                 <!-- Actions -->
                                 <td class="text-center">
