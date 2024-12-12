@@ -18,14 +18,17 @@
     <body>
         <?php include("components/header.php"); ?>
         <div class="main container-fluid">
-            <form class="connexion-zone row" method="POST" action="index.php?controller=Authentification">
+            <form class="connexion-zone row" method="POST" 
+                  action="index.php?controller=Authentification">
+
                 <div class="col-12 alignment">
                     <h1>Connexion</h1>
                     <p class="text-error">
                         <?php
-                        if ($erreur != null) { 
-                            echo '<i class="fa-solid fa-triangle-exclamation"></i> '.$erreur;
-                        }
+                            if ($erreur != null) { 
+                                echo '<i class="fa-solid fa-triangle-exclamation"></i> ';
+                                echo $erreur;
+                            }
                         ?>
                     </p>
                 </div>
@@ -35,7 +38,9 @@
                     </label>
                     <div class="user-input">
                         <i class="fa-solid fa-user"></i>
-                        <input type="text" class="form-control" id="login" name="login" value="<?php echo $login ?>">
+                        <input type="text" class="form-control" id="login" 
+                               name="login" 
+                               value="<?= htmlspecialchars($login) ?>">
                     </div>
                 </div>
                 <div class="col-12 alignment">
@@ -44,11 +49,14 @@
                     </label>
                     <div class="user-input">
                         <i class="fa-solid fa-lock"></i>
-                        <input type="password" class="form-control " id="password" name="password">
+                        <input type="password" class="form-control " 
+                               id="password" name="password">
                     </div>
                 </div>
                 <div class="col-12 alignment">
-                    <button class="btn-connexion" type="submit">Se connecter</button>
+                    <button class="btn-connexion" type="submit">
+                        Se connecter
+                    </button>
                 </div>
             </form>
             <br>
