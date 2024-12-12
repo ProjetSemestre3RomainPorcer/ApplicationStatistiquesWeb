@@ -6,6 +6,7 @@
     /* Filtres de la recherche */
     $employeeName = HttpHelper::getParam('employeeName');
     $employeeSurname = HttpHelper::getParam('employeeSurname');
+    $idComptes = []; // Stocke les id de tous les comptes
 ?>
 
 <!DOCTYPE html>
@@ -22,10 +23,37 @@
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="outilsbootstrap-5.3.2-dist/js/bootstrap.js"></script>
+        <script src="/app_statistiques/views/scripts/gestionModals.js" defer></script>
     </head>
 
     <body>
         <?php include 'views/components/header.php'; ?>
+
+        <!-- Pop-up pour suppression d'utilisateur -->
+
+        <!-- Modal -->
+        <div class="modal fade" id="del-user-popup" tabindex="-1" aria-labelledby="page-delete-user" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h1 class="modal-title fs-5" id="modal-del-user-title">Êtes-vous sûr de vouloir supprimer <span name="modal-complete-username"></span></h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <div class="modal-body" id="modal-del-user-message">
+                Vous êtes sur le point de supprimer <span name="modal-complete-username"></span>
+                de la liste des utilisateurs. Toutes données associées à ce 
+                compte seront perdus !
+                <br>
+                Êtes-vous sur de vouloir supprimer ce compte utilisateur ?
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                <button type="button" class="btn btn-primary">Confirmer</button>
+              </div>
+            </div>
+          </div>
+        </div>
 
         <div class="container">
             <!-- Titre de la page -->
@@ -88,7 +116,10 @@
 
                     <!-- Données -->
                     <tbody class="table-group-divider">
-                        <?php while ($compte = $comptes->fetch()) { ?>
+                        <?php 
+                            while ($compte = $comptes->fetch()) {  // TODO ==> try catch
+                                $idComptes[] = $compte["id"];
+                        ?>
                             <tr>
                                 <td><?= $compte["nom"] ?></td>
                                 <td><?= $compte["prenom"] ?></td>
@@ -102,8 +133,9 @@
                                     </a>
                                     <!-- Suppression du compte -->
                                     <a class="fa-regular fa-trash-can"
-                                       href="<?= $urlController ?>&action=supprimer&userId=<?= $compte["id"] ?>">
+                                       name="del-user" id="del-user-<?= htmlspecialchars("$compte[id]-$compte[nom]-$compte[prenom]") ?>">
                                     </a>
+<!-- href="<?= $urlController ?>&action=supprimer&userId=<?= $compte["id"] ?>" -->
                                 </td>
                             </tr>
                         <?php } ?>
@@ -114,6 +146,7 @@
                         <tr>
                             <td colspan="4">
                                 <?= $comptes->rowCount() ?> utilisateur(s) trouvé(s)
+                                <?php  ?>
                             </td>
                         </tr>
                      </tfoot>
