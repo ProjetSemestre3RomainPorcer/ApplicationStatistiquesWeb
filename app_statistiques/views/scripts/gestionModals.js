@@ -15,11 +15,11 @@ const modalDelUser = new bootstrap.Modal(document.getElementById('del-user-popup
 function createDynamicModal(genericName, modalTitleName, 
     modalMessageName, onClickMethod) {
 
-    allBtn = document.getElementsByName(genericName); //
+    allBtn = document.getElementsByName(genericName); 
     btns = [];
 
-    modalTitle  = document.getElementById(modalTitleName); //
-    modalMessage = document.getElementById(modalMessageName); //
+    modalTitle  = document.getElementById(modalTitleName); 
+    modalMessage = document.getElementById(modalMessageName); 
 
     /* Récupération de tous les boutons associés à del-user */
     for (let index = 0; index < allBtn.length; index++) {
@@ -32,7 +32,6 @@ function createDynamicModal(genericName, modalTitleName,
         btns[index].addEventListener("click", onClickMethod);
         console.log(btns[index]);
     }
-
 }
 
 /**
@@ -55,6 +54,14 @@ function showDeletePopup(event) {
     replaceModalUsername[index].innerHTML 
     = " " + currentUserSurname + " " + curentUserName;
     }
+
+    /* Configuration du bouton de confirmation */
+    var btnConfirmation = document.getElementById("btn-confirm-delete-user");
+    btnConfirmation.addEventListener("click", function() {
+
+        /* Redirection lors du clique sur la page voulue */
+        window.location.href = "index.php?Controller=Comptes&action=delete&userId=" + currrentUserId;
+    });
 
     /* Affichage de la pop-up */
     modalDelUser.show();
