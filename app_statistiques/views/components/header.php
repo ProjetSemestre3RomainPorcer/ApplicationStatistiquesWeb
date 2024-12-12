@@ -19,7 +19,9 @@
         </a>
 
         <!-- Burger menu pour la version mobile -->
-        <div data-bs-toggle="collapse" class="navbar-toggler" data-bs-target="#menu">
+        <div data-bs-toggle="collapse" class="navbar-toggler" 
+             data-bs-target="#menu">
+             
             <div class="hamburger">
                 <div class="bar"></div>
                 <div class="bar"></div>

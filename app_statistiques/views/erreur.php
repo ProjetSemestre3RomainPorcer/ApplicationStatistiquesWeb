@@ -26,7 +26,8 @@
                     <div class="col-12">
                         Une erreur est survenue lors de l'utilisation du site. 
                         <br>Veuillez réessayer plus tard. 
-                        <br>Nous somme désolés pour la gêne occasionnée, merci de votre compréhension !
+                        <br>Nous somme désolés pour la gêne occasionnée, merci 
+                            de votre compréhension !
                     </div>
                     <p class="col-12 msg-erreur mt-3">
                         Erreur <?= $codeErreur?> - <?= $nomErreur ?>
