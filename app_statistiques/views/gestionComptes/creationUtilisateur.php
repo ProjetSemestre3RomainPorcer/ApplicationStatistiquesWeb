@@ -30,7 +30,7 @@
                 <div class="col-12">
                     <h1>Création d'un utilisateur</h1>
                     <!-- Zone de création de l'utilisateur -->
-                    <form method="post" action="http://localhost:8080/app_statistiques/index.php?controller=Comptes">
+                    <form method="post" action="index.php?controller=Comptes">
                         <div class="row zoneCreation p-3">
                             <!-- Champs de saisie -->
                             <h2>Informations personnelles</h2>

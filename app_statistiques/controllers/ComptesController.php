@@ -28,7 +28,6 @@ class ComptesController {
      *
      * @return View la vue de la création d'un utilisateur
      */
-    //TODO remplacer index par creer
     public function index(PDO $pdo): View {
         $view = new View("views/gestionComptes/creationUtilisateur");
 
@@ -58,6 +57,7 @@ class ComptesController {
         }
 
         $view->setVar("isUserCree",$isUserCree);
+        $view->setVar("controller",$isUserCree);
         return $view;
     }
 

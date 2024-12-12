@@ -20,15 +20,15 @@ class ComptesService {
      * @param string $nom le nom de l'utilisateur
      * @param string $prenom le prénom de l'utilisateur
      * @param string $tel le numéro de téléphone de l'utilisateur
-     * @return Boolean True si l'insertion à réussi, False sinon
+     * @return bool true si l'insertion à réussi, false sinon
      */
     public function creerUtilisateur(PDO $pdo, string $login, string $pwd,
                                             string $role, string $nom,
-                                            string $prenom, ?string $tel): Boolean {
+                                            string $prenom, ?string $tel): bool {
         
         $idPersonne = ComptesService::creerPersonne($pdo, $nom, $prenom, $tel, 0);
         if ($idPersonne == -1) {
-            return False;
+            return false;
         } // else
         
         try {
@@ -44,11 +44,11 @@ class ComptesService {
                              'role'       => $role,
                              'idPersonne' => $idPersonne ]);
             
-            return True;
+            return true;
         } catch (PDOException $e){
             // Erreur lors de l'insertion
         }
-        return False;
+        return false;
         
     }
 
