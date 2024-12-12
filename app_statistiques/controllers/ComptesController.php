@@ -31,21 +31,21 @@ class ComptesController {
     public function index(PDO $pdo): View {
         $view = new View("views/gestionComptes/creationUtilisateur");
 
-        $nom = HttpHelper::getParam("name") ?: "";
+        $nom = htmlentities(HttpHelper::getParam("name"),ENT_QUOTES) ?: "";
 
-        $prenom = HttpHelper::getParam("firstname")
+        $prenom = htmlentities(HttpHelper::getParam("firstname"),ENT_QUOTES)
                   ?: "";
 
-        $telephone = HttpHelper::getParam("phone") 
+        $telephone = htmlentities(HttpHelper::getParam("phone"),ENT_QUOTES)
                      ?: null;
 
-        $login = HttpHelper::getParam("login")
+        $login = htmlentities(HttpHelper::getParam("login"),ENT_QUOTES)
                  ?: "";
 
-        $pwd = HttpHelper::getParam("password")
+        $pwd = htmlentities(HttpHelper::getParam("password"),ENT_QUOTES)
                ?: "";
 
-        $role = HttpHelper::getParam("role")
+        $role = htmlentities(HttpHelper::getParam("role"),ENT_QUOTES)
                 ?: "";
         
         $isUserCree = false;
