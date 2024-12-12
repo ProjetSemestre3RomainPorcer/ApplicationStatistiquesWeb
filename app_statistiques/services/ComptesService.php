@@ -71,7 +71,12 @@ class ComptesService {
         }
     }
 
-    public function deleteComptes(PDO $pdo) {
+    /**
+     * Supprime le compte utilisateur avec l'id de ce dernier dans l'url
+     * @param \PDO $pdo la base de donnée pù supprimer l'utilisateur
+     * @return bool ssi la suppression s'est bien déroulée
+     */
+    public function deleteComptes(PDO $pdo): bool {
         
         try {
             $userId = HttpHelper::getParam("userId") ?: "";
@@ -81,7 +86,10 @@ class ComptesService {
             $stmt->bindParam("id", $userId);
             $stmt->execute();
         } catch (PDOException $pbRequete) {
-            return null;
+            return false;
         }
+
+        /* L'exécution s'est faite correctement */
+        return true;
     }
 }

@@ -46,6 +46,10 @@ class ComptesController {
         
         // FIXME en cas de null : page d'erreur
 
+        if ($comptes == null) {
+            // TODO: rediriger vers page d'erreur (code d'erreur 500)
+        }
+
         return $vue;
     }
 
@@ -66,9 +70,12 @@ class ComptesController {
     
     public function deleteUser($pdo) {
         /* Suppression d'un utilisateur */
-
-        $this->comptesService->deleteComptes($pdo);
+        $isOk = $this->comptesService->deleteComptes($pdo);
         
+        if (!$isOk) {
+            // TODO: rediriger vers page d'erreur (code d'erreur 500)
+        }
+
         /* Renvoi de la vue initiale */
         return $this->index($pdo);
     }
