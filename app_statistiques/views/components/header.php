@@ -91,8 +91,8 @@
                             <span class="nav-link user-logo">
                                 <?php
                                     // Initiales de l'utilisateur
-                                    echo strtoupper(substr($prenomUtilisateur, 0, 1));
-                                    echo strtoupper(substr($nomUtilisateur, 0, 1));
+                                    echo htmlspecialchars(strtoupper(substr($prenomUtilisateur, 0, 1)));
+                                    echo htmlspecialchars(strtoupper(substr($nomUtilisateur, 0, 1)));
                                 ?>
                             </span>
                         </div>
@@ -101,7 +101,7 @@
                         <ul class="dropdown-menu dropdown-menu-end">
                             <li class="dropdown-text">
                                 <i class="fa-solid fa-user me-2"></i>
-                                <?= $prenomUtilisateur . " " . $nomUtilisateur ?>
+                                <?= htmlspecialchars($prenomUtilisateur . " " . $nomUtilisateur) ?>
                             </li>
                             <li class="dropdown-divider"></li>
                             <li>
