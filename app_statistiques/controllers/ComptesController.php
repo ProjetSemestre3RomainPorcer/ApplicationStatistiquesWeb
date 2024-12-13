@@ -47,19 +47,63 @@ class ComptesController {
 
         $role = htmlentities(HttpHelper::getParam("role"),ENT_QUOTES)
                 ?: "";
-                
+        
         $isUserCree = false;
+        $pExiste = false;
+        $uExiste = false;
 
-        if ($nom != "" && $prenom != "" && $login != "" && $pwd != "" 
-            && $role != "") {
-            $isUserCree = $this->comptesService->creerUtilisateur($pdo, $login,
-                                                        $pwd, $role, $nom, $prenom,
-                                                        $telephone);
-        } elseif (HttpHelper::getParam("creation") != "creationLancee") {
-            $isUserCree = NULL;
+        $pExiste = $this->comptesService->personneExiste($pdo, $nom, $prenom);
+        $uExiste = $this->comptesService->utilisateurExiste($pdo, $login);
+
+        /* Vérification des champsInvalides */
+        $champsInvalides = [];
+        $champsVides = [];
+        if ($pExiste) {
+            $champsInvalides[] = "un nom et prénom identique";
+        }
+        if ($nom == "") {
+            $champsVides[] = "nom";
+        }
+        if ($prenom == "") {
+            $champsVides[] = "prénom";
+        }
+        if ($login == "") {
+            $champsVides[] = "identifiant";
+        }
+        if ($pwd == "") {
+            $champsVides[] = "mot de passe";
+        }
+        if ($uExiste) {
+            $champsInvalides[] = "le même identifiant";
         }
 
-        $view->setVar("isUserCree",$isUserCree);
+        /* Message renvoyé après le clic sur le bouton créer */
+        $message ="";
+
+        if (!$pExiste && !$uExiste && $nom != "" && $prenom != "" && $login != "" 
+            && $pwd != "" && $role != "" 
+            && preg_match('/^([0-9]{4}|[0-9]{10})$/', $telephone)) {
+            
+            $isUserCree = $this->comptesService->creerUtilisateur($pdo, $login,
+                                                            $pwd, $role, $nom, 
+                                                            $prenom, $telephone);
+            $message = "La création de l'utilisateur à réussie";
+
+        } elseif (HttpHelper::getParam("creation") != "creationLancee") {
+            $isUserCree = NULL;
+        } else {
+            if (count($champsVides) != 0) {
+                $message = "Les champs suivants sont incomplets: " 
+                           . implode(", ", $champsVides) . ". ";
+            }
+            if ($pExiste || $uExiste) {
+                $message .= "Un utilisateur possédant " 
+                           . implode(" et ", $champsInvalides) . " existe déjà.";
+            }
+        }
+
+        $view->setVar("message", $message);
+        $view->setVar("isUserCree", $isUserCree);
         return $view;
     }
 

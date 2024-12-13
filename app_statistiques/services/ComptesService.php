@@ -3,7 +3,7 @@ namespace services;
 
 use PDO;
 use PDOStatement;
-use PDOException;
+//use PDOException;
 
 /**
  * Contient les traitements liés aux comptes utilisateurs.
@@ -26,7 +26,6 @@ class ComptesService {
     public function creerUtilisateur(PDO $pdo, string $login, string $pwd,
                                             string $role, string $nom,
                                             string $prenom, ?string $tel): bool {
-        
         $idPersonne = ComptesService::creerPersonne($pdo, $nom, $prenom, $tel, 0);
         if ($idPersonne == -1) {
             return false;
@@ -65,7 +64,7 @@ class ComptesService {
                                    ?string $tel, int $estExterne): string {
         $idPersonne = -1;
         try {
-            $sql ="INSERT INTO Personne (nom, prenom, telephone, estExterne) 
+            $sql = "INSERT INTO Personne (nom, prenom, telephone, estExterne) 
                     VALUES (:nom, :prenom, :telephone, :estExterne)";
 
             $stmt = $pdo->prepare($sql);
@@ -78,5 +77,40 @@ class ComptesService {
             return $idPersonne; // -1
         }
         return $idPersonne;
+    }
+
+    public function personneExiste(PDO $pdo, string $nom, string $prenom) {
+        $existe = false;
+        try {
+            $sql = "SELECT nom, prenom 
+                    FROM Personne 
+                    WHERE nom LIKE :nom 
+                    AND prenom LIKE :prenom";
+
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute([ 'nom'    => $nom,
+                             'prenom' => $prenom ]);
+            if ($stmt->rowCount() != 0) {
+                $existe = true;
+            }
+        } catch(PDOException $e) {
+            // erreur BD
+        }
+        return $existe;
+    }
+
+    public function utilisateurExiste(PDO $pdo, string $login) {
+        $existe = false;
+        try {
+            $sql = "SELECT login FROM Utilisateur WHERE login LIKE :login";
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute(['login' => $login ]);
+            if ($stmt->rowCount() != 0) {
+                $existe = true;
+            }
+        } catch(PDOException $e) {
+            // erreur BD
+        }
+        return $existe;
     }
 }

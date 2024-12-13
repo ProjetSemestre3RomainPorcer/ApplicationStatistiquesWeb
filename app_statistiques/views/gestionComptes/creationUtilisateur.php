@@ -39,9 +39,9 @@
                         if (isset($isUserCree)) {
                             echo '<div class="col-12">';
                             if ($isUserCree == true) {
-                                echo '<p>La création de l\'utilisateur a réussie</p>';
+                                echo '<p>'.$message.'</p>';
                             } else {
-                                echo '<p>La création de l\'utilisateur a échouée</p>';
+                                echo '<p>'.$message.'</p>';
                                 $nom = $_POST['name'];
                                 $prenom = $_POST['firstname'];
                                 $tel = $_POST['phone'];
