@@ -97,13 +97,22 @@ class ComptesController {
                        ->getInformationsUtilisateur($pdo, $userId)
                        ->fetch();
 
+                /* Ajout du champ userId du $_GET */
+                $vue->setVar("userId", $userId);
+
                 /* Ajout des champs au $_POST pour la vue */
-                if (HttpHelper::getParam("name") == null) {
-                    $_POST["name"] = $infosUtilisateur["nom"];
-                }
-                if (HttpHelper::getParam("surname") == null) {
-                    $_POST["surname"] = $infosUtilisateur["prenom"];
-                }
+                $vue->setVar("name", HttpHelper::getParam("name")
+                                     ?: $infosUtilisateur["nom"]);
+                $vue->setVar("surname", HttpHelper::getParam("surname")
+                                        ?: $infosUtilisateur["prenom"]);
+                $vue->setVar("phone_number", HttpHelper::getParam("phone_number")
+                                             ?: $infosUtilisateur["telephone"]);
+                $vue->setVar("login", HttpHelper::getParam("login")
+                                      ?: $infosUtilisateur["login"]);
+                $vue->setVar("password", HttpHelper::getParam("password")
+                                         ?: $infosUtilisateur["password"]);
+                $vue->setVar("role_id", HttpHelper::getParam("role_id")
+                                        ?: $infosUtilisateur["roleUtilisateur"]);
             } catch (PDOException $userNotFound) {
                 // TODO erreur requête : utilisateur n'existe pas
             }
@@ -139,7 +148,7 @@ class ComptesController {
         $password = HttpHelper::getParam("password");
         $role_id = HttpHelper::getParam("role_id");
 
-        if ($editedArea == "personal information") {
+        if ($editedArea == "personal_information") {
             // TODO saisies invalides
 
             // TODO requête SQL avec htmlspecialchars_decode

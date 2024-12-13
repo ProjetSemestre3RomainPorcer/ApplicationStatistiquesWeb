@@ -2,15 +2,6 @@
     use yasmf\HttpHelper;
 
     $urlController = "index.php?controller=Comptes&action=edit";
-
-    // Informations personnelles
-    $name = HttpHelper::getParam("name");
-    $surname = HttpHelper::getParam("surname");
-    $phone_number = HttpHelper::getParam("phone_number");
-    // Zone de danger
-    $login = HttpHelper::getParam("login");
-    $password = HttpHelper::getParam("password");
-    $role_id = HttpHelper::getParam("role_id");
 ?>
 
 <!DOCTYPE html>
@@ -50,8 +41,11 @@
                 <!-- Modification d'informations personnelles -->
                 <h2>Informations personnelles</h2>
                 
-                <form action="<?= $urlController ?>&userId=<?= HttpHelper::getParam("userId") ?>"
+                <form action="<?= $urlController ?>&userId=<?= $userId ?>"
                       method="POST" class="d-flex flex-column gap-2">
+
+                    <input type="text" name="editedArea"
+                           value="personal_information" hidden>
 
                     <div> <!-- Prénom -->
                         <label for="surname">Prénom</label>
@@ -76,7 +70,68 @@
                 </form>
 
                 <!-- Modification d'informations de connexion (danger) -->
-                <h2 class="mt-4">Informations de connexion</h2>
+                <h2 class="mt-5">Informations de connexion</h2>
+                
+                <div class="dangerZone d-flex flex-column gap-4">
+                    <!-- Identifiant -->
+                    <form action="<?= $urlController ?>&userId=<?= $userId ?>"
+                        method="POST" class="d-flex flex-column gap-2">
+
+                        <input type="text" name="editedArea" value="login" hidden>
+
+                        <div>
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <label for="login">Identifiant</label>
+                                    <p class="mb-0 sub-label login-collapse collapse show">
+                                        Actuellement :
+                                        <?= htmlspecialchars($login) ?>
+                                    </p>
+                                </div>
+                                <div class="btn btn-danger" type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target=".login-collapse">
+                                    Modifier l'identifiant
+                                </div>
+                            </div>
+
+                            <div class="collapse mt-1 d-flex gap-3 login-collapse">
+                                <input type="text" name="login" class="form-control"
+                                    value="<?= htmlspecialchars($login) ?>" required>
+                                
+                                <button type="submit" class="btn btn-danger btn-validerDanger">
+                                    Valider
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                    
+                    <!-- Mot de passe -->
+                    <form action="<?= $urlController ?>&userId=<?= $userId ?>"
+                        method="POST" class="d-flex flex-column gap-2">
+
+                        <input type="text" name="editedArea" value="password" hidden>
+
+                        <div>
+                            <div class="d-flex align-items-center justify-content-between">
+                                <label for="password">Mot de passe</label>
+                                <div class="btn btn-danger" type="button"
+                                     data-bs-toggle="collapse" data-bs-target="#password">
+                                    Modifier le mot de passe
+                                </div>
+                            </div>
+
+                            <div class="collapse mt-1 d-flex gap-3" id="password">
+                                <input type="password" name="password" class="form-control"
+                                       value="<?= htmlspecialchars($password) ?>" required>
+                                
+                                <button type="submit" class="btn btn-danger btn-validerDanger">
+                                    Valider
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
             </div>
         </div>
 

@@ -10,6 +10,7 @@
     --text: black;
     --text-hover: #494949;
     --danger: #e81919;
+    --danger-light: #ff9b9b;
     --danger-hover: #cb2222;
 
     --background: #fcfcfc;
@@ -87,6 +88,7 @@ tfoot {
 /* Formulaires */
 .btn {
     padding: .3rem .75rem!important;
+    transition: all .3s!important;
 }
 .btn-primary { /* boutons d'actions */
     background-color: var(--primary)!important;
@@ -116,6 +118,17 @@ tfoot {
 }
 .btn-dark:hover {
     background-color: var(--text-hover)!important;
+}
+.btn-danger { /* boutons secondaires */
+    background-color: var(--background)!important;
+    color: var(--danger)!important;
+    font-weight: 500!important;
+    --bs-btn-border-color: var(--secondary)!important;
+    --bs-btn-hover-border-color: var(--secondary-hover)!important;
+}
+.btn-danger:hover {
+    color: var(--background)!important;
+    background-color: var(--danger)!important;
 }
 
 .form-control { /* champs pour les saisies */
