@@ -34,7 +34,7 @@ class ComptesController {
     public function index(PDO $pdo): View {
         // TODO vérification admin
 
-        $vue = new View("views/gestionComptes/consultationUtilisateurs");
+        $vue = new View(relativePath: "views/gestionComptes/consultationUtilisateurs");
 
         $employeeName = HttpHelper::getParam('employeeName') ?: "";
         $employeeSurname = HttpHelper::getParam('employeeSurname') ?: "";
@@ -69,14 +69,28 @@ class ComptesController {
     }
     
     public function deleteUser($pdo) {
-        /* Suppression d'un utilisateur */
-        $isOk = $this->comptesService->deleteComptes($pdo);
-        
-        if (!$isOk) {
-            // TODO: rediriger vers page d'erreur (code d'erreur 500)
+
+
+        /* Vérifie si l'utilisateur n'a pas de réservation */
+        if (    $this->comptesService->doesUserExists($pdo)
+            && !$this->comptesService->hasReservation($pdo)) {
+            
+            /* Suppression d'un utilisateur */
+            $isOk = $this->comptesService->deleteComptes($pdo);
+            
+            if (!$isOk) {
+                // TODO: rediriger vers page d'erreur (code d'erreur 500)
+            }
+            
+            $vue = $this->index($pdo);
+            $vue->setVar("toastType", "deleteUserSuccess");
+
+        } else { // On affiche que cet utilisateur ne peut être supprimé 
+            $vue = $this->index($pdo);
+            $vue->setVar("toastType", "deleteUserError");
         }
 
         /* Renvoi de la vue initiale */
-        return $this->index($pdo);
+        return $vue;
     }
 }

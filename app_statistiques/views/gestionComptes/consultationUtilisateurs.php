@@ -33,26 +33,69 @@
         <!-- Pop-up pour suppression d'utilisateur -->
 
         <!-- Modal -->
-        <div class="modal fade" id="del-user-popup" tabindex="-1" aria-labelledby="page-delete-user" aria-hidden="true">
+        <div class="modal fade" id="del-user-popup" tabindex="-1" 
+             aria-labelledby="page-delete-user" aria-hidden="true">
           <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
               <div class="modal-header">
-                <h1 class="modal-title fs-5" id="modal-del-user-title">Êtes-vous sûr de vouloir supprimer <span name="modal-complete-username"></span></h1>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <h1 class="modal-title fs-5" id="modal-del-user-title">
+                    Êtes-vous sûr de vouloir supprimer 
+                    <span name="modal-complete-username"></span>
+                </h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" 
+                        aria-label="Close"></button>
               </div>
               <div class="modal-body" id="modal-del-user-message">
-                Vous êtes sur le point de supprimer <span name="modal-complete-username"></span>
+                Vous êtes sur le point de supprimer 
+                    <span name="modal-complete-username"></span>
                 de la liste des utilisateurs. Toutes données associées à ce 
                 compte seront perdus !
                 <br>
                 Êtes-vous sur de vouloir supprimer ce compte utilisateur ?
               </div>
               <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
-                <button type="button" class="btn btn-primary" id="btn-confirm-delete-user">Confirmer</button>
+                <button type="button" class="btn btn-secondary" 
+                        data-bs-dismiss="modal">Annuler</button>
+                <button type="button" class="btn btn-primary" 
+                        id="btn-confirm-delete-user">Confirmer</button>
               </div>
             </div>
           </div>
+        </div>
+
+        <!-- toasters -->
+
+        <!-- toaster pour suppression effectuée avec succès -->
+
+        <div class="toast-container position-fixed bottom-0 end-0 p-3">
+            <div id="del-user-success-toast" class="toast align-items-center border-0" role="alert" aria-live="assertive" aria-atomic="true">
+                <div class="d-flex success-container">
+                <div class="toast-body">
+                    <div class="inner-toast-body">
+                        <i class="fa-regular fa-circle-check success-mark"></i>
+                        <span>La suppression de l'utilisateur s'est effectuée avec succès !</span> 
+                    </div>
+                </div>
+                <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- suppression impossible pour cause de réservations -->
+
+
+        <div class="toast-container position-fixed bottom-0 end-0 p-3">
+            <div id="del-user-error-toast" class="toast align-items-center border-0" role="alert" aria-live="assertive" aria-atomic="true">
+                <div class="d-flex success-container">
+                <div class="toast-body">
+                    <div class="inner-toast-body">
+                        <i class="fa-regular fa-circle-xmark cross-mark"></i>
+                        <span>La suppression de l'utilisateur n'a pas pu s'effectuer !</span> 
+                    </div>
+                </div>
+                <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                </div>
+            </div>
         </div>
 
         <div class="container">
@@ -153,6 +196,18 @@
                 </table>
             </div>
         </div>
+
+        
+        <?php 
+        if (isset($toastType)) {
+            var_dump($toastType);
+            if ($toastType == "deleteUserSuccess") {
+                echo "<script>bootstrap.Toast.getOrCreateInstance(document.getElementById('del-user-success-toast')).show()</script>";
+            } else if ($toastType == "deleteUserError") {
+                echo "<script>bootstrap.Toast.getOrCreateInstance(document.getElementById('del-user-error-toast')).show()</script>";
+            }
+        }
+        ?>
 
         <!-- TODO footer -->
     </body>

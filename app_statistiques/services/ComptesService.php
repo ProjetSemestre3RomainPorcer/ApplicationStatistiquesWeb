@@ -1,6 +1,7 @@
 <?php
 namespace services;
 
+use Exception;
 use PDO;
 use PDOStatement;
 use PDOException;
@@ -79,7 +80,7 @@ class ComptesService {
     public function deleteComptes(PDO $pdo): bool {
         
         try {
-            $userId = HttpHelper::getParam("userId") ?: "";
+            $userId = HttpHelper::getParam(name: "userId") ?: "";
 
             $sql = "DELETE FROM Utilisateur WHERE id = :id";
             $stmt = $pdo->prepare($sql);
@@ -91,5 +92,57 @@ class ComptesService {
 
         /* L'exécution s'est faite correctement */
         return true;
+    }
+
+    /**
+     * Vérifie si un utilisateur a des réservations
+     * @param \PDO $pdo La base de données associée
+     * @param mixed $userId L'id de l'utilisateur cherché
+     * @return bool ssi la requête s'est bien effectuée
+     */
+    public function hasReservation(PDO $pdo): bool {
+        try {
+            $userId = HttpHelper::getParam(name: "userId") ?: "";
+
+            echo "<script>console.log('Debug Objects: " . var_dump($row) . "' );</script>";
+
+            $sql = "SELECT COUNT(*) AS nbReservations 
+                    FROM informations_reservations infos
+                    INNER JOIN Utilisateur u
+                    ON infos.idEmploye = u.idPersonne
+                    WHERE u.id = :userId";
+
+            $stmt = $pdo->prepare($sql);
+            $stmt->bindParam("userId", $userId);
+            $stmt->execute();
+
+            $row = $stmt->fetch();
+            echo "<script>console.log('Debug Objects: " . ($row["nbReservations"]) . "' );</script>";
+
+            return $row["nbReservations"] > 0;
+        } catch (PDOException $e) {
+            throw new Exception($e->getMessage());
+        }
+    }
+
+    public function doesUserExists($pdo) {
+
+        $userId = HttpHelper::getParam(name: "userId") ?: "";
+        $isUserExisting = false;
+
+        try {
+
+            $stmt = $pdo->query("SELECT id FROM Utilisateur");
+            while ($row = $stmt->fetch()) {
+                if ($row["id"] == $userId) {
+                    $isUserExisting = true;
+                }
+            }
+                 
+        } catch (PDOException $pbRequete) {
+            // TODO ==> rediriger vers page d'erreur (code 500)
+        }
+
+        return $isUserExisting;
     }
 }
