@@ -81,10 +81,13 @@ class ComptesService {
     public function getInformationsUtilisateur(PDO $pdo,
                                                string $userId): PDOStatement {
 
-        $sql = "SELECT nom, prenom, telephone, login, roleUtilisateur
+        $sql = "SELECT nom, prenom, telephone, login,
+                       Utilisateur.roleUtilisateur, nomRole
                 FROM Utilisateur
                 INNER JOIN Personne
                 ON idPersonne = Personne.id
+                INNER JOIN RoleUtilisateur
+                ON Utilisateur.roleUtilisateur = RoleUtilisateur.id
                 WHERE Utilisateur.id = :idUtilisateur";
 
         $stmt = $pdo->prepare($sql);
@@ -93,5 +96,23 @@ class ComptesService {
         $stmt->execute();
 
         return $stmt;
+    }
+
+    /**
+     * Récupère la liste des rôles utilisateurs.
+     * 
+     * @param PDO $pdo l'objet pdo
+     * @return PDOStatement les rôles utilisateurs trouvés ou null
+     *         en cas d'erreur
+     */
+    public function getRolesUtilisateur(PDO $pdo): PDOStatement {
+        try {
+            $stmt = $pdo->prepare("SELECT id, nomRole FROM RoleUtilisateur");
+            $stmt->execute();
+
+            return $stmt;
+        } catch (PDOException $pbExecution) {
+            return null;
+        }
     }
 }

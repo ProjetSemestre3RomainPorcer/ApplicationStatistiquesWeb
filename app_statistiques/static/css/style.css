@@ -131,13 +131,13 @@ tfoot {
     background-color: var(--danger)!important;
 }
 
-.form-control { /* champs pour les saisies */
+.form-control, .form-select { /* champs pour les saisies */
     width: auto!important;
     display: initial!important; /* pour pouvoir l'afficher en ligne */
     padding: .3rem .7rem!important;
     background-color: var(--secondary)!important;
 }
-.form-control:focus {
+.form-control:focus, .form-select:focus {
     border-color: var(--primary)!important;
     background-color: var(--secondary)!important;
     box-shadow: 0 0 0 .2rem #394eac8a!important;

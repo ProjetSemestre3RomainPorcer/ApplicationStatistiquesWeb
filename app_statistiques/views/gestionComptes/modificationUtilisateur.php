@@ -83,11 +83,13 @@
                             <div class="d-flex align-items-center justify-content-between">
                                 <div>
                                     <label for="login">Identifiant</label>
+                                    <!-- Identifiant actuel -->
                                     <p class="mb-0 sub-label login-collapse collapse show">
                                         Actuellement :
                                         <?= htmlspecialchars($login) ?>
                                     </p>
                                 </div>
+                                <!-- Bouton pour ouvrir la modification -->
                                 <div class="btn btn-danger" type="button"
                                     data-bs-toggle="collapse"
                                     data-bs-target=".login-collapse">
@@ -95,6 +97,7 @@
                                 </div>
                             </div>
 
+                            <!-- Modification affichée quand demandée -->
                             <div class="collapse mt-1 d-flex gap-3 login-collapse">
                                 <input type="text" name="login" class="form-control"
                                     value="<?= htmlspecialchars($login) ?>" required>
@@ -115,15 +118,63 @@
                         <div>
                             <div class="d-flex align-items-center justify-content-between">
                                 <label for="password">Mot de passe</label>
+                                <!-- Bouton pour ouvrir la modification -->
                                 <div class="btn btn-danger" type="button"
                                      data-bs-toggle="collapse" data-bs-target="#password">
                                     Modifier le mot de passe
                                 </div>
                             </div>
 
+                            <!-- Modification affichée quand demandée -->
                             <div class="collapse mt-1 d-flex gap-3" id="password">
                                 <input type="password" name="password" class="form-control"
                                        value="<?= htmlspecialchars($password) ?>" required>
+                                
+                                <button type="submit" class="btn btn-danger btn-validerDanger">
+                                    Valider
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                    
+                    <!-- Rôle de l'utilisateur (administrateur, etc.) -->
+                    <form action="<?= $urlController ?>&userId=<?= $userId ?>"
+                        method="POST" class="d-flex flex-column gap-2">
+
+                        <input type="text" name="editedArea" value="role_id" hidden>
+
+                        <div>
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <label for="role_id">Rôle</label>
+                                    <!-- Rôle actuel -->
+                                    <p class="mb-0 sub-label role-id-collapse collapse show">
+                                        Actuellement :
+                                        <?= htmlspecialchars($current_role) ?>
+                                    </p>
+                                </div>
+                                <!-- Bouton pour ouvrir la modification -->
+                                <div class="btn btn-danger" type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target=".role-id-collapse">
+                                    Modifier le rôle
+                                </div>
+                            </div>
+
+                            <!-- Modification affichée quand demandée -->
+                            <div class="collapse role-id-collapse mt-1 d-flex gap-3">
+                                <!-- Liste des rôles -->
+                                <select name="role_id" class="form-select">
+                                    <?php foreach ($roles as $role) {
+                                        echo "<option value='";
+                                        echo htmlspecialchars($role["id"]) . "'";
+                                        if ($role_id == $role["id"]) {
+                                            echo " selected";
+                                        }
+                                        echo ">" . htmlspecialchars($role["nomRole"]);
+                                        echo "</option>";
+                                    } ?>
+                                </select>
                                 
                                 <button type="submit" class="btn btn-danger btn-validerDanger">
                                     Valider

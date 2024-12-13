@@ -113,11 +113,24 @@ class ComptesController {
                                          ?: $infosUtilisateur["password"]);
                 $vue->setVar("role_id", HttpHelper::getParam("role_id")
                                         ?: $infosUtilisateur["roleUtilisateur"]);
+                $vue->setVar("current_role", $infosUtilisateur["nomRole"]);
             } catch (PDOException $userNotFound) {
                 // TODO erreur requête : utilisateur n'existe pas
             }
 
-            // TODO récupérer les rôles
+            /*
+             * Récupération de la liste des rôles en tableau
+             * pour limiter les erreurs
+             */
+            $roles = [];
+            $roles_stmt = $this->comptesService->getRolesUtilisateur($pdo);
+            if ($roles_stmt != null) { // pas d'erreur
+                while ($role = $roles_stmt->fetch()) {
+                    $roles[] = $role;
+                }
+            }
+            
+            $vue->setVar("roles", $roles); // passage des rôles à la vue
 
             return $vue;
         }

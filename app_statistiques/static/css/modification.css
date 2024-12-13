@@ -4,7 +4,8 @@
     min-width: 42%; /* pour le confort visuel */
 }
 
-.zoneFormulaire input, .zoneFormulaire input:focus { /* champs */
+.zoneFormulaire input, .zoneFormulaire input:focus,
+.zoneFormulaire select, .zoneFormulaire select:focus { /* champs */
     width: 100%!important;
     background-color: var(--background)!important;
 }
