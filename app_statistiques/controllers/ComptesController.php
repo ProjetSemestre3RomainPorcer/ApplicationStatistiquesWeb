@@ -88,11 +88,22 @@ class ComptesController {
                   "La suppression de l'utilisateur s'est effectuée avec succès !");
 
         } else { // On affiche que cet utilisateur ne peut être supprimé 
+
+            /*  */
             $vue = $this->index($pdo);
+
             if (!$this->comptesService->doesUserExists($pdo)) {
+                /* 
+                 * Affichage d'un toast si l'utilisateur à
+                 * supprimer est inexistant
+                 */
                 $vue->setVar("errorToastMessage",
                 "L'utilisateur n'existe pas ou a déjà été supprimé !");
             } else if ($this->comptesService->hasReservation($pdo)) {
+                /* 
+                 * Affichage d'un toast si l'utilisateur
+                 * a des réservations 
+                 */
                 $vue->setVar("errorToastMessage",
                 "L'utilisateur ne peux pas être supprimer car il a des 
                         réservations à son nom !");
