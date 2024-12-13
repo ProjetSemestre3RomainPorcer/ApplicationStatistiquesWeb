@@ -21,7 +21,7 @@ function createDynamicModal(genericName, modalTitleName,
     modalTitle  = document.getElementById(modalTitleName); 
     modalMessage = document.getElementById(modalMessageName); 
 
-    /* Récupération de tous les boutons associés à del-user */
+    /* Récupération de tous les boutons associés au nom générique */
     for (let index = 0; index < allBtn.length; index++) {
         var id = allBtn[index].getAttribute('id');
         btns.push(document.getElementById(id));    
@@ -61,8 +61,7 @@ function showDeletePopup(event) {
 
         /* Redirection lors du clique sur la page voulue */
         window.location.href 
-        = "index.php?controller=Comptes&action=deleteUser&userId=" 
-          + currrentUserId;
+        = "index.php?controller=Comptes&action=deleteUser&userId="+currrentUserId;
     });
 
     /* Affichage de la pop-up */
