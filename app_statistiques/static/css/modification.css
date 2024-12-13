@@ -1,0 +1,19 @@
+/* ===== Pages de modifications */
+
+.zoneFormulaire {
+    min-width: 42%; /* pour le confort visuel */
+}
+
+.zoneFormulaire input, .zoneFormulaire input:focus { /* champs */
+    width: 100%!important;
+    background-color: var(--background)!important;
+}
+
+.zoneFormulaire .btn-primary { /* bouton principal */
+    width: 100%;
+}
+
+.zoneFormulaire label {
+    font-weight: 500;
+    margin-bottom: 2px;
+}

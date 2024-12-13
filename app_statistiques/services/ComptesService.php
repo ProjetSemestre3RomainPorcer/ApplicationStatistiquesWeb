@@ -69,4 +69,29 @@ class ComptesService {
             return null;
         }
     }
+
+    /**
+     * Récupère toutes les informations d'un compte.
+     * 
+     * @param PDO $pdo l'objet pdo
+     * @param string $userId identifiant de l'utilisateur à chercher
+     * @return PDOStatement informations de l'utilisateur
+     * @throws PDOException si l'utilisateur est introuvable
+     */
+    public function getInformationsUtilisateur(PDO $pdo,
+                                               string $userId): PDOStatement {
+
+        $sql = "SELECT nom, prenom, telephone, login, roleUtilisateur
+                FROM Utilisateur
+                INNER JOIN Personne
+                ON idPersonne = Personne.id
+                WHERE Utilisateur.id = :idUtilisateur";
+
+        $stmt = $pdo->prepare($sql);
+        $stmt->bindParam("idUtilisateur", $userId);
+
+        $stmt->execute();
+
+        return $stmt;
+    }
 }

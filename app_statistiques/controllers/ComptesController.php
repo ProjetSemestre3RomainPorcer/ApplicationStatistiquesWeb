@@ -2,6 +2,7 @@
 namespace controllers;
 
 use PDO;
+use PDOException;
 use services\ComptesService;
 use yasmf\HttpHelper;
 use yasmf\View;
@@ -87,14 +88,27 @@ class ComptesController {
 
         } else {
             /* Affichage de la page de modification */
-            $vue = new View("views/gestionComptes/modificationUtilisateur.php");
+            $vue = new View("views/gestionComptes/modificationUtilisateur");
 
             /* Récupération des informations de l'utilisateur */
-            $vue->setVar("infosUtilisateur",
-                  $this->comptesService
-                              ->getInformationsUtilisateur($pdo, $userId));
+            try {
+                $infosUtilisateur
+                = $this->comptesService
+                       ->getInformationsUtilisateur($pdo, $userId)
+                       ->fetch();
 
-            // TODO erreur requête : utilisateur n'existe pas
+                /* Ajout des champs au $_POST pour la vue */
+                if (HttpHelper::getParam("name") == null) {
+                    $_POST["name"] = $infosUtilisateur["nom"];
+                }
+                if (HttpHelper::getParam("surname") == null) {
+                    $_POST["surname"] = $infosUtilisateur["prenom"];
+                }
+            } catch (PDOException $userNotFound) {
+                // TODO erreur requête : utilisateur n'existe pas
+            }
+
+            // TODO récupérer les rôles
 
             return $vue;
         }
@@ -128,19 +142,27 @@ class ComptesController {
         if ($editedArea == "personal information") {
             // TODO saisies invalides
 
-            // TODO
+            // TODO requête SQL avec htmlspecialchars_decode
+
+            // TODO message succès / échec
         } else if ($editedArea == "login") {
             // TODO saisie invalide
 
             // TODO
+
+            // TODO message succès / échec
         } else if ($editedArea == "password") {
             // TODO saisie invalide
-            
+
             // TODO
+
+            // TODO message succès / échec
         } else if ($editedArea == "role_id") {
             // TODO saisie invalide
 
             // TODO
+
+            // TODO message succès / échec
         } else {
             // TODO erreur champ inconnu
         }
