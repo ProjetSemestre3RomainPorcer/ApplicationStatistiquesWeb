@@ -84,9 +84,20 @@ class ComptesController {
             
             $vue = $this->index($pdo);
             $vue->setVar("toastType", "deleteUserSuccess");
+            $vue->setVar("successToastMessage",
+                  "La suppression de l'utilisateur s'est effectuée avec succès !");
 
         } else { // On affiche que cet utilisateur ne peut être supprimé 
             $vue = $this->index($pdo);
+            if (!$this->comptesService->doesUserExists($pdo)) {
+                $vue->setVar("errorToastMessage",
+                "L'utilisateur n'existe pas ou a déjà été supprimé !");
+            } else if ($this->comptesService->hasReservation($pdo)) {
+                $vue->setVar("errorToastMessage",
+                "L'utilisateur ne peux pas être supprimer car il a des 
+                        réservations à son nom !");
+            }
+
             $vue->setVar("toastType", "deleteUserError");
         }
 

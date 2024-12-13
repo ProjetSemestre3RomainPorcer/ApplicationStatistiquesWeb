@@ -73,7 +73,7 @@
                 <div class="toast-body">
                     <div class="inner-toast-body">
                         <i class="fa-regular fa-circle-check success-mark"></i>
-                        <span>La suppression de l'utilisateur s'est effectuée avec succès !</span> 
+                        <span ><?= isset($successToastMessage) ? $successToastMessage : "" ?></span> 
                     </div>
                 </div>
                 <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
@@ -90,7 +90,7 @@
                 <div class="toast-body">
                     <div class="inner-toast-body">
                         <i class="fa-regular fa-circle-xmark cross-mark"></i>
-                        <span>La suppression de l'utilisateur n'a pas pu s'effectuer !</span> 
+                        <span><?= isset($errorToastMessage) ? $errorToastMessage : "" ?></span> 
                     </div>
                 </div>
                 <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
