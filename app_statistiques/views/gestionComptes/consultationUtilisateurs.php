@@ -160,6 +160,7 @@
                     <!-- Données -->
                     <tbody class="table-group-divider">
                         <?php 
+                        try {
                             while ($compte = $comptes->fetch()) {  // TODO ==> try catch
                                 $idComptes[] = $compte["id"];
                         ?>
@@ -176,12 +177,15 @@
                                     </a>
                                     <!-- Suppression du compte -->
                                     <a class="fa-regular fa-trash-can"
-                                       name="del-user" id="del-user-<?= htmlspecialchars("$compte[id]-$compte[nom]-$compte[prenom]") ?>">
+                                       name="del-user" id="del-user-
+                                       <?= htmlspecialchars("$compte[id]-$compte[nom]-$compte[prenom]") ?>">
                                     </a>
-<!-- href="<?= $urlController ?>&action=supprimer&userId=<?= $compte["id"] ?>" -->
                                 </td>
                             </tr>
-                        <?php } ?>
+                        <?php } 
+                            } catch(PDOException $pbRecuperationDonnees) {
+                            echo "". $pbRecuperationDonnees->getMessage(); // TODO: Rediriger vers page d'erreur (code 500)
+                            } ?>
                     </tbody>
 
                     <!-- Nombre de résultats -->

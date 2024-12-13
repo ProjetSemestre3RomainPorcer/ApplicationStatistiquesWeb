@@ -50,23 +50,48 @@ function showDeletePopup(event) {
     replaceModalUsername = document.getElementsByName("modal-complete-username");
 
     /* Modification des champs à remplacer */
-    for (let index = 0; index < replaceModalUsername.length; index++) {
-    replaceModalUsername[index].innerHTML 
-    = " " + currentUserSurname + " " + curentUserName;
-    }
+    updateModalPlaceholders(replaceModalUsername, 
+                            " " + currentUserSurname + " " + curentUserName)
 
     /* Configuration du bouton de confirmation */
-    var btnConfirmation = document.getElementById("btn-confirm-delete-user");
-    btnConfirmation.addEventListener("click", function() {
-
-        /* Redirection lors du clique sur la page voulue */
-        window.location.href 
-        = "index.php?controller=Comptes&action=deleteUser&userId="+currrentUserId;
-    });
+    configureModalConfirmationBtn(
+        "btn-confirm-delete-user", 
+        "index.php?controller=Comptes&action=deleteUser&userId="+currrentUserId
+    );
 
     /* Affichage de la pop-up */
     modalDelUser.show();
 }
 
+/**
+ * Change les placeholders des modals / pop-ups utilisés dans la vue
+ * pour y insérer les données voulues
+ * @param {*} areasToUpdate Zones où mettre les données (collection)
+ * @param {*} whatToAdd La donnée à mettre dans toutes les zones
+ */
+function updateModalPlaceholders(areasToUpdate, whatToAdd) {
+    for (let index = 0; index < areasToUpdate.length; index++) {
+        replaceModalUsername[index].innerHTML 
+        = whatToAdd;
+    }
+}
+
+/**
+ * Permet au bouton d'action principale du modal de rediriger
+ * vers une page
+ * @param {*} modalBtnId L'id du bouton associé à l'action voulue du modal
+ * @param {*} yasmfLikePath L'url avec le controleur, l'action et 
+ *                          d'autres paramètres si besoin
+ */
+function configureModalConfirmationBtn(modalBtnId, yasmfLikePath) {
+    /* Configuration du bouton de confirmation */
+    var btnConfirmation = document.getElementById(modalBtnId);
+    btnConfirmation.addEventListener("click", function() {
+
+        /* Redirection lors du clique sur la page voulue */
+        window.location.href 
+        = yasmfLikePath;
+    });
+}
 
 createDynamicModal("del-user", "modal-del-user-title", "modal-del-user-message", showDeletePopup);
