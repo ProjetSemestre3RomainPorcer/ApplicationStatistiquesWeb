@@ -199,8 +199,10 @@
 
         
         <?php 
+
+        /* Affichage des toasts */
+        
         if (isset($toastType)) {
-            var_dump($toastType);
             if ($toastType == "deleteUserSuccess") {
                 echo "<script>bootstrap.Toast.getOrCreateInstance(document.getElementById('del-user-success-toast')).show()</script>";
             } else if ($toastType == "deleteUserError") {
