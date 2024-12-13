@@ -63,4 +63,86 @@ class ComptesController {
         /* Récupération de la vue */
         return $this->index($pdo);
     }
+
+    /**
+     * Action pour modifier le compte d'un utilisateur.
+     *
+     * @param PDO $pdo l'objet PDO lié à la base de données
+     * @return View la vue de la page de consultation
+     */
+    public function edit(PDO $pdo): View {
+        $userId = HttpHelper::getParam("userId");
+        $editedArea = HttpHelper::getParam("editedArea");
+        
+        // TODO isAdmin
+
+        /* Sans d'ID utilisateur, on redirige vers la consultation */
+        if ($userId == null) {
+            header("Location: index.php?controller=Comptes");
+            exit();
+
+        } else if ($editedArea != null) {
+            /* Un champ a été modifié */
+            return editUserArea($pdo, $userId, $editedArea);
+
+        } else {
+            /* Affichage de la page de modification */
+            $vue = new View("views/gestionComptes/modificationUtilisateur.php");
+
+            /* Récupération des informations de l'utilisateur */
+            $vue->setVar("infosUtilisateur",
+                  $this->comptesService
+                              ->getInformationsUtilisateur($pdo, $userId));
+
+            // TODO erreur requête : utilisateur n'existe pas
+
+            return $vue;
+        }
+    }
+
+    /**
+     * Modifie un ou des champs d'un utilisateur.
+     * <br>
+     * Il peut s'agir d'un champ dangereux ('login', 'password' ou
+     * 'role') ou bien d'un ou plusieurs champs d'informations
+     * personnelles ('surname', 'name', ou 'phone_number').
+     *
+     * @param PDO $pdo l'objet PDO lié à la base de données
+     * @param string $userId l'identifiant de l'employé à modifier
+     * @param string $editedArea le champ ou la zone modifiée
+     * @return View la vue de modification avec un message d'erreur
+     *         ou de succès de la modification
+     */
+    private function editUserArea(PDO $pdo,
+                                  string $userId, string $editedArea): View {
+        
+        // Informations personnelles
+        $name = HttpHelper::getParam("name");
+        $surname = HttpHelper::getParam("surname");
+        $phone_number = HttpHelper::getParam("phone_number");
+        // Zone de danger
+        $login = HttpHelper::getParam("login");
+        $password = HttpHelper::getParam("password");
+        $role_id = HttpHelper::getParam("role_id");
+
+        if ($editedArea == "personal information") {
+            // TODO saisies invalides
+
+            // TODO
+        } else if ($editedArea == "login") {
+            // TODO saisie invalide
+
+            // TODO
+        } else if ($editedArea == "password") {
+            // TODO saisie invalide
+            
+            // TODO
+        } else if ($editedArea == "role_id") {
+            // TODO saisie invalide
+
+            // TODO
+        } else {
+            // TODO erreur champ inconnu
+        }
+    }
 }
