@@ -4,6 +4,7 @@ namespace services;
 use PDO;
 use PDOStatement;
 use PDOException;
+use InvalidArgumentException;
 
 /**
  * Contient les traitements liés aux comptes utilisateurs.
@@ -105,7 +106,7 @@ class ComptesService {
      * @return PDOStatement les rôles utilisateurs trouvés ou null
      *         en cas d'erreur
      */
-    public function getRolesUtilisateur(PDO $pdo): PDOStatement {
+    public function getRolesUtilisateur(PDO $pdo): ?PDOStatement {
         try {
             $stmt = $pdo->prepare("SELECT id, nomRole FROM RoleUtilisateur");
             $stmt->execute();
@@ -145,6 +146,39 @@ class ComptesService {
             $stmt->bindParam("surname", $surname);
             $stmt->bindParam("name", $name);
             $stmt->bindParam("phone_number", $phone_number);
+
+            $stmt->execute();
+            return true; // succès
+        } catch (PDOException $pbExecution) {
+            return false; // erreur
+        }
+    }
+
+    /**
+     * Modifie un des champs d'un utilisateur (parmi 'login', 'password'
+     * et 'roleUtilisateur').
+     * 
+     * @param PDO $pdo l'objet pdo
+     * @param string $userId identifiant de l'utilisateur
+     * @param string $fieldName nom du champ à modifier
+     * @param string $newValue nouvelle valeur
+     * @throws InvalidArgumentException
+     * @return bool true si la requête a réussie, false sinon
+     */
+    public function updateChampUtilisateur(PDO $pdo, string $userId,
+                                           string $fieldName,
+                                           string $newValue): bool {
+
+        $sql = "UPDATE Utilisateur
+                SET " . $fieldName . " = :newValue
+                WHERE id = :userId";
+
+        try {
+            $stmt = $pdo->prepare($sql);
+
+            /* Affectation des paramètres */
+            $stmt->bindParam("userId", $userId);
+            $stmt->bindParam("newValue", $newValue);
 
             $stmt->execute();
             return true; // succès

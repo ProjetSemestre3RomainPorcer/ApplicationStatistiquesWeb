@@ -100,8 +100,9 @@
                             <!-- Modification affichée quand demandée -->
                             <div class="collapse mt-1 d-flex gap-3 login-collapse">
                                 <input type="text" name="login" class="form-control"
-                                    value="<?= htmlspecialchars($login) ?>" required>
+                                    value="<?= htmlspecialchars($login) ?>" required maxlength="50">
                                 
+                                <!-- TODO pop-up de confirmation !!!!!! -->
                                 <button type="submit" class="btn btn-danger btn-validerDanger">
                                     Valider
                                 </button>
@@ -130,6 +131,7 @@
                                 <input type="password" name="password" class="form-control"
                                        value="<?= htmlspecialchars($password) ?>" required>
                                 
+                                <!-- TODO pop-up de confirmation !!!!!! -->
                                 <button type="submit" class="btn btn-danger btn-validerDanger">
                                     Valider
                                 </button>
@@ -164,7 +166,7 @@
                             <!-- Modification affichée quand demandée -->
                             <div class="collapse role-id-collapse mt-1 d-flex gap-3">
                                 <!-- Liste des rôles -->
-                                <select name="role_id" class="form-select">
+                                <select name="role_id" class="form-select" required>
                                     <?php foreach ($roles as $role) {
                                         echo "<option value='";
                                         echo htmlspecialchars($role["id"]) . "'";
@@ -176,6 +178,7 @@
                                     } ?>
                                 </select>
                                 
+                                <!-- TODO pop-up de confirmation !!!!!! -->
                                 <button type="submit" class="btn btn-danger btn-validerDanger">
                                     Valider
                                 </button>

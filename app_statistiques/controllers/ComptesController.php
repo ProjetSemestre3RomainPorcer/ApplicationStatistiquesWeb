@@ -183,26 +183,30 @@ class ComptesController {
                 var_dump("ERREUR NUMERO TEL"); // stub
             } else { // champs valides
 
-                /* Modification en enlevant les éventuels caractères HTML */
+                /* Modification de l'utilisateur */
                 $succes_modification
                 = $this->comptesService
                        ->updateInformationsPersonne($pdo, $userId, $surname,
                                                     $name, $phone_number);
     
                 // TODO message succès (true) / échec (false)
-                var_dump("SUCCES : " . $succes_modification); // stub
+                var_dump($succes_modification); // stub
             }
-
-            // Affichage de la page de modification
-            return $this->showEditingUserPage($pdo, $userId);
         } else if ($editedArea == "login") {
             $login = HttpHelper::getParam("login");
 
-            // TODO saisie invalide
+            /* Vérification du champ */
+            if (strlen($login) < 1) {
+                // TODO erreur (toaster ?)
+                var_dump("ERREUR LOGIN"); // stub
+            } else {
+                $succes_modification
+                = $this->comptesService
+                       ->updateChampUtilisateur($pdo, $userId, "login", $login);
 
-            // TODO
-
-            // TODO message succès / échec
+                // TODO message succès (true) / échec (false)
+                var_dump($succes_modification); // stub
+            }
         } else if ($editedArea == "password") {
             $password = HttpHelper::getParam("password");
 
@@ -222,5 +226,8 @@ class ComptesController {
         } else {
             // TODO erreur champ inconnu
         }
+
+        // Affichage de la page de modification
+        return $this->showEditingUserPage($pdo, $userId);
     }
 }
