@@ -115,4 +115,41 @@ class ComptesService {
             return null;
         }
     }
+
+    /**
+     * Modifie le nom et/ou prénom et/ou numéro de téléphone
+     * d'un utilisateur.
+     * 
+     * @param PDO $pdo l'objet pdo
+     * @param string $userId identifiant de l'utilisateur
+     * @param string $name nouveau prénom
+     * @param string $surname nouveau nom
+     * @param string $phone_number nouveau numéro de téléphone
+     * @return bool true si la requête a réussie, false sinon
+     */
+    public function updateInformationsPersonne(PDO $pdo,
+        string $userId, string $surname,
+        string $name, string $phone_number): bool {
+
+        $sql = "UPDATE Personne
+                SET nom = :surname, prenom = :name, telephone = :phone_number
+                WHERE Personne.id = (SELECT idPersonne
+                                     FROM Utilisateur
+                                     WHERE Utilisateur.id = :userId)";
+
+        try {
+            $stmt = $pdo->prepare($sql);
+
+            /* Affectation des paramètres */
+            $stmt->bindParam("userId", $userId);
+            $stmt->bindParam("surname", $surname);
+            $stmt->bindParam("name", $name);
+            $stmt->bindParam("phone_number", $phone_number);
+
+            $stmt->execute();
+            return true; // succès
+        } catch (PDOException $pbExecution) {
+            return false; // erreur
+        }
+    }
 }

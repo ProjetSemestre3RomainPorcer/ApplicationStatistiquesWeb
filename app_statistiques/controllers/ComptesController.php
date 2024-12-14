@@ -84,56 +84,67 @@ class ComptesController {
 
         } else if ($editedArea != null) {
             /* Un champ a été modifié */
-            return editUserArea($pdo, $userId, $editedArea);
+            return $this->editUserArea($pdo, $userId, $editedArea);
 
         } else {
             /* Affichage de la page de modification */
-            $vue = new View("views/gestionComptes/modificationUtilisateur");
-
-            /* Récupération des informations de l'utilisateur */
-            try {
-                $infosUtilisateur
-                = $this->comptesService
-                       ->getInformationsUtilisateur($pdo, $userId)
-                       ->fetch();
-
-                /* Ajout du champ userId du $_GET */
-                $vue->setVar("userId", $userId);
-
-                /* Ajout des champs au $_POST pour la vue */
-                $vue->setVar("name", HttpHelper::getParam("name")
-                                     ?: $infosUtilisateur["nom"]);
-                $vue->setVar("surname", HttpHelper::getParam("surname")
-                                        ?: $infosUtilisateur["prenom"]);
-                $vue->setVar("phone_number", HttpHelper::getParam("phone_number")
-                                             ?: $infosUtilisateur["telephone"]);
-                $vue->setVar("login", HttpHelper::getParam("login")
-                                      ?: $infosUtilisateur["login"]);
-                $vue->setVar("password", HttpHelper::getParam("password")
-                                         ?: $infosUtilisateur["password"]);
-                $vue->setVar("role_id", HttpHelper::getParam("role_id")
-                                        ?: $infosUtilisateur["roleUtilisateur"]);
-                $vue->setVar("current_role", $infosUtilisateur["nomRole"]);
-            } catch (PDOException $userNotFound) {
-                // TODO erreur requête : utilisateur n'existe pas
-            }
-
-            /*
-             * Récupération de la liste des rôles en tableau
-             * pour limiter les erreurs
-             */
-            $roles = [];
-            $roles_stmt = $this->comptesService->getRolesUtilisateur($pdo);
-            if ($roles_stmt != null) { // pas d'erreur
-                while ($role = $roles_stmt->fetch()) {
-                    $roles[] = $role;
-                }
-            }
-            
-            $vue->setVar("roles", $roles); // passage des rôles à la vue
-
-            return $vue;
+            return $this->showEditingUserPage($pdo, $userId);
         }
+    }
+
+    /**
+     * Renvoie la page de modification d'un utilisateur.
+     * 
+     * @param PDO $pdo l'objet pdo
+     * @param string $userId l'identifiant de l'utilisateur
+     * @return View la vue récupérée
+     */
+    private function showEditingUserPage(PDO $pdo, string $userId): View {
+        $vue = new View("views/gestionComptes/modificationUtilisateur");
+
+        /* Récupération des informations de l'utilisateur */
+        try {
+            $infosUtilisateur
+            = $this->comptesService
+                    ->getInformationsUtilisateur($pdo, $userId)
+                    ->fetch();
+
+            /* Ajout du champ userId du $_GET */
+            $vue->setVar("userId", $userId);
+
+            /* Ajout des champs au $_POST pour la vue */
+            $vue->setVar("name", HttpHelper::getParam("name")
+                                 ?: $infosUtilisateur["prenom"]);
+            $vue->setVar("surname", HttpHelper::getParam("surname")
+                                    ?: $infosUtilisateur["nom"]);
+            $vue->setVar("phone_number", HttpHelper::getParam("phone_number")
+                                         ?: $infosUtilisateur["telephone"]);
+            $vue->setVar("login", HttpHelper::getParam("login")
+                                  ?: $infosUtilisateur["login"]);
+            $vue->setVar("password", HttpHelper::getParam("password")
+                                     ?: $infosUtilisateur["password"]);
+            $vue->setVar("role_id", HttpHelper::getParam("role_id")
+                                    ?: $infosUtilisateur["roleUtilisateur"]);
+            $vue->setVar("current_role", $infosUtilisateur["nomRole"]);
+        } catch (PDOException $userNotFound) {
+            // TODO erreur requête : utilisateur n'existe pas
+        }
+
+        /*
+         * Récupération de la liste des rôles en tableau
+         * pour limiter les erreurs
+         */
+        $roles = [];
+        $roles_stmt = $this->comptesService->getRolesUtilisateur($pdo);
+        if ($roles_stmt != null) { // pas d'erreur
+            while ($role = $roles_stmt->fetch()) {
+                $roles[] = $role;
+            }
+        }
+        
+        $vue->setVar("roles", $roles); // passage des rôles à la vue
+
+        return $vue;
     }
 
     /**
@@ -151,35 +162,58 @@ class ComptesController {
      */
     private function editUserArea(PDO $pdo,
                                   string $userId, string $editedArea): View {
-        
-        // Informations personnelles
-        $name = HttpHelper::getParam("name");
-        $surname = HttpHelper::getParam("surname");
-        $phone_number = HttpHelper::getParam("phone_number");
-        // Zone de danger
-        $login = HttpHelper::getParam("login");
-        $password = HttpHelper::getParam("password");
-        $role_id = HttpHelper::getParam("role_id");
 
         if ($editedArea == "personal_information") {
-            // TODO saisies invalides
+            // Informations personnelles
+            $name = HttpHelper::getParam("name");
+            $surname = HttpHelper::getParam("surname");
+            $phone_number = HttpHelper::getParam("phone_number") ?: "NULL";
 
-            // TODO requête SQL avec htmlspecialchars_decode
+            // TODO vérifier à la main pour champs avec html
 
-            // TODO message succès / échec
+            /* Vérification des champs */
+            if (strlen($name) < 1) {
+                // TODO erreur (toaster ?)
+                var_dump("ERREUR PRENOM"); // stub
+            } else if (strlen($surname) < 1) {
+                // TODO erreur (toaster ?)
+                var_dump("ERREUR NOM"); // stub
+            } else if (!is_numeric($phone_number) || strlen($phone_number) > 4) {
+                // TODO erreur (toaster ?)
+                var_dump("ERREUR NUMERO TEL"); // stub
+            } else { // champs valides
+
+                /* Modification en enlevant les éventuels caractères HTML */
+                $succes_modification
+                = $this->comptesService
+                       ->updateInformationsPersonne($pdo, $userId, $surname,
+                                                    $name, $phone_number);
+    
+                // TODO message succès (true) / échec (false)
+                var_dump("SUCCES : " . $succes_modification); // stub
+            }
+
+            // Affichage de la page de modification
+            return $this->showEditingUserPage($pdo, $userId);
         } else if ($editedArea == "login") {
+            $login = HttpHelper::getParam("login");
+
             // TODO saisie invalide
 
             // TODO
 
             // TODO message succès / échec
         } else if ($editedArea == "password") {
+            $password = HttpHelper::getParam("password");
+
             // TODO saisie invalide
 
             // TODO
 
             // TODO message succès / échec
         } else if ($editedArea == "role_id") {
+            $role_id = HttpHelper::getParam("role_id");
+
             // TODO saisie invalide
 
             // TODO

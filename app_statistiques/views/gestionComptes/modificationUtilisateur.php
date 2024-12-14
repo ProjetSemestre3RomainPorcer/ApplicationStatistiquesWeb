@@ -35,7 +35,7 @@
                 <!-- Titre de la page -->
                 <h1 class="col-12 mt-4 mb-4 mb-md-5">
                     Modification de
-                    <?= htmlspecialchars($surname) . " " . htmlspecialchars($name) ?>
+                    <?= htmlspecialchars($name) . " " . htmlspecialchars($surname) ?>
                 </h1>
 
                 <!-- Modification d'informations personnelles -->
@@ -48,19 +48,19 @@
                            value="personal_information" hidden>
 
                     <div> <!-- Prénom -->
-                        <label for="surname">Prénom</label>
-                        <input type="text" name="surname" class="form-control"
-                            value="<?= htmlspecialchars($surname) ?>" required>
+                        <label for="name">Prénom</label>
+                        <input type="text" name="name" class="form-control"
+                            value="<?= htmlspecialchars($name) ?>" maxlength="50" required>
                     </div>
                     <div> <!-- Nom -->
-                        <label for="name">Nom</label>
-                        <input type="text" name="name" class="form-control"
-                            value="<?= htmlspecialchars($name) ?>" required>
+                        <label for="surname">Nom</label>
+                        <input type="text" name="surname" class="form-control"
+                            value="<?= htmlspecialchars($surname) ?>" maxlength="50" required>
                     </div>
                     <div> <!-- Téléphone -->
-                        <label for="name">Téléphone</label>
+                        <label for="phone_number">Téléphone</label>
                         <input type="text" name="phone_number" class="form-control"
-                               value="<?= htmlspecialchars($phone_number) ?>"
+                               value="<?= htmlspecialchars($phone_number) ?>" maxlength="4" 
                                placeholder="Exemple : 0000">
                     </div>
 
