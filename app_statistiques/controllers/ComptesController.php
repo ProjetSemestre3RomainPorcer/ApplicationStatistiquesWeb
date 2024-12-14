@@ -154,7 +154,7 @@ class ComptesController {
      * Modifie un ou des champs d'un utilisateur.
      * <br>
      * Il peut s'agir d'un champ dangereux ('login', 'password' ou
-     * 'role') ou bien d'un ou plusieurs champs d'informations
+     * 'roleUtilisateur') ou bien d'un ou plusieurs champs d'informations
      * personnelles ('surname', 'name', ou 'phone_number').
      *
      * @param PDO $pdo l'objet PDO lié à la base de données
@@ -195,37 +195,25 @@ class ComptesController {
                 // TODO message succès (true) / échec (false)
                 var_dump($succes_modification); // stub
             }
-        } else if ($editedArea == "login") {
-            $login = HttpHelper::getParam("login");
+        } else if ($editedArea == "login"
+                   || $editedArea == "password"
+                   || $editedArea == "roleUtilisateur") {
+
+            $field = HttpHelper::getParam($editedArea); // champ à modifier
 
             /* Vérification du champ */
-            if (strlen($login) < 1) {
+            if (strlen($field) < 1) {
                 // TODO erreur (toaster ?)
-                var_dump("ERREUR LOGIN"); // stub
+                var_dump("ERREUR " . $editedArea); // stub
             } else {
                 $succes_modification
                 = $this->comptesService
-                       ->updateChampUtilisateur($pdo, $userId, "login", $login);
+                       ->updateChampUtilisateur($pdo, $userId,
+                                                $editedArea, $field);
 
                 // TODO message succès (true) / échec (false)
                 var_dump($succes_modification); // stub
             }
-        } else if ($editedArea == "password") {
-            $password = HttpHelper::getParam("password");
-
-            // TODO saisie invalide
-
-            // TODO
-
-            // TODO message succès / échec
-        } else if ($editedArea == "role_id") {
-            $role_id = HttpHelper::getParam("role_id");
-
-            // TODO saisie invalide
-
-            // TODO
-
-            // TODO message succès / échec
         } else {
             // TODO erreur champ inconnu
         }

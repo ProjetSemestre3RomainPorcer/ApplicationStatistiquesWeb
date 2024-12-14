@@ -178,6 +178,10 @@ class ComptesService {
 
             /* Affectation des paramètres */
             $stmt->bindParam("userId", $userId);
+            if ($fieldName == "password") {
+                /* Chiffrement si le mot de passe est modifié */
+                $newValue = sha1($newValue);
+            }
             $stmt->bindParam("newValue", $newValue);
 
             $stmt->execute();

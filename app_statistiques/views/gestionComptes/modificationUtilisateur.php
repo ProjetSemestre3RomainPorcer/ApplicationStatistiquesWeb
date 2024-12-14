@@ -143,12 +143,12 @@
                     <form action="<?= $urlController ?>&userId=<?= $userId ?>"
                         method="POST" class="d-flex flex-column gap-2">
 
-                        <input type="text" name="editedArea" value="role_id" hidden>
+                        <input type="text" name="editedArea" value="roleUtilisateur" hidden>
 
                         <div>
                             <div class="d-flex align-items-center justify-content-between">
                                 <div>
-                                    <label for="role_id">Rôle</label>
+                                    <label for="roleUtilisateur">Rôle</label>
                                     <!-- Rôle actuel -->
                                     <p class="mb-0 sub-label role-id-collapse collapse show">
                                         Actuellement :
@@ -166,7 +166,7 @@
                             <!-- Modification affichée quand demandée -->
                             <div class="collapse role-id-collapse mt-1 d-flex gap-3">
                                 <!-- Liste des rôles -->
-                                <select name="role_id" class="form-select" required>
+                                <select name="roleUtilisateur" class="form-select" required>
                                     <?php foreach ($roles as $role) {
                                         echo "<option value='";
                                         echo htmlspecialchars($role["id"]) . "'";
