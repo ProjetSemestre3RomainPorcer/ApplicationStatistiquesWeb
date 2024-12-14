@@ -56,20 +56,6 @@
                 (localisation du siège social : GmbH Aschauer Strasse 32a 81549 Munich).
             </p>
 
-            <h2>3. Technologies utilisées</h2>
-            <p>
-                <ul> <!-- FIXME compléter les versions, ajouter les liens, et choisir ce qu'on garde ou non -->
-                    <li>HTML5</li>
-                    <li>CSS3</li>
-                    <li>Bootstrap v?</li>
-                    <li>FontAwesome v?</li>
-                    <li>YASMF</li>
-                    <li>Docker?</li>
-                    <li>Apache?</li>
-                    <li>MySQL?</li>
-                </ul>
-            </p>
-
             <h1 class="mt-4 mt-sm-5">Politique de confidentialité</h1>
             <p>
                 Cette partie a pour objectif d'informer les visiteurs du site de notre politique
