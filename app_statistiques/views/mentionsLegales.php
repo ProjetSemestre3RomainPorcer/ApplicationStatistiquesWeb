@@ -23,24 +23,39 @@
 
         <div class="container">
             <h1>Mentions légales</h1>
-            <p>
-                Ce site a été développé dans son entiereté par
-                <a href="mailto:louis.bonafis@iut-rodez.fr">BONAFIS Louis</a>,
-                <a href="mailto:kelian.griffoul@iut-rodez.fr">GRIFFOUL Kélian</a>, 
-                <a href="mailto:antoine.marescaux@iut-rodez.fr">MARESCAUX Antoine</a>,
-                <a href="mailto:romain.porcer@iut-rodez.fr">PORCER Romain</a> et
-                <a href="mailto:corentin.solignac@iut-rodez.fr">SOLIGNAC Corentin</a>.
 
+            <h2>1. Editeurs du site</h2>
+            <p>
+                <!-- Propriétaire -->
+                Ce site est la propriétée de
+                <a href="iut-rodez.fr">
+                    l'Institut Universitaire de Technologie de Rodez (IUT de Rodez)
+                </a> :
                 <br>
-                Tous les droits leurs sont réservés.
+                50, avenue de Bordeaux
+                <br>12000 Rodez - France
+                <br>Tél : 05 65 77 10 80
+                <br>Fax : 05 65 77 10 81
+
+                <br><br>
+
+                <!-- Editeurs -->
+                Ce site a été développé dans son entiereté par 5 étudiants de l'IUT de Rodez :
+                <ul>
+                    <li><a href="mailto:louis.bonafis@iut-rodez.fr">BONAFIS Louis</a></li>
+                    <li><a href="mailto:kelian.griffoul@iut-rodez.fr">GRIFFOUL Kélian</a></li>
+                    <li><a href="mailto:antoine.marescaux@iut-rodez.fr">MARESCAUX Antoine</a></li>
+                    <li><a href="mailto:romain.porcer@iut-rodez.fr">PORCER Romain</a></li>
+                    <li><a href="mailto:corentin.solignac@iut-rodez.fr">SOLIGNAC Corentin</a></li>
+                </ul>
             </p>
 
-            <h2>Hébergement</h2>
+            <h2>2. Hébergement</h2>
             <p>
                 Ce site est hébergé par TODO <!-- TODO -->
             </p>
 
-            <h2>Technologies utilisées</h2>
+            <h2>3. Technologies utilisées</h2>
             <p>
                 <ul> <!-- FIXME compléter les versions, ajouter les liens, et choisir ce qu'on garde ou non -->
                     <li>HTML5</li>
@@ -54,7 +69,7 @@
                 </ul>
             </p>
 
-            <h1>Politique de confidentialité</h1>
+            <h1 class="mt-4 mt-sm-5">Politique de confidentialité</h1>
             <p>
                 Cette partie a pour objectif d'informer les visiteurs du site de notre politique
                 concernant la collecte et l'utilisation des informations, incluant les données personnelles,
@@ -73,20 +88,20 @@
                 Nous vous recommendons donc d'en prendre connaissance régulièrement.
             </p>
 
-            <h2>Information collection and use</h2>
+            <h2>1. Collecte et utilisation des informations</h2>
             <p>
                 Lorsque vous vous connectez au site, nous collectons et utilisons uniquement
                 votre identifiant et votre mot de passe de manière à vous permettre l'accès au site.
             </p>
 
-            <h2>Cookies</h2>
+            <h2>2. Cookies</h2>
             <p>
                 Nous utilisons des cookies uniquement pour vous permettre de sauvegarder
                 vos informations de connexion et de gérer votre session.
                 Les cookies sont stockés localement sur le disque dur de votre machine.
             </p>
 
-            <h2>Liens vers d'autres sites web</h2>
+            <h2>3. Liens vers d'autres sites web</h2>
             <p>
                 Notre site peut contenir des liens vers d'autres sites web.
                 Si vous cliquez sur un lien tiers, vous serez redirigé vers celui-ci.
@@ -95,7 +110,7 @@
                 Nous vous encourageons donc à prendre connaissance de la politique de confidentialité de ces sites.
             </p>
 
-            <h2>Nous contacter</h2>
+            <h2>4. Nous contacter</h2>
             <p>
                 Si vous constatez un bug lors de l'utilisation du site, ou que vous avez la
                 moindre question concernant notre politique de confidentialité,
