@@ -31,14 +31,15 @@
                 <a href="iut-rodez.fr">
                     l'Institut Universitaire de Technologie de Rodez (IUT de Rodez)
                 </a> :
-                <br>
-                50, avenue de Bordeaux
-                <br>12000 Rodez - France
-                <br>Tél : 05 65 77 10 80
-                <br>Fax : 05 65 77 10 81
+                <ul class="no-list-type">
+                    <li>50, avenue de Bordeaux</li>
+                    <li>12000 Rodez - France</li>
+                    <li>Tél : 05 65 77 10 80</li>
+                    <li>Fax : 05 65 77 10 81</li>
+                </ul>
+            </p>
 
-                <br><br>
-
+            <p>
                 <!-- Editeurs -->
                 Ce site a été développé dans son entiereté par 5 étudiants de l'IUT de Rodez :
                 <ul>
@@ -64,9 +65,11 @@
 
                 <br><br>
                 Si vous choisissez d'utiliser notre service, vous acceptez que nous collections
-                et utilisions vos informations de la manière décrite sur cette page.  
+                et utilisions vos informations de la manière décrite dans la présente politique.
+                <br>  
                 Si vous n'acceptez pas, merci de ne pas utiliser notre site.
-                <br>
+
+                <br><br>
                 Les données personnelles que nous collections ont uniquement pour but
                 de rendre notre site meilleur.
                 Nous ne partagerons pas vos données personnelles avec qui que ce soit.
@@ -84,7 +87,8 @@
             <h2>2. Cookies</h2>
             <p>
                 Nous utilisons des cookies uniquement pour vous permettre de sauvegarder
-                vos informations de connexion et de gérer votre session.
+                vos informations de connexion et de conserver votre session.
+                <br>
                 Les cookies sont stockés localement sur le disque dur de votre machine.
             </p>
 
@@ -92,8 +96,11 @@
             <p>
                 Notre site peut contenir des liens vers d'autres sites web.
                 Si vous cliquez sur un lien tiers, vous serez redirigé vers celui-ci.
+
+                <br><br>
                 Ces autres sites ne sont pas gérés par nous. Nous n'avons aucun contrôle
                 sur ceux-ci et n'assumons aucune responsabilité dans le contenu et les pratiques de ceux-ci.
+                <br>
                 Nous vous encourageons donc à prendre connaissance de la politique de confidentialité de ces sites.
             </p>
 
@@ -101,13 +108,39 @@
             <p>
                 Si vous constatez un bug lors de l'utilisation du site, ou que vous avez la
                 moindre question concernant notre politique de confidentialité,
-                merci de nous contacter à l'une des adresses mail suivantes:
+                merci de contacter les éditeurs à l'une des adresses mail suivantes :
                 <ul>
-                    <li><a href="mailto:louis.bonafis@iut-rodez.fr">BONAFIS Louis</a></li>
-                    <li><a href="mailto:kelian.griffoul@iut-rodez.fr">GRIFFOUL Kélian</a></li>
-                    <li><a href="mailto:antoine.marescaux@iut-rodez.fr">MARESCAUX Antoine</a></li>
-                    <li><a href="mailto:romain.porcer@iut-rodez.fr">PORCER Romain</a></li>
-                    <li><a href="mailto:corentin.solignac@iut-rodez.fr">SOLIGNAC Corentin</a></li>
+                    <li>
+                        BONAFIS Louis :
+                        <a href="mailto:louis.bonafis@iut-rodez.fr">louis.bonafis@iut-rodez.fr</a>
+                    </li>
+                    <li>
+                        GRIFFOUL Kélian :
+                        <a href="mailto:kelian.griffoul@iut-rodez.fr">kelian.griffoul@iut-rodez.fr</a>
+                    </li>
+                    <li>
+                        MARESCAUX Antoine :
+                        <a href="mailto:antoine.marescaux@iut-rodez.fr">antoine.marescaux@iut-rodez.fr</a>
+                    </li>
+                    <li>
+                        PORCER Romain :
+                        <a href="mailto:romain.porcer@iut-rodez.fr">romain.porcer@iut-rodez.fr</a>
+                    </li>
+                    <li>
+                        SOLIGNAC Corentin :
+                        <a href="mailto:corentin.solignac@iut-rodez.fr">corentin.solignac@iut-rodez.fr</a>
+                    </li>
+                </ul>
+            </p>
+
+            <p>
+                Vous pouvez aussi envoyer votre question au propriétaire (IUT de Rodez) par courrier
+                à l'adresse ci-dessous indiquée ou par mail à rgpd@iut-rodez.fr.
+                <ul class="no-list-type">
+                    <li>Institut Universitaire de Technologie de Rodez (IUT de Rodez)</li>
+                    <li>Service communication</li>
+                    <li>50, avenue de Bordeaux</li>
+                    <li>12000 Rodez - France</li>
                 </ul>
             </p>
         </div>
