@@ -25,31 +25,27 @@
             <h1>Mentions légales</h1>
 
             <h2>1. Editeurs du site</h2>
-            <p>
-                <!-- Propriétaire -->
-                Ce site est la propriétée de
-                <a href="iut-rodez.fr">
-                    l'Institut Universitaire de Technologie de Rodez (IUT de Rodez)
-                </a> :
-                <ul class="no-list-type">
-                    <li>50, avenue de Bordeaux</li>
-                    <li>12000 Rodez - France</li>
-                    <li>Tél : 05 65 77 10 80</li>
-                    <li>Fax : 05 65 77 10 81</li>
-                </ul>
-            </p>
+            <!-- Propriétaire -->
+            Ce site est la propriétée de
+            <a href="iut-rodez.fr">
+                l'Institut Universitaire de Technologie de Rodez (IUT de Rodez)
+            </a> :
+            <ul class="no-list-type">
+                <li>50, avenue de Bordeaux</li>
+                <li>12000 Rodez - France</li>
+                <li>Tél : 05 65 77 10 80</li>
+                <li>Fax : 05 65 77 10 81</li>
+            </ul>
 
-            <p>
-                <!-- Editeurs -->
-                Ce site a été développé dans son entiereté par 5 étudiants de l'IUT de Rodez :
-                <ul>
-                    <li><a href="mailto:louis.bonafis@iut-rodez.fr">BONAFIS Louis</a></li>
-                    <li><a href="mailto:kelian.griffoul@iut-rodez.fr">GRIFFOUL Kélian</a></li>
-                    <li><a href="mailto:antoine.marescaux@iut-rodez.fr">MARESCAUX Antoine</a></li>
-                    <li><a href="mailto:romain.porcer@iut-rodez.fr">PORCER Romain</a></li>
-                    <li><a href="mailto:corentin.solignac@iut-rodez.fr">SOLIGNAC Corentin</a></li>
-                </ul>
-            </p>
+            <!-- Editeurs -->
+            Ce site a été développé dans son entiereté par 5 étudiants de l'IUT de Rodez :
+            <ul>
+                <li><a href="mailto:louis.bonafis@iut-rodez.fr">BONAFIS Louis</a></li>
+                <li><a href="mailto:kelian.griffoul@iut-rodez.fr">GRIFFOUL Kélian</a></li>
+                <li><a href="mailto:antoine.marescaux@iut-rodez.fr">MARESCAUX Antoine</a></li>
+                <li><a href="mailto:romain.porcer@iut-rodez.fr">PORCER Romain</a></li>
+                <li><a href="mailto:corentin.solignac@iut-rodez.fr">SOLIGNAC Corentin</a></li>
+            </ul>
 
             <h2>2. Hébergement</h2>
             <p>
@@ -105,44 +101,40 @@
             </p>
 
             <h2>4. Nous contacter</h2>
-            <p>
-                Si vous constatez un bug lors de l'utilisation du site, ou que vous avez la
-                moindre question concernant notre politique de confidentialité,
-                merci de contacter les éditeurs à l'une des adresses mail suivantes :
-                <ul>
-                    <li>
-                        BONAFIS Louis :
-                        <a href="mailto:louis.bonafis@iut-rodez.fr">louis.bonafis@iut-rodez.fr</a>
-                    </li>
-                    <li>
-                        GRIFFOUL Kélian :
-                        <a href="mailto:kelian.griffoul@iut-rodez.fr">kelian.griffoul@iut-rodez.fr</a>
-                    </li>
-                    <li>
-                        MARESCAUX Antoine :
-                        <a href="mailto:antoine.marescaux@iut-rodez.fr">antoine.marescaux@iut-rodez.fr</a>
-                    </li>
-                    <li>
-                        PORCER Romain :
-                        <a href="mailto:romain.porcer@iut-rodez.fr">romain.porcer@iut-rodez.fr</a>
-                    </li>
-                    <li>
-                        SOLIGNAC Corentin :
-                        <a href="mailto:corentin.solignac@iut-rodez.fr">corentin.solignac@iut-rodez.fr</a>
-                    </li>
-                </ul>
-            </p>
+            Si vous constatez un bug lors de l'utilisation du site, ou que vous avez la
+            moindre question concernant notre politique de confidentialité,
+            merci de contacter les éditeurs à l'une des adresses mail suivantes :
+            <ul>
+                <li>
+                    BONAFIS Louis :
+                    <a href="mailto:louis.bonafis@iut-rodez.fr">louis.bonafis@iut-rodez.fr</a>
+                </li>
+                <li>
+                    GRIFFOUL Kélian :
+                    <a href="mailto:kelian.griffoul@iut-rodez.fr">kelian.griffoul@iut-rodez.fr</a>
+                </li>
+                <li>
+                    MARESCAUX Antoine :
+                    <a href="mailto:antoine.marescaux@iut-rodez.fr">antoine.marescaux@iut-rodez.fr</a>
+                </li>
+                <li>
+                    PORCER Romain :
+                    <a href="mailto:romain.porcer@iut-rodez.fr">romain.porcer@iut-rodez.fr</a>
+                </li>
+                <li>
+                    SOLIGNAC Corentin :
+                    <a href="mailto:corentin.solignac@iut-rodez.fr">corentin.solignac@iut-rodez.fr</a>
+                </li>
+            </ul>
 
-            <p>
-                Vous pouvez aussi envoyer votre question au propriétaire (IUT de Rodez) par courrier
-                à l'adresse ci-dessous indiquée ou par mail à rgpd@iut-rodez.fr.
-                <ul class="no-list-type">
-                    <li>Institut Universitaire de Technologie de Rodez (IUT de Rodez)</li>
-                    <li>Service communication</li>
-                    <li>50, avenue de Bordeaux</li>
-                    <li>12000 Rodez - France</li>
-                </ul>
-            </p>
+            Vous pouvez aussi envoyer votre question au propriétaire (IUT de Rodez) par courrier
+            à l'adresse ci-dessous indiquée ou par mail à rgpd@iut-rodez.fr.
+            <ul class="no-list-type">
+                <li>Institut Universitaire de Technologie de Rodez (IUT de Rodez)</li>
+                <li>Service communication</li>
+                <li>50, avenue de Bordeaux</li>
+                <li>12000 Rodez - France</li>
+            </ul>
         </div>
     </body>
 </html>
