@@ -52,7 +52,8 @@
 
             <h2>2. Hébergement</h2>
             <p>
-                Ce site est hébergé par TODO <!-- TODO -->
+                Ce site est hébergé par CONTABO GMBH
+                (localisation du siège social : GmbH Aschauer Strasse 32a 81549 Munich).
             </p>
 
             <h2>3. Technologies utilisées</h2>
