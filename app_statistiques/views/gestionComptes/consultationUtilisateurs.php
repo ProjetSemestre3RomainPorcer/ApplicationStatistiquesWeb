@@ -46,17 +46,17 @@
                       action="<?= $urlController ?>" method="POST">
 
                     <div>
-                        <label for="name-filter" class="me-3 me-sm-2">Nom :</label>
-                        <input type="text" name="employeeName"
+                        <label for="surname-filter" class="me-3 me-sm-2">Nom :</label>
+                        <input type="text" name="employeeSurname"
                                placeholder="ex: Doe" class="form-control"
-                               value="<?= htmlspecialchars($employeeName) ?>">
+                               value="<?= htmlspecialchars($employeeSurname) ?>">
                     </div>
 
                     <div>
-                        <label for="surname-filter" class="me-2">Prénom :</label>
-                        <input type="text" name="employeeSurname"
+                        <label for="name-filter" class="me-2">Prénom :</label>
+                        <input type="text" name="employeeName"
                                placeholder="ex: John" class="form-control"
-                               value="<?= htmlspecialchars($employeeSurname) ?>">
+                               value="<?= htmlspecialchars($employeeName) ?>">
                     </div>
 
                     <!-- Bouton d'actions sur les filtres -->
