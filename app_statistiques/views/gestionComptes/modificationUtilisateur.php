@@ -86,7 +86,7 @@
                                     <!-- Identifiant actuel -->
                                     <p class="mb-0 sub-label login-collapse collapse show">
                                         Actuellement :
-                                        <?= htmlspecialchars($login) ?>
+                                        <?= htmlspecialchars($current_login) ?>
                                     </p>
                                 </div>
                                 <!-- Bouton pour ouvrir la modification -->

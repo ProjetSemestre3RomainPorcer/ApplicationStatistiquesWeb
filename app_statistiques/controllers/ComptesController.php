@@ -125,6 +125,9 @@ class ComptesController {
                                      ?: $infosUtilisateur["password"]);
             $vue->setVar("role_id", HttpHelper::getParam("role_id")
                                     ?: $infosUtilisateur["roleUtilisateur"]);
+
+            /* Champs permanents (anciennes valeures) */
+            $vue->setVar("current_login", $infosUtilisateur["login"]);
             $vue->setVar("current_role", $infosUtilisateur["nomRole"]);
         } catch (PDOException $userNotFound) {
             // TODO erreur requête : utilisateur n'existe pas
