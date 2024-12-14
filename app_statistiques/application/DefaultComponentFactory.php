@@ -49,7 +49,10 @@ class DefaultComponentFactory implements ComponentFactory {
         return new HomeController();
     }
 
-    /** @return MentionsLegalesController le contrôleur de la page des mentions légales */
+    /**
+     * @return MentionsLegalesController le contrôleur de la page des
+     *         mentions légales
+     */
     private function buildMentionsLegalesController(): MentionsLegalesController {
         return new MentionsLegalesController();
     }
