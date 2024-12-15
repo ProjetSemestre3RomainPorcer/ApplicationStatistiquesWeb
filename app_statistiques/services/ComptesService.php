@@ -9,7 +9,7 @@ use PDOException;
  * 
  * @author Groupe S3
  */
-class ComptesServices {
+class ComptesService {
 
     /**
      * Vérifie l'identifiant et le mot de passe d'un utilisateur.

@@ -3,7 +3,7 @@ namespace application;
 
 use controllers\HomeController;
 use controllers\AuthentificationController;
-use services\ComptesServices;
+use services\ComptesService;
 use yasmf\ComponentFactory;
 use yasmf\NoControllerAvailableForNameException;
 use yasmf\NoServiceAvailableForNameException;
@@ -15,7 +15,7 @@ use yasmf\NoServiceAvailableForNameException;
  */
 class DefaultComponentFactory implements ComponentFactory {
 
-    private ?ComptesServices $comptesService = null;
+    private ?ComptesService $comptesService = null;
 
     /**
      * @param string $controller_name le nom du contrôleur à instancier
@@ -39,17 +39,17 @@ class DefaultComponentFactory implements ComponentFactory {
      */
     public function buildServiceByName(string $service_name): mixed {
         return match($service_name) {
-            "Comptes" => $this->buildComptesServices(),
+            "Comptes" => $this->buildComptesService(),
             default => throw new NoServiceAvailableForNameException($service_name)
         };
     }
 
     /**
-     * @return ComptesServices
+     * @return ComptesService
      */
-    private function buildComptesServices(): ComptesServices {
+    private function buildComptesService(): ComptesService {
         if ($this->comptesService == null) {
-            $this->comptesService = new ComptesServices();
+            $this->comptesService = new ComptesService();
         }
         return $this->comptesService;
     }
