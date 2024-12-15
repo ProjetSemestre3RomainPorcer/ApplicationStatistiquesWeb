@@ -6,7 +6,6 @@
 
         <!-- Feuille CSS -->
         <link rel="stylesheet" href="/app_statistiques/static/css/style.css">
-        <link rel="stylesheet" href="/app_statistiques/static/css/erreur.css">
 
         <!-- Frameworks -->
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
@@ -17,24 +16,31 @@
     <body>
         <?php include 'components/header.php'; ?>
 
-        <div class="container error-content">
-            <div class="row ms-4">
-                <h1 class="col-12"><?= $nomErreur ?></h1> <!--Serveur indisponible-->
-                <div class="col-lg-4 col-md-5 col-sm-7 mt-2">
-                    <img src="static/images/erreur.png" alt="image_erreur">
+        <div class="container ms-4 pt-2 pt-md-4 d-flex align-items-center justify-content-center">
+            <div class="d-flex flex-column flex-md-row gap-0 gap-sm-2 gap-md-5">
+                <!-- Image d'erreur -->
+                <div class="mt-2">
+                    <img src="static/images/erreur.png" alt="Image d'erreur" class="error-page-image">
                 </div>
-                <div class="col-lg-8 col-md-7 col-sm-5 mt-5">
-                    <div class="col-12">
+
+                <div class="mt-5">
+                    <!-- Nom de l'erreur -->
+                    <h1>Erreur <?= $codeErreur?> - <?= $nomErreur ?></h1>
+
+                    <!-- Description de l'erreur -->
+                    <div class="mt-1 mt-md-3">
                         Une erreur est survenue lors de l'utilisation du site. 
-                        <br>Veuillez réessayer plus tard. 
-                        <br>Nous somme désolés pour la gêne occasionnée, merci 
-                            de votre compréhension !
+                        <br>
+                        Veuillez réessayer plus tard. 
+
+                        <br><br>
+                        Nous somme désolés pour la gêne occasionnée, merci 
+                        de votre compréhension !
                     </div>
-                    <p class="col-12 msg-erreur mt-3">
-                        Erreur <?= $codeErreur?> - <?= $nomErreur ?>
-                    </p>
                 </div>
             </div>
         </div>
+
+        <?php include "components/footer.php"; ?>
     </body>
 </html>
