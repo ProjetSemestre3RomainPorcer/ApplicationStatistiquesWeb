@@ -1,14 +1,5 @@
 /* Variables CSS du site */
 :root {
-    --primary: #394EAC;
-    --primary-hover: #4157b8;
-    --secondary: #D9D9D9;
-
-    --text: black;
-    --text-hover: #494949;
-    --danger: #FF4500;
-
-    --background: #fcfcfc;
     --inner-background: #F4F5F5;
 }
 
@@ -17,14 +8,7 @@ html {
     height: 100%;
 }
 
-h1 {
-    font-size: 30px;
-}
-
-h2 {
-    font-size: 25px;
-}
-
+/* Zone de connexion centrée sur la page */
 .main {
     width: 100%;
     height: 60%;
@@ -33,55 +17,43 @@ h2 {
     align-items: center;
 }
 
+/* Message d'identifiants incorrects */
 .text-error {
     color: var(--danger);
     font-style: italic;
 }
 
+/* Zone de connexion */
 .connexion-zone {
-    
     height: 100%;
     width: 50%;
 
     border-radius: 20px;
     background-color: var(--inner-background);
-
     align-items: center;
 }
+@media (max-width: 850px) {
+    .connexion-zone {
+        width: 100%;
+    }
+}
 
+/* Champs avec icônes */
 .user-input {
     display: flex;
     justify-content: space-evenly;
     align-items: center;
     width: 100%;
 }
-
 .connexion-zone .fa-user, .connexion-zone .fa-lock {
     font-size: 25px;
 }
-
-.alignment {
-    display: flex;
-    align-items: center;
-    flex-direction: column;
-}
-
 input {
     width: 80%!important;
 }
 
-.btn-connexion {
-    font-size: 22.5px;
-    border-radius: 10px;
-    width: 40%; 
-    height: 40px;
-    border-width: 0px;
-    background-color: var(--primary);
-    color: var(--inner-background);
-}
-
-@media (max-width: 800px) {
-    .connexion-zone {
-        width: 100%;
-    }
+/* Modification du bouton primaire pour la page de connexion */
+.btn-primary {
+    font-size: 20px;
+    width: 40%;
 }

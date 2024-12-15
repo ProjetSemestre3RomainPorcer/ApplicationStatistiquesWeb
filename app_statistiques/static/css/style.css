@@ -27,6 +27,47 @@ a:hover {
     color: var(--primary-hover);
 }
 
+/* Titres */
+h1 {
+    font-size: calc(1.325rem + .9vw)!important;
+}
+@media (min-width: 1200px) {
+    .h1, h1 {
+        font-size: 2rem!important;
+    }
+}
+.h2, h2 {
+    font-size: calc(1.3rem + .6vw)!important;
+}
+@media (min-width: 1200px) {
+    .h2, h2 {
+        font-size: 1.75rem!important;
+    }
+}
+.h3, h3 {
+    font-size: calc(1.275rem + .3vw)!important;
+}
+@media (min-width: 1200px) {
+    .h3, h3 {
+        font-size: 1.5rem!important;
+    }
+}
+
+/* Formulaires */
+.btn {
+    padding: .3rem .75rem!important;
+    transition: all .3s!important;
+}
+.btn-primary { /* boutons d'actions */
+    background-color: var(--primary)!important;
+    font-weight: 700!important;
+    --bs-btn-border-color: var(--primary)!important;
+    --bs-btn-hover-border-color: var(--primary-hover)!important;
+}
+.btn-primary:hover {
+    background-color: var(--primary-hover)!important;
+}
+
 /* Scrollbar */
 ::-webkit-scrollbar {
     width: 6px;
