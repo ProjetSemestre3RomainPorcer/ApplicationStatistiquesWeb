@@ -6,6 +6,7 @@ use application\DefaultComponentFactory;
 use yasmf\DataSource;
 use yasmf\Router;
 
+
 /* Chargement du fichier .env */
 $dotenv = Dotenv\Dotenv::createImmutable(__DIR__ . '/../');
 $dotenv->load();
@@ -26,4 +27,8 @@ $data_source = new DataSource(
 
 /* Routage */
 $router = new Router(new DefaultComponentFactory());
-$router->route(PREFIX_TO_RELATIVE_PATH, $data_source);
+try {
+    $router->route(PREFIX_TO_RELATIVE_PATH, $data_source);
+} catch (PDOException $e) {
+    $router->route(PREFIX_TO_RELATIVE_PATH); // base de données innaccessible
+}

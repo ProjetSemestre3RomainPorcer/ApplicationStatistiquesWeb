@@ -2,7 +2,8 @@
 namespace application;
 
 use controllers\HomeController;
-use services\UsersService;
+use controllers\AuthentificationController;
+use services\ComptesServices;
 use yasmf\ComponentFactory;
 use yasmf\NoControllerAvailableForNameException;
 use yasmf\NoServiceAvailableForNameException;
@@ -13,8 +14,8 @@ use yasmf\NoServiceAvailableForNameException;
  * @autor Groupe S3
  */
 class DefaultComponentFactory implements ComponentFactory {
-    // TODO implémenter le modèle
-    // private ?UsersService $usersService = null;
+
+    private ?ComptesServices $comptesService = null;
 
     /**
      * @param string $controller_name le nom du contrôleur à instancier
@@ -25,6 +26,7 @@ class DefaultComponentFactory implements ComponentFactory {
     public function buildControllerByName(string $controller_name): mixed {
         return match ($controller_name) {
             "Home" => $this->buildHomeController(),
+            "Authentification" => $this->buildAuthentificationController(),
             default => throw new NoControllerAvailableForNameException($controller_name)
         };
     }
@@ -37,13 +39,31 @@ class DefaultComponentFactory implements ComponentFactory {
      */
     public function buildServiceByName(string $service_name): mixed {
         return match($service_name) {
-            // "Users" => $this->buildUsersService(), TODO
+            "Comptes" => $this->buildComptesServices(),
             default => throw new NoServiceAvailableForNameException($service_name)
         };
+    }
+
+    /**
+     * @return ComptesServices
+     */
+    private function buildComptesServices(): ComptesServices {
+        if ($this->comptesService == null) {
+            $this->comptesService = new ComptesServices();
+        }
+        return $this->comptesService;
     }
 
     /** @return HomeController le contrôleur de la page d'accueil */
     private function buildHomeController(): HomeController {
         return new HomeController();
+    }
+
+    /**
+     * @return AuthentificationController contrôleur pour la gestion
+     *         d'authentification
+     */
+    private function buildAuthentificationController(): AuthentificationController {
+        return new AuthentificationController($this->buildServiceByName("Comptes"));
     }
 }
