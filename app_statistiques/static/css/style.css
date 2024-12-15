@@ -135,20 +135,17 @@ header .nav-user {
 /* ======================================== */
 
 /* Pied de page */
-.footer-container {
+footer {
     position: absolute;
     bottom: 0;
     width: 100%;
     background-color: var(--secondary);
 }
 
-.footer-content {
-    padding: 4px;
-    text-align: center;
-}
+/* TODO */
 
 @media (max-width: 1200px) {
-    .footer-container {
+    footer {
         position: relative;
     }
 }
