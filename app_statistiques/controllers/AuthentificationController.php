@@ -43,7 +43,7 @@ class AuthentificationController {
         session_start();
 
         /* Redirection si l'utilisateur est déjà authentifié */
-        if (isset($_SESSION["login"])) {
+        if (self::isUserLoggedIn()) {
             return new View("views/home");
         }
 
@@ -102,5 +102,30 @@ class AuthentificationController {
         }
 
         return $view;
+    }
+
+    /**
+     * Vérifie que l'utilisateur est connecté.
+     * Un utilisateur est considéré connecté lorsque les variables
+     * de session ont été initialisées.
+     * 
+     * @return bool true si l'utilisateur est connecté, false sinon
+     */
+    public static function isUserLoggedIn(): bool {
+        session_start();
+
+        return isset($_SESSION["id"]) && isset($_SESSION["login"]);
+    }
+
+    /**
+     * Vérifie que l'utilisateur a les permissions administrateur.
+     * Bien sûr, il n'a pas ces permissions s'il n'est pas connecté.
+     * 
+     * @return bool true si l'utilisateur est administrateur, false sinon
+     */
+    public static function isUserAdmin(): bool {
+        session_start();
+
+        return self::isUserLoggedIn() && $_SESSION["role"] == "ADMIN";
     }
 }

@@ -40,7 +40,7 @@ class HomeController {
         }
 
         session_start();
-        if (!isset($_SESSION["id"])) {
+        if (!AuthentificationController::isUserLoggedIn()) {
             header("Location: index.php?controller=Authentification");
             exit();
         }

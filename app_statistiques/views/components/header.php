@@ -1,10 +1,11 @@
 <?php
     use yasmf\HttpHelper;
+    use controllers\AuthentificationController;
 
     /* Utilisation des variables de session */
     $prenomUtilisateur = $_SESSION["name"]; 
     $nomUtilisateur = $_SESSION["surname"]; 
-    $isAdmin = $_SESSION["role"] == "ADMIN";
+    $isAdmin = AuthentificationController::isUserAdmin();
 
     $currentController = HttpHelper::getParam("controller") ?: "Home";
 ?>
@@ -87,7 +88,7 @@
                     </li>
                 <?php } ?>
 
-                <?php if (isset($_SESSION["id"])) { ?>
+                <?php if (AuthentificationController::isUserLoggedIn()) { ?>
                     <!-- Logo de l'utilisateur et bouton de déconnexion -->
                     <li class="nav-item dropdown">
                         <div class="nav-user dropdown-toggle" role="button"
