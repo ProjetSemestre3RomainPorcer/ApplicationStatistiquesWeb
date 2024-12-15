@@ -24,12 +24,13 @@ class HomeController {
             $view->setVar("nomErreur", "Base de données inaccessible");
             return $view;
         }
-        
+
         session_start();
-        if (!isset($_SESSION["name"])) {
+        if (!isset($_SESSION["id"])) {
             header("Location: index.php?controller=Authentification");
-            exit;
+            exit();
         }
+
         return new View("views/home");
     }
 }

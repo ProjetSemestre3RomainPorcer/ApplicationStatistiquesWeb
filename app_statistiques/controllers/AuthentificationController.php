@@ -58,6 +58,7 @@ class AuthentificationController {
 
                 if ($userData) { // identifiants corrects
                     // Variables de session
+                    $_SESSION["id"] = $userData["id"];
                     $_SESSION["login"] = $login;
                     $_SESSION["surname"] = $userData["nom"];
                     $_SESSION["name"] = $userData["prenom"];
