@@ -5,7 +5,7 @@ use yasmf\View;
 
 
 /**
- * Contrôleur par défaut gérant les types d'erreurs.
+ * Contrôleur gérant les types d'erreurs.
  * 
  * @autor Groupe S3
  */

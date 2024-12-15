@@ -16,6 +16,11 @@ class AuthentificationController {
 
     private ComptesServices $comptesServices;
 
+    /**
+     * Créé un nouveau contrôleur gérant l'authentification des
+     * utilisateurs.
+     * @param ComptesService $comptesService le modèle
+     */
     public function __construct(ComptesServices $comptesServices) {
         $this->comptesServices = $comptesServices;
     }

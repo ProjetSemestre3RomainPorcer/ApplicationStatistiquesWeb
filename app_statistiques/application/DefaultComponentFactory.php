@@ -15,7 +15,7 @@ use yasmf\NoServiceAvailableForNameException;
  * @autor Groupe S3
  */
 class DefaultComponentFactory implements ComponentFactory {
-    // TODO implémenter le modèle
+
     private ?ComptesServices $comptesService = null;
 
     /**
@@ -60,6 +60,10 @@ class DefaultComponentFactory implements ComponentFactory {
         return new HomeController();
     }
 
+    /**
+     * @return AuthentificationController contrôleur pour la gestion
+     *         d'authentification
+     */
     private function buildAuthentificationController(): AuthentificationController {
         return new AuthentificationController($this->buildServiceByName("Comptes"));
     }
