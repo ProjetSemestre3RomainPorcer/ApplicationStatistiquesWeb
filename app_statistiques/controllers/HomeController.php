@@ -40,6 +40,7 @@ class HomeController {
         }
 
         session_start();
+        /* Redirection vers la connexion si utilisateur non connecté */
         if (!AuthentificationController::isUserLoggedIn()) {
             header("Location: index.php?controller=Authentification");
             exit();
