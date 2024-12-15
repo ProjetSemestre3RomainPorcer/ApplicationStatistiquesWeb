@@ -30,5 +30,5 @@ $router = new Router(new DefaultComponentFactory());
 try {
     $router->route(PREFIX_TO_RELATIVE_PATH, $data_source);
 } catch (PDOException $e) {
-    $router->route(PREFIX_TO_RELATIVE_PATH);
+    $router->route(PREFIX_TO_RELATIVE_PATH); // base de données innaccessible
 }

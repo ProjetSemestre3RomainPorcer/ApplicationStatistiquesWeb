@@ -17,13 +17,14 @@ class HomeController {
      * @return View la vue par défaut avec la page d'accueil
      */
     public function index($pdo = null): View {
-        // Vérifie si la BDD est connecté
+        /* Affichage d'erreur si base de données innaccessible */
         if ($pdo == null) {
             $view = new View("views/erreur");
-            $view->setVar("codeErreur", "500");
-            $view->setVar("nomErreur", "Serveur indisponible");
+            $view->setVar("codeErreur", "503");
+            $view->setVar("nomErreur", "Base de données inaccessible");
             return $view;
         }
+        
         session_start();
         if (!isset($_SESSION["name"])) {
             header("Location: index.php?controller=Authentification");

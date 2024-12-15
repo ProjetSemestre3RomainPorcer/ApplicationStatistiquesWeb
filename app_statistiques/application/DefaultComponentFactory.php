@@ -1,7 +1,6 @@
 <?php
 namespace application;
 
-use controllers\ErreurController;
 use controllers\HomeController;
 use controllers\AuthentificationController;
 use services\ComptesServices;
