@@ -53,13 +53,10 @@ class AuthentificationController {
         if ($login != null || $password != null) { // tentative de connexion
             try {
                 // Vérification des informations de connexion
-                $userId = $this->comptesServices
-                               ->authentification($pdo, $login, $password);
+                $userData = $this->comptesServices
+                                 ->authentification($pdo, $login, $password);
 
-                if ($userId) { // identifiants corrects                 
-                    $userData = $this->comptesServices
-                                     ->getUserByLogin($pdo, $login);
-
+                if ($userData) { // identifiants corrects
                     // Variables de session
                     $_SESSION["login"] = $login;
                     $_SESSION["surname"] = $userData["nom"];
