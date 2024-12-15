@@ -23,9 +23,10 @@
                     <img src="static/images/erreur.png" alt="Image d'erreur" class="error-page-image">
                 </div>
 
-                <div class="mt-5">
+                <div class="align-content-center">
                     <!-- Nom de l'erreur -->
-                    <h1>Erreur <?= $codeErreur?> - <?= $nomErreur ?></h1>
+                    <h1 class="fw-bold">Erreur <?= $codeErreur?></h1>
+                    <h2><?= $nomErreur ?></h2>
 
                     <!-- Description de l'erreur -->
                     <div class="mt-1 mt-md-3">
