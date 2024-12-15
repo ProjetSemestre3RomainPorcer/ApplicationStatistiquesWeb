@@ -1,5 +1,7 @@
 <?php
-    session_start();
-    session_destroy();
-    header("Location: index.php?controller=Authentification");
-?>
+session_start();
+session_destroy();
+
+/* Redirection vers la page de connexion */
+header("Location: index.php?controller=Authentification");
+exit();
