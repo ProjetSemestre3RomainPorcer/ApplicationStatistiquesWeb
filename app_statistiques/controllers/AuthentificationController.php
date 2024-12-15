@@ -2,7 +2,7 @@
 namespace controllers;
 
 use PDOException;
-use services\ComptesServices;
+use services\ComptesService;
 use yasmf\HttpHelper;
 use yasmf\View;
 
@@ -14,15 +14,15 @@ use yasmf\View;
  */
 class AuthentificationController {
 
-    private ComptesServices $comptesServices;
+    private ComptesService $comptesService;
 
     /**
      * Créé un nouveau contrôleur gérant l'authentification des
      * utilisateurs.
-     * @param ComptesServices $comptesService le modèle
+     * @param ComptesService $comptesService le modèle
      */
-    public function __construct(ComptesServices $comptesServices) {
-        $this->comptesServices = $comptesServices;
+    public function __construct(ComptesService $comptesService) {
+        $this->comptesService = $comptesService;
     }
 
     /**
@@ -53,7 +53,7 @@ class AuthentificationController {
         if ($login != null || $password != null) { // tentative de connexion
             try {
                 // Vérification des informations de connexion
-                $userData = $this->comptesServices
+                $userData = $this->comptesService
                                  ->authentification($pdo, $login, $password);
 
                 if ($userData) { // identifiants corrects
