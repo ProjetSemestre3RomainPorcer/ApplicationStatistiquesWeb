@@ -79,10 +79,12 @@
                     <!-- En-tête du tableau -->
                     <thead>
                         <tr>
-                            <th style="width: 25%;">Nom</th>
-                            <th style="width: 25%;">Prénom</th>
-                            <th style="width: 20%;">N° de téléphone</th>
-                            <th style="width: 10%;">Actions</th>
+                            <th>Nom</th>
+                            <th>Prénom</th>
+                            <th>N° de téléphone</th>
+                            <th>Identifiant de connexion</th>
+                            <th>Rôle</th>
+                            <th>Actions</th>
                         </tr>
                     </thead>
 
@@ -93,6 +95,8 @@
                                 <td><?= htmlspecialchars($compte["nom"]) ?></td>
                                 <td><?= htmlspecialchars($compte["prenom"]) ?></td>
                                 <td><?= htmlspecialchars($compte["telephone"]) ?></td>
+                                <td><?= htmlspecialchars($compte["login"]) ?></td>
+                                <td><?= htmlspecialchars($compte["nomRole"]) ?></td>
 
                                 <!-- Actions -->
                                 <td class="text-center">
@@ -112,7 +116,7 @@
                     <!-- Nombre de résultats -->
                      <tfoot>
                         <tr>
-                            <td colspan="4">
+                            <td colspan="6">
                                 <?= $comptes->rowCount() ?> utilisateur(s) trouvé(s)
                             </td>
                         </tr>
