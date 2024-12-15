@@ -1,9 +1,11 @@
 <?php
     use yasmf\HttpHelper;
 
-    $prenomUtilisateur = $_SESSION["surname"]; 
-    $nomUtilisateur = $_SESSION["name"]; 
-    $isAdmin = $_SESSION["role"] == "ADMIN" ? 1 : 0; // 1 <=> ADMIN | 0 <=> USER
+    /* Utilisation des variables de session */
+    $prenomUtilisateur = $_SESSION["name"]; 
+    $nomUtilisateur = $_SESSION["surname"]; 
+    $isAdmin = $_SESSION["role"] == "ADMIN";
+
     $currentController = HttpHelper::getParam("controller") ?: "Home";
 ?>
 
@@ -85,7 +87,7 @@
                     </li>
                 <?php } ?>
 
-                <?php if (isset($_SESSION["name"])) { ?>
+                <?php if (isset($_SESSION["id"])) { ?>
                     <!-- Logo de l'utilisateur et bouton de déconnexion -->
                     <li class="nav-item dropdown">
                         <div class="nav-user dropdown-toggle" role="button"
