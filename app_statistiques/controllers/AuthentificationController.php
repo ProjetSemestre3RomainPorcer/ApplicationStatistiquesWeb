@@ -26,13 +26,13 @@ class AuthentificationController {
     }
 
     /**
-     * Action par défaut pour afficher la page.
+     * Action par défaut pour afficher la page de connexion.
      *
      * @return View la vue par défaut avec la page d'accueil
      */
     public function index($pdo = null): View {
         
-        // Vérifie si la BDD est connecté
+        /* Affichage d'erreur si base de données innaccessible */
         if ($pdo == null) {
             $view = new View("views/erreur");
             $view->setVar("codeErreur", "503");
@@ -42,63 +42,67 @@ class AuthentificationController {
 
         session_start();
 
+        /* Redirection si l'utilisateur est déjà authentifié */
         if (isset($_SESSION["login"])) {
-            $view = new View("views/home");
-            return $view;
+            return new View("views/home");
         }
 
-        try {
-            $login = HttpHelper::getParam("login");
-            $password = HttpHelper::getParam("password");
+        $login = HttpHelper::getParam("login");
+        $password = HttpHelper::getParam("password");
 
-            if ($login != null || $password != null) {
-                $isLogged = $this->comptesServices->authentification($pdo, $login, $password);
-                if ($isLogged) {
+        if ($login != null || $password != null) { // tentative de connexion
+            try {
+                // Vérification des informations de connexion
+                $isLogged = $this->comptesServices
+                                 ->authentification($pdo, $login, $password);
+
+                if ($isLogged) { // identifiants corrects                    
+                    $userData = $this->comptesServices
+                                     ->getUserInformations($pdo, $login);
+
+                    // Variables de session
                     $_SESSION["login"] = $login;
-                    
-                    $userData = $this->comptesServices->getUserInformations($pdo, $login);
-
                     $_SESSION["name"] = $userData["nom"];
                     $_SESSION["surname"] = $userData["prenom"];
                     $_SESSION["role"] = $userData["nomRole"];
 
                     $view = new View("views/home");
-                } else {
+                } else { // identifiants incorrects
                     $view = new View("views/connexion");
                     $view->setVar('login', $login);
-                    $view->setVar('erreur', value: "Identifiant ou mot de passe incorrects");
+                    $view->setVar('erreur',
+                                  "Identifiant et/ou mot de passe incorrects");
                 }
-            } else {
-                $view = new View(relativePath: "views/connexion");
-                $view->setVar('login', $login);
-                // $view->setVar('erreur', value: "Identifiant ou mot de passe incorrects");
+            } catch (PDOException $e) {
+                $view = new View("views/erreur");
+                $view->setVar("codeErreur", "500");
+                $view->setVar("nomErreur", "Connexion interrompue");
             }
-
-            return $view;
-        } catch (PDOException $e) {
-            $view = new View("views/erreur");
-            $view->setVar("codeErreur", "500");
-            $view->setVar("nomErreur", "Connexion interrompue");
-            return $view;
+        } else { // premier affichage de la page
+            $view = new View(relativePath: "views/connexion");
+            $view->setVar('login', $login);
         }
+
+        return $view;
     }
 
     /**
-     * Effectue la déconnexion
-     * @param mixed $pdo demandé par YASMF 
+     * Déconnecte l'utilisateur.
+     * 
+     * @param mixed $pdo l'objet pdo
      * @return View la vue à générer
      */
     public function deconnexion($pdo = null): View {
 
-        // Vérifie si la BDD est connecté
+        /* Affichage d'erreur si base de données innaccessible */
         if ($pdo == null) {
             $view = new View("views/erreur");
-            $view->setVar("codeErreur", "500");
+            $view->setVar("codeErreur", "503");
             $view->setVar("nomErreur", "Serveur indisponible");
-            return $view;
+        } else {
+            $view = new View("views/deconnexion"); // déconnexion
         }
-    
-        $view = new View("views/deconnexion");
+
         return $view;
     }
 }

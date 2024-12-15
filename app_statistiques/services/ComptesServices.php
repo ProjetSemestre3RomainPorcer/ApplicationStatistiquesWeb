@@ -43,17 +43,12 @@ class ComptesServices {
                ."u ON u.idPersonne = p.id INNER JOIN RoleUtilisateur r ON "
                ."r.id = u.roleUtilisateur WHERE u.login = :login";
 
-        try {
-            $stmt = $pdo->prepare($sql);
-            $stmt->bindParam("login", $login);
-            $stmt->execute();
+        $stmt = $pdo->prepare($sql);
+        $stmt->bindParam("login", $login);
+        $stmt->execute();
 
-            $row = $stmt->fetch();
+        $row = $stmt->fetch();
 
-            return $row;
-        } catch (PDOException $e) {
-            print($e->getMessage());
-        }
-
+        return $row;
     }
 }
