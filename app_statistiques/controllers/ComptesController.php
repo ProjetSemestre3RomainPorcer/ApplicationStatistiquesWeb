@@ -61,7 +61,8 @@ class ComptesController {
 
         /* Récupération des comptes */
         $comptes
-        = $this->comptesService->getComptes($pdo, $employeeName, $employeeSurname);
+        = $this->comptesService
+               ->getComptes($pdo, $employeeName, $employeeSurname);
         $vue->setVar("comptes", $comptes);
         
         /* Affichage d'erreur en cas d'erreur dans l'exécution de la requête */
