@@ -132,6 +132,9 @@ header .nav-user {
     align-items: center;
 }
 
+/* ======================================== */
+
+/* Pied de page */
 .footer-container {
     position: absolute;
     bottom: 0;
@@ -144,21 +147,6 @@ header .nav-user {
     text-align: center;
 }
 
-.error-content {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.error-content img {
-    width: 250px;
-}
-
-.msg-erreur {
-    color: #717171;
-    font-style: italic;
-}
-
 @media (max-width: 1200px) {
     .footer-container {
         position: relative;
@@ -166,4 +154,3 @@ header .nav-user {
 }
 
 /* ======================================== */
-
