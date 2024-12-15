@@ -125,6 +125,6 @@
             </div>
         </div>
 
-        <!-- TODO footer -->
+        <?php include "views/components/footer.php"; ?>
     </body>
 </html>
