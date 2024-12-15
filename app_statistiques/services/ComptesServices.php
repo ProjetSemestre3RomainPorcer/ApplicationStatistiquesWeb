@@ -17,18 +17,29 @@ class ComptesServices {
      * @param PDO $pdo l'objet pdo lié à la base de données
      * @param string $login l'identifiant de connexion
      * @param string $password le mot de passe
-     * @return bool true si l'utilisateur a été authentifié, false sinon
+     * @return mixed la ligne avec l'identifiant de l'utilisateur si
+     *         les informations sont valides, false sinon
      */
-    public function authentification(PDO $pdo, string $login, string $password): bool {
+    public function authentification(PDO $pdo,
+                                     string $login, string $password): mixed {
 
-        $sql = "SELECT login, password FROM Utilisateur WHERE login = :login";
+        $sql = "SELECT id
+                FROM Utilisateur
+                WHERE login = :login
+                AND password = :password";
+
         $stmt = $pdo->prepare($sql);
-        $stmt->bindParam("login", $login);
-        $stmt->execute();
 
+        // Paramètres
+        $stmt->bindParam("login", $login);
+        $password = sha1($password); // chiffrement du mot de passe à vérifier
+        $stmt->bindParam("password", $password);
+
+        // Recherche de l'utilisateur
+        $stmt->execute();
         $row = $stmt->fetch();
 
-        return $row && sha1($password) == $row["password"];
+        return $row; // utilisateur ou false en cas d'échec
     }
 
     /**
@@ -38,12 +49,17 @@ class ComptesServices {
      * @param PDO $pdo l'objet pdo
      * @param $login l'identifiant de connexion de l'utilisateur
      */
-    public function getUserInformations(PDO $pdo, string $login) {
-        $sql =  "SELECT nom, prenom, nomRole FROM Personne p INNER JOIN Utilisateur "
-               ."u ON u.idPersonne = p.id INNER JOIN RoleUtilisateur r ON "
-               ."r.id = u.roleUtilisateur WHERE u.login = :login";
+    public function getUserByLogin(PDO $pdo, string $login) {
+        $sql = "SELECT nom, prenom, nomRole
+                FROM Personne p
+                INNER JOIN Utilisateur u
+                ON u.idPersonne = p.id
+                INNER JOIN RoleUtilisateur r
+                ON r.id = u.roleUtilisateur
+                WHERE u.login = :login";
 
         $stmt = $pdo->prepare($sql);
+
         $stmt->bindParam("login", $login);
         $stmt->execute();
 
