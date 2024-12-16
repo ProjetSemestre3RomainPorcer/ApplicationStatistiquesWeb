@@ -33,15 +33,3 @@ label {
     background-color: var(--primary);
     border-color: var(--primary);
 }
-
-/*
-input[type="radio"] {
-    scale: 1.4;
-    background-color: red;
-
-}
-
-input[type="radio"]:checked {
-
-}
-*/
