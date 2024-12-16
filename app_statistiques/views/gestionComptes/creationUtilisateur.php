@@ -82,7 +82,7 @@
                                 <input type="password" name="password" placeholder="Entrez le mot de passe"/>
                             </div>
 
-                            <!-- Boutons radio -->
+                            <!-- Liste des rôles -->
                             <h2>Catégorie</h2>
                             <select name="role" class="col-4" id="role" required>
                                 <?php

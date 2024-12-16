@@ -79,6 +79,14 @@ class ComptesService {
         return $idPersonne;
     }
 
+    /**
+     * Vérifie si une personne avec les noms et prénoms fournis 
+     * est déjà présente dans la base de données
+     * @param PDO $pdo la connexion à la BD
+     * @param string $nom le nom de la personne
+     * @param string $prenom le prénom de la personne
+     * @return true si la personne existe déjà, false sinon
+     */
     public function personneExiste(PDO $pdo, string $nom, string $prenom) {
         $existe = false;
         try {
