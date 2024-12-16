@@ -2,6 +2,7 @@
 namespace application;
 
 use controllers\HomeController;
+use controllers\AuthentificationController;
 use controllers\ComptesController;
 use services\ReservationsService;
 use services\ComptesService;
@@ -28,6 +29,7 @@ class DefaultComponentFactory implements ComponentFactory {
     public function buildControllerByName(string $controller_name): mixed {
         return match ($controller_name) {
             "Home" => $this->buildHomeController(),
+            "Authentification" => $this->buildAuthentificationController(),
             "Comptes" => $this->buildComptesController(),
             default => throw new NoControllerAvailableForNameException($controller_name)
         };
@@ -77,5 +79,13 @@ class DefaultComponentFactory implements ComponentFactory {
     /** @return ComptesController le contrôleur de gestion des comptes */
     private function buildComptesController(): ComptesController {
         return new ComptesController($this->buildComptesService());
+    }
+
+    /**
+     * @return AuthentificationController contrôleur pour la gestion
+     *         d'authentification
+     */
+    private function buildAuthentificationController(): AuthentificationController {
+        return new AuthentificationController($this->buildServiceByName("Comptes"));
     }
 }

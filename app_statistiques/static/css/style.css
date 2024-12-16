@@ -233,8 +233,6 @@ header .user-logo {
     color: var(--background)!important;
     background-color: var(--primary);
     cursor: pointer;
-    margin-right: 1rem;
-    padding-left: 7px;
 }
 header .user-logo::after {
     color: var(--text)!important;
@@ -244,6 +242,35 @@ header .dropdown-text {
     display: block;
     width: 100%;
     padding: var(--bs-dropdown-item-padding-y) var(--bs-dropdown-item-padding-x);
+}
+header .nav-user {
+    display: flex!important;
+    align-items: center;
+}
+
+/* ======================================== */
+
+/* Pied de page */
+footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background-color: var(--secondary);
+}
+
+/* TODO */
+
+@media (max-width: 1200px) {
+    footer {
+        position: relative;
+    }
+}
+
+/* ======================================== */
+
+/* Image pour la page d'erreur */
+.error-page-image {
+    width: 250px;
 }
 
 /* ======================================== */
