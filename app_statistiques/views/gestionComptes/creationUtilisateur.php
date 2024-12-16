@@ -61,8 +61,15 @@
                             <!-- Champs de saisie -->
                             <h2>Informations personnelles</h2>
                             <div class="col-4">
-                                <label for="name" name="Nom">Nom</label><br>
-                                <input type="text" name="name" value="<?=$nom;?>" placeholder="ex: Kam"/>
+                                <?php
+                                    if (isset($isUserCree) && array_key_exists("nom", $champsVides) || array_key_exists("homonymes", $champsInvalides)) {
+                                        echo "<label for='name' name='Nom' class='text-danger'>Nom</label><br>";
+                                    } else {
+                                        echo '<label for="name" name="Nom">Nom</label><br>';
+                                    }
+                                
+                                ?>
+                                <input type='text' name='name' value='<?=$nom?>' placeholder='ex: Kam'/>
                             </div>
                             <div class="col-4">
                                 <label for="firstname" name="Prénom">Prénom</label><br>

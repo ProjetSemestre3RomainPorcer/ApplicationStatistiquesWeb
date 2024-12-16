@@ -59,25 +59,25 @@ class ComptesController {
         $champsInvalides = [];
         $champsVides = [];
         if ($pExiste) {
-            $champsInvalides[] = "un nom et prénom identique";
+            $champsInvalides["homonymes"] = "homonyme";
         }
         if ($nom == "") {
-            $champsVides[] = "nom";
+            $champsVides["nom"] = "nom";
         }
         if ($prenom == "") {
-            $champsVides[] = "prénom";
+            $champsVides["prenom"] = "prénom";
         }
         if ($telephone != null && !preg_match('/^([0-9]{4}|[0-9]{10})$/', $telephone)) {
-            $champsVides[] = "téléphone";
+            $champsVides["telephone"] = "téléphone";
         }
         if ($login == "") {
-            $champsVides[] = "identifiant";
+            $champsVides["identifiant"] = "identifiant";
         }
         if ($pwd == "") {
-            $champsVides[] = "mot de passe";
+            $champsVides["mdp"] = "mot de passe";
         }
         if ($uExiste) {
-            $champsInvalides[] = "le même identifiant";
+            $champsInvalides["idSimilaire"] = "identifiant";
         }
 
         /* Message renvoyé après le clic sur le bouton créer */
@@ -100,8 +100,7 @@ class ComptesController {
                            . implode(", ", $champsVides) . ". ";
             }
             if ($pExiste || $uExiste) {
-                $message .= "Un utilisateur possédant " 
-                           . implode(" et ", $champsInvalides) . " existe déjà.";
+                $message .= "Un " implode(" et ", $champsInvalides) . " existe déjà.";
             }
         }
 
@@ -112,6 +111,9 @@ class ComptesController {
         /* Récupère tous les rôles */
         $roles = $this->comptesService->getRolesUtilisateur($pdo);
 
+
+        $view->setVar("champsVides", $champsVides);
+        $view->setVar("champsInvalides", $champsInvalides);
         $view->setVar("roles", $roles);
         $view->setVar("message", $message);
         $view->setVar("isUserCree", $isUserCree);
