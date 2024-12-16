@@ -146,7 +146,7 @@ header .navbar-brand {
     color: var(--text);
     font-weight: bold;
 } 
-header .navbar-brand    :hover {
+header .navbar-brand:hover {
     color: var(--text-hover);
 } 
 header .navbar-brand img {
