@@ -3,7 +3,6 @@ namespace controllers;
 
 use PDO;
 use services\ReservationsService;
-use yasmf\HttpHelper;
 use yasmf\View;
 
 
@@ -28,9 +27,10 @@ class HomeController {
     /**
      * Action par défaut pour afficher la page.
      *
+     * @param PDO $pdo l'objet PDO lié à la base de données
      * @return View la vue par défaut avec la page d'accueil
      */
-    public function index($pdo = null): View {
+    public function index(PDO $pdo = null): View {
         /* Affichage d'erreur si base de données innaccessible */
         if ($pdo == null) {
             $view = new View("views/erreur");
@@ -40,20 +40,18 @@ class HomeController {
         }
 
         session_start();
-        if (!isset($_SESSION["id"])) {
+        /* Redirection vers la connexion si utilisateur non connecté */
+        if (!AuthentificationController::isUserLoggedIn()) {
             header("Location: index.php?controller=Authentification");
             exit();
         }
-
-        // TODO récupérer l'id
-        $idUtilisateur = 5; // STUB
 
         $vue = new View("views/home");
 
         /* Récupération des réservations futures de l'utilisateur */
         $vue->setVar("recherche",
-                     $this->reservationsService->getReservationsFutures($pdo,
-                                                                $idUtilisateur));
+                     $this->reservationsService
+                          ->getReservationsFutures($pdo, $_SESSION["id"]));
 
         return $vue;
     }

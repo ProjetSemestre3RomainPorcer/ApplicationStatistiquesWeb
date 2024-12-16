@@ -2,8 +2,8 @@
 namespace application;
 
 use controllers\HomeController;
-use controllers\AuthentificationController;
 use controllers\ComptesController;
+use controllers\AuthentificationController;
 use services\ReservationsService;
 use services\ComptesService;
 use yasmf\ComponentFactory;

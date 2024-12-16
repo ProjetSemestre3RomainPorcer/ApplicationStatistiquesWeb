@@ -252,19 +252,13 @@ header .nav-user {
 
 /* Pied de page */
 footer {
-    position: absolute;
+    position: relative;
     bottom: 0;
     width: 100%;
     background-color: var(--secondary);
 }
 
 /* TODO */
-
-@media (max-width: 1200px) {
-    footer {
-        position: relative;
-    }
-}
 
 /* ======================================== */
 

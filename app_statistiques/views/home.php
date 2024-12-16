@@ -1,9 +1,5 @@
 <?php
     require $_SERVER[ 'DOCUMENT_ROOT' ] . PREFIX_TO_RELATIVE_PATH . '/lib/vendor/autoload.php';
-    use yasmf\HttpHelper;
-
-    $prenomUtilisateur = "Antoine"; // STUB
-    $nomUtilisateur = "Mcx"; // STUB
 ?>
 
 <!DOCTYPE html>
@@ -32,7 +28,9 @@
             <!-- Message de bienvenue -->
             <h1>
                 Bonjour
-                <span class="fst-italic"><?= $prenomUtilisateur ?> <?= $nomUtilisateur ?></span>,
+                <span class="fst-italic">
+                    <?= $_SESSION["name"] ?> <?= $_SESSION["surname"] ?>
+                </span>,
             </h1>
 
             <!-- Bouton d'accès rapide à l'ajout de réservations -->

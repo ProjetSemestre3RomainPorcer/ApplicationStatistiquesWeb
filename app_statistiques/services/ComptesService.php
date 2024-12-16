@@ -53,15 +53,15 @@ class ComptesService {
      * des employés associés à ces comptes.
      *
      * @param PDO $pdo l'objet pdo
-     * @param string $employeeName nom à chercher
-     * @param string $employeeSurname prénom à chercher
+     * @param string $employeeName prénom à chercher
+     * @param string $employeeSurname nom à chercher
      * @return PDOStatement les comptes utilisateurs de l'application
      */
     public function getComptes(PDO $pdo,
                                string $employeeName = "",
                                string $employeeSurname = ""): ?PDOStatement {
 
-        $sql = "SELECT login, Utilisateur.id, nomRole, nom, prenom, telephone
+        $sql = "SELECT Utilisateur.id, login, nomRole, nom, prenom, telephone
                 FROM Utilisateur
                 INNER JOIN RoleUtilisateur
                 ON Utilisateur.roleUtilisateur = RoleUtilisateur.id
@@ -71,10 +71,10 @@ class ComptesService {
         /* Récupération des conditions possibles */
         $conditions = [];
         if ($employeeName) {
-            $conditions[] = "LOWER(nom) LIKE :employeeName";
+            $conditions[] = "LOWER(prenom) LIKE :employeeName";
         }
         if ($employeeSurname) {
-            $conditions[] = "LOWER(prenom) LIKE :employeeSurname";
+            $conditions[] = "LOWER(nom) LIKE :employeeSurname";
         }
 
         // traitement des possibles conditions
