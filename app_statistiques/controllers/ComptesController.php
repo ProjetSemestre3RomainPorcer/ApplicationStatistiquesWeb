@@ -102,9 +102,29 @@ class ComptesController {
         $userId = HttpHelper::getParam("userId");
         $editedArea = HttpHelper::getParam("editedArea");
         
-        // TODO isAdmin
+        /* Affichage d'erreur si base de données innaccessible */
+        if ($pdo == null) {
+            $view = new View("views/erreur");
+            $view->setVar("codeErreur", "503");
+            $view->setVar("nomErreur", "Base de données inaccessible");
+            return $view;
+        }
 
-        /* Sans d'ID utilisateur, on redirige vers la consultation */
+        session_start();
+        /* Redirection vers la connexion si utilisateur non connecté */
+        if (!AuthentificationController::isUserLoggedIn()) {
+            header("Location: index.php?controller=Authentification");
+            exit();
+        }
+        /* Affichage d'erreur si utilisateur non administrateur */
+        if (!AuthentificationController::isUserAdmin()) {
+            $view = new View("views/erreur");
+            $view->setVar("codeErreur", "403");
+            $view->setVar("nomErreur", "Permissions d'administrateur manquantes");
+            return $view;
+        }
+
+        /* Sans ID utilisateur, on redirige vers la consultation */
         if ($userId == null) {
             header("Location: index.php?controller=Comptes");
             exit();
@@ -157,7 +177,10 @@ class ComptesController {
             $vue->setVar("current_login", $infosUtilisateur["login"]);
             $vue->setVar("current_role", $infosUtilisateur["nomRole"]);
         } catch (PDOException $userNotFound) {
-            // TODO erreur requête : utilisateur n'existe pas
+            $vue = new View("views/erreur");
+            $vue->setVar("codeErreur", "404");
+            $vue->setVar("nomErreur", "Utilisateur introuvable");
+            return $vue;
         }
 
         /*
@@ -242,7 +265,10 @@ class ComptesController {
                 var_dump($succes_modification); // stub
             }
         } else {
-            // TODO erreur champ inconnu
+            $view = new View("views/erreur");
+            $view->setVar("codeErreur", "400");
+            $view->setVar("nomErreur", "Modification invalide");
+            return $view;
         }
 
         // Affichage de la page de modification

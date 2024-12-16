@@ -4,7 +4,6 @@ namespace services;
 use PDO;
 use PDOStatement;
 use PDOException;
-use InvalidArgumentException;
 
 /**
  * Contient les traitements liés aux comptes utilisateurs.
@@ -197,7 +196,6 @@ class ComptesService {
      * @param string $userId identifiant de l'utilisateur
      * @param string $fieldName nom du champ à modifier
      * @param string $newValue nouvelle valeur
-     * @throws InvalidArgumentException
      * @return bool true si la requête a réussie, false sinon
      */
     public function updateChampUtilisateur(PDO $pdo, string $userId,
