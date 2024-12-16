@@ -40,7 +40,7 @@
               <div class="modal-header">
                 <h1 class="modal-title fs-5" id="modal-del-user-title">
                     Êtes-vous sûr de vouloir supprimer 
-                    <span name="modal-complete-username"></span>
+                    <span name="modal-complete-username"></span> ?
                 </h1>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" 
                         aria-label="Close"></button>
@@ -177,8 +177,7 @@
                                     </a>
                                     <!-- Suppression du compte -->
                                     <a class="fa-regular fa-trash-can"
-                                       name="del-user" id="del-user-
-                                       <?= htmlspecialchars("$compte[id]-$compte[nom]-$compte[prenom]") ?>">
+                                       name="del-user" id="del-user-<?= htmlspecialchars("$compte[id]-$compte[nom]-$compte[prenom]") ?>">
                                     </a>
                                 </td>
                             </tr>

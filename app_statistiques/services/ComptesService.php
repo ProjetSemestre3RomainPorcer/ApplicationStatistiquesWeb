@@ -104,8 +104,6 @@ class ComptesService {
         try {
             $userId = HttpHelper::getParam(name: "userId") ?: "";
 
-            echo "<script>console.log('Debug Objects: " . var_dump($row) . "' );</script>";
-
             $sql = "SELECT COUNT(*) AS nbReservations 
                     FROM informations_reservations infos
                     INNER JOIN Utilisateur u
@@ -117,7 +115,6 @@ class ComptesService {
             $stmt->execute();
 
             $row = $stmt->fetch();
-            echo "<script>console.log('Debug Objects: " . ($row["nbReservations"]) . "' );</script>";
 
             return $row["nbReservations"] > 0;
         } catch (PDOException $e) {
