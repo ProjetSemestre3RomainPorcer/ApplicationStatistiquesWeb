@@ -67,6 +67,9 @@ class ComptesController {
         if ($prenom == "") {
             $champsVides[] = "prénom";
         }
+        if ($telephone != null && !preg_match('/^([0-9]{4}|[0-9]{10})$/', $telephone)) {
+            $champsVides[] = "téléphone";
+        }
         if ($login == "") {
             $champsVides[] = "identifiant";
         }
@@ -82,18 +85,18 @@ class ComptesController {
 
         if (!$pExiste && !$uExiste && $nom != "" && $prenom != "" && $login != "" 
             && $pwd != "" && $role != "" 
-            && preg_match('/^([0-9]{4}|[0-9]{10})$/', $telephone)) {
+            && ($telephone == null || preg_match('/^([0-9]{4}|[0-9]{10})$/', $telephone))) {
             
             $isUserCree = $this->comptesService->creerUtilisateur($pdo, $login,
                                                             $pwd, $role, $nom, 
                                                             $prenom, $telephone);
-            $message = "La création de l'utilisateur à réussie";
+            
 
         } elseif (HttpHelper::getParam("creation") != "creationLancee") {
             $isUserCree = NULL;
         } else {
             if (count($champsVides) != 0) {
-                $message = "Les champs suivants sont incomplets: " 
+                $message = "Les champs suivants sont incomplets ou incorrects: " 
                            . implode(", ", $champsVides) . ". ";
             }
             if ($pExiste || $uExiste) {
@@ -102,6 +105,14 @@ class ComptesController {
             }
         }
 
+        if ($isUserCree) {
+            $message = "La création de l'utilisateur à réussie";
+        }
+        
+        /* Récupère tous les rôles */
+        $roles = $this->comptesService->getRolesUtilisateur($pdo);
+
+        $view->setVar("roles", $roles);
         $view->setVar("message", $message);
         $view->setVar("isUserCree", $isUserCree);
         return $view;

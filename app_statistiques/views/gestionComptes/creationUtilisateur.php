@@ -41,7 +41,7 @@
                             if ($isUserCree == true) {
                                 echo '<p>'.$message.'</p>';
                             } else {
-                                echo '<p>'.$message.'</p>';
+                                echo '<p class="text-danger">'.$message.'</p>';
                                 $nom = $_POST['name'];
                                 $prenom = $_POST['firstname'];
                                 $tel = $_POST['phone'];
@@ -70,7 +70,7 @@
                             </div>
                             <div class="col-4 mb-5">
                                 <label for="phone" name="Téléphone">N° de Téléphone</label><br>
-                                <input type="text" name="phone" value="<?=$tel;?>" placeholder="ex: 0781890933"/>
+                                <input type="text" name="phone" value="<?=$tel;?>" placeholder="ex: 1234 ou 0781890933"/>
                             </div>
                             <h2>Informations connexion</h2>
                             <div class="col-4">
@@ -84,14 +84,13 @@
 
                             <!-- Boutons radio -->
                             <h2>Catégorie</h2>
-                            <div class="col-2 form-check custom-radio ms-3">
-                                <input type="radio" id="user" name="role" class="form-check-input" value="USER" checked />
-                                <label for="user">Utilisateur</label>
-                            </div>
-                            <div class="col-2 form-check custom-radio">
-                                <input type="radio" id="admin" name="role" class="form-check-input" value="ADMIN" />
-                                <label for="admin">Administrateur</label>
-                            </div>
+                            <select name="role" class="col-4" id="role" required>
+                                <?php
+                                    while ($role = $roles->fetch()) {
+                                        echo "<option value='".$role['id']."'>".$role['nomRole']."</option>";
+                                    }
+                                ?> 
+                            </select>
 
                                 <!-- Bouton de validation -->
                             <div class="col-12 text-end">

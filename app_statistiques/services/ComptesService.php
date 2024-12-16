@@ -17,14 +17,14 @@ class ComptesService {
      * @param PDO $pdo l'objet pdo
      * @param string $login l'identifiant de l'utilisateur
      * @param string $pwd le mot de passe de l'utilisateur
-     * @param string $role le role de l'utilisateur
+     * @param int $role le role de l'utilisateur
      * @param string $nom le nom de l'utilisateur
      * @param string $prenom le prénom de l'utilisateur
      * @param string $tel le numéro de téléphone de l'utilisateur
      * @return bool true si l'insertion à réussi, false sinon
      */
     public function creerUtilisateur(PDO $pdo, string $login, string $pwd,
-                                            string $role, string $nom,
+                                            int $role, string $nom,
                                             string $prenom, ?string $tel): bool {
         $idPersonne = ComptesService::creerPersonne($pdo, $nom, $prenom, $tel, 0);
         if ($idPersonne == -1) {
@@ -35,7 +35,7 @@ class ComptesService {
             $sql = "INSERT INTO Utilisateur (login, password, roleUtilisateur,
                                              idPersonne) 
                     VALUES (:login, :password, 
-                    (SELECT id FROM RoleUtilisateur WHERE nomRole LIKE :role), 
+                    (SELECT id FROM RoleUtilisateur WHERE id = :role), 
                     :idPersonne)";
 
             $stmt = $pdo->prepare($sql);
@@ -112,5 +112,23 @@ class ComptesService {
             // erreur BD
         }
         return $existe;
+    }
+
+    /**
+     * Récupère la liste des rôles utilisateurs.
+     * 
+     * @param PDO $pdo l'objet pdo
+     * @return PDOStatement les rôles utilisateurs trouvés ou null
+     *         en cas d'erreur
+     */
+    public function getRolesUtilisateur(PDO $pdo): PDOStatement {
+        try {
+            $stmt = $pdo->prepare("SELECT id, nomRole FROM RoleUtilisateur");
+            $stmt->execute();
+
+            return $stmt;
+        } catch (PDOException $pbExecution) {
+            return null;
+        }
     }
 }
