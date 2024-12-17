@@ -121,7 +121,7 @@ INSERT INTO Personne VALUES ('9','Legendre','Noëmie','0600000000','1');
 INSERT INTO Personne VALUES ('10','Leroux','Jacques','0600000001','1');
 INSERT INTO Personne VALUES ('11','Marin','Hector','0666666666','1');
 INSERT INTO Personne VALUES ('12','Tournefeuille','Michel','0655555555','1');
-INSERT INTO Personne VALUES ('13','<h1>balise</h1>','Jean','0755555555','0');
+INSERT INTO Personne VALUES ('13','<h1>balise</h1>','Jean','0755','0');
 
 -- Utilisateur
 INSERT INTO Utilisateur VALUES ('1','admin','W6ph5Mm5Pz8GgiULbPgzG37mj9g=','1','1');
