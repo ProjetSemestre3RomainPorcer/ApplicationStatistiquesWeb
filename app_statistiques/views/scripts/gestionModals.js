@@ -95,3 +95,49 @@ function configureModalConfirmationBtn(modalBtnId, yasmfLikePath) {
 }
 
 createDynamicModal("del-user", "modal-del-user-title", "modal-del-user-message", showDeletePopup);
+
+
+
+
+
+
+// ====================================================== //
+
+/*
+ * Le code ci-dessous est la template pour pouvoir développer
+ * une fonction gérant une pop-up (modal en Bootstrap 5.3)
+ * 
+ * Il sert donc à montrer étape par étape comment faire pour
+ * rendre fonctionnel un modal et l'utiliser correctement
+ */
+
+
+// 1. Définir un modal
+// const demoModal = new bootstrap.Modal(document.getElementById('[MODAL-ID]'), {}); 
+//
+// 2. Définir une fonction associée au modal
+//
+// function show[TYPE]Popup(event) {
+//     /* Récupération des données de la page  */
+//     currentBtn = event.target;
+// 
+//     /* Champs à remplacer dans le modal */
+//     dataPlaceholder = document.getElementsByName("modal-data-placeholder");
+//
+//     /* Modification des champs à remplacer */
+//     updateModalPlaceholders(dataPlaceholder, [DATA TO MODIFY / ADD])
+//
+//     /* Configuration du bouton de confirmation */
+//     configureModalConfirmationBtn(
+//         [CONFIRMATION BUTTON NAME], 
+//         [REDIRECTION URL]
+//     );
+//
+//     /* Affichage de la pop-up */
+//     demoModal.show();
+// }
+//
+// 3. Créer le modal avec la fonction createDynamicModal
+//
+// createDynamicModal(genericName, modalTitleName, 
+//                    modalMessageName, onClickMethod);
