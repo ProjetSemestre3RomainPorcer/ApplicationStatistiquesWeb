@@ -73,10 +73,6 @@ class ComptesController {
             return $view;
         }
 
-        if ($comptes == null) {
-            // TODO: rediriger vers page d'erreur (code d'erreur 500)
-        }
-
         return $vue;
     }
 
