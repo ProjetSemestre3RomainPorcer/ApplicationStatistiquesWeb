@@ -2,9 +2,15 @@
 namespace application;
 
 use controllers\HomeController;
+
+use controllers\AuthentificationController;
 use controllers\ComptesController;
-use services\ReservationsService;
+use controllers\MentionsLegalesController;
+
 use services\ComptesService;
+use services\ReservationsService;
+use services\UsersService;
+
 use yasmf\ComponentFactory;
 use yasmf\NoControllerAvailableForNameException;
 use yasmf\NoServiceAvailableForNameException;
@@ -28,7 +34,9 @@ class DefaultComponentFactory implements ComponentFactory {
     public function buildControllerByName(string $controller_name): mixed {
         return match ($controller_name) {
             "Home" => $this->buildHomeController(),
+            "Authentification" => $this->buildAuthentificationController(),
             "Comptes" => $this->buildComptesController(),
+            "MentionsLegales" => $this->buildMentionsLegalesController(),
             default => throw new NoControllerAvailableForNameException($controller_name)
         };
     }
@@ -41,6 +49,7 @@ class DefaultComponentFactory implements ComponentFactory {
      */
     public function buildServiceByName(string $service_name): mixed {
         return match($service_name) {
+
             "Reservations" => $this->buildReservationsService(),
             "Comptes" => $this->buildComptesService(),
             default => throw new NoServiceAvailableForNameException($service_name)
@@ -77,5 +86,21 @@ class DefaultComponentFactory implements ComponentFactory {
     /** @return ComptesController le contrôleur de gestion des comptes */
     private function buildComptesController(): ComptesController {
         return new ComptesController($this->buildComptesService());
+    }
+
+    /**
+     * @return AuthentificationController contrôleur pour la gestion
+     *         d'authentification
+     */
+    private function buildAuthentificationController(): AuthentificationController {
+        return new AuthentificationController($this->buildServiceByName("Comptes"));
+    }
+
+    /**
+     * @return MentionsLegalesController le contrôleur de la page des
+     *         mentions légales
+     */
+    private function buildMentionsLegalesController(): MentionsLegalesController {
+        return new MentionsLegalesController();
     }
 }

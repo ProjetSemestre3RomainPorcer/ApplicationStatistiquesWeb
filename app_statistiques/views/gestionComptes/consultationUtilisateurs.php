@@ -59,17 +59,19 @@
                       action="<?= $urlController ?>" method="POST">
 
                     <div>
-                        <label for="name-filter" class="me-3 me-sm-2">Nom :</label>
-                        <input type="text" name="employeeName"
+                        <label for="surname-filter" class="me-3 me-sm-2">Nom :</label>
+                        <input type="text" name="employeeSurname"
                                placeholder="ex: Doe" class="form-control"
-                               value="<?= $employeeName ? htmlspecialchars($employeeName) : "" ?>">
+                               value="<?= $employeeName
+                                          ? htmlspecialchars($employeeName) : "" ?>">
                     </div>
 
                     <div>
-                        <label for="surname-filter" class="me-2">Prénom :</label>
-                        <input type="text" name="employeeSurname"
+                        <label for="name-filter" class="me-2">Prénom :</label>
+                        <input type="text" name="employeeName"
                                placeholder="ex: John" class="form-control"
-                               value="<?= $employeeSurname ? htmlspecialchars($employeeSurname) : "" ?>">
+                               value="<?= $employeeSurname
+                                          ? htmlspecialchars($employeeSurname) : "" ?>">
                     </div>
 
                     <!-- Bouton d'actions sur les filtres -->
@@ -92,10 +94,12 @@
                     <!-- En-tête du tableau -->
                     <thead>
                         <tr>
-                            <th style="width: 25%;">Nom</th>
-                            <th style="width: 25%;">Prénom</th>
-                            <th style="width: 20%;">N° de téléphone</th>
-                            <th style="width: 10%;">Actions</th>
+                            <th>Nom</th>
+                            <th>Prénom</th>
+                            <th>N° de téléphone</th>
+                            <th>Identifiant de connexion</th>
+                            <th>Rôle</th>
+                            <th>Actions</th>
                         </tr>
                     </thead>
 
@@ -111,8 +115,11 @@
                                     <td><?= $prenom ?></td>
                                     <td>
                                         <?= $compte["telephone"]
-                                            ? htmlspecialchars($compte["telephone"]) : "" ?>
+                                            ? htmlspecialchars($compte["telephone"]) : ""
+                                        ?>
                                     </td>
+                                    <td><?= htmlspecialchars($compte["login"]) ?></td>
+                                    <td><?= htmlspecialchars($compte["nomRole"]) ?></td>
 
                                     <!-- Actions -->
                                     <td class="text-center">
@@ -147,7 +154,7 @@
                     <!-- Nombre de résultats -->
                      <tfoot>
                         <tr>
-                            <td colspan="4">
+                            <td colspan="6">
                                 <?= $comptes->rowCount() ?> utilisateur(s) trouvé(s)
                             </td>
                         </tr>
@@ -156,6 +163,6 @@
             </div>
         </div>
 
-        <!-- TODO footer -->
+        <?php include "views/components/footer.php"; ?>
     </body>
 </html>

@@ -31,8 +31,28 @@ class ComptesController {
      * @param PDO $pdo l'objet PDO lié à la base de données
      * @return View la vue de la page de consultation
      */
-    public function index(PDO $pdo): View {
-        // TODO vérification admin
+    public function index(PDO $pdo = null): View {
+        /* Affichage d'erreur si base de données innaccessible */
+        if ($pdo == null) {
+            $view = new View("views/erreur");
+            $view->setVar("codeErreur", "503");
+            $view->setVar("nomErreur", "Base de données inaccessible");
+            return $view;
+        }
+
+        session_start();
+        /* Redirection vers la connexion si utilisateur non connecté */
+        if (!AuthentificationController::isUserLoggedIn()) {
+            header("Location: index.php?controller=Authentification");
+            exit();
+        }
+        /* Affichage d'erreur si utilisateur non administrateur */
+        if (!AuthentificationController::isUserAdmin()) {
+            $view = new View("views/erreur");
+            $view->setVar("codeErreur", "403");
+            $view->setVar("nomErreur", "Permissions d'administrateur manquantes");
+            return $view;
+        }
 
         $vue = new View(relativePath: "views/gestionComptes/consultationUtilisateurs");
 
@@ -41,10 +61,17 @@ class ComptesController {
 
         /* Récupération des comptes */
         $comptes
-        = $this->comptesService->getComptes($pdo, $employeeName, $employeeSurname);
+        = $this->comptesService
+               ->getComptes($pdo, $employeeName, $employeeSurname);
         $vue->setVar("comptes", $comptes);
         
-        // FIXME en cas de null : page d'erreur
+        /* Affichage d'erreur en cas d'erreur dans l'exécution de la requête */
+        if ($comptes == null) {
+            $view = new View("views/erreur");
+            $view->setVar("codeErreur", "500");
+            $view->setVar("nomErreur", "Erreur interne à la base de données");
+            return $view;
+        }
 
         if ($comptes == null) {
             // TODO: rediriger vers page d'erreur (code d'erreur 500)
