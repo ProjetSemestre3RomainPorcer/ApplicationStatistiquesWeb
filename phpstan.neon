@@ -1,0 +1,6 @@
+parameters:
+	level: max
+	paths:
+		- app_statistiques
+	excludePaths:
+	    - app_statistiques/lib

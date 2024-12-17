@@ -41,3 +41,38 @@ Puisque dans une SAE, les rôles de Product Owner et de Scrum Master peuvent cha
 Board agile : [https://github.com/orgs/SAE3-01-DeveloppementApplication/projects/4](https://github.com/orgs/SAE3-01-DeveloppementApplication/projects/4)
 
 Google Drive : [https://drive.google.com/drive/folders/114vqGSX9k4wWz0R_BICiwwgSvKH_cuRZ](https://drive.google.com/drive/folders/114vqGSX9k4wWz0R_BICiwwgSvKH_cuRZ?usp=sharing)
+
+## Utilisation du projet
+### Configuration
+Nous utilisons [phpdotenv](https://github.com/vlucas/phpdotenv) pour récupérer les variables d'environnement utiles à la base de données, contenues dans un **.env**.  
+
+Créez donc un fichier **.env** à la racine du projet et ajoutez-y le contenu du fichier **.env.example**. Complétez ensuite les différentes variables.
+
+### Lancer l'application
+Si le conteneur docker n'existe pas encore, exécutez les commandes suivantes :
+```bash
+$ docker compose up -d 
+$ docker compose exec app_statistiques composer update
+```
+
+Rendez-vous maintenant sur [http://localhost:8080/app_statistiques](http://localhost:8080/app_statistiques) pour tester l'application web.  
+Vous pouvez également accéder à phpmyadmin en vous rendant sur [http://localhost:6060](http://localhost:6060).
+
+### D'autres commandes utiles
+- Pour accéder aux logs de l'application :
+```bash
+$ docker logs app_statistiques_app --follow
+```
+- Pour arrêter et détruire les conteneurs :
+```bash
+$ docker compose down -v
+```
+- Pour accéder au conteneur une fois lancé :
+```bash
+$ docker compose exec app_statistiques bash
+```
+- Pour chercher des erreurs avec [PHPStan](https://phpstan.org) :
+```
+$ docker compose exec app_statistiques bash
+$ php ./app_statistiques/lib/vendor/bin/phpstan --xdebug analyse -c ./phpstan.neon
+```

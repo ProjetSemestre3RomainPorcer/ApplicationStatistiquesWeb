@@ -1,0 +1,35 @@
+services:
+  app_statistiques:
+    image: webdevops/php-apache-dev:8.2-alpine
+    container_name: app_statistiques_app
+    working_dir: /app/
+    ports:
+      - 8080:80
+    volumes:
+      - ./:/app/
+  app_statistiques_db:
+    image: mysql:9.1.0
+    container_name: app_statistiques_db
+    env_file:
+      - .env
+    environment:
+      MYSQL_USER: '${MYSQL_USER}'
+      MYSQL_DATABASE: '${MYSQL_DATABASE}'
+      MYSQL_PASSWORD: '${MYSQL_PASSWORD}'
+      MYSQL_ROOT_PASSWORD: '${MYSQL_ROOT_PASSWORD}'
+    ports:
+      - "6612:3306"
+    volumes:
+      - ./SQL/:/docker-entrypoint-initdb.d
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_general_ci
+  app_statistiques_phpmyadmin:
+    image: phpmyadmin:5.2.1-apache
+    env_file:
+      - .env
+    environment:
+      MYSQL_ROOT_PASSWORD: '${MYSQL_ROOT_PASSWORD}'
+      MYSQL_USER: '${MYSQL_USER}'
+      MYSQL_PASSWORD: '${MYSQL_PASSWORD}'
+      PMA_HOST: app_statistiques_db
+    ports:
+      - '6060:80'
