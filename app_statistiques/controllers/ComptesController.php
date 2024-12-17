@@ -68,23 +68,29 @@ class ComptesController {
         return $this->index($pdo);
     }
     
+    /**
+     * TODO
+     */
     public function deleteUser($pdo) {
         /* Vérifie si l'utilisateur n'a pas de réservation */
-        if (    $this->comptesService->doesUserExists($pdo)
+        if ($this->comptesService->doesUserExists($pdo)
             && !$this->comptesService->hasReservation($pdo)) {
             
             /* Suppression d'un utilisateur */
             $isOk = $this->comptesService->deleteComptes($pdo);
             
-            if (!$isOk) {
-                // TODO: rediriger vers page d'erreur (code d'erreur 500)
-            }
-            
             $vue = $this->index($pdo);
-            $vue->setVar("toastType", "success");
-            $vue->setVar("toastMessage",
-                         "La suppression de l'utilisateur s'est effectuée "
-                         . "avec succès !");
+            if ($isOk) {
+                $vue->setVar("toastType", "success");
+                $vue->setVar("toastMessage",
+                             "La suppression de l'utilisateur s'est effectuée "
+                             . "avec succès !");
+            } else {
+                $vue->setVar("toastType", "error");
+                $vue->setVar("toastMessage",
+                             "La suppression a échouché, veuillez "
+                             . "réessayer plus tard.");
+            }
 
         } else { // On affiche que cet utilisateur ne peut être supprimé 
 
