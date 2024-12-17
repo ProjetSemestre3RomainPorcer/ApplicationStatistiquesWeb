@@ -56,7 +56,7 @@
                         
                     ?>
                     <!-- Zone de création de l'utilisateur -->
-                    <form method="post" action="index.php?controller=Comptes">
+                    <form method="post" action="index.php?controller=Comptes&action=creer">
                         <!-- Permet de vérifier s'il s'agit du 1er lancement de la page ou de l'envoi du formulaire -->
                         <input type="text" name="creation" value="creationLancee" hidden  />
                         <div class="row zoneCreation p-3">

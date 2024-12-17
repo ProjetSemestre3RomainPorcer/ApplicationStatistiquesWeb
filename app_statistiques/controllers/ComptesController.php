@@ -28,7 +28,7 @@ class ComptesController {
      * @param PDO $pdo la connexion à la BDD
      * @return View la vue de la création d'un utilisateur
      */
-    public function index(PDO $pdo): View {
+    public function creer(PDO $pdo): View {
         $view = new View("views/gestionComptes/creationUtilisateur");
 
         /* Récupération des paramètres HTTP */
