@@ -6,7 +6,6 @@
     /* Filtres de la recherche */
     $employeeName = HttpHelper::getParam('employeeName');
     $employeeSurname = HttpHelper::getParam('employeeSurname');
-    $idComptes = []; // Stocke les id de tous les comptes
 ?>
 
 <!DOCTYPE html>
@@ -132,32 +131,31 @@
 
                     <!-- Données -->
                     <tbody class="table-group-divider">
-                        <?php 
-                        try {
-                            while ($compte = $comptes->fetch()) {  // TODO ==> try catch
-                                $idComptes[] = $compte["id"];
-                        ?>
-                            <tr>
-                                <td><?= $compte["nom"] ?></td>
-                                <td><?= $compte["prenom"] ?></td>
-                                <td><?= $compte["telephone"] ?></td>
+                        <?php try {
+                            while ($compte = $comptes->fetch()) { ?>
+                                <tr>
+                                    <td><?= $compte["nom"] ?></td>
+                                    <td><?= $compte["prenom"] ?></td>
+                                    <td><?= $compte["telephone"] ?></td>
 
-                                <!-- Actions -->
-                                <td class="text-center">
-                                    <!-- Modification du compte -->
-                                    <a class="fa-regular fa-pen-to-square"
-                                       href="<?= $urlController ?>&action=modifier&userId=<?= $compte["id"] ?>">
-                                    </a>
-                                    <!-- Suppression du compte -->
-                                    <a class="fa-regular fa-trash-can"
-                                       name="del-user" id="del-user-<?= htmlspecialchars("$compte[id]-$compte[nom]-$compte[prenom]") ?>">
-                                    </a>
-                                </td>
-                            </tr>
-                        <?php } 
-                            } catch(PDOException $pbRecuperationDonnees) {
-                            echo "". $pbRecuperationDonnees->getMessage(); // TODO: Rediriger vers page d'erreur (code 500)
-                            } ?>
+                                    <!-- Actions -->
+                                    <td class="text-center">
+                                        <!-- Modification du compte -->
+                                        <a class="fa-regular fa-pen-to-square"
+                                        href="<?= $urlController ?>&action=modifier&userId=<?= $compte["id"] ?>">
+                                        </a>
+                                        <!-- Suppression du compte -->
+                                        <a class="fa-regular fa-trash-can"
+                                           name="del-user"
+                                           id="del-user-<?= htmlspecialchars("$compte[id]-$compte[nom]-$compte[prenom]") ?>">
+                                           <!-- TODO cas des noms composés -->
+                                        </a>
+                                    </td>
+                                </tr>
+                            <?php } ?>
+                        <?php } catch(PDOException $pbRecuperationDonnees) {
+                            // TODO: Rediriger vers page d'erreur (code 500)
+                        } ?>
                     </tbody>
 
                     <!-- Nombre de résultats -->
@@ -165,7 +163,6 @@
                         <tr>
                             <td colspan="4">
                                 <?= $comptes->rowCount() ?> utilisateur(s) trouvé(s)
-                                <?php  ?>
                             </td>
                         </tr>
                      </tfoot>
