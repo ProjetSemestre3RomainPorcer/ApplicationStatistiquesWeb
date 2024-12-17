@@ -3,6 +3,12 @@
 
     use yasmf\HttpHelper;
 
+    session_start();
+    if (!isset($_SESSION["id"])) {
+        header("Location: index.php?controller=Authentification");
+        exit();
+    }
+    
     /* Déclaration des variables des champs du formulaire */
     $nom = "";
     $prenom = "";
