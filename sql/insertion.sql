@@ -1,9 +1,0 @@
-INSERT INTO Utilisateur VALUES ('1','admin',SHA1('password'),'1','1');
-INSERT INTO Utilisateur VALUES ('2','dupontp',SHA1('123'),'2','1');
-INSERT INTO Utilisateur VALUES ('3','lexpertn',SHA1('456'),'2','2');
-INSERT INTO Utilisateur VALUES ('4','dujardino',SHA1('789'),'2','3');
-INSERT INTO Utilisateur VALUES ('5','durandb',SHA1('abc'),'2','4');
-INSERT INTO Utilisateur VALUES ('6','dupontm',SHA1('def'),'2','5');
-INSERT INTO Utilisateur VALUES ('7','martinm',SHA1('ghi'),'2','6');
-INSERT INTO Utilisateur VALUES ('8','legrandjp',SHA1('1ac'),'1','7');
-INSERT INTO Utilisateur VALUES ('9','deneuvez',SHA1('3bd'),'2','8');
