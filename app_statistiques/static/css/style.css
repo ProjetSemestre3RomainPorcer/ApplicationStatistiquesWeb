@@ -279,3 +279,43 @@ footer {
     padding: 35px 30px;
     max-width: fit-content;
 }
+
+/* ======================================== */
+
+/* Toaster */
+.toast {
+    background-color: var(--background)!important;
+}
+
+.inner-toast-body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.inner-toast-body span {
+    padding-left: 15px;
+    margin-left: 15px;
+    border-left-width: 2px;
+    border-left-style: solid;
+    border-left-color: #d5d5d5; /* Mettre la couleur secondaire */
+}
+
+/* Icônes du toast */
+.toast .fa-circle-check, .toast .fa-circle-xmark { /* icône de succès */
+    font-weight: 500;
+    border-radius: 40px;
+    font-size: 30px;
+}
+.toast .fa-circle-check { /* icône de succès */
+    background-color: #42c415;
+    color: white!important;
+}
+.toast .fa-circle-xmark { /* icône d'erreur */
+    background-color: #de1414;
+    color: white!important;
+} 
+
+/* Couleur de la croix pour fermer le toast */
+.close-toast {
+    color: var(--secondary)!important;
+}
