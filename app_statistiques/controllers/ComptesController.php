@@ -289,7 +289,7 @@ class ComptesController {
             return $view;
         }
 
-        /* Message du succès ou d'erreur de  la modification */
+        /* Message du succès ou d'erreur de la modification */
         if (isset($succes_modification) // requête effectuée
             && ($editedArea == "personal_information" 
                 || $editedArea == "login"
@@ -297,8 +297,18 @@ class ComptesController {
                 || $editedArea == "roleUtilisateur")) {
 
             if ($succes_modification) {
+                /* Message de succès */
                 $toastType = 'success';
                 $toastMessage = 'Les modifications ont été enregistrées.';
+                
+                /* Actualisation de la session si l'utilisateur se modifie */
+                $isSelfEditing = $userId == $_SESSION["id"];
+                if ($isSelfEditing && $editedArea == "personal_information") {
+                    $_SESSION["surname"] = HttpHelper::getParam("surname");
+                    $_SESSION["name"] = HttpHelper::getParam("name");
+                } else if ($isSelfEditing && $editedArea == "login") {
+                    $_SESSION["login"] = HttpHelper::getParam("login");
+                }
             } else {
                 $toastType = 'error';
                 $toastMessage = 'Une erreur est survenue, '
