@@ -42,7 +42,8 @@
                 <!-- Titre de la page -->
                 <h1 class="col-12 mt-4 mb-4 mb-md-5">
                     Modification de
-                    <?= htmlspecialchars($name) . " " . htmlspecialchars($surname) ?>
+                    <?= htmlspecialchars($current_name) ?> 
+                    <?= htmlspecialchars($current_surname) ?>
                 </h1>
 
                 <!-- Modification d'informations personnelles -->
@@ -196,6 +197,6 @@
             </div>
         </div>
 
-        <!-- TODO footer -->
+        <?php include 'views/components/footer.php'; ?>
     </body>
 </html>
