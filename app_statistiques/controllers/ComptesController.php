@@ -54,7 +54,7 @@ class ComptesController {
             return $view;
         }
 
-        $vue = new View(relativePath: "views/gestionComptes/consultationUtilisateurs");
+        $vue = new View("views/gestionComptes/consultationUtilisateurs");
 
         $employeeName = HttpHelper::getParam('employeeName') ?: "";
         $employeeSurname = HttpHelper::getParam('employeeSurname') ?: "";
