@@ -17,6 +17,7 @@ services:
       MYSQL_DATABASE: '${MYSQL_DATABASE}'
       MYSQL_PASSWORD: '${MYSQL_PASSWORD}'
       MYSQL_ROOT_PASSWORD: '${MYSQL_ROOT_PASSWORD}'
+      LANG: en_US.UTF-8
     ports:
       - "6612:3306"
     volumes:

@@ -3,6 +3,7 @@ namespace application;
 
 use controllers\HomeController;
 use controllers\ComptesController;
+use controllers\AuthentificationController;
 use services\ComptesService;
 use yasmf\ComponentFactory;
 use yasmf\NoControllerAvailableForNameException;
@@ -14,7 +15,7 @@ use yasmf\NoServiceAvailableForNameException;
  * @autor Groupe S3
  */
 class DefaultComponentFactory implements ComponentFactory {
-    // TODO implémenter le modèle
+
     private ?ComptesService $comptesService = null;
 
     /**
@@ -27,6 +28,7 @@ class DefaultComponentFactory implements ComponentFactory {
         return match ($controller_name) {
             "Home" => $this->buildHomeController(),
             "Comptes" => $this->buildComptesController(),
+            "Authentification" => $this->buildAuthentificationController(),
             default => throw new NoControllerAvailableForNameException($controller_name)
         };
     }
@@ -44,6 +46,10 @@ class DefaultComponentFactory implements ComponentFactory {
         };
     }
 
+
+    /**
+     * @return ComptesService
+     */
     private function buildComptesService(): ComptesService {
         if ($this->comptesService == null) {
             $this->comptesService = new ComptesService();
@@ -62,5 +68,13 @@ class DefaultComponentFactory implements ComponentFactory {
      */
     private function buildComptesController(): ComptesController {
         return new ComptesController($this->buildComptesService());
+    }
+
+    /**
+     * @return AuthentificationController contrôleur pour la gestion
+     *         d'authentification
+     */
+    private function buildAuthentificationController(): AuthentificationController {
+        return new AuthentificationController($this->buildServiceByName("Comptes"));
     }
 }
