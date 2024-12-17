@@ -16,7 +16,6 @@
     $login = "";
     $role = "";
 
-    //TODO faire l'affichage de la pop-up si création d'un administrateur
 ?>
 
 <!DOCTYPE html>
@@ -35,13 +34,14 @@
     </head>
 
     <body>
+        <!-- TODO faire l'affichage de la pop-up si création d'un administrateur -->
         <!-- Affichage de la barre de navigation -->
         <?php include "views/components/header.php";?>
 
         <div class="container">
             <div class="row">
                 <div class="col-12">
-                    <h1>Création d'un utilisateur</h1>
+                    <h1 class="mb-3">Création d'un utilisateur</h1>
                     <!-- Affichage de la réussite ou de l'échec de la création d'un utilisateur -->
                     <?php
                         if (isset($isUserCree)) {
@@ -68,7 +68,7 @@
                         <div class="row zoneCreation p-3">
                             <!-- Champs de saisie -->
                             <h2>Informations personnelles</h2>
-                            <div class="col-4">
+                            <div class="col-12 col-md-6 col-lg-4 mb-3 mb-md-none">
                                 <?php
                                     if (isset($isUserCree) && array_key_exists("nom", $champsVides) || array_key_exists("homonymes", $champsInvalides)) {
                                         echo "<label for='name' name='Nom' class='text-danger'>Nom</label><br>";
@@ -77,9 +77,9 @@
                                     }
                                 
                                 ?>
-                                <input type='text' name='name' value='<?=$nom?>' placeholder='ex: Kam'/>
+                                <input class="col-12" type='text' name='name' value='<?=$nom?>' placeholder='ex: Kam'/>
                             </div>
-                            <div class="col-4">
+                            <div class="col-12 col-md-6 col-lg-4 mb-3 mb-md-none">
                                 <?php    
                                     if (isset($isUserCree) && array_key_exists("prenom", $champsVides) || array_key_exists("homonymes", $champsInvalides)) {
                                         echo '<label for="firstname" name="Prénom" class="text-danger">Prénom</label><br>';
@@ -87,9 +87,9 @@
                                         echo '<label for="firstname" name="Prénom">Prénom</label><br>';
                                     }
                                 ?>
-                                <input type="text" name="firstname" value="<?=$prenom;?>" placeholder="ex: Casimir"/>
+                                <input class="col-12" type="text" name="firstname" value="<?=$prenom;?>" placeholder="ex: Casimir"/>
                             </div>
-                            <div class="col-4 mb-5">
+                            <div class="col-12 col-md-6 col-lg-4 mb-5">
                                 <?php
                                     if (isset($isUserCree) && array_key_exists("telephone", $champsVides)) {
                                         echo '<label for="phone" name="Téléphone" class="text-danger">N° de Téléphone</label><br>';
@@ -97,10 +97,10 @@
                                         echo '<label for="phone" name="Téléphone">N° de Téléphone</label><br>';
                                     }
                                 ?>
-                                <input type="text" name="phone" value="<?=$tel;?>" placeholder="ex: 1234 ou 0781890933"/>
+                                <input class="col-12" type="text" name="phone" value="<?=$tel;?>" placeholder="ex: 1234 ou 0781890933"/>
                             </div>
                             <h2>Informations connexion</h2>
-                            <div class="col-4">
+                            <div class="col-12 col-md-6 col-lg-4 mb-3 mb-md-none">
                                 <?php
                                     if (isset($isUserCree) && array_key_exists("identifiant", $champsVides) || array_key_exists("idSimilaire", $champsInvalides)) {
                                         echo '<label for="login" name="Identifiant" class="text-danger">Identifiant</label><br>';
@@ -108,9 +108,9 @@
                                         echo '<label for="login" name="Identifiant">Identifiant</label><br>';
                                     }
                                 ?>
-                                <input type="text" name="login" value="<?=$login;?>" placeholder="ex: kamc"/>
+                                <input type="text" class="col-12" name="login" value="<?=$login;?>" placeholder="ex: kamc" />
                             </div>
-                            <div class="col-8 mb-5">
+                            <div class="col-12 col-md-6 col-lg-4 mb-3 mb-md-none mb-5">
                                 <?php
                                     if (isset($isUserCree) && array_key_exists("mdp", $champsVides)) {
                                         echo '<label for="password" name="Mot de passe" class="text-danger">Mot de passe</label><br>';
@@ -118,23 +118,25 @@
                                         echo '<label for="password" name="Mot de passe">Mot de passe</label><br>';
                                     }
                                 ?>
-                                <input type="password" name="password" placeholder="Entrez le mot de passe"/>
+                                <input type="password" class="col-12" name="password" placeholder="Entrez le mot de passe"/>
                             </div>
 
                             <!-- Liste des rôles -->
                             <h2>Catégorie</h2>
-                            <select name="role" class="col-4" id="role" required>
-                                <?php
-                                    while ($role = $roles->fetch()) {
-                                        echo "<option value='".$role['id']."'>".$role['nomRole']."</option>";
-                                    }
-                                ?> 
-                            </select>
+                            <div class="col-12 col-md-6 col-lg-4 mb-3 mb-md-5 mb-lg-1">
+                                <select name="role" id="role" required class="col-12">
+                                    <?php
+                                        while ($role = $roles->fetch()) {
+                                            echo "<option value='".$role['id']."'>".$role['nomRole']."</option>";
+                                        }
+                                    ?> 
+                                </select>
+                            </div>
 
                                 <!-- Bouton de validation -->
-                            <div class="col-12 text-end">
-                                <input type="submit" value="Annuler" name ="cancel" class="boutonAnnuler"/>&nbsp;&nbsp;
-                                <input type="submit" value="Créer" name ="create" class="bouton"/>
+                            <div class="col-12 row d-flex flex-row-reverse">
+                                <input type="submit" value="Annuler" name ="cancel" class="boutonAnnuler me-md-3 order-2 order-md-2 col-12 col-md-4 col-lg-3 text-right"/>&nbsp;&nbsp;
+                                <input type="submit" value="Créer" name ="create" class="bouton order-1 order-md-1 mb-3 col-12 col-md-4 col-lg-3 text-right"/>
                             </div>
                         </div>
                     </form>
