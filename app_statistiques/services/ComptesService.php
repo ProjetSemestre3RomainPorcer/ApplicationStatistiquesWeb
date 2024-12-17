@@ -63,7 +63,7 @@ class ComptesService {
      */
     private static function creerPersonne(PDO $pdo, string $nom, string $prenom,
                                    ?string $tel, int $estExterne): string {
-        $idPersonne = -1;
+        $idPersonne = -1; // Echec de la création d'une personne
         try {
             /* Tente d'insérer une personne dans la base de données */
             $sql = "INSERT INTO Personne (nom, prenom, telephone, estExterne) 
@@ -94,6 +94,8 @@ class ComptesService {
         $doesPersonExists = false;
 
         try {
+            /* On vérifie si une personne avec le même nom et le même prénom
+             * est enregistré dans la BDD */
             $sql = "SELECT nom, prenom 
                     FROM Personne 
                     WHERE nom LIKE :nom 
@@ -102,7 +104,10 @@ class ComptesService {
             $stmt = $pdo->prepare($sql);
             $stmt->execute([ 'nom'    => $nom,
                              'prenom' => $prenom ]);
-            if ($stmt->rowCount() != 0) {
+
+            /* Si au moins 1 personne est répertorié avec le nom et 
+             * le prénom passé en paramètres */
+            if ($stmt->rowCount() != 0) { 
                 $doesPersonExists = true;
             }
         } catch(PDOException $e) {
