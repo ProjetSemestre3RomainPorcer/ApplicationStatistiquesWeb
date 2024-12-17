@@ -1,6 +1,6 @@
 <!-- Pop-up de confirmation générique (gérée à l'aide de Bootstrap) -->
-<div class="modal fade" id="modal" tabindex="-1" 
-     aria-labelledby="genericConfirmationModal" aria-hidden="true">
+<form class="modal fade" id="modal" method="POST" tabindex="-1"
+      aria-labelledby="genericConfirmationModal" aria-hidden="true">
 
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
@@ -19,9 +19,9 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" 
                         data-bs-dismiss="modal">Annuler</button>
-                <button type="button" class="btn btn-primary" 
+                <button type="submit" class="btn btn-primary" 
                         id="btn-confirm">Confirmer</button>
             </div>
         </div>
     </div>
-</div>
+</form>
