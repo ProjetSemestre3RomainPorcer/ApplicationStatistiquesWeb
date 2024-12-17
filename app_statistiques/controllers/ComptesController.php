@@ -87,6 +87,8 @@ class ComptesController {
                          . "avec succès !");
 
         } else { // On affiche que cet utilisateur ne peut être supprimé 
+
+            /* Récupération de la vue */
             $vue = $this->index($pdo);
             $vue->setVar("toastType", "error"); // toast d'erreur
 

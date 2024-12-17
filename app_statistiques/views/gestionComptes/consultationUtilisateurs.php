@@ -137,7 +137,6 @@
                                     <td><?= $compte["nom"] ?></td>
                                     <td><?= $compte["prenom"] ?></td>
                                     <td><?= $compte["telephone"] ?></td>
-
                                     <!-- Actions -->
                                     <td class="text-center">
                                         <!-- Modification du compte -->
@@ -146,9 +145,10 @@
                                         </a>
                                         <!-- Suppression du compte -->
                                         <a class="fa-regular fa-trash-can"
-                                           name="del-user"
-                                           id="del-user-<?= htmlspecialchars("$compte[id]-$compte[nom]-$compte[prenom]") ?>">
-                                           <!-- TODO cas des noms composés -->
+                                           name="del-user" 
+                                           id="del-user-<?= htmlspecialchars("$compte[id]") ?>" 
+                                           data-user-name = "<?=$compte["nom"]?>" 
+                                           data-user-surname="<?=$compte["prenom"]?>">
                                         </a>
                                     </td>
                                 </tr>

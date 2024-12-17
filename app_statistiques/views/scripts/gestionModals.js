@@ -40,11 +40,11 @@ function createDynamicModal(genericName, modalTitleName,
  */
 function showDeletePopup(event) {
     /* Récupération des données de la page en fonction de l'id du bouton */
-    currentBtnId = event.target.id;
-    currentUserData = currentBtnId.split("-");
-    currrentUserId = currentUserData[2];
-    curentUserName = currentUserData[3];
-    currentUserSurname = currentUserData[4];
+    currentBtn = event.target;
+    console.log();
+    currentUserId = currentBtn.id.split("-")[2]; // Récupération du user id
+    curentUserName = currentBtn.dataset.userName;
+    currentUserSurname = currentBtn.dataset.userSurname;
 
     /* Champs à remplacer dans le modal */
     replaceModalUsername = document.getElementsByName("modal-complete-username");
@@ -56,7 +56,7 @@ function showDeletePopup(event) {
     /* Configuration du bouton de confirmation */
     configureModalConfirmationBtn(
         "btn-confirm-delete-user", 
-        "index.php?controller=Comptes&action=deleteUser&userId="+currrentUserId
+        "index.php?controller=Comptes&action=deleteUser&userId="+currentUserId
     );
 
     /* Affichage de la pop-up */
