@@ -27,7 +27,7 @@
             <h2>1. Editeurs du site</h2>
             <!-- Propriétaire -->
             Ce site est la propriétée de
-            <a href="iut-rodez.fr">
+            <a href="https://www.iut-rodez.fr">
                 l'Institut Universitaire de Technologie de Rodez (IUT de Rodez)
             </a> :
             <ul class="no-list-type">
@@ -128,7 +128,7 @@
             </ul>
 
             Vous pouvez aussi envoyer votre question au propriétaire (IUT de Rodez) par courrier
-            à l'adresse ci-dessous indiquée ou par mail à rgpd@iut-rodez.fr.
+            à l'adresse ci-dessous indiquée ou par mail à <a href="mailto:rgpd@iut-rodez.fr">rgpd@iut-rodez.fr</a>.
             <ul class="no-list-type">
                 <li>Institut Universitaire de Technologie de Rodez (IUT de Rodez)</li>
                 <li>Service communication</li>
