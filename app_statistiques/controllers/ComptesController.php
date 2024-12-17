@@ -98,7 +98,7 @@ class ComptesController {
      * @param PDO $pdo l'objet PDO lié à la base de données
      * @return View la vue de la page de consultation
      */
-    public function edit(PDO $pdo): View {
+    public function edit(PDO $pdo = null): View {
         $userId = HttpHelper::getParam("userId");
         $editedArea = HttpHelper::getParam("editedArea");
         
@@ -150,12 +150,15 @@ class ComptesController {
         $vue = new View("views/gestionComptes/modificationUtilisateur");
 
         /* Récupération des informations de l'utilisateur */
-        try {
-            $infosUtilisateur
-            = $this->comptesService
-                    ->getInformationsUtilisateur($pdo, $userId)
-                    ->fetch();
+        $infosUtilisateur = $this->comptesService
+                                 ->getInformationsUtilisateur($pdo, $userId);
 
+        if ($infosUtilisateur != null) { // pas d'erreur de base de données
+            $infosUtilisateur = $infosUtilisateur->fetch();
+        }
+        
+        if ($infosUtilisateur != null // pas d'erreur de base de données
+            && $infosUtilisateur /* utilisateur trouvé */) {
             /* Ajout du champ userId du $_GET */
             $vue->setVar("userId", $userId);
 
@@ -176,7 +179,7 @@ class ComptesController {
             /* Champs permanents (anciennes valeures) */
             $vue->setVar("current_login", $infosUtilisateur["login"]);
             $vue->setVar("current_role", $infosUtilisateur["nomRole"]);
-        } catch (PDOException $userNotFound) {
+        } else {
             $vue = new View("views/erreur");
             $vue->setVar("codeErreur", "404");
             $vue->setVar("nomErreur", "Utilisateur introuvable");

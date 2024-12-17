@@ -110,11 +110,11 @@ class ComptesService {
      * 
      * @param PDO $pdo l'objet pdo
      * @param string $userId identifiant de l'utilisateur à chercher
-     * @return PDOStatement informations de l'utilisateur
-     * @throws PDOException si l'utilisateur est introuvable
+     * @return PDOStatement informations de l'utilisateur ou null si
+     *         utilisateur introuvable
      */
     public function getInformationsUtilisateur(PDO $pdo,
-                                               string $userId): PDOStatement {
+                                               string $userId): ?PDOStatement {
 
         $sql = "SELECT nom, prenom, telephone, login,
                        Utilisateur.roleUtilisateur, nomRole
@@ -125,12 +125,16 @@ class ComptesService {
                 ON Utilisateur.roleUtilisateur = RoleUtilisateur.id
                 WHERE Utilisateur.id = :idUtilisateur";
 
-        $stmt = $pdo->prepare($sql);
-        $stmt->bindParam("idUtilisateur", $userId);
+        try {
+            $stmt = $pdo->prepare($sql);
+            $stmt->bindParam("idUtilisateur", $userId);
 
-        $stmt->execute();
+            $stmt->execute();
 
-        return $stmt;
+            return $stmt;
+        } catch (PDOException $e) {
+            return null;
+        }
     }
 
     /**
