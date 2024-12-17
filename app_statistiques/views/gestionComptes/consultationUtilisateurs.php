@@ -23,45 +23,15 @@
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-        <!-- Scripts JS -->
+        <!-- Scripts JS pour la gestion des pop-up -->
         <script src="/app_statistiques/views/scripts/gestionModals.js" defer></script>
     </head>
 
     <body>
         <?php include 'views/components/header.php'; ?>
 
-        <!-- Pop-up pour suppression d'utilisateur -->
-
-        <!-- Modal -->
-        <div class="modal fade" id="del-user-popup" tabindex="-1" 
-             aria-labelledby="page-delete-user" aria-hidden="true">
-          <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-              <div class="modal-header">
-                <h1 class="modal-title fs-5" id="modal-del-user-title">
-                    Êtes-vous sûr de vouloir supprimer 
-                    <span name="modal-complete-username"></span> ?
-                </h1>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" 
-                        aria-label="Close"></button>
-              </div>
-              <div class="modal-body" id="modal-del-user-message">
-                Vous êtes sur le point de supprimer 
-                    <span name="modal-complete-username"></span>
-                de la liste des utilisateurs. Toutes données associées à ce 
-                compte seront perdus !
-                <br>
-                Êtes-vous sur de vouloir supprimer ce compte utilisateur ?
-              </div>
-              <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" 
-                        data-bs-dismiss="modal">Annuler</button>
-                <button type="button" class="btn btn-primary" 
-                        id="btn-confirm-delete-user">Confirmer</button>
-              </div>
-            </div>
-          </div>
-        </div>
+        <!-- Pop-up pour confirmer la suppression d'un utilisateur -->
+        <?php include 'views/components/modal.php'; ?>
 
         <!-- Toaster pour message de succès ou d'erreur -->
         <?php
@@ -92,14 +62,14 @@
                         <label for="name-filter" class="me-3 me-sm-2">Nom :</label>
                         <input type="text" name="employeeName"
                                placeholder="ex: Doe" class="form-control"
-                               value="<?= htmlspecialchars($employeeName) ?>">
+                               value="<?= $employeeName ? htmlspecialchars($employeeName) : "" ?>">
                     </div>
 
                     <div>
                         <label for="surname-filter" class="me-2">Prénom :</label>
                         <input type="text" name="employeeSurname"
                                placeholder="ex: John" class="form-control"
-                               value="<?= htmlspecialchars($employeeSurname) ?>">
+                               value="<?= $employeeSurname ? htmlspecialchars($employeeSurname) : "" ?>">
                     </div>
 
                     <!-- Bouton d'actions sur les filtres -->
@@ -132,23 +102,39 @@
                     <!-- Données -->
                     <tbody class="table-group-divider">
                         <?php try {
-                            while ($compte = $comptes->fetch()) { ?>
+                            while ($compte = $comptes->fetch()) {
+                                $nom = htmlspecialchars($compte["nom"]);
+                                $prenom = htmlspecialchars($compte["prenom"]); ?>
+
                                 <tr>
-                                    <td><?= $compte["nom"] ?></td>
-                                    <td><?= $compte["prenom"] ?></td>
-                                    <td><?= $compte["telephone"] ?></td>
+                                    <td><?= $nom ?></td>
+                                    <td><?= $prenom ?></td>
+                                    <td>
+                                        <?= $compte["telephone"]
+                                            ? htmlspecialchars($compte["telephone"]) : "" ?>
+                                    </td>
+
                                     <!-- Actions -->
                                     <td class="text-center">
                                         <!-- Modification du compte -->
                                         <a class="fa-regular fa-pen-to-square"
-                                        href="<?= $urlController ?>&action=modifier&userId=<?= $compte["id"] ?>">
+                                           href="<?= $urlController ?>&action=modifier&userId=<?= $compte["id"] ?>">
                                         </a>
-                                        <!-- Suppression du compte -->
+                                        
+                                        <!--
+                                        Suppression du compte avec toutes les informations
+                                        pour la pop-up de confirmation
+                                        -->
                                         <a class="fa-regular fa-trash-can"
-                                           name="del-user" 
-                                           id="del-user-<?= htmlspecialchars("$compte[id]") ?>" 
-                                           data-user-name = "<?=$compte["nom"]?>" 
-                                           data-user-surname="<?=$compte["prenom"]?>">
+                                           name="del-user"
+                                           data-bs-toggle="modal"
+                                           data-bs-target="#modal"
+                                           data-bs-action="<?= $urlController ?>&action=deleteUser&userId=<?= $compte["id"] ?>"
+                                           data-bs-title="Êtes-vous sûr de vouloir supprimer <?= $prenom . " " . $nom ?> ?"
+                                           data-bs-description="<?= "Vous êtes sur le point de supprimer "
+                                                                    . $prenom . " " . $nom
+                                                                    . " de la liste des utilisateurs. "
+                                                                    . "Toutes données associées à ce compte seront perdues !" ?>"
                                         </a>
                                     </td>
                                 </tr>
