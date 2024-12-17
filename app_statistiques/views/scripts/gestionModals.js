@@ -104,6 +104,7 @@ createDynamicModal("del-user", "modal-del-user-title", "modal-del-user-message",
 // ====================================================== //
 
 /*
+ * TODO: A METTRE DANS UN MARKDOWN
  * Le code ci-dessous est la template pour pouvoir développer
  * une fonction gérant une pop-up (modal en Bootstrap 5.3)
  * 
