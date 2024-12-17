@@ -215,6 +215,8 @@ class ComptesController {
      */
     private function editUserArea(PDO $pdo,
                                   string $userId, string $editedArea): View {
+        
+        $view = $this->showEditingUserPage($pdo, $userId);
 
         if ($editedArea == "personal_information") {
             // Informations personnelles
@@ -222,18 +224,31 @@ class ComptesController {
             $surname = HttpHelper::getParam("surname");
             $phone_number = HttpHelper::getParam("phone_number") ?: "NULL";
 
-            // TODO vérifier à la main pour champs avec html
-
             /* Vérification des champs */
             if (strlen($name) < 1) {
-                // TODO erreur (toaster ?)
-                var_dump("ERREUR PRENOM"); // stub
+                $view->setVar('toastType', 'error');
+                $view->setVar('toastMessage', 
+                              'Impossible d\'enregistrer un prénom vide.');
+            } else if (strlen($name) > 50) {
+                $view->setVar('toastType', 'error');
+                $view->setVar('toastMessage', 
+                              'Impossible d\'enregistrer un prénom de ' 
+                              . 'plus de 50 caractères.');
             } else if (strlen($surname) < 1) {
-                // TODO erreur (toaster ?)
-                var_dump("ERREUR NOM"); // stub
-            } else if (!is_numeric($phone_number) || strlen($phone_number) > 4) {
-                // TODO erreur (toaster ?)
-                var_dump("ERREUR NUMERO TEL"); // stub
+                $view->setVar('toastType', 'error');
+                $view->setVar('toastMessage', 
+                              'Impossible d\'enregistrer un nom vide.');
+            } else if (strlen($surname) > 50) {
+                $view->setVar('toastType', 'error');
+                $view->setVar('toastMessage', 
+                              'Impossible d\'enregistrer un nom de ' 
+                              . 'plus de 50 caractères.');
+            } else if (!is_numeric($phone_number)
+                       || strlen($phone_number) != 4) {
+                $view->setVar('toastType', 'error');
+                $view->setVar('toastMessage', 
+                              'Le numéro de téléphone d\'un employé doit être ' 
+                              . 'sur 4 chiffres (ex : 0666).');
             } else { // champs valides
 
                 /* Modification de l'utilisateur */
@@ -241,9 +256,6 @@ class ComptesController {
                 = $this->comptesService
                        ->updateInformationsPersonne($pdo, $userId, $surname,
                                                     $name, $phone_number);
-    
-                // TODO message succès (true) / échec (false)
-                var_dump($succes_modification); // stub
             }
         } else if ($editedArea == "login"
                    || $editedArea == "password"
@@ -253,25 +265,43 @@ class ComptesController {
 
             /* Vérification du champ */
             if (strlen($field) < 1) {
-                // TODO erreur (toaster ?)
-                var_dump("ERREUR " . $editedArea); // stub
+                $view->setVar('toastType', 'error');
+                $view->setVar('toastMessage', 
+                              'Impossible d\'enregistrer un identifiant ou '
+                              . 'un mot de passe vide.');
             } else {
                 $succes_modification
                 = $this->comptesService
                        ->updateChampUtilisateur($pdo, $userId,
                                                 $editedArea, $field);
-
-                // TODO message succès (true) / échec (false)
-                var_dump($succes_modification); // stub
             }
         } else {
             $view = new View("views/erreur");
             $view->setVar("codeErreur", "400");
             $view->setVar("nomErreur", "Modification invalide");
-            return $view;
+        }
+
+        /* Message du succès ou d'erreur de  la modification */
+        if (isset($succes_modification) // requête effectuée
+            && ($editedArea == "personal_information" 
+                || $editedArea == "login"
+                || $editedArea == "passsword" 
+                || $editedArea == "roleUtilisateur")) {
+
+            if ($succes_modification) {
+                $view->setVar('toastType', 'success');
+                $view->setVar('toastMessage', 
+                              'Les modifications ont été enregistrées.');
+            } else {
+                $view->setVar('toastType', 'error');
+                $view->setVar('toastMessage', 
+                              'Une erreur est survenue, '
+                              . 'veuillez vérifier les champs '
+                              . 'ou réessayer plus tard.');
+            }
         }
 
         // Affichage de la page de modification
-        return $this->showEditingUserPage($pdo, $userId);
+        return $view;
     }
 }
