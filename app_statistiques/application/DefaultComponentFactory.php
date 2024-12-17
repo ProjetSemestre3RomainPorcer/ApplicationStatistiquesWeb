@@ -2,11 +2,15 @@
 namespace application;
 
 use controllers\HomeController;
-use controllers\ComptesController;
-use controllers\AuthentificationController;
 
-use services\ReservationsService;
+use controllers\AuthentificationController;
+use controllers\ComptesController;
+use controllers\MentionsLegalesController;
+
 use services\ComptesService;
+use services\ReservationsService;
+use services\UsersService;
+
 use yasmf\ComponentFactory;
 use yasmf\NoControllerAvailableForNameException;
 use yasmf\NoServiceAvailableForNameException;
@@ -32,6 +36,7 @@ class DefaultComponentFactory implements ComponentFactory {
             "Home" => $this->buildHomeController(),
             "Authentification" => $this->buildAuthentificationController(),
             "Comptes" => $this->buildComptesController(),
+            "MentionsLegales" => $this->buildMentionsLegalesController(),
             default => throw new NoControllerAvailableForNameException($controller_name)
         };
     }
@@ -89,5 +94,13 @@ class DefaultComponentFactory implements ComponentFactory {
      */
     private function buildAuthentificationController(): AuthentificationController {
         return new AuthentificationController($this->buildServiceByName("Comptes"));
+    }
+
+    /**
+     * @return MentionsLegalesController le contrôleur de la page des
+     *         mentions légales
+     */
+    private function buildMentionsLegalesController(): MentionsLegalesController {
+        return new MentionsLegalesController();
     }
 }

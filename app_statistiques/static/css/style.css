@@ -131,6 +131,11 @@ tfoot {
     background: var(--primary);
 }
 
+/* Liste sans style */
+.no-list-type {
+    list-style-type: none;
+}
+
 /* ======================================== */
 
 /* Menu de navigation */

@@ -17,7 +17,7 @@ L'entreprise dispose de salles partagées qui peuvent être réservées par tous
 Un site internet existe déjà pour gérer les réservations des salles mais présente de nombreux défauts, nous sommes donc chargés de sa refonte.
 
 Le site permet d'abord à des administrateurs de créer et gérer des comptes utilisateurs et des salles.  
-Ensuite, il permet à tous les employés de réserver des salles mais aussi de consulter l'ensemble des salles et réservations.  
+Ensuite, il permet à tous les employés de réserver des salles mais aussi de consulter l'ensemble des salles et réservations.
 Le site permet, pour finir, d'exporter toutes les données dans des fichiers csv, exploitables dans [l'outil d'analyse statistiques](https://github.com/SAE3-01-DeveloppementApplication/ApplicationStatistiquesJava).
 
 ## Équipe
@@ -31,10 +31,10 @@ L'équipe de développement est composée de :
 
 ### Répartition des rôles
 Puisque dans une SAE, les rôles de Product Owner et de Scrum Master peuvent changer selon les itérations :
-| Itération                       | Product Owner          | Scrum Master           |
+| Itération                      | Product Owner          | Scrum Master           |
 | ------------------------------- | ---------------------- | ---------------------  |
 | IT0 (du 29/11/24 au 05/12/24)   | SOLIGNAC Corentin      | PORCER Romain          |
-| IT1 (du 06/12/24 au 19/12/24)   |                        |                        |
+| IT1 (du 06/12/24 au 19/12/24)   | PORCER Romain          | SOLIGNAC Corentin      |
 | IT2 (du 20/12/24 au 09/01/25)   |                        |                        |
 
 ## Ressources
