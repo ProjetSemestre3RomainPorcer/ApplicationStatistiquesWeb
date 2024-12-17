@@ -1,0 +1,32 @@
+/* ===== Pages de consultations */
+
+/* Boutons d'actions */
+.fa-trash-can {
+    cursor: pointer;
+    align-content: center;
+    border-width: 0px;
+    width: 30px; /* pour pouvoir cliquer autour du bouton */
+    height: 30px;
+    font-size: 25px;
+    transition: 0.1s ease-in;
+    color: var(--danger);
+    background-color: var(--background);
+}
+.fa-trash-can:hover {
+    color: var(--danger-hover);
+}
+
+.fa-pen-to-square {
+    cursor: pointer;
+    align-content: center;
+    border-width: 0px;
+    width: 30px; /* pour pouvoir cliquer autour du bouton */
+    height: 30px;
+    font-size: 25px;
+    transition: 0.1s ease-in;
+    color: var(--primary);
+    background-color: var(--background);
+}
+.fa-pen-to-square:hover {
+    color: var(--primary-hover);
+}

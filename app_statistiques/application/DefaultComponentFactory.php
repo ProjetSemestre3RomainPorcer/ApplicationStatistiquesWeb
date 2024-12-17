@@ -2,7 +2,10 @@
 namespace application;
 
 use controllers\HomeController;
+use controllers\ComptesController;
 use controllers\AuthentificationController;
+
+use services\ReservationsService;
 use services\ComptesService;
 use yasmf\ComponentFactory;
 use yasmf\NoControllerAvailableForNameException;
@@ -15,6 +18,7 @@ use yasmf\NoServiceAvailableForNameException;
  */
 class DefaultComponentFactory implements ComponentFactory {
 
+    private ?ReservationsService $reservationsService = null;
     private ?ComptesService $comptesService = null;
 
     /**
@@ -27,6 +31,7 @@ class DefaultComponentFactory implements ComponentFactory {
         return match ($controller_name) {
             "Home" => $this->buildHomeController(),
             "Authentification" => $this->buildAuthentificationController(),
+            "Comptes" => $this->buildComptesController(),
             default => throw new NoControllerAvailableForNameException($controller_name)
         };
     }
@@ -39,13 +44,27 @@ class DefaultComponentFactory implements ComponentFactory {
      */
     public function buildServiceByName(string $service_name): mixed {
         return match($service_name) {
+
+            "Reservations" => $this->buildReservationsService(),
             "Comptes" => $this->buildComptesService(),
             default => throw new NoServiceAvailableForNameException($service_name)
         };
     }
 
     /**
-     * @return ComptesService
+     * @return ReservationsService service contenant les traitements
+     *         des réservations
+     */
+    private function buildReservationsService(): ReservationsService {
+        if ($this->reservationsService == null) {
+            $this->reservationsService = new ReservationsService();
+        }
+        return $this->reservationsService;
+    }
+
+    /**
+     * @return ComptesService service contenant les traitements
+     *         des comptes utilisateurs
      */
     private function buildComptesService(): ComptesService {
         if ($this->comptesService == null) {
@@ -56,7 +75,12 @@ class DefaultComponentFactory implements ComponentFactory {
 
     /** @return HomeController le contrôleur de la page d'accueil */
     private function buildHomeController(): HomeController {
-        return new HomeController();
+        return new HomeController($this->buildReservationsService());
+    }
+
+    /** @return ComptesController le contrôleur de gestion des comptes */
+    private function buildComptesController(): ComptesController {
+        return new ComptesController($this->buildComptesService());
     }
 
     /**

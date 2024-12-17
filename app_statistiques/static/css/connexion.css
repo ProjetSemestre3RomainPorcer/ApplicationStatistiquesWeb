@@ -48,8 +48,9 @@ html {
 .connexion-zone .fa-user, .connexion-zone .fa-lock {
     font-size: 25px;
 }
-input {
+.form-control, .form-control:focus {
     width: 80%!important;
+    background-color: var(--background)!important;
 }
 
 /* Modification du bouton primaire pour la page de connexion */
