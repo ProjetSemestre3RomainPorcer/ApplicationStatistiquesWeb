@@ -7,7 +7,6 @@ use PDOStatement;
 
 /**
  * Contient les traitements liés aux comptes utilisateurs.
- * 
  * @author Groupe S3
  */
 class ComptesService {
@@ -27,11 +26,13 @@ class ComptesService {
                                             int $role, string $nom,
                                             string $prenom, ?string $tel): bool {
         $idPersonne = ComptesService::creerPersonne($pdo, $nom, $prenom, $tel, 0);
-        if ($idPersonne == -1) {
+        if ($idPersonne == -1) { // Echec de la création d'une personne
             return false;
         } // else
         
         try {
+
+            /* Tentative d'insertion d'un utilisateur dans la BDD */
             $sql = "INSERT INTO Utilisateur (login, password, roleUtilisateur,
                                              idPersonne) 
                     VALUES (:login, :password, 
@@ -64,6 +65,7 @@ class ComptesService {
                                    ?string $tel, int $estExterne): string {
         $idPersonne = -1;
         try {
+            /* Tente d'insérer une personne dans la base de données */
             $sql = "INSERT INTO Personne (nom, prenom, telephone, estExterne) 
                     VALUES (:nom, :prenom, :telephone, :estExterne)";
 
@@ -74,7 +76,7 @@ class ComptesService {
                              'estExterne' => $estExterne ]);
             $idPersonne = $pdo->lastInsertId();
         } catch(PDOException $e) {
-            return $idPersonne; // -1
+            return $idPersonne; // -1 <=> Echec de la création
         }
         return $idPersonne;
     }
@@ -85,10 +87,12 @@ class ComptesService {
      * @param PDO $pdo la connexion à la BD
      * @param string $nom le nom de la personne
      * @param string $prenom le prénom de la personne
-     * @return true si la personne existe déjà, false sinon
+     * @return true ssi la personne existe déjà
      */
-    public function personneExiste(PDO $pdo, string $nom, string $prenom) {
-        $existe = false;
+    public function personneExiste(PDO $pdo, string $nom, string $prenom):bool {
+        /* Par défaut on considère que la personne n'existe pas */
+        $doesPersonExists = false;
+
         try {
             $sql = "SELECT nom, prenom 
                     FROM Personne 
@@ -99,32 +103,40 @@ class ComptesService {
             $stmt->execute([ 'nom'    => $nom,
                              'prenom' => $prenom ]);
             if ($stmt->rowCount() != 0) {
-                $existe = true;
+                $doesPersonExists = true;
             }
         } catch(PDOException $e) {
             // erreur BD
         }
-        return $existe;
+        return $doesPersonExists;
     }
 
-    public function utilisateurExiste(PDO $pdo, string $login) {
-        $existe = false;
-        try {
+    /**
+     * Vérifie si un utilisateur avec l'identifiant fournis 
+     * est déjà présent dans la base de données
+     * @param PDO $pdo la connexion à la BD
+     * @param string $login l'identifiant de l'utilisateur
+     * @return true ssi la personne existe déjà
+     */
+    public function utilisateurExiste(PDO $pdo, string $login): bool {
+        
+        /* Par défaut on considère que l'utilisateur n'existe pas */
+        $doesUserExists = false;       
+         try {
             $sql = "SELECT login FROM Utilisateur WHERE login LIKE :login";
             $stmt = $pdo->prepare($sql);
             $stmt->execute(['login' => $login ]);
             if ($stmt->rowCount() != 0) {
-                $existe = true;
+                $doesUserExists = true;
             }
         } catch(PDOException $e) {
             // erreur BD
         }
-        return $existe;
+        return $doesUserExists;
     }
 
     /**
      * Récupère la liste des rôles utilisateurs.
-     * 
      * @param PDO $pdo l'objet pdo
      * @return PDOStatement les rôles utilisateurs trouvés ou null
      *         en cas d'erreur

@@ -9,7 +9,6 @@ use yasmf\View;
 /**
  * Contrôleur par défaut gérant la page d'accueil des utilisateurs
  * connectés.
- * 
  * @autor Groupe S3
  */
 class ComptesController {
@@ -25,7 +24,6 @@ class ComptesController {
 
     /**
      * Action par défaut pour afficher la page.
-     *
      * @return View la vue de la création d'un utilisateur
      */
     public function index(PDO $pdo): View {
@@ -77,7 +75,7 @@ class ComptesController {
             $champsVides["mdp"] = "mot de passe";
         }
         if ($uExiste) {
-            $champsInvalides["idSimilaire"] = "identifiant";
+            $champsInvalides["idSimilaire"] = "identifiant similaire";
         }
 
         /* Message renvoyé après le clic sur le bouton créer */
@@ -100,7 +98,7 @@ class ComptesController {
                            . implode(", ", $champsVides) . ". ";
             }
             if ($pExiste || $uExiste) {
-                $message .= "Un " implode(" et ", $champsInvalides) . " existe déjà.";
+                $message .= "Un " . implode(" et ", $champsInvalides) . " existe déjà.";
             }
         }
 
