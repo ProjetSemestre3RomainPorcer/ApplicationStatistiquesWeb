@@ -23,7 +23,8 @@
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-        <script src="outilsbootstrap-5.3.2-dist/js/bootstrap.js"></script>
+
+        <!-- Scripts JS -->
         <script src="/app_statistiques/views/scripts/gestionModals.js" defer></script>
     </head>
 
@@ -63,40 +64,12 @@
           </div>
         </div>
 
-        <!-- toasters -->
-
-        <!-- toaster pour suppression effectuée avec succès -->
-
-        <div class="toast-container position-fixed bottom-0 end-0 p-3">
-            <div id="del-user-success-toast" class="toast align-items-center border-0" role="alert" aria-live="assertive" aria-atomic="true">
-                <div class="d-flex success-container">
-                <div class="toast-body">
-                    <div class="inner-toast-body">
-                        <i class="fa-regular fa-circle-check success-mark"></i>
-                        <span ><?= isset($successToastMessage) ? $successToastMessage : "" ?></span> 
-                    </div>
-                </div>
-                <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
-                </div>
-            </div>
-        </div>
-
-        <!-- suppression impossible pour cause de réservations -->
-
-
-        <div class="toast-container position-fixed bottom-0 end-0 p-3">
-            <div id="del-user-error-toast" class="toast align-items-center border-0" role="alert" aria-live="assertive" aria-atomic="true">
-                <div class="d-flex success-container">
-                <div class="toast-body">
-                    <div class="inner-toast-body">
-                        <i class="fa-regular fa-circle-xmark cross-mark"></i>
-                        <span><?= isset($errorToastMessage) ? $errorToastMessage : "" ?></span> 
-                    </div>
-                </div>
-                <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
-                </div>
-            </div>
-        </div>
+        <!-- Toaster pour message de succès ou d'erreur -->
+        <?php
+            if (isset($toastType) && isset($toastMessage)) {
+                include 'views/components/toaster.php';
+            }
+        ?>
 
         <div class="container">
             <!-- Titre de la page -->
@@ -199,20 +172,6 @@
                 </table>
             </div>
         </div>
-
-        
-        <?php 
-
-        /* Affichage des toasts */
-        
-        if (isset($toastType)) {
-            if ($toastType == "deleteUserSuccess") {
-                echo "<script>bootstrap.Toast.getOrCreateInstance(document.getElementById('del-user-success-toast')).show()</script>";
-            } else if ($toastType == "deleteUserError") {
-                echo "<script>bootstrap.Toast.getOrCreateInstance(document.getElementById('del-user-error-toast')).show()</script>";
-            }
-        }
-        ?>
 
         <!-- TODO footer -->
     </body>
