@@ -25,6 +25,13 @@
     <body>
         <?php include 'views/components/header.php'; ?>
 
+        <!-- Toaster pour message de succès ou d'erreur -->
+        <?php
+            if (isset($toastType) && isset($toastMessage)) {
+                include 'views/components/toaster.php';
+            }
+        ?>
+
         <div class="container">
             <div class="zoneFormulaire">
                 <a class="btn btn-dark" href="index.php?controller=Comptes">
