@@ -129,14 +129,24 @@ class ComptesController {
             header("Location: index.php?controller=Comptes");
             exit();
 
-        } else if ($editedArea != null) {
-            /* Un champ a été modifié */
-            return $this->editUserArea($pdo, $userId, $editedArea);
-
+        } else if ($editedArea != null) { // Un champ a été modifié
+            /* 
+             * L'administrateur ne peut pas s'enlever les 
+             * permissions administrateur.
+             */
+            if ($editedArea == "roleUtilisateur" && $userId == $_SESSION["id"]) {
+                $view = $this->showEditingUserPage($pdo, $userId);
+                $view->setVar('toastType', 'error');
+                $view->setVar('toastMessage', 
+                              'Vous ne pouvez pas modifier votre propre rôle.');
+            } else {
+                $view = $this->editUserArea($pdo, $userId, $editedArea); 
+            }
         } else {
             /* Affichage de la page de modification */
-            return $this->showEditingUserPage($pdo, $userId);
+            $view = $this->showEditingUserPage($pdo, $userId);
         }
+        return $view;
     }
 
     /**
