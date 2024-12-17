@@ -9,8 +9,8 @@
                     <div class="inner-toast-body">
                         <!-- Icône du toast -->
                         <i class="fa-regular <?= $toastType == "success"
-                                                 ? "fa-circle-check success-mark"
-                                                 : "fa-circle-xmark cross-mark" ?>"></i>
+                                                 ? "fa-circle-check"
+                                                 : "fa-circle-xmark" ?>"></i>
 
                         <!-- Message -->
                         <span><?= $toastMessage ?></span>
