@@ -238,14 +238,14 @@ class ComptesController {
             $phone_number = HttpHelper::getParam("phone_number") ?: "NULL";
 
             /* Vérification des champs */
-            if (strlen($name) < 1) {
+            if (strlen($name) < 1 || ctype_space($name)) {
                 $toastType = 'error';
                 $toastMessage = 'Impossible d\'enregistrer un prénom vide.';
             } else if (strlen($name) > 50) {
                 $toastType = 'error';
                 $toastMessage = 'Impossible d\'enregistrer un prénom de ' 
                                 . 'plus de 50 caractères.';
-            } else if (strlen($surname) < 1) {
+            } else if (strlen($surname) < 1 || ctype_space($surname)) {
                 $toastType = 'error';
                 $toastMessage = 'Impossible d\'enregistrer un nom vide.';
             } else if (strlen($surname) > 50) {
@@ -272,7 +272,7 @@ class ComptesController {
             $field = HttpHelper::getParam($editedArea); // champ à modifier
 
             /* Vérification du champ */
-            if (strlen($field) < 1) {
+            if (strlen($field) < 1 || ctype_space($field)) {
                 $toastType = 'error';
                 $toastMessage = 'Impossible d\'enregistrer un identifiant ou '
                                 . 'un mot de passe vide.';
@@ -304,7 +304,7 @@ class ComptesController {
                 /* Actualisation de la session si l'utilisateur se modifie */
                 if ($userId == $_SESSION["id"] 
                     && $editedArea == "personal_information") {
-                        
+
                     $_SESSION["surname"] = HttpHelper::getParam("surname");
                     $_SESSION["name"] = HttpHelper::getParam("name");
                 }
