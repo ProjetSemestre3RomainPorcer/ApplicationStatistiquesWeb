@@ -302,12 +302,11 @@ class ComptesController {
                 $toastMessage = 'Les modifications ont été enregistrées.';
                 
                 /* Actualisation de la session si l'utilisateur se modifie */
-                $isSelfEditing = $userId == $_SESSION["id"];
-                if ($isSelfEditing && $editedArea == "personal_information") {
+                if ($userId == $_SESSION["id"] 
+                    && $editedArea == "personal_information") {
+                        
                     $_SESSION["surname"] = HttpHelper::getParam("surname");
                     $_SESSION["name"] = HttpHelper::getParam("name");
-                } else if ($isSelfEditing && $editedArea == "login") {
-                    $_SESSION["login"] = HttpHelper::getParam("login");
                 }
             } else {
                 $toastType = 'error';
