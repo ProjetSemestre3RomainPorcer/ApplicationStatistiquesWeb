@@ -95,11 +95,27 @@ class ComptesController {
      * TODO
      */
     public function deleteUser($pdo) {
-        /* Vérifie si l'utilisateur n'a pas de réservation */
-        if ($this->comptesService->doesUserExists($pdo)
-            && !$this->comptesService->hasReservation($pdo)) {
-            
+        // TODO vérifier que l'utilisateur n'essaye pas de supprimer son propre compte
+
+        if (!$this->comptesService->doesUserExists($pdo)) { // TODO gestion erreur BD
+            // Utilisateur inexistant
+            $vue = $this->index($pdo);
+            $vue->setVar("toastType", "error"); // toast d'erreur
+            $vue->setVar("toastMessage",
+                         "L'utilisateur n'existe pas ou a déjà été "
+                         . "supprimé.");
+
+        } else if ($this->comptesService->hasReservation($pdo)) { // TODO gestion erreur BD
+            // L'utilisateur a des réservations 
+            $vue = $this->index($pdo);
+            $vue->setVar("toastType", "error"); // toast d'erreur
+            $vue->setVar("toastMessage",
+                         "L'utilisateur ne peut pas être supprimé car il "
+                         . "a des réservations à son nom.");
+
+        } else { // utilisateur existant sans aucune réservation            
             /* Suppression d'un utilisateur */
+            // TODO gestion erreur BD
             $isOk = $this->comptesService->deleteComptes($pdo);
             
             $vue = $this->index($pdo);
@@ -113,25 +129,6 @@ class ComptesController {
                 $vue->setVar("toastMessage",
                              "La suppression a échouché, veuillez "
                              . "réessayer plus tard.");
-            }
-
-        } else { // On affiche que cet utilisateur ne peut être supprimé 
-
-            /* Récupération de la vue */
-            $vue = $this->index($pdo);
-            $vue->setVar("toastType", "error"); // toast d'erreur
-
-            // TODO gestion erreur BD
-            if (!$this->comptesService->doesUserExists($pdo)) {
-                // Utilisateur inexistant
-                $vue->setVar("toastMessage",
-                             "L'utilisateur n'existe pas ou a déjà été "
-                             . "supprimé.");
-            } else if ($this->comptesService->hasReservation($pdo)) {
-                // L'utilisateur a des réservations 
-                $vue->setVar("toastMessage",
-                             "L'utilisateur ne peut pas être supprimé car il "
-                             . "a des réservations à son nom.");
             }
         }
 
