@@ -9,6 +9,8 @@
     $tel = "";
     $login = "";
     $role = "";
+
+    //TODO faire l'affichage de la pop-up si création d'un administrateur
 ?>
 
 <!DOCTYPE html>
@@ -72,20 +74,44 @@
                                 <input type='text' name='name' value='<?=$nom?>' placeholder='ex: Kam'/>
                             </div>
                             <div class="col-4">
-                                <label for="firstname" name="Prénom">Prénom</label><br>
+                                <?php    
+                                    if (isset($isUserCree) && array_key_exists("prenom", $champsVides) || array_key_exists("homonymes", $champsInvalides)) {
+                                        echo '<label for="firstname" name="Prénom" class="text-danger">Prénom</label><br>';
+                                    } else {
+                                        echo '<label for="firstname" name="Prénom">Prénom</label><br>';
+                                    }
+                                ?>
                                 <input type="text" name="firstname" value="<?=$prenom;?>" placeholder="ex: Casimir"/>
                             </div>
                             <div class="col-4 mb-5">
-                                <label for="phone" name="Téléphone">N° de Téléphone</label><br>
+                                <?php
+                                    if (isset($isUserCree) && array_key_exists("telephone", $champsVides)) {
+                                        echo '<label for="phone" name="Téléphone" class="text-danger">N° de Téléphone</label><br>';
+                                    } else {
+                                        echo '<label for="phone" name="Téléphone">N° de Téléphone</label><br>';
+                                    }
+                                ?>
                                 <input type="text" name="phone" value="<?=$tel;?>" placeholder="ex: 1234 ou 0781890933"/>
                             </div>
                             <h2>Informations connexion</h2>
                             <div class="col-4">
-                                <label for="login" name="Identifiant">Identifiant</label><br>
-                                <input type="text" name="login" value="<?=$login;?>" placeholder="ex: kamc" value=""/>
+                                <?php
+                                    if (isset($isUserCree) && array_key_exists("identifiant", $champsVides) || array_key_exists("idSimilaire", $champsInvalides)) {
+                                        echo '<label for="login" name="Identifiant" class="text-danger">Identifiant</label><br>';
+                                    } else {
+                                        echo '<label for="login" name="Identifiant">Identifiant</label><br>';
+                                    }
+                                ?>
+                                <input type="text" name="login" value="<?=$login;?>" placeholder="ex: kamc"/>
                             </div>
                             <div class="col-8 mb-5">
-                                <label for="password" name="Mot de passe">Mot de passe</label><br>
+                                <?php
+                                    if (isset($isUserCree) && array_key_exists("mdp", $champsVides)) {
+                                        echo '<label for="password" name="Mot de passe" class="text-danger">Mot de passe</label><br>';
+                                    } else {
+                                        echo '<label for="password" name="Mot de passe">Mot de passe</label><br>';
+                                    }
+                                ?>
                                 <input type="password" name="password" placeholder="Entrez le mot de passe"/>
                             </div>
 
