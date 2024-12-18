@@ -1,13 +1,7 @@
 <?php
-    use yasmf\HttpHelper;
     use controllers\AuthentificationController;
 
-    /* Utilisation des variables de session */
-    $prenomUtilisateur = $_SESSION["name"]; 
-    $nomUtilisateur = $_SESSION["surname"]; 
     $isAdmin = AuthentificationController::isUserAdmin();
-
-    $currentController = HttpHelper::getParam("controller") ?: "Home";
 ?>
 
 <footer class="mt-5 container-fluid row">
