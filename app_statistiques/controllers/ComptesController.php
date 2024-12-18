@@ -2,7 +2,6 @@
 namespace controllers;
 
 use PDO;
-use PDOException;
 use services\ComptesService;
 use yasmf\HttpHelper;
 use yasmf\View;

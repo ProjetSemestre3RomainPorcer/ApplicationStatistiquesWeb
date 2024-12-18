@@ -1,7 +1,6 @@
 <?php 
 namespace services;
 
-use Exception;
 use PDO;
 use PDOStatement;
 use PDOException;
