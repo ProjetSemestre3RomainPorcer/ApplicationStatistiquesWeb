@@ -51,12 +51,12 @@ class ComptesController {
         } // Le bouton annulé n'a pas été cliqué
             
         /* Récupération des paramètres HTTP */
-        $nom = htmlspecialchars(HttpHelper::getParam("name")) ?: "";
-        $prenom = htmlspecialchars(HttpHelper::getParam("firstname")) ?: "";
-        $telephone = htmlspecialchars(HttpHelper::getParam("phone")) ?: null;
-        $login = htmlspecialchars(HttpHelper::getParam("login")) ?: "";
-        $pwd = htmlspecialchars(HttpHelper::getParam("password")) ?: "";
-        $role = htmlspecialchars(HttpHelper::getParam("role")) ?: "";
+        $nom = HttpHelper::getParam("name") ?: "";
+        $prenom = HttpHelper::getParam("firstname") ?: "";
+        $telephone = HttpHelper::getParam("phone") ?: null;
+        $login = HttpHelper::getParam("login") ?: "";
+        $pwd = HttpHelper::getParam("password") ?: "";
+        $role = HttpHelper::getParam("role") ?: "";
         
         /* Création des variables avec des valeurs par défaut */
         $isUserCree = false;
