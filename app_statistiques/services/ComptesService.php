@@ -161,17 +161,17 @@ class ComptesService {
      *         null en cas de problème dans l'exécution de la requête
      */
     public function doesUserExists(PDO $pdo, string $userId): ?bool {
-        $isUserExisting = false;
+        $userExists = false;
         try {
-            $stmt = $pdo->query("SELECT id FROM Utilisateur");
-            while ($row = $stmt->fetch()) {
-                if ($row["id"] == $userId) {
-                    $isUserExisting = true;
-                }
-            }   
+            $stmt = $pdo->prepare("SELECT id FROM Utilisateur WHERE id = :id");
+            $stmt->bindParam("id", $userId);
+            $stmt->execute();
+            if ($stmt->fetch()) {
+                $userExists = true;
+            }
         } catch (PDOException $pbRequete) {
             return null;
         }
-        return $isUserExisting;
+        return $userExists;
     }
 }
