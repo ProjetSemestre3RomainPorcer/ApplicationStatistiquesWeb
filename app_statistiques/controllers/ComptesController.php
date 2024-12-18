@@ -95,83 +95,75 @@ class ComptesController {
     }
     
     /**
-     * Tente de supprimer un utilisateur de la base de données
-     * @param mixed $pdo Le lien avec la base de donnée
-     * @return View La vue à transmettre au routeur
-     */
-    public function deleteUser(PDO $pdo = null) {
-        try {
+ * Tente de supprimer un utilisateur de la base de données
+ * @param mixed $pdo Le lien avec la base de donnée
+ * @return View La vue à transmettre au routeur
+ */
+public function deleteUser(PDO $pdo = null) {
+        if ($pdo == null) {
+            // Pas de liens avec la base de données
 
-            if ($pdo == null) {
-                // Pas de liens avec la base de données
-
-                $vue = new View("views/erreur");
-                $vue->setVar("codeErreur", "503");
-                $vue->setVar("nomErreur", "Base de données inaccessible");
-                return $vue;
-            }
-
-            // Récupération des données à exploiter
-            // par le controller
-            $doesUserDontExists = !$this->comptesService->doesUserExists($pdo);
-            $hasReservation = $this->comptesService->hasReservation($pdo);
-
-            if ($doesUserDontExists == null 
-                || $hasReservation  == null) {
-                // La base de données ne répond pas
-                $vue = new View("views/erreur");
-                $vue->setVar("codeErreur", "500");
-                $vue->setVar("nomErreur", "Erreur de base de données");
-            }
-
-            if ($doesUserDontExists) { 
-                // Utilisateur inexistant
-                $vue = $this->index($pdo);
-                $vue->setVar("toastType", "error"); // toast d'erreur
-                $vue->setVar("toastMessage",
-                             "L'utilisateur n'existe pas ou a déjà été "
-                             . "supprimé.");
-    
-            } else if (HttpHelper::getParam(name: "userId") == $_SESSION["id"]) {
-    
-                // L'utilisateur connecté tente de supprimer son compte
-                $vue = $this->index($pdo);
-                $vue->setVar("toastType", "error"); // toast d'erreur
-                $vue->setVar("toastMessage",
-                             "Vous ne pouvez pas supprimer un utilisateur"
-                            . " si vous êtes connecté au compte à supprimer !");
-    
-            } else if ($hasReservation) { 
-                // L'utilisateur a des réservations 
-                $vue = $this->index($pdo);
-                $vue->setVar("toastType", "error"); // toast d'erreur
-                $vue->setVar("toastMessage",
-                             "L'utilisateur ne peut pas être supprimé car il "
-                             . "a des réservations à son nom.");
-    
-            } else { // utilisateur existant sans aucune réservation            
-                /* Suppression d'un utilisateur */
-                $isOk = $this->comptesService->deleteComptes($pdo);
-                
-                $vue = $this->index($pdo);
-                if ($isOk) {
-                    $vue->setVar("toastType", "success");
-                    $vue->setVar("toastMessage",
-                                 "La suppression de l'utilisateur s'est effectuée "
-                                 . "avec succès !");
-                } else {
-                    $vue->setVar("toastType", "error");
-                    $vue->setVar("toastMessage",
-                                 "La suppression a échouché, veuillez "
-                                 . "réessayer plus tard.");
-                }
-            }
-        } catch (PDOException $pbRecuperationUser) {
             $vue = new View("views/erreur");
-            $vue->setVar("codeErreur", "500");
-            $vue->setVar("nomErreur", "Accès aux données de la base de donnée compromis");
+            $vue->setVar("codeErreur", "503");
+            $vue->setVar("nomErreur", "Base de données inaccessible");
+            return $vue;
         }
 
+        // Récupération des données à exploiter
+        // par le controller
+        $doesUserDontExists = !$this->comptesService->doesUserExists($pdo);
+        $hasReservation = $this->comptesService->hasReservation($pdo);
+
+        if ($doesUserDontExists == null 
+            || $hasReservation  == null) {
+            // La base de données ne répond pas
+            $vue = new View("views/erreur");
+            $vue->setVar("codeErreur", "500");
+            $vue->setVar("nomErreur", "Erreur de base de données");
+        }
+
+        if ($doesUserDontExists) { 
+            // Utilisateur inexistant
+            $vue = $this->index($pdo);
+            $vue->setVar("toastType", "error"); // toast d'erreur
+            $vue->setVar("toastMessage",
+                            "L'utilisateur n'existe pas ou a déjà été "
+                            . "supprimé.");
+
+        } else if (HttpHelper::getParam(name: "userId") == $_SESSION["id"]) {
+
+            // L'utilisateur connecté tente de supprimer son compte
+            $vue = $this->index($pdo);
+            $vue->setVar("toastType", "error"); // toast d'erreur
+            $vue->setVar("toastMessage",
+                            "Vous ne pouvez pas supprimer un utilisateur"
+                        . " si vous êtes connecté au compte à supprimer !");
+
+        } else if ($hasReservation) { 
+            // L'utilisateur a des réservations 
+            $vue = $this->index($pdo);
+            $vue->setVar("toastType", "error"); // toast d'erreur
+            $vue->setVar("toastMessage",
+                            "L'utilisateur ne peut pas être supprimé car il "
+                            . "a des réservations à son nom.");
+
+        } else { // utilisateur existant sans aucune réservation            
+            /* Suppression d'un utilisateur */
+            $isOk = $this->comptesService->deleteComptes($pdo);
+            
+            $vue = $this->index($pdo);
+            if ($isOk) {
+                $vue->setVar("toastType", "success");
+                $vue->setVar("toastMessage",
+                                "La suppression de l'utilisateur s'est effectuée "
+                                . "avec succès !");
+            } else {
+                $vue->setVar("toastType", "error");
+                $vue->setVar("toastMessage",
+                                "La suppression a échouché, veuillez "
+                                . "réessayer plus tard.");
+            }
+        }
 
         /* Renvoi de la vue initiale */
         return $vue;
