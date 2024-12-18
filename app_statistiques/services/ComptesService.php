@@ -185,6 +185,8 @@ class ComptesService {
             $stmt->bindParam("name", $name);
             $stmt->bindParam("phone_number", $phone_number);
 
+            $stmt->execute();
+
             return true; // succès
         } catch (PDOException $pbExecution) {
             return false; // erreur
