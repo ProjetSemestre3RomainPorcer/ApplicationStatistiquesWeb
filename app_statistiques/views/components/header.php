@@ -119,11 +119,11 @@
                         </ul>
                     </li>
                 <?php } else { ?>
-                    <div class="nav-item">
+                    <li class="nav-item">
                         <a class="nav-link" href="index.php?controller=Authentification">
                             Se connecter
                         </a>
-                    </div>
+                    </li>
                 <?php } ?>
             </ul>
         </div>
