@@ -4,7 +4,7 @@
     $isAdmin = AuthentificationController::isUserAdmin();
 ?>
 
-<footer class="mt-5 container-fluid row">
+<footer class="container-fluid row classic-footer">
     <!-- Partie gauche -->
     <div class="footer-left col-12 col-md-4">
         <!-- Logo -->

@@ -256,6 +256,10 @@ footer {
     background-color: var(--secondary);
 }
 
+.classic-footer {
+    margin-top: 4rem!important;
+}
+
 /* Logo (partie gauche du footer */
 .footer-left {
     height: 100%;
