@@ -62,16 +62,16 @@
                         <label for="surname-filter" class="me-3 me-sm-2">Nom :</label>
                         <input type="text" name="employeeSurname"
                                placeholder="ex: Doe" class="form-control"
-                               value="<?= $employeeName
-                                          ? htmlspecialchars($employeeName) : "" ?>">
+                               value="<?= $employeeSurname
+                                          ? htmlspecialchars($employeeSurname) : "" ?>">
                     </div>
 
                     <div>
                         <label for="name-filter" class="me-2">Prénom :</label>
                         <input type="text" name="employeeName"
                                placeholder="ex: John" class="form-control"
-                               value="<?= $employeeSurname
-                                          ? htmlspecialchars($employeeSurname) : "" ?>">
+                               value="<?= $employeeName
+                                          ? htmlspecialchars($employeeName) : "" ?>">
                     </div>
 
                     <!-- Bouton d'actions sur les filtres -->
