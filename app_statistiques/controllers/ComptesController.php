@@ -7,8 +7,6 @@ use services\ComptesService;
 use yasmf\HttpHelper;
 use yasmf\View;
 
-session_start();
-
 /**
  * Contrôleur gérant la consultation, l'ajout, la modification et
  * la suppression de comptes utilisateurs.
@@ -35,7 +33,7 @@ class ComptesController {
      * @return View la vue de la page de consultation
      */
     public function index(PDO $pdo = null): View {
-        /* Affichage d'erreur si base de données innaccessible */
+        /* Affichage d'erreur si base de données inaccessible */
         if ($pdo == null) {
             $view = new View("views/erreur");
             $view->setVar("codeErreur", "503");
@@ -100,14 +98,15 @@ class ComptesController {
      * @return View La vue à transmettre au routeur
      */
     public function deleteUser(PDO $pdo = null) {
+        /* Affichage d'erreur si base de données inaccessible */
         if ($pdo == null) {
-            // Pas de liens avec la base de données
-
             $vue = new View("views/erreur");
             $vue->setVar("codeErreur", "503");
             $vue->setVar("nomErreur", "Base de données inaccessible");
             return $vue;
         }
+
+        session_start();
 
         /* Récupération des données */
         $doesUserDontExists = !$this->comptesService->doesUserExists($pdo);
