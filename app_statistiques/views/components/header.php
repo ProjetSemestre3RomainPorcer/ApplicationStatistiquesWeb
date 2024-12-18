@@ -70,7 +70,7 @@
                         </a>
                         <ul class="dropdown-menu dropdown-menu-end">
                             <li>
-                                <a class="dropdown-item" href="#">
+                                <a class="dropdown-item" href="static/texts/NoticeEmploye.pdf" target="_blank">
                                     Documentation utilisateur
                                 </a>
                             </li>
