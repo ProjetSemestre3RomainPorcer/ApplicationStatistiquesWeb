@@ -1,0 +1,53 @@
+/* ===== Pages de modifications */
+
+.zoneFormulaire {
+    min-width: 42%; /* pour le confort visuel */
+}
+
+.zoneFormulaire input, .zoneFormulaire input:focus,
+.zoneFormulaire select, .zoneFormulaire select:focus { /* champs */
+    width: 100%!important;
+    background-color: var(--background)!important;
+}
+
+.zoneFormulaire .btn-primary { /* bouton principal */
+    width: 100%;
+}
+
+/* Champs du formulaire de modification */
+.zoneFormulaire label {
+    font-weight: 500;
+    margin-bottom: 2px;
+}
+
+/* Informations supplémentaires d'un label */
+.sub-label {
+    font-size: 15px;
+}
+
+/* Zone de danger (informations de connexion) */
+.zoneFormulaire .dangerZone {
+    padding: 10px;
+    border-radius: 5px;
+    border: .5px solid var(--danger-light);
+}
+.zoneFormulaire .dangerZone .btn-primary {
+    width: auto;
+}
+
+/* Pour la gestion d'affichage dynamique dans la zone de danger */
+.dangerZone .collapse:not(.show) {
+    display: none!important;
+}
+.dangerZone .collapsing {
+    transition: none!important;
+}
+
+/* Bouton de validation des champs de la zone de danger */
+.dangerZone .btn-validerDanger {
+    background-color: var(--danger)!important;
+    color: var(--background)!important;
+}
+.dangerZone .btn-validerDanger:hover {
+    background-color: var(--danger-hover)!important;
+}

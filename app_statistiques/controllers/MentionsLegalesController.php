@@ -16,6 +16,8 @@ class MentionsLegalesController {
      * @return View la vue par défaut avec les mentions légales
      */
     public function index(): View {
+        session_start();
+        
         return new View("views/mentionsLegales");
     }
 }
