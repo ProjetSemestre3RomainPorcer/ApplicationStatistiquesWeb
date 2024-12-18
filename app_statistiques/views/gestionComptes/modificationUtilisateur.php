@@ -63,17 +63,20 @@
 
                     <div> <!-- Prénom -->
                         <label for="name">Prénom</label>
-                        <input type="text" name="name" class="form-control"
-                            value="<?= htmlspecialchars($name) ?>" maxlength="50" required>
+                        <input type="text" id="name" name="name" class="form-control"
+                               value="<?= htmlspecialchars($name) ?>" 
+                               maxlength="50" required>
                     </div>
                     <div> <!-- Nom -->
                         <label for="surname">Nom</label>
-                        <input type="text" name="surname" class="form-control"
-                            value="<?= htmlspecialchars($surname) ?>" maxlength="50" required>
+                        <input type="text" id="surname" name="surname" class="form-control"
+                               value="<?= htmlspecialchars($surname) ?>" 
+                               maxlength="50" required>
                     </div>
                     <div> <!-- Téléphone -->
                         <label for="phone_number">Téléphone</label>
-                        <input type="text" name="phone_number" class="form-control"
+                        <input type="text" id="phone_number"
+                               name="phone_number" class="form-control"
                                value="<?= htmlspecialchars($phone_number) ?>" maxlength="4" 
                                placeholder="Exemple : 0000">
                     </div>
@@ -91,7 +94,7 @@
                     <div class="d-flex flex-column gap-2">
                         <div class="d-flex align-items-center justify-content-between">
                             <div>
-                                <label for="login">Identifiant</label>
+                                <label for="loginField">Identifiant</label>
                                 <!-- Identifiant actuel -->
                                 <p class="mb-0 sub-label login-collapse collapse show">
                                     Actuellement :
@@ -99,7 +102,7 @@
                                 </p>
                             </div>
                             <!-- Bouton pour ouvrir la modification -->
-                            <div class="btn btn-danger" type="button"
+                            <div class="btn btn-danger"
                                 data-bs-toggle="collapse"
                                 data-bs-target=".login-collapse">
                                 Modifier l'identifiant
@@ -135,9 +138,9 @@
                     <!-- Mot de passe -->
                     <div class="d-flex flex-column gap-2">
                         <div class="d-flex align-items-center justify-content-between">
-                            <label for="password">Mot de passe</label>
+                            <label for="passwordField">Mot de passe</label>
                             <!-- Bouton pour ouvrir la modification -->
-                            <div class="btn btn-danger" type="button"
+                            <div class="btn btn-danger"
                                  data-bs-toggle="collapse" data-bs-target="#password">
                                 Modifier le mot de passe
                             </div>
@@ -173,7 +176,7 @@
                     <div class="d-flex flex-column gap-2">
                         <div class="d-flex align-items-center justify-content-between">
                             <div>
-                                <label for="roleUtilisateur">Rôle</label>
+                                <label for="roleField">Rôle</label>
                                 <!-- Rôle actuel -->
                                 <p class="mb-0 sub-label role-id-collapse collapse show">
                                     Actuellement :
@@ -181,7 +184,7 @@
                                 </p>
                             </div>
                             <!-- Bouton pour ouvrir la modification -->
-                            <div class="btn btn-danger" type="button"
+                            <div class="btn btn-danger"
                                  data-bs-toggle="collapse"
                                  data-bs-target=".role-id-collapse">
                                 Modifier le rôle
@@ -195,7 +198,7 @@
 
                             <!-- Liste des rôles -->
                             <select id="roleField" name="roleUtilisateur" 
-                                    class="form-select" required>
+                                    class="form-select">
                                 <?php foreach ($roles as $role) {
                                     echo "<option value='";
                                     echo htmlspecialchars($role["id"]) . "'";
