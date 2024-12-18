@@ -88,11 +88,7 @@
                 
                 <div class="dangerZone d-flex flex-column gap-4">
                     <!-- Identifiant -->
-                    <form action="<?= $urlController ?>&userId=<?= $userId ?>"
-                        method="POST" class="d-flex flex-column gap-2">
-
-                        <input type="text" name="editedArea" value="login" hidden>
-
+                    <div class="d-flex flex-column gap-2">
                         <div>
                             <div class="d-flex align-items-center justify-content-between">
                                 <div>
@@ -113,16 +109,29 @@
 
                             <!-- Modification affichée quand demandée -->
                             <div class="collapse mt-1 d-flex gap-3 login-collapse">
-                                <input type="text" name="login" class="form-control"
-                                    value="<?= htmlspecialchars($login) ?>" required maxlength="50">
+                                <input id="loginArea" type="text"
+                                       name="editedArea" value="login" hidden>
+
+                                <input id="loginField" type="text" name="login" class="form-control"
+                                       value="<?= htmlspecialchars($login) ?>" required maxlength="50">
                                 
-                                <!-- TODO pop-up de confirmation !!!!!! -->
-                                <button type="submit" class="btn btn-danger btn-validerDanger">
+                                <button type="submit" 
+                                        class="btn btn-danger btn-validerDanger"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#modal"
+                                        data-bs-action="<?= $urlController ?>&userId=<?= $userId ?>"
+                                        data-bs-title="Êtes-vous sûr de vouloir modifier l'identifiant ?"
+                                        data-bs-description="<?= "Vous êtes sur le point de modifier" 
+                                                                 . " l'identifiant de connexion de " 
+                                                                 . htmlspecialchars($current_name) . " "
+                                                                 . htmlspecialchars($current_surname)
+                                                                 . ". Cette action est irréversible." ?>"
+                                        data-bs-data='{"login": "loginField", "editedArea": "loginArea"}'>
                                     Valider
                                 </button>
                             </div>
                         </div>
-                    </form>
+                    </div>
                     
                     <!-- Mot de passe -->
                     <div class="d-flex flex-column gap-2">
@@ -154,7 +163,7 @@
                                                                  . " le mot de passe de " 
                                                                  . htmlspecialchars($current_name) . " "
                                                                  . htmlspecialchars($current_surname)
-                                                                 . ".\nCette action est irréversible." ?>"
+                                                                 . ". Cette action est irréversible." ?>"
                                         data-bs-data='{"password": "passwordField", "editedArea": "passwordArea"}'>
                                     Valider
                                 </button>
@@ -163,11 +172,7 @@
                     </div>
                     
                     <!-- Rôle de l'utilisateur (administrateur, etc.) -->
-                    <form action="<?= $urlController ?>&userId=<?= $userId ?>"
-                        method="POST" class="d-flex flex-column gap-2">
-
-                        <input type="text" name="editedArea" value="roleUtilisateur" hidden>
-
+                    <div class="d-flex flex-column gap-2">
                         <div>
                             <div class="d-flex align-items-center justify-content-between">
                                 <div>
@@ -188,8 +193,10 @@
 
                             <!-- Modification affichée quand demandée -->
                             <div class="collapse role-id-collapse mt-1 d-flex gap-3">
+                                <input id="roleArea" type="text" name="editedArea" value="roleUtilisateur" hidden>
                                 <!-- Liste des rôles -->
-                                <select name="roleUtilisateur" class="form-select" required>
+                                <select id="roleField" name="roleUtilisateur" 
+                                        class="form-select" required>
                                     <?php foreach ($roles as $role) {
                                         echo "<option value='";
                                         echo htmlspecialchars($role["id"]) . "'";
@@ -201,13 +208,24 @@
                                     } ?>
                                 </select>
                                 
-                                <!-- TODO pop-up de confirmation !!!!!! -->
-                                <button type="submit" class="btn btn-danger btn-validerDanger">
+                                <button type="submit" 
+                                        class="btn btn-danger btn-validerDanger"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#modal"
+                                        data-bs-action="<?= $urlController ?>&userId=<?= $userId ?>"
+                                        data-bs-title="Êtes-vous sûr de vouloir modifier le rôle ?"
+                                        data-bs-description="<?= "Vous êtes sur le point de modifier" 
+                                                                 . " le rôle de " 
+                                                                 . htmlspecialchars($current_name) . " "
+                                                                 . htmlspecialchars($current_surname)
+                                                                 . ". Cette action est irréversible et"
+                                                                 . " modifiera ses permissions." ?>"
+                                        data-bs-data='{"roleUtilisateur": "roleField", "editedArea": "roleArea"}'>
                                     Valider
                                 </button>
                             </div>
                         </div>
-                    </form>
+                    </div>
                 </div>
             </div>
         </div>
