@@ -107,7 +107,7 @@ class ComptesController {
 
                 $vue = new View("views/erreur");
                 $vue->setVar("codeErreur", "503");
-                $vue->setVar("nomErreur", "La base de données n'est pas joignable");
+                $vue->setVar("nomErreur", "Base de données inaccessible");
                 return $vue;
             }
 
@@ -121,7 +121,7 @@ class ComptesController {
                 // La base de données ne répond pas
                 $vue = new View("views/erreur");
                 $vue->setVar("codeErreur", "500");
-                $vue->setVar("nomErreur", "La base de données ne répond pas");
+                $vue->setVar("nomErreur", "Erreur de base de données");
             }
 
             if ($doesUserDontExists) { 
