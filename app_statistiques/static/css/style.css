@@ -301,6 +301,7 @@ footer .nav-link:hover {
 .simple-footer {
     position: fixed;
     bottom: 0;
+    color: var(--text)!important;
     background-color: var(--secondary);
 }
 .simple-footer .footer-content {
