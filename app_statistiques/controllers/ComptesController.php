@@ -121,26 +121,21 @@ class ComptesController {
 
         session_start();
 
+        $toastType = "error"; // erreur dans la plupart des conditions
         if ($doesUserDontExists) { // utilisateur inexistant
             $vue = $this->index($pdo);
-            $vue->setVar("toastType", "error"); // toast d'erreur
-            $vue->setVar("toastMessage",
-                         "L'utilisateur n'existe pas ou a déjà été supprimé.");
+            $toastMessage = "L'utilisateur n'existe pas ou a déjà été supprimé.";
 
         } else if ($userId == $_SESSION["id"]) {
             // L'utilisateur connecté tente de supprimer son compte
             $vue = $this->index($pdo);
-            $vue->setVar("toastType", "error"); // toast d'erreur
-            $vue->setVar("toastMessage",
-                         "Vous ne pouvez pas supprimer votre propre compte.");
+            $toastMessage = "Vous ne pouvez pas supprimer votre propre compte.";
 
         } else if ($hasReservation) { 
             // On ne peut pas supprimer l'utilisateur s'il a des réservations 
             $vue = $this->index($pdo);
-            $vue->setVar("toastType", "error"); // toast d'erreur
-            $vue->setVar("toastMessage",
-                         "L'utilisateur ne peut pas être supprimé car il "
-                         . "a des réservations à son nom.");
+            $toastMessage = "L'utilisateur ne peut pas être supprimé car il "
+                            . "a des réservations à son nom.";
 
         } else { // utilisateur existant sans aucune réservation            
             /* Suppression d'un utilisateur */
@@ -148,19 +143,18 @@ class ComptesController {
             
             $vue = $this->index($pdo);
             if ($isOk) {
-                $vue->setVar("toastType", "success");
-                $vue->setVar("toastMessage",
-                             "La suppression de l'utilisateur s'est effectuée "
-                             . "avec succès.");
+                $toastType = "success";
+                $toastMessage = "La suppression de l'utilisateur s'est "
+                                . "effectuée avec succès.";
             } else {
-                $vue->setVar("toastType", "error");
-                $vue->setVar("toastMessage",
-                             "La suppression a échoué, veuillez "
-                             . "réessayer plus tard.");
+                $toastMessage = "La suppression a échoué, veuillez "
+                                . "réessayer plus tard.";
             }
         }
 
         /* Renvoi de la vue initiale */
+        $vue->setVar("toastType", $toastType);
+        $vue->setVar("toastMessage", $toastMessage);
         return $vue;
     }
 }
