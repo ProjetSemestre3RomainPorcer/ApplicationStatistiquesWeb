@@ -1,12 +1,12 @@
 <!-- Pop-up de confirmation générique (gérée à l'aide de Bootstrap) -->
 <form class="modal fade" id="modal" method="POST" tabindex="-1"
-      aria-labelledby="genericConfirmationModal" aria-hidden="true">
+      aria-hidden="true">
 
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <!-- En-tête de la pop-up -->
             <div class="modal-header">
-                <h1 class="modal-title fs-5"></h1> <!-- titre -->
+                <h1 class="modal-title fs-5">-</h1> <!-- titre -->
 
                 <button type="button" class="btn-close"
                         data-bs-dismiss="modal" aria-label="Close"></button>

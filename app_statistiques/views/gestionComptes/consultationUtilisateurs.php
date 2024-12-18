@@ -60,7 +60,7 @@
 
                     <div>
                         <label for="surname-filter" class="me-3 me-sm-2">Nom :</label>
-                        <input type="text" name="employeeSurname"
+                        <input type="text" name="employeeSurname" id="surname-filter"
                                placeholder="ex: Doe" class="form-control"
                                value="<?= $employeeSurname
                                           ? htmlspecialchars($employeeSurname) : "" ?>">
@@ -68,7 +68,7 @@
 
                     <div>
                         <label for="name-filter" class="me-2">Prénom :</label>
-                        <input type="text" name="employeeName"
+                        <input type="text" name="employeeName" id="name-filter"
                                placeholder="ex: John" class="form-control"
                                value="<?= $employeeName
                                           ? htmlspecialchars($employeeName) : "" ?>">
@@ -134,7 +134,6 @@
                                         pour la pop-up de confirmation
                                         -->
                                         <a class="fa-regular fa-trash-can"
-                                           name="del-user"
                                            data-bs-toggle="modal"
                                            data-bs-target="#modal"
                                            data-bs-action="<?= $urlController ?>&action=deleteUser&userId=<?= $compte["id"] ?>"
@@ -142,7 +141,7 @@
                                            data-bs-description="<?= "Vous êtes sur le point de supprimer "
                                                                     . $prenom . " " . $nom
                                                                     . " de la liste des utilisateurs. "
-                                                                    . "Toutes les données associées à ce compte seront perdues." ?>"
+                                                                    . "Toutes les données associées à ce compte seront perdues." ?>">
                                         </a>
                                     </td>
                                 </tr>
