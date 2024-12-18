@@ -172,7 +172,10 @@ class ComptesController {
             /* Ajout du champ userId du $_GET */
             $vue->setVar("userId", $userId);
 
-            /* Ajout des champs au $_POST pour la vue */
+            /* 
+             * Récupération des champs du $_POST ou des informations 
+             * de l'utilisateur pour la vue
+             */
             $vue->setVar("name", HttpHelper::getParam("name")
                                  ?: $infosUtilisateur["prenom"]);
             $vue->setVar("surname", HttpHelper::getParam("surname")
@@ -189,26 +192,26 @@ class ComptesController {
             $vue->setVar("current_surname", $infosUtilisateur["nom"]);
             $vue->setVar("current_login", $infosUtilisateur["login"]);
             $vue->setVar("current_role", $infosUtilisateur["nomRole"]);
+
+            /*
+             * Récupération de la liste des rôles en tableau
+             * pour limiter les erreurs
+             */
+            $roles = [];
+            $roles_stmt = $this->comptesService->getRolesUtilisateur($pdo);
+            if ($roles_stmt != null) { // pas d'erreur
+                while ($role = $roles_stmt->fetch()) {
+                    $roles[] = $role;
+                }
+            }
+            
+            $vue->setVar("roles", $roles); // passage des rôles à la vue
         } else {
             $vue = new View("views/erreur");
             $vue->setVar("codeErreur", "404");
             $vue->setVar("nomErreur", "Utilisateur introuvable");
             return $vue;
         }
-
-        /*
-         * Récupération de la liste des rôles en tableau
-         * pour limiter les erreurs
-         */
-        $roles = [];
-        $roles_stmt = $this->comptesService->getRolesUtilisateur($pdo);
-        if ($roles_stmt != null) { // pas d'erreur
-            while ($role = $roles_stmt->fetch()) {
-                $roles[] = $role;
-            }
-        }
-        
-        $vue->setVar("roles", $roles); // passage des rôles à la vue
 
         return $vue;
     }
