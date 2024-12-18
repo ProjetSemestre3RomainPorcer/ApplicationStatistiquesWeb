@@ -110,13 +110,11 @@ class ComptesService {
     /**
      * Supprime le compte utilisateur selon l'id spécifié
      * @param PDO $pdo l'objet pdo lié à la base de données
+     * @param string $userId l'identifiant de l'utilisateur à supprimer
      * @return bool true si la suppression a eu lieu, false sinon
      */
-    public function deleteComptes(PDO $pdo): bool {
-        
+    public function deleteComptes(PDO $pdo, string $userId): bool {
         try {
-            $userId = HttpHelper::getParam(name: "userId") ?: "";
-
             $sql = "DELETE FROM Utilisateur WHERE id = :id";
             $stmt = $pdo->prepare($sql);
             $stmt->bindParam("id", $userId);
@@ -132,19 +130,12 @@ class ComptesService {
     /**
      * Vérifie si un utilisateur a des réservations
      * @param PDO $pdo l'objet pdo lié à la base de données
-     * @param mixed $userId l'id de l'utilisateur cherché
+     * @param string $userId l'id de l'utilisateur cherché
      * @return bool true si l'utilisateur a des réservations, false sinon,
      *         null en cas de problème dans l'exécution de la requête
      */
-    public function hasReservation(PDO $pdo): bool|null {
-
-        if ($pdo == null) {
-            return null;
-        }
-        
+    public function hasReservation(PDO $pdo, string $userId): ?bool {
         try {
-            $userId = HttpHelper::getParam(name: "userId") ?: "";
-
             $sql = "SELECT COUNT(*) AS nbReservations 
                     FROM informations_reservations infos
                     INNER JOIN Utilisateur u
@@ -169,28 +160,18 @@ class ComptesService {
      * @return bool true si l'utilisateur existe, false sinon,
      *         null en cas de problème dans l'exécution de la requête
      */
-    public function doesUserExists($pdo): bool|null {
-
-        $userId = HttpHelper::getParam(name: "userId") ?: "";
+    public function doesUserExists(PDO $pdo, string $userId): ?bool {
         $isUserExisting = false;
-
-        if ($pdo == null) {
-            return null;
-        }
-
         try {
-
             $stmt = $pdo->query("SELECT id FROM Utilisateur");
             while ($row = $stmt->fetch()) {
                 if ($row["id"] == $userId) {
                     $isUserExisting = true;
                 }
-            }
-                 
+            }   
         } catch (PDOException $pbRequete) {
             return null;
         }
-
         return $isUserExisting;
     }
 }

@@ -109,8 +109,9 @@ class ComptesController {
         session_start();
 
         /* Récupération des données */
-        $doesUserDontExists = !$this->comptesService->doesUserExists($pdo);
-        $hasReservation = $this->comptesService->hasReservation($pdo);
+        $userId = HttpHelper::getParam(name: "userId") ?: "";
+        $doesUserDontExists = !$this->comptesService->doesUserExists($pdo, $userId);
+        $hasReservation = $this->comptesService->hasReservation($pdo, $userId);
 
         if ($doesUserDontExists == null 
             || $hasReservation  == null) {
@@ -145,7 +146,7 @@ class ComptesController {
 
         } else { // utilisateur existant sans aucune réservation            
             /* Suppression d'un utilisateur */
-            $isOk = $this->comptesService->deleteComptes($pdo);
+            $isOk = $this->comptesService->deleteComptes($pdo, $userId);
             
             $vue = $this->index($pdo);
             if ($isOk) {
