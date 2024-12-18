@@ -107,6 +107,127 @@ class ComptesService {
     }
 
     /**
+     * Récupère toutes les informations d'un compte.
+     * 
+     * @param PDO $pdo l'objet pdo
+     * @param string $userId identifiant de l'utilisateur à chercher
+     * @return PDOStatement informations de l'utilisateur ou null si
+     *         utilisateur introuvable
+     */
+    public function getInformationsUtilisateur(PDO $pdo,
+                                               string $userId): ?PDOStatement {
+
+        $sql = "SELECT nom, prenom, telephone, login,
+                       Utilisateur.roleUtilisateur, nomRole
+                FROM Utilisateur
+                INNER JOIN Personne
+                ON idPersonne = Personne.id
+                INNER JOIN RoleUtilisateur
+                ON Utilisateur.roleUtilisateur = RoleUtilisateur.id
+                WHERE Utilisateur.id = :idUtilisateur";
+
+        try {
+            $stmt = $pdo->prepare($sql);
+            $stmt->bindParam("idUtilisateur", $userId);
+
+            $stmt->execute();
+
+            return $stmt;
+        } catch (PDOException $e) {
+            return null;
+        }
+    }
+
+    /**
+     * Récupère la liste des rôles utilisateurs.
+     * 
+     * @param PDO $pdo l'objet pdo
+     * @return PDOStatement les rôles utilisateurs trouvés ou null
+     *         en cas d'erreur
+     */
+    public function getRolesUtilisateur(PDO $pdo): ?PDOStatement {
+        try {
+            $stmt = $pdo->prepare("SELECT id, nomRole FROM RoleUtilisateur");
+            $stmt->execute();
+
+            return $stmt;
+        } catch (PDOException $pbExecution) {
+            return null;
+        }
+    }
+
+    /**
+     * Modifie le nom et/ou prénom et/ou numéro de téléphone
+     * d'un utilisateur.
+     * 
+     * @param PDO $pdo l'objet pdo
+     * @param string $userId identifiant de l'utilisateur
+     * @param string $name nouveau prénom
+     * @param string $surname nouveau nom
+     * @param string $phone_number nouveau numéro de téléphone
+     * @return bool true si la requête a réussie, false sinon
+     */
+    public function updateInformationsPersonne(PDO $pdo,
+        string $userId, string $surname,
+        string $name, ?string $phone_number): bool {
+
+        $sql = "UPDATE Personne
+                SET nom = :surname, prenom = :name, telephone = :phone_number
+                WHERE Personne.id = (SELECT idPersonne
+                                     FROM Utilisateur
+                                     WHERE Utilisateur.id = :userId)";
+        try {
+            $stmt = $pdo->prepare($sql);
+
+            /* Affectation des paramètres */
+            $stmt->bindParam("userId", $userId);
+            $stmt->bindParam("surname", $surname);
+            $stmt->bindParam("name", $name);
+            $stmt->bindParam("phone_number", $phone_number);
+
+            return true; // succès
+        } catch (PDOException $pbExecution) {
+            return false; // erreur
+        }
+    }
+
+    /**
+     * Modifie un des champs d'un utilisateur (parmi 'login', 'password'
+     * et 'roleUtilisateur').
+     * 
+     * @param PDO $pdo l'objet pdo
+     * @param string $userId identifiant de l'utilisateur
+     * @param string $fieldName nom du champ à modifier
+     * @param string $newValue nouvelle valeur
+     * @return bool true si la requête a réussie, false sinon
+     */
+    public function updateChampUtilisateur(PDO $pdo, string $userId,
+                                           string $fieldName,
+                                           string $newValue): bool {
+
+        $sql = "UPDATE Utilisateur
+                SET " . $fieldName . " = :newValue
+                WHERE id = :userId";
+
+        try {
+            $stmt = $pdo->prepare($sql);
+
+            /* Affectation des paramètres */
+            $stmt->bindParam("userId", $userId);
+            if ($fieldName == "password") {
+                /* Chiffrement si le mot de passe est modifié */
+                $newValue = sha1($newValue);
+            }
+            $stmt->bindParam("newValue", $newValue);
+
+            $stmt->execute();
+            return true; // succès
+        } catch (PDOException $pbExecution) {
+            return false; // erreur
+        }
+    }
+    
+    /**
      * Supprime le compte utilisateur selon l'id spécifié
      * @param PDO $pdo l'objet pdo lié à la base de données
      * @param string $userId l'identifiant de l'utilisateur à supprimer

@@ -1,7 +1,5 @@
 <!-- Pop-up de confirmation générique (gérée à l'aide de Bootstrap) -->
-<form class="modal fade" id="modal" method="POST" tabindex="-1"
-      aria-hidden="true">
-
+<form class="modal fade" id="modal" method="POST" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <!-- En-tête de la pop-up -->

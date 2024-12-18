@@ -126,7 +126,7 @@
                                     <td class="text-center">
                                         <!-- Modification du compte -->
                                         <a class="fa-regular fa-pen-to-square"
-                                           href="<?= $urlController ?>&action=modifier&userId=<?= $compte["id"] ?>">
+                                           href="<?= $urlController ?>&action=edit&userId=<?= $compte["id"] ?>">
                                         </a>
                                         
                                         <!--

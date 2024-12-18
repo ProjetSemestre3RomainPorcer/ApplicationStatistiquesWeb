@@ -121,6 +121,7 @@ INSERT INTO Personne VALUES ('9','Legendre','Noëmie','0600000000','1');
 INSERT INTO Personne VALUES ('10','Leroux','Jacques','0600000001','1');
 INSERT INTO Personne VALUES ('11','Marin','Hector','0666666666','1');
 INSERT INTO Personne VALUES ('12','Tournefeuille','Michel','0655555555','1');
+INSERT INTO Personne VALUES ('13','<h1>balise</h1>','Jean','0755','0');
 
 -- Utilisateur
 INSERT INTO Utilisateur VALUES ('1','admin','W6ph5Mm5Pz8GgiULbPgzG37mj9g=','1','1');
@@ -132,6 +133,7 @@ INSERT INTO Utilisateur VALUES ('6','dupontm','WJwiM1o4HxItEpIl9cC6MFbtWBE=','2'
 INSERT INTO Utilisateur VALUES ('7','martinm','SBdD1jK4DTm8J3HRm-PKMAWz-K8=','2','6');
 INSERT INTO Utilisateur VALUES ('8','legrandjp','fbisd8CRlPiosbKVxQfnhl3OJtY=','1','7');
 INSERT INTO Utilisateur VALUES ('9','deneuvez','73nhFDcvfecWI_fuuVrM-IhmgAs=','2','8');
+INSERT INTO Utilisateur VALUES ('10','<p>balisej</p>','73nhFDcvfecWI_fuuVrM-IhmgAs=','1','13');
 
 -- Salle
 INSERT INTO Salle VALUES ('1','A6','15','1','0','4','0','3');

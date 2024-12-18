@@ -3,12 +3,14 @@
     --primary: #394EAC;
     --primary-shadow: #394eac55;
     --primary-hover: #445cc4;
+    --box: #F4F5F5;
     --secondary: #D9D9D9;
     --secondary-hover: #cbcbcb;
 
     --text: black;
     --text-hover: #494949;
     --danger: #e81919;
+    --danger-light: #ff9b9b;
     --danger-hover: #cb2222;
 
     --background: #fcfcfc;
@@ -86,6 +88,7 @@ tfoot {
 /* Formulaires */
 .btn {
     padding: .3rem .75rem!important;
+    transition: all .3s!important;
 }
 .btn-primary { /* boutons d'actions */
     background-color: var(--primary)!important;
@@ -106,14 +109,35 @@ tfoot {
 .btn-secondary:hover {
     background-color: var(--secondary-hover)!important;
 }
+.btn-dark { /* boutons secondaires */
+    background-color: var(--text)!important;
+    color: var(--background)!important;
+    font-weight: 700!important;
+    --bs-btn-border-color: var(--text)!important;
+    --bs-btn-hover-border-color: var(--text-hover)!important;
+}
+.btn-dark:hover {
+    background-color: var(--text-hover)!important;
+}
+.btn-danger { /* boutons secondaires */
+    background-color: var(--background)!important;
+    color: var(--danger)!important;
+    font-weight: 500!important;
+    --bs-btn-border-color: var(--secondary)!important;
+    --bs-btn-hover-border-color: var(--secondary-hover)!important;
+}
+.btn-danger:hover {
+    color: var(--background)!important;
+    background-color: var(--danger)!important;
+}
 
-.form-control { /* champs pour les saisies */
+.form-control, .form-select { /* champs pour les saisies */
     width: auto!important;
     display: initial!important; /* pour pouvoir l'afficher en ligne */
     padding: .3rem .7rem!important;
     background-color: var(--secondary)!important;
 }
-.form-control:focus {
+.form-control:focus, .form-select:focus {
     border-color: var(--primary)!important;
     background-color: var(--secondary)!important;
     box-shadow: 0 0 0 .2rem #394eac8a!important;
@@ -251,6 +275,19 @@ footer {
 
 /* ======================================== */
 
+/* Zone centrée pour les formulaires de différentes pages */
+.zoneFormulaire {
+    margin: 0 auto;
+    border-radius: 10px;
+    background-color: var(--box);
+    overflow: hidden;
+    align-items: center;
+    padding: 35px 30px;
+    max-width: fit-content;
+}
+
+/* ======================================== */
+
 /* Toaster */
 .toast {
     background-color: var(--background)!important;
@@ -288,5 +325,3 @@ footer {
 .close-toast {
     color: var(--secondary)!important;
 }
-
-/* ======================================== */

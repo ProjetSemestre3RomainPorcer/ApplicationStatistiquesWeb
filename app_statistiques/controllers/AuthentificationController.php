@@ -59,7 +59,6 @@ class AuthentificationController {
                 if ($userData) { // identifiants corrects
                     // Variables de session
                     $_SESSION["id"] = $userData["id"];
-                    $_SESSION["login"] = $login;
                     $_SESSION["surname"] = $userData["nom"];
                     $_SESSION["name"] = $userData["prenom"];
                     $_SESSION["role"] = $userData["nomRole"];
@@ -114,7 +113,7 @@ class AuthentificationController {
     public static function isUserLoggedIn(): bool {
         session_start();
 
-        return isset($_SESSION["id"]) && isset($_SESSION["login"]);
+        return isset($_SESSION["id"]);
     }
 
     /**

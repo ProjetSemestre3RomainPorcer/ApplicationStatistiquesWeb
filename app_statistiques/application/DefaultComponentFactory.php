@@ -2,15 +2,12 @@
 namespace application;
 
 use controllers\HomeController;
-
 use controllers\AuthentificationController;
 use controllers\ComptesController;
 use controllers\MentionsLegalesController;
-
 use services\ComptesService;
 use services\ReservationsService;
 use services\UsersService;
-
 use yasmf\ComponentFactory;
 use yasmf\NoControllerAvailableForNameException;
 use yasmf\NoServiceAvailableForNameException;
