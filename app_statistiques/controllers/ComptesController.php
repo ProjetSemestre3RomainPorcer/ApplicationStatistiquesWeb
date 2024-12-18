@@ -93,9 +93,10 @@ class ComptesController {
     }
     
     /**
-     * Tente de supprimer un utilisateur de la base de données
-     * @param mixed $pdo Le lien avec la base de donnée
-     * @return View La vue à transmettre au routeur
+     * Supprime un utilisateur de la base de données.
+     * 
+     * @param mixed $pdo l'objet pdo lié avec la base de donnée
+     * @return View la vue à transmettre
      */
     public function deleteUser(PDO $pdo = null) {
         /* Affichage d'erreur si base de données inaccessible */
@@ -114,22 +115,19 @@ class ComptesController {
         $hasReservation = $this->comptesService->hasReservation($pdo, $userId);
 
         if ($doesUserDontExists == null 
-            || $hasReservation  == null) {
-            // La base de données ne répond pas
+            || $hasReservation == null) { // erreur de base de données
             $vue = new View("views/erreur");
             $vue->setVar("codeErreur", "500");
             $vue->setVar("nomErreur", "Erreur de base de données");
         }
 
-        if ($doesUserDontExists) { 
-            // Utilisateur inexistant
+        if ($doesUserDontExists) { // utilisateur inexistant
             $vue = $this->index($pdo);
             $vue->setVar("toastType", "error"); // toast d'erreur
             $vue->setVar("toastMessage",
                          "L'utilisateur n'existe pas ou a déjà été supprimé.");
 
         } else if (HttpHelper::getParam("userId") == $_SESSION["id"]) {
-
             // L'utilisateur connecté tente de supprimer son compte
             $vue = $this->index($pdo);
             $vue->setVar("toastType", "error"); // toast d'erreur
@@ -137,7 +135,7 @@ class ComptesController {
                          "Vous ne pouvez pas supprimer votre propre compte.");
 
         } else if ($hasReservation) { 
-            // L'utilisateur a des réservations 
+            // On ne peut pas supprimer l'utilisateur s'il a des réservations 
             $vue = $this->index($pdo);
             $vue->setVar("toastType", "error"); // toast d'erreur
             $vue->setVar("toastMessage",

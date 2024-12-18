@@ -128,7 +128,8 @@ class ComptesService {
     }
 
     /**
-     * Vérifie si un utilisateur a des réservations
+     * Vérifie si un utilisateur a des réservations.
+     * 
      * @param PDO $pdo l'objet pdo lié à la base de données
      * @param string $userId l'id de l'utilisateur cherché
      * @return bool true si l'utilisateur a des réservations, false sinon,
@@ -155,7 +156,7 @@ class ComptesService {
     }
 
     /**
-     * Vérifie si un utilisateur existe
+     * Vérifie si un utilisateur existe.
      * @param PDO $pdo l'objet pdo lié à la base de données
      * @return bool true si l'utilisateur existe, false sinon,
      *         null en cas de problème dans l'exécution de la requête
