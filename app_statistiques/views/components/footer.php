@@ -17,7 +17,7 @@
     <!-- Partie droite -->
     <div class="footer-links col-12">
         <div class="col mb-3">
-            <h5>Pages</h5>
+            <div class="footer-title">Pages</div>
             <ul class="nav flex-column">
                 <li class="nav-item mb-2">
                     <a href="index.php" class="nav-link p-0 text-body-secondary">
@@ -48,7 +48,7 @@
         </div>
 
         <div class="col mb-3">
-            <h5>Liens utiles</h5>
+            <div class="footer-title">Liens utiles</div>
             <ul class="nav flex-column">
                 <li class="nav-item mb-2">
                     <a href="#" class="nav-link p-0 text-body-secondary">

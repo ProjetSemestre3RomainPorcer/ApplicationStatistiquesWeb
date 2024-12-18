@@ -256,30 +256,32 @@ footer {
     background-color: var(--secondary);
 }
 
+/* Liens (partie droite du footer) */
 .footer-links {
     display: flex;
     width: 40%!important;
 }
-
-.text-err-recup-donnees-bdd {
-    color: red;
-    font-weight: bold;
-}
-
-footer .nav-link:hover {
-    color: #755d5d!important;
-}
-
-footer .title-body-secondary {
-    width: 30%;
-}
-
 @media (max-width: 800px) {
     .footer-links {
         width: max-content!important;
         min-width: 100%;
-    }
-    
+    } 
+}
+.footer-title { /* titres */
+    font-weight: 500;
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+footer .nav-link {
+    color: var(--text)!important;
+}
+footer .nav-link:hover {
+    color: var(--text-hover)!important;
+}
+
+footer .title-body-secondary {
+    width: 30%;
 }
 
 /* Pied de page simplifié */
