@@ -232,6 +232,7 @@ class ComptesController {
     private function editUserArea(PDO $pdo,
                                   string $userId, string $editedArea): View {
         
+        $toastType = 'error'; // majorité de toasts d'erreur
         if ($editedArea == "personal_information") {
             // Informations personnelles
             $name = HttpHelper::getParam("name");
@@ -240,27 +241,23 @@ class ComptesController {
             if ($phone_number == "") {
                 $phone_number = null;
             }
- 
+            
             /* Vérification des champs */
             if (strlen($name) < 1 || ctype_space($name)) {
-                $toastType = 'error';
                 $toastMessage = 'Impossible d\'enregistrer un prénom vide.';
             } else if (strlen($name) > 50) {
-                $toastType = 'error';
                 $toastMessage = 'Impossible d\'enregistrer un prénom de ' 
                                 . 'plus de 50 caractères.';
             } else if (strlen($surname) < 1 || ctype_space($surname)) {
-                $toastType = 'error';
                 $toastMessage = 'Impossible d\'enregistrer un nom vide.';
             } else if (strlen($surname) > 50) {
-                $toastType = 'error';
                 $toastMessage = 'Impossible d\'enregistrer un nom de ' 
                                 . 'plus de 50 caractères.';
             } else if (($phone_number != null
                         && !is_numeric($phone_number))
                        || ($phone_number != null
                            && strlen($phone_number) != 4)) {
-                $toastType = 'error';
+
                 $toastMessage = 'Le numéro de téléphone d\'un employé doit être' 
                                 . ' sur 4 chiffres (ex : 0666).';
             } else { // champs valides
@@ -278,7 +275,6 @@ class ComptesController {
             $field = HttpHelper::getParam($editedArea); // champ à modifier
             /* Vérification du champ */
             if (strlen($field) < 1 || ctype_space($field)) {
-                $toastType = 'error';
                 $toastMessage = 'Impossible d\'enregistrer un identifiant ou '
                                 . 'un mot de passe vide.';
             } else {
@@ -307,14 +303,13 @@ class ComptesController {
                 $toastMessage = 'Les modifications ont été enregistrées.';
                 
                 /* Actualisation de la session si l'utilisateur se modifie */
-                if ($userId == $_SESSION["id"] 
+                if ($userId == $_SESSION["id"]
                     && $editedArea == "personal_information") {
 
                     $_SESSION["surname"] = HttpHelper::getParam("surname");
                     $_SESSION["name"] = HttpHelper::getParam("name");
                 }
             } else {
-                $toastType = 'error';
                 $toastMessage = 'Une erreur est survenue, '
                                 . 'veuillez vérifier les champs '
                                 . 'ou réessayer plus tard.';
