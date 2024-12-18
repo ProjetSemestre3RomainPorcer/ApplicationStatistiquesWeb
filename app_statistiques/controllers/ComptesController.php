@@ -32,7 +32,7 @@ class ComptesController {
      * @return View la vue de la page de consultation
      */
     public function index(PDO $pdo = null): View {
-        /* Affichage d'erreur si base de données innaccessible */
+        /* Affichage d'erreur si base de données inaccessible */
         if ($pdo == null) {
             $view = new View("views/erreur");
             $view->setVar("codeErreur", "503");
@@ -89,5 +89,72 @@ class ComptesController {
 
         /* Récupération de la vue */
         return $this->index($pdo);
+    }
+    
+    /**
+     * Supprime un utilisateur de la base de données.
+     * 
+     * @param mixed $pdo l'objet pdo lié avec la base de donnée
+     * @return View la vue à transmettre
+     */
+    public function deleteUser(PDO $pdo = null) {
+        $userId = HttpHelper::getParam(name: "userId") ?: "";
+
+        /* Récupération des données */
+        if ($pdo != null) {
+            $doesUserDontExists
+            = !$this->comptesService->doesUserExists($pdo, $userId);
+
+            $hasReservation
+            = $this->comptesService->hasReservation($pdo, $userId);
+        }
+
+        /* Affichage d'erreur si base de données inaccessible */
+        if ($pdo == null
+            || $doesUserDontExists === null || $hasReservation === null) {
+
+            $vue = new View("views/erreur");
+            $vue->setVar("codeErreur", "503");
+            $vue->setVar("nomErreur", "Base de données inaccessible");
+            return $vue;
+        }
+
+        session_start();
+
+        $toastType = "error"; // erreur dans la plupart des conditions
+        if ($doesUserDontExists) { // utilisateur inexistant
+            $vue = $this->index($pdo);
+            $toastMessage = "L'utilisateur n'existe pas ou a déjà été supprimé.";
+
+        } else if ($userId == $_SESSION["id"]) {
+            // L'utilisateur connecté tente de supprimer son compte
+            $vue = $this->index($pdo);
+            $toastMessage = "Vous ne pouvez pas supprimer votre propre compte.";
+
+        } else if ($hasReservation) { 
+            // On ne peut pas supprimer l'utilisateur s'il a des réservations 
+            $vue = $this->index($pdo);
+            $toastMessage = "L'utilisateur ne peut pas être supprimé car il "
+                            . "a des réservations à son nom.";
+
+        } else { // utilisateur existant sans aucune réservation            
+            /* Suppression d'un utilisateur */
+            $isOk = $this->comptesService->deleteCompte($pdo, $userId);
+            
+            $vue = $this->index($pdo);
+            if ($isOk) {
+                $toastType = "success";
+                $toastMessage = "La suppression de l'utilisateur s'est "
+                                . "effectuée avec succès.";
+            } else {
+                $toastMessage = "La suppression a échoué, veuillez "
+                                . "réessayer plus tard.";
+            }
+        }
+
+        /* Renvoi de la vue initiale */
+        $vue->setVar("toastType", $toastType);
+        $vue->setVar("toastMessage", $toastMessage);
+        return $vue;
     }
 }

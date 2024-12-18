@@ -49,7 +49,6 @@ class DefaultComponentFactory implements ComponentFactory {
      */
     public function buildServiceByName(string $service_name): mixed {
         return match($service_name) {
-
             "Reservations" => $this->buildReservationsService(),
             "Comptes" => $this->buildComptesService(),
             default => throw new NoServiceAvailableForNameException($service_name)

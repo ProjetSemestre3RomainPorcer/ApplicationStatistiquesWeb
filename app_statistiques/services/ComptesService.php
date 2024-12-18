@@ -1,8 +1,10 @@
 <?php 
 namespace services;
+
 use PDO;
 use PDOStatement;
 use PDOException;
+use yasmf\HttpHelper;
 
 /**
  * Contient les traitements liés aux comptes utilisateurs.
@@ -100,6 +102,74 @@ class ComptesService {
     
             return $stmt;
         } catch (PDOException $pbExecution) {
+            return null;
+        }
+    }
+
+    /**
+     * Supprime le compte utilisateur selon l'id spécifié
+     * @param PDO $pdo l'objet pdo lié à la base de données
+     * @param string $userId l'identifiant de l'utilisateur à supprimer
+     * @return bool true si la suppression a eu lieu, false sinon
+     */
+    public function deleteCompte(PDO $pdo, string $userId): bool {
+        $sql = "DELETE FROM Utilisateur WHERE id = :id";
+
+        try {
+            $stmt = $pdo->prepare($sql);
+            $stmt->bindParam("id", $userId);
+
+            $stmt->execute();
+        } catch (PDOException $pbRequete) {
+            return false;
+        }
+
+        /* L'exécution s'est faite correctement */
+        return true;
+    }
+
+    /**
+     * Vérifie si un utilisateur a des réservations.
+     * 
+     * @param PDO $pdo l'objet pdo lié à la base de données
+     * @param string $userId l'id de l'utilisateur cherché
+     * @return bool true si l'utilisateur a des réservations, false sinon,
+     *         null en cas de problème dans l'exécution de la requête
+     */
+    public function hasReservation(PDO $pdo, string $userId): ?bool {
+        $sql = "SELECT COUNT(*) AS nbReservations 
+                FROM informations_reservations infos
+                INNER JOIN Utilisateur u
+                ON infos.idEmploye = u.idPersonne
+                WHERE u.id = :userId";
+
+        try {
+            $stmt = $pdo->prepare($sql);
+            $stmt->bindParam("userId", $userId);
+            $stmt->execute();
+
+            $row = $stmt->fetch();
+
+            return $row["nbReservations"] > 0;
+        } catch (PDOException $pbRequete) {
+            return null;
+        }
+    }
+
+    /**
+     * Vérifie si un utilisateur existe.
+     * @param PDO $pdo l'objet pdo lié à la base de données
+     * @return bool true si l'utilisateur existe, false sinon,
+     *         null en cas de problème dans l'exécution de la requête
+     */
+    public function doesUserExists(PDO $pdo, string $userId): ?bool {
+        try {
+            $stmt = $pdo->prepare("SELECT id FROM Utilisateur WHERE id = :id");
+            $stmt->bindParam("id", $userId);
+            $stmt->execute();
+
+            return $stmt->rowCount() > 0; // utilisateur trouvé ou non
+        } catch (PDOException $pbRequete) {
             return null;
         }
     }
