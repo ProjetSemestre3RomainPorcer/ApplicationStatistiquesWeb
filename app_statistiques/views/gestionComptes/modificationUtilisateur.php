@@ -141,8 +141,7 @@
                             <!-- Modification affichée quand demandée -->
                             <div class="collapse mt-1 d-flex gap-3" id="password">
                                 <input id="passwordField" type="password" name="password" 
-                                       class="form-control"
-                                       value="<?= htmlspecialchars($password) ?>" required>
+                                       class="form-control" required>
                                 
                                 <button type="submit" 
                                         class="btn btn-danger btn-validerDanger"

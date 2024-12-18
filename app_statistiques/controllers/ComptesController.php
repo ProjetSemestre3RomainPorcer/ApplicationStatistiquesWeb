@@ -181,8 +181,6 @@ class ComptesController {
                                          ?: $infosUtilisateur["telephone"]);
             $vue->setVar("login", HttpHelper::getParam("login")
                                   ?: $infosUtilisateur["login"]);
-            $vue->setVar("password", HttpHelper::getParam("password")
-                                     ?: $infosUtilisateur["password"]);
             $vue->setVar("role_id", HttpHelper::getParam("role_id")
                                     ?: $infosUtilisateur["roleUtilisateur"]);
 
