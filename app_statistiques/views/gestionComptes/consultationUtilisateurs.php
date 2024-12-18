@@ -133,15 +133,17 @@
                                         Suppression du compte avec toutes les informations
                                         pour la pop-up de confirmation
                                         -->
-                                        <a class="fa-regular fa-trash-can"
-                                           data-bs-toggle="modal"
-                                           data-bs-target="#modal"
-                                           data-bs-action="<?= $urlController ?>&action=deleteUser&userId=<?= $compte["id"] ?>"
-                                           data-bs-title="Êtes-vous sûr de vouloir supprimer <?= $prenom . " " . $nom ?> ?"
-                                           data-bs-description="<?= "Vous êtes sur le point de supprimer "
-                                                                    . $prenom . " " . $nom
-                                                                    . " de la liste des utilisateurs. "
-                                                                    . "Toutes les données associées à ce compte seront perdues." ?>">
+                                        <a class="fa-regular fa-trash-can <?= $compte["id"] == $_SESSION["id"] ? "disable" : "" ?>"
+                                        <?php if ($compte["id"] != $_SESSION["id"]) { /* on peut supprimer l'utilisateur */ ?>
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#modal"
+                                            data-bs-action="<?= $urlController ?>&action=deleteUser&userId=<?= $compte["id"] ?>"
+                                            data-bs-title="Êtes-vous sûr de vouloir supprimer <?= $prenom . " " . $nom ?> ?"
+                                            data-bs-description="<?= "Vous êtes sur le point de supprimer "
+                                                                        . $prenom . " " . $nom
+                                                                        . " de la liste des utilisateurs. "
+                                                                        . "Toutes les données associées à ce compte seront perdues." ?>">
+                                        <?php } ?>
                                         </a>
                                     </td>
                                 </tr>

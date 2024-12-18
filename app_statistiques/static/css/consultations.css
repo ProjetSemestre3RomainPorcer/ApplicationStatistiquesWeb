@@ -31,6 +31,12 @@
     color: var(--primary-hover);
 }
 
+/* Bouton d'action désactivé */
+.fa-trash-can.disable, .fa-pen-to-square.disable {
+    color: var(--secondary);
+    cursor: not-allowed;
+}
+
 /* Message d'erreur */
 .texte-erreur {
     color: red;
