@@ -257,6 +257,17 @@ footer {
     background-color: var(--secondary);
 }
 
+.simple-footer {
+    position: fixed;
+    bottom: 0;
+    background-color: var(--secondary);
+}
+
+.simple-footer .footer-content {
+    display: flex;
+    justify-content: space-between;
+}
+
 .footer-links {
     display: flex;
     width: 40%!important;

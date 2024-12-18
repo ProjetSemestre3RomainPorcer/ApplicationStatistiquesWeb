@@ -9,7 +9,7 @@
 
     $currentController = HttpHelper::getParam("controller") ?: "Home";
 ?>
-<br><br><br>
+
 <footer class="mt-5 navbar-fixed-bottom row">
     <p class="title-body-secondary col-12">© 2024 ApplicationStatistiquesWeb</p>
 

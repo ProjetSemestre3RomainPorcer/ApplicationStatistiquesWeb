@@ -68,6 +68,6 @@
             </form>
         </div>
 
-        <?php include "components/footer.php"; ?>
+        <?php include "components/simpleFooter.php"; ?>
     </body>
 </html>
