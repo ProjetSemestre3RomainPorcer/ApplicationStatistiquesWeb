@@ -7,7 +7,6 @@ use yasmf\HttpHelper;
 use yasmf\View;
 
 /**
-
  * Contrôleur gérant la consultation, l'ajout, la modification et
  * la suppression de comptes utilisateurs.
  * 
@@ -25,7 +24,7 @@ class ComptesController {
         $this->comptesService = $comptesService;
     }
 
-    /*
+    /**
      * Action par défaut pour afficher la page de consultation
      * des comptes utilisateurs.
      *

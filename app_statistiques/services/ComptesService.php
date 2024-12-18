@@ -12,8 +12,8 @@ use PDOException;
 class ComptesService {
 
     /**
-<<<<<<< HEAD
      * Crée un compte utilisateur
+     * 
      * @param PDO $pdo l'objet pdo
      * @param string $login l'identifiant de l'utilisateur
      * @param string $pwd le mot de passe de l'utilisateur
@@ -54,6 +54,7 @@ class ComptesService {
 
     /** 
      * Crée une personne
+     * 
      * @param PDO $pdo l'objet pdo
      * @param string $nom le nom de la personne
      * @param string $prenom le prénom de la personne
@@ -85,6 +86,7 @@ class ComptesService {
     /**
      * Vérifie si une personne avec les noms et prénoms fournis 
      * est déjà présente dans la base de données
+     * 
      * @param PDO $pdo la connexion à la BD
      * @param string $nom le nom de la personne
      * @param string $prenom le prénom de la personne
@@ -120,6 +122,7 @@ class ComptesService {
     /**
      * Vérifie si un utilisateur avec l'identifiant fournis 
      * est déjà présent dans la base de données
+     * 
      * @param PDO $pdo la connexion à la BD
      * @param string $login l'identifiant de l'utilisateur
      * @return true ssi la personne existe déjà
@@ -143,6 +146,7 @@ class ComptesService {
 
     /**
      * Récupère la liste des rôles utilisateurs.
+     * 
      * @param PDO $pdo l'objet pdo
      * @return PDOStatement les rôles utilisateurs trouvés ou null
      *         en cas d'erreur
