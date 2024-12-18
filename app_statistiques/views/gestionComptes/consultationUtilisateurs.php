@@ -149,8 +149,8 @@
                             <?php } ?>
                         <?php } catch(PDOException $pbRecuperationDonnees) { ?>
                             <tr>
-                                <td colspan="6" class="text-err-recup-donnees-bdd">
-                                    La connexion à la base de données a été interrompue !
+                                <td colspan="6" class="texte-erreur">
+                                    La connexion à la base de données a été interrompue.
                                 </td>
                             </tr>
                         <?php } ?>

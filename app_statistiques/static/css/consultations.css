@@ -30,3 +30,9 @@
 .fa-pen-to-square:hover {
     color: var(--primary-hover);
 }
+
+/* Message d'erreur */
+.texte-erreur {
+    color: red;
+    font-weight: bold;
+}
