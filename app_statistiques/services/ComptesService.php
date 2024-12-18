@@ -118,7 +118,7 @@ class ComptesService {
         try {
             $stmt = $pdo->prepare($sql);
             $stmt->bindParam("id", $userId);
-            
+
             $stmt->execute();
         } catch (PDOException $pbRequete) {
             return false;
@@ -163,17 +163,14 @@ class ComptesService {
      *         null en cas de problème dans l'exécution de la requête
      */
     public function doesUserExists(PDO $pdo, string $userId): ?bool {
-        $userExists = false;
         try {
             $stmt = $pdo->prepare("SELECT id FROM Utilisateur WHERE id = :id");
             $stmt->bindParam("id", $userId);
             $stmt->execute();
-            if ($stmt->fetch()) {
-                $userExists = true;
-            }
+
+            return $stmt->rowCount() > 0; // utilisateur trouvé ou non
         } catch (PDOException $pbRequete) {
             return null;
         }
-        return $userExists;
     }
 }
