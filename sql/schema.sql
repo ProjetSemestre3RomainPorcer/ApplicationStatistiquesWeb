@@ -177,3 +177,4 @@ INSERT INTO Reservation VALUES ('16',STR_TO_DATE('17/10/2024','%d/%m/%Y'),STR_TO
 INSERT INTO Reservation VALUES ('17',STR_TO_DATE('18/10/2024','%d/%m/%Y'),STR_TO_DATE('8h00','%Hh%i'),STR_TO_DATE('13h00','%Hh%i'),'réunion','Mairie','5','1','8','11');
 INSERT INTO Reservation VALUES ('18',STR_TO_DATE('18/10/2024','%d/%m/%Y'),STR_TO_DATE('13h00','%Hh%i'),STR_TO_DATE('19h00','%Hh%i'),'réunion','Département','5','1','5','12');
 INSERT INTO Reservation VALUES ('19',STR_TO_DATE('18/10/2025','%d/%m/%Y'),STR_TO_DATE('12h00','%Hh%i'),STR_TO_DATE('19h00','%Hh%i'),'réunion','Département','5','1','5','12');
+INSERT INTO Reservation VALUES ('20',STR_TO_DATE('08/10/2025','%d/%m/%Y'),STR_TO_DATE('10h00','%Hh%i'),STR_TO_DATE('12h00','%Hh%i'),NULL,NULL,'1','4','2',NULL);
