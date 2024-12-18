@@ -10,6 +10,9 @@ if (genericModal) { // si la page a un modal
         const modalTitle = triggeringButton.getAttribute('data-bs-title');
         const modalDescription
         = triggeringButton.getAttribute('data-bs-description');
+        
+        /* Données du formulaire à ajouter */
+        const modalData = triggeringButton.getAttribute('data-bs-data');
 
         /* Affichage des informations */
         genericModal.querySelector(".modal-title").textContent = modalTitle;
@@ -17,5 +20,30 @@ if (genericModal) { // si la page a un modal
 
         /* Mise à jour de l'URL du formulaire */
         genericModal.setAttribute("action", modalAction);
+
+        /* Ajout de données au formulaire si nécessaire */
+        if (modalData) {
+            Object.entries(JSON.parse(modalData)).forEach(([key, fieldId]) => {
+                let newInput = genericModal.querySelector(`input[name="${key}"]`);
+
+                if (!newInput) { // aucun champ existant pour cette donnée
+                    /* Création du champ */
+                    newInput = document.createElement("input");
+                    newInput.type = "hidden";
+                    newInput.name = key;
+                    
+                    /* Ajout au formulaire */
+                    genericModal.appendChild(newInput);
+                }
+                
+                /* Récupération du champ ayant l'id passé en paramètre */
+                let field = document.getElementById(fieldId);
+                if (field && field.value) {
+                    newInput.value = field.value; // mise à jour de la valeur
+                }
+            });
+        }
     });
+
+    //TODO vider les champs du formulaire quand on annule la popup
 }

@@ -20,6 +20,9 @@
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+        <!-- Scripts JS -->
+        <script src="/app_statistiques/views/scripts/gestionModals.js" defer></script> 
     </head>
 
     <body>
@@ -122,9 +125,7 @@
                     </form>
                     
                     <!-- Mot de passe -->
-                    <form action="<?= $urlController ?>&userId=<?= $userId ?>"
-                        method="POST" class="d-flex flex-column gap-2">
-
+                    <div class="d-flex flex-column gap-2">
                         <input type="text" name="editedArea" value="password" hidden>
 
                         <div>
@@ -139,16 +140,27 @@
 
                             <!-- Modification affichée quand demandée -->
                             <div class="collapse mt-1 d-flex gap-3" id="password">
-                                <input type="password" name="password" class="form-control"
+                                <input id="passwordField" type="password" name="password" 
+                                       class="form-control"
                                        value="<?= htmlspecialchars($password) ?>" required>
                                 
-                                <!-- TODO pop-up de confirmation !!!!!! -->
-                                <button type="submit" class="btn btn-danger btn-validerDanger">
+                                <button type="submit" 
+                                        class="btn btn-danger btn-validerDanger"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#modal"
+                                        data-bs-action="<?= $urlController ?>&userId=<?= $userId ?>"
+                                        data-bs-title="Êtes-vous sûr de vouloir modifier le mot de passe ?"
+                                        data-bs-description="<?= "Vous êtes sur le point de modifier" 
+                                                                 . " le mot de passe de " 
+                                                                 . htmlspecialchars($current_name) . " "
+                                                                 . htmlspecialchars($current_surname)
+                                                                 . ".\nCette action est irréversible." ?>"
+                                        data-bs-data='{"password": "passwordField"}'>
                                     Valider
                                 </button>
                             </div>
                         </div>
-                    </form>
+                    </div>
                     
                     <!-- Rôle de l'utilisateur (administrateur, etc.) -->
                     <form action="<?= $urlController ?>&userId=<?= $userId ?>"
