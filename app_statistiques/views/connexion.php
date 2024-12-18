@@ -24,7 +24,7 @@
                 <div class="col-12 d-flex flex-column align-items-center">
                     <h1>Connexion</h1>
                     <!-- Message d'identifiants incorrects -->
-                    <?php if ($erreur != null) { 
+                    <?php if (isset($erreur) && $erreur != null) { 
                         echo '<p class="text-error">';
                         echo '    <i class="fa-solid fa-triangle-exclamation"></i> ';
                         echo $erreur;
@@ -42,7 +42,8 @@
                         <i class="fa-solid fa-user"></i>
                         <input type="text" class="form-control" id="login" 
                                name="login" 
-                               value="<?= htmlspecialchars($login) ?>">
+                               placeholder="Entrez votre identifiant"
+                               value="<?= isset($login) ? htmlspecialchars($login) : "" ?>">
                     </div>
                 </div>
 
@@ -55,7 +56,8 @@
                     <div class="user-input">
                         <i class="fa-solid fa-lock"></i>
                         <input type="password" class="form-control" 
-                               id="password" name="password">
+                               id="password" name="password"
+                               placeholder="Entrez votre mot de passe">
                     </div>
                 </div>
 
