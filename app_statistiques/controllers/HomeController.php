@@ -5,7 +5,6 @@ use PDO;
 use services\ReservationsService;
 use yasmf\View;
 
-
 /**
  * Contrôleur par défaut gérant la page d'accueil des utilisateurs
  * connectés.
