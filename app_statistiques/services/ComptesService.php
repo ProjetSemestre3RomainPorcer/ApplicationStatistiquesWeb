@@ -168,14 +168,13 @@ class ComptesService {
      */
     public function updateInformationsPersonne(PDO $pdo,
         string $userId, string $surname,
-        string $name, string $phone_number): bool {
+        string $name, ?string $phone_number): bool {
 
         $sql = "UPDATE Personne
                 SET nom = :surname, prenom = :name, telephone = :phone_number
                 WHERE Personne.id = (SELECT idPersonne
                                      FROM Utilisateur
                                      WHERE Utilisateur.id = :userId)";
-
         try {
             $stmt = $pdo->prepare($sql);
 
@@ -185,7 +184,6 @@ class ComptesService {
             $stmt->bindParam("name", $name);
             $stmt->bindParam("phone_number", $phone_number);
 
-            $stmt->execute();
             return true; // succès
         } catch (PDOException $pbExecution) {
             return false; // erreur

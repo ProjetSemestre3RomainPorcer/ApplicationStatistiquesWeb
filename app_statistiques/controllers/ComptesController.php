@@ -236,8 +236,11 @@ class ComptesController {
             // Informations personnelles
             $name = HttpHelper::getParam("name");
             $surname = HttpHelper::getParam("surname");
-            $phone_number = HttpHelper::getParam("phone_number") ?: "NULL";
-
+            $phone_number = HttpHelper::getParam("phone_number");
+            if ($phone_number == "") {
+                $phone_number = null;
+            }
+ 
             /* Vérification des champs */
             if (strlen($name) < 1 || ctype_space($name)) {
                 $toastType = 'error';
@@ -253,8 +256,10 @@ class ComptesController {
                 $toastType = 'error';
                 $toastMessage = 'Impossible d\'enregistrer un nom de ' 
                                 . 'plus de 50 caractères.';
-            } else if (!is_numeric($phone_number)
-                       || strlen($phone_number) != 4) {
+            } else if (($phone_number != null
+                        && !is_numeric($phone_number))
+                       || ($phone_number != null
+                           && strlen($phone_number) != 4)) {
                 $toastType = 'error';
                 $toastMessage = 'Le numéro de téléphone d\'un employé doit être' 
                                 . ' sur 4 chiffres (ex : 0666).';
