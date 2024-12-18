@@ -108,9 +108,9 @@ class ComptesService {
     }
 
     /**
-     * Supprime le compte utilisateur avec l'id de ce dernier dans l'url
-     * @param \PDO $pdo la base de donnée pù supprimer l'utilisateur
-     * @return bool ssi la suppression s'est bien déroulée
+     * Supprime le compte utilisateur selon l'id spécifié
+     * @param PDO $pdo l'objet pdo lié à la base de données
+     * @return bool true si la suppression a eu lieu, false sinon
      */
     public function deleteComptes(PDO $pdo): bool {
         
@@ -131,9 +131,10 @@ class ComptesService {
 
     /**
      * Vérifie si un utilisateur a des réservations
-     * @param \PDO $pdo La base de données associée
-     * @param mixed $userId L'id de l'utilisateur cherché
-     * @return bool ssi la requête s'est bien effectuée
+     * @param PDO $pdo l'objet pdo lié à la base de données
+     * @param mixed $userId l'id de l'utilisateur cherché
+     * @return bool true si l'utilisateur a des réservations, false sinon,
+     *         null en cas de problème dans l'exécution de la requête
      */
     public function hasReservation(PDO $pdo): bool|null {
 
@@ -162,6 +163,12 @@ class ComptesService {
         }
     }
 
+    /**
+     * Vérifie si un utilisateur existe
+     * @param PDO $pdo l'objet pdo lié à la base de données
+     * @return bool true si l'utilisateur existe, false sinon,
+     *         null en cas de problème dans l'exécution de la requête
+     */
     public function doesUserExists($pdo): bool|null {
 
         $userId = HttpHelper::getParam(name: "userId") ?: "";
