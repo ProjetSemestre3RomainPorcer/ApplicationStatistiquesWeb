@@ -124,7 +124,7 @@ class ComptesController {
         /* Récupération des paramètres HTTP */
         $nom = HttpHelper::getParam("name") ?: "";
         $prenom = HttpHelper::getParam("firstname") ?: "";
-        $telephone = HttpHelper::getParam("phone") ?: "";
+        $telephone = HttpHelper::getParam("phone") ?: null;
         $login = HttpHelper::getParam("login") ?: "";
         $pwd = HttpHelper::getParam("password") ?: "";
         $role = HttpHelper::getParam("role") ?: "";
@@ -192,13 +192,11 @@ class ComptesController {
             && ($telephone == null || preg_match('/^([0-9]{4}|[0-9]{10})$/', $telephone))) {
             
             // Cas où tous les champs sont valides => création de l'utilisateur
-            
             $isUserCree = $this->comptesService->creerUtilisateur($pdo, $login,
                                                             $pwd, $role, $nom, 
                                                             $prenom, $telephone);
             
-
-        } elseif (HttpHelper::getParam("creation") != "creationLancee") {
+        } else if (HttpHelper::getParam("creation") != "creationLancee") {
             $isUserCree = NULL; //  Cas où on lance la page pour la 1ère fois
         } else {
             // Cas ou il y a des champs vides
@@ -218,13 +216,9 @@ class ComptesController {
                           . " existe déjà. ";
             }
         }
-
-        if ($isUserCree) { // Cas nominal => Succès de la création
-            $message = "La création de l'utilisateur à réussie";
-        }
         
         /* Récupère tous les rôles */
-        $roles = $this->comptesService->getRolesUtilisateur($pdo);
+        $roles = $this->comptesService->getRolesUtilisateur($pdo); // TODO gerer les erreurs
 
         /* Mise à jour des champs de la vue */
         $view->setVar("champsVides", $champsVides);
@@ -233,6 +227,13 @@ class ComptesController {
         $view->setVar("roles", $roles);
         $view->setVar("message", $message);
         $view->setVar("isUserCree", $isUserCree);
+
+        if ($isUserCree) { // Cas nominal => Succès de la création
+            $message = "La création de l'utilisateur à réussie";
+            $view->setVar("toastType", "success");
+            $view->setVar("toastMessage", $message);
+        }
+
         return $view;
     }
 }

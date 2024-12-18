@@ -2,7 +2,6 @@
 namespace application;
 
 use controllers\HomeController;
-use controllers\ComptesController;
 use controllers\AuthentificationController;
 use controllers\ComptesController;
 use controllers\MentionsLegalesController;
@@ -36,7 +35,6 @@ class DefaultComponentFactory implements ComponentFactory {
             "Home" => $this->buildHomeController(),
             "Comptes" => $this->buildComptesController(),
             "Authentification" => $this->buildAuthentificationController(),
-            "Comptes" => $this->buildComptesController(),
             "MentionsLegales" => $this->buildMentionsLegalesController(),
             default => throw new NoControllerAvailableForNameException($controller_name)
         };
@@ -50,13 +48,11 @@ class DefaultComponentFactory implements ComponentFactory {
      */
     public function buildServiceByName(string $service_name): mixed {
         return match($service_name) {
-
             "Reservations" => $this->buildReservationsService(),
             "Comptes" => $this->buildComptesService(),
             default => throw new NoServiceAvailableForNameException($service_name)
         };
     }
-
 
     /**
      * @return ReservationsService service contenant les traitements
@@ -86,14 +82,6 @@ class DefaultComponentFactory implements ComponentFactory {
     }
 
     /** @return ComptesController le contrôleur de gestion des comptes */
-    private function buildComptesController(): ComptesController {
-        return new ComptesController($this->buildComptesService());
-    }
-
-    /** 
-     * @return ComptesController le contrôleur de la page 
-     * de création d'utilisateur 
-     */
     private function buildComptesController(): ComptesController {
         return new ComptesController($this->buildComptesService());
     }

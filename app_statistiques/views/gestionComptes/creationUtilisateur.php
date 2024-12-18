@@ -38,6 +38,13 @@
         <!-- Affichage de la barre de navigation -->
         <?php include "views/components/header.php";?>
 
+        <!-- Toaster pour message de succès ou d'erreur -->
+        <?php
+            if (isset($toastType) && isset($toastMessage)) {
+                include 'views/components/toaster.php';
+            }
+        ?>
+        
         <div class="container">
             <div class="row">
                 <div class="col-12">
@@ -55,7 +62,6 @@
                                 $tel = $_POST['phone'];
                                 $login = $_POST['login'];
                                 $role = $_POST['role'];
-                                
                             }
                             echo '</div>';
                         }

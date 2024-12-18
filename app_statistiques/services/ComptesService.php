@@ -26,6 +26,7 @@ class ComptesService {
     public function creerUtilisateur(PDO $pdo, string $login, string $pwd,
                                             int $role, string $nom,
                                             string $prenom, ?string $tel): bool {
+        // TODO transactions
         $idPersonne = ComptesService::creerPersonne($pdo, $nom, $prenom, $tel, 0);
         if ($idPersonne == -1) { // Echec de la création d'une personne
             return false;
@@ -70,7 +71,6 @@ class ComptesService {
             /* Tente d'insérer une personne dans la base de données */
             $sql = "INSERT INTO Personne (nom, prenom, telephone, estExterne) 
                     VALUES (:nom, :prenom, :telephone, :estExterne)";
-
             $stmt = $pdo->prepare($sql);
             $stmt->execute([ 'nom'        => $nom,
                              'prenom'     => $prenom,
@@ -78,6 +78,7 @@ class ComptesService {
                              'estExterne' => $estExterne ]);
             $idPersonne = $pdo->lastInsertId();
         } catch(PDOException $e) {
+            var_dump($e->getMessage());
             return $idPersonne; // -1 <=> Echec de la création
         }
         return $idPersonne;
