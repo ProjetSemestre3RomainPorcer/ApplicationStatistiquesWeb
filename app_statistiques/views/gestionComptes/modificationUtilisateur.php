@@ -25,6 +25,9 @@
     <body>
         <?php include 'views/components/header.php'; ?>
 
+        <!-- Pop-up pour confirmer la modification des champs critiques -->
+        <?php include 'views/components/modal.php'; ?>
+
         <!-- Toaster pour message de succès ou d'erreur -->
         <?php
             if (isset($toastType) && isset($toastMessage)) {
