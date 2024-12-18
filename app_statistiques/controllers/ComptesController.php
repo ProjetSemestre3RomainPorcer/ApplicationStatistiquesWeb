@@ -31,19 +31,32 @@ class ComptesController {
     public function creer(PDO $pdo): View {
         $view = new View("views/gestionComptes/creationUtilisateur");
 
+        /* Si le bouton annuler à été cliqué */
+        if (HTTPHelper::getParam("cancel") != null) {
+            /* Déclaration des variables nécessaires à l'affichage
+             * de la vue */
+            $isUserCree = NULL;
+            $champsInvalides = [];
+            $champsVides = [];
+
+            /* Récupération des rôles */
+            $roles = $this->comptesService->getRolesUtilisateur($pdo);
+            
+            /* Mise à jour des champs de la vue */
+            $view->setVar("champsVides", $champsVides);
+            $view->setVar("champsInvalides", $champsInvalides);
+            $view->setVar("roles", $roles);
+            $view->setVar("isUserCree", $isUserCree);
+            return $view;
+        } // Le bouton annulé n'a pas été cliqué
+            
         /* Récupération des paramètres HTTP */
-        $nom = htmlentities(HttpHelper::getParam("name"),ENT_QUOTES) 
-                     ?: "";
-        $prenom = htmlentities(HttpHelper::getParam("firstname"),ENT_QUOTES)
-                     ?: "";
-        $telephone = htmlentities(HttpHelper::getParam("phone"),ENT_QUOTES)
-                     ?: null;
-        $login = htmlentities(HttpHelper::getParam("login"),ENT_QUOTES)
-                     ?: "";
-        $pwd = htmlentities(HttpHelper::getParam("password"),ENT_QUOTES)
-                     ?: "";
-        $role = htmlentities(HttpHelper::getParam("role"),ENT_QUOTES)
-                     ?: "";
+        $nom = htmlspecialchars(HttpHelper::getParam("name")) ?: "";
+        $prenom = htmlspecialchars(HttpHelper::getParam("firstname")) ?: "";
+        $telephone = htmlspecialchars(HttpHelper::getParam("phone")) ?: null;
+        $login = htmlspecialchars(HttpHelper::getParam("login")) ?: "";
+        $pwd = htmlspecialchars(HttpHelper::getParam("password")) ?: "";
+        $role = htmlspecialchars(HttpHelper::getParam("role")) ?: "";
         
         /* Création des variables avec des valeurs par défaut */
         $isUserCree = false;
