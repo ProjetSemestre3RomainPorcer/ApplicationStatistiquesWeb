@@ -6,10 +6,17 @@
 
 <footer class="mt-5 container-fluid row">
     <!-- Partie gauche -->
-    <p class="title-body-secondary col-12">© 2024 ApplicationStatistiquesWeb</p>
+    <div class="footer-left col-12 col-md-4">
+        <!-- Logo -->
+        <div class="footer-logo">            
+            <?php echo $_ENV["nomApplication"]; ?>
+        </div>
+
+        <p>© 2024 ApplicationStatistiquesWeb</p>
+    </div>
 
     <!-- Partie droite -->
-    <div class="footer-links col-12">
+    <div class="footer-links col-12 col-md-8">
         <div class="col mb-3">
             <div class="footer-title">Pages</div>
             <ul class="nav flex-column">
