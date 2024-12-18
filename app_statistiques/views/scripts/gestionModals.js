@@ -45,5 +45,13 @@ if (genericModal) { // si la page a un modal
         }
     });
 
-    //TODO vider les champs du formulaire quand on annule la popup
+    genericModal.addEventListener("hide.bs.modal", () => { // modal fermé
+        const hiddenInputs 
+        = genericModal.querySelectorAll('input[type="hidden"]');
+
+        /* Suppression de tous les champs cachés rajoutés par le modal */
+        hiddenInputs.forEach(element => {
+            element.remove(); 
+        });
+    });
 }
