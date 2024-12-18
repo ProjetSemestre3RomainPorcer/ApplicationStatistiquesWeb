@@ -436,3 +436,13 @@ footer .nav-link:hover {
 .close-toast {
     color: var(--secondary)!important;
 }
+
+/* ======================================== */
+
+/* Mentions légales */
+.mentions_legales a {
+    color: var(--primary)!important;
+}
+.mentions_legales a:hover {
+    color: var(--primary-hover)!important;
+}
