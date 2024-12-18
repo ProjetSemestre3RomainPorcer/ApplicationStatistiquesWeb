@@ -98,8 +98,21 @@ class ComptesController {
      * @return View la vue à transmettre
      */
     public function deleteUser(PDO $pdo = null) {
+        $userId = HttpHelper::getParam(name: "userId") ?: "";
+
+        /* Récupération des données */
+        if ($pdo != null) {
+            $doesUserDontExists
+            = !$this->comptesService->doesUserExists($pdo, $userId);
+
+            $hasReservation
+            = $this->comptesService->hasReservation($pdo, $userId);
+        }
+
         /* Affichage d'erreur si base de données inaccessible */
-        if ($pdo == null) {
+        if ($pdo == null
+            || $doesUserDontExists === null || $hasReservation === null) {
+
             $vue = new View("views/erreur");
             $vue->setVar("codeErreur", "503");
             $vue->setVar("nomErreur", "Base de données inaccessible");
@@ -108,25 +121,13 @@ class ComptesController {
 
         session_start();
 
-        /* Récupération des données */
-        $userId = HttpHelper::getParam(name: "userId") ?: "";
-        $doesUserDontExists = !$this->comptesService->doesUserExists($pdo, $userId);
-        $hasReservation = $this->comptesService->hasReservation($pdo, $userId);
-
-        if ($doesUserDontExists == null 
-            || $hasReservation == null) { // erreur de base de données
-            $vue = new View("views/erreur");
-            $vue->setVar("codeErreur", "500");
-            $vue->setVar("nomErreur", "Erreur de base de données");
-        }
-
         if ($doesUserDontExists) { // utilisateur inexistant
             $vue = $this->index($pdo);
             $vue->setVar("toastType", "error"); // toast d'erreur
             $vue->setVar("toastMessage",
                          "L'utilisateur n'existe pas ou a déjà été supprimé.");
 
-        } else if (HttpHelper::getParam("userId") == $_SESSION["id"]) {
+        } else if ($userId == $_SESSION["id"]) {
             // L'utilisateur connecté tente de supprimer son compte
             $vue = $this->index($pdo);
             $vue->setVar("toastType", "error"); // toast d'erreur
