@@ -14,21 +14,22 @@
     --background: #fcfcfc;
 }
 
-html {
-    top: 0;
-    bottom: 0;
-    right: 0;
-    left: 0;
-    padding: 0;
+html, body {
+    width: 100%;
+    /* Affichage en flex pour remplir l'espace autour du pied de page */
+    height: 100%;
     margin: 0;
-    width: 100%!important;
-    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+.container {
+    flex: 1; /* occupe l'espace restant et coller le pied de page en bas */
 }
 
 /* Styles par défaut */
 body {
     width: 100%;
-    height: 100vh;
+    height: 100%;
     box-sizing: border-box;
     color: var(--text);
     background-color: var(--background);
@@ -244,10 +245,8 @@ header .nav-user {
 
 /* ======================================== */
 
-/* Pied de page */
+/* Pied de page général des pages */
 footer {
-    position: relative;
-    bottom: 0;
     margin: 0!important;
     margin-top: 20px!important;
     padding-top: 20px;
@@ -255,17 +254,6 @@ footer {
     justify-content: space-between;
     align-items: flex-end;
     background-color: var(--secondary);
-}
-
-.simple-footer {
-    position: fixed;
-    bottom: 0;
-    background-color: var(--secondary);
-}
-
-.simple-footer .footer-content {
-    display: flex;
-    justify-content: space-between;
 }
 
 .footer-links {
@@ -294,7 +282,16 @@ footer .title-body-secondary {
     
 }
 
-/* TODO */
+/* Pied de page simplifié */
+.simple-footer {
+    position: fixed;
+    bottom: 0;
+    background-color: var(--secondary);
+}
+.simple-footer .footer-content {
+    display: flex;
+    justify-content: space-between;
+}
 
 /* ======================================== */
 
