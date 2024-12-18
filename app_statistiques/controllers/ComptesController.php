@@ -268,7 +268,6 @@ class ComptesController {
                    || $editedArea == "roleUtilisateur") {
 
             $field = HttpHelper::getParam($editedArea); // champ à modifier
-
             /* Vérification du champ */
             if (strlen($field) < 1 || ctype_space($field)) {
                 $toastType = 'error';
@@ -291,9 +290,9 @@ class ComptesController {
         if (isset($succes_modification) // requête effectuée
             && ($editedArea == "personal_information" 
                 || $editedArea == "login"
-                || $editedArea == "passsword" 
+                || $editedArea == "password" 
                 || $editedArea == "roleUtilisateur")) {
-
+                    
             if ($succes_modification) {
                 /* Message de succès */
                 $toastType = 'success';

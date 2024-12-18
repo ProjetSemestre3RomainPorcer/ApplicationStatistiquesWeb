@@ -126,8 +126,6 @@
                     
                     <!-- Mot de passe -->
                     <div class="d-flex flex-column gap-2">
-                        <input type="text" name="editedArea" value="password" hidden>
-
                         <div>
                             <div class="d-flex align-items-center justify-content-between">
                                 <label for="password">Mot de passe</label>
@@ -140,6 +138,9 @@
 
                             <!-- Modification affichée quand demandée -->
                             <div class="collapse mt-1 d-flex gap-3" id="password">
+                                <input id="passwordArea" type="text"
+                                       name="editedArea" value="password" hidden>
+
                                 <input id="passwordField" type="password" name="password" 
                                        class="form-control" required>
                                 
@@ -154,7 +155,7 @@
                                                                  . htmlspecialchars($current_name) . " "
                                                                  . htmlspecialchars($current_surname)
                                                                  . ".\nCette action est irréversible." ?>"
-                                        data-bs-data='{"password": "passwordField"}'>
+                                        data-bs-data='{"password": "passwordField", "editedArea": "passwordArea"}'>
                                     Valider
                                 </button>
                             </div>
