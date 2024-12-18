@@ -52,7 +52,8 @@
             <div class="footer-title">Liens utiles</div>
             <ul class="nav flex-column">
                 <li class="nav-item mb-2">
-                    <a href="#" class="nav-link p-0 text-body-secondary">
+                    <a class="nav-link p-0 text-body-secondary"
+                       href="static/files/NoticeEmploye.pdf" target="_blank">
                         Documentation utilisateur
                     </a>
                 </li>
