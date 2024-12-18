@@ -112,11 +112,13 @@ class ComptesService {
      * @param string $userId l'identifiant de l'utilisateur à supprimer
      * @return bool true si la suppression a eu lieu, false sinon
      */
-    public function deleteComptes(PDO $pdo, string $userId): bool {
+    public function deleteCompte(PDO $pdo, string $userId): bool {
+        $sql = "DELETE FROM Utilisateur WHERE id = :id";
+
         try {
-            $sql = "DELETE FROM Utilisateur WHERE id = :id";
             $stmt = $pdo->prepare($sql);
             $stmt->bindParam("id", $userId);
+            
             $stmt->execute();
         } catch (PDOException $pbRequete) {
             return false;
@@ -135,13 +137,13 @@ class ComptesService {
      *         null en cas de problème dans l'exécution de la requête
      */
     public function hasReservation(PDO $pdo, string $userId): ?bool {
-        try {
-            $sql = "SELECT COUNT(*) AS nbReservations 
-                    FROM informations_reservations infos
-                    INNER JOIN Utilisateur u
-                    ON infos.idEmploye = u.idPersonne
-                    WHERE u.id = :userId";
+        $sql = "SELECT COUNT(*) AS nbReservations 
+                FROM informations_reservations infos
+                INNER JOIN Utilisateur u
+                ON infos.idEmploye = u.idPersonne
+                WHERE u.id = :userId";
 
+        try {
             $stmt = $pdo->prepare($sql);
             $stmt->bindParam("userId", $userId);
             $stmt->execute();
