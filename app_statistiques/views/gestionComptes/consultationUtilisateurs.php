@@ -108,7 +108,8 @@
                         <?php try {
                             while ($compte = $comptes->fetch()) {
                                 $nom = htmlspecialchars($compte["nom"]);
-                                $prenom = htmlspecialchars($compte["prenom"]); ?>
+                                $prenom = htmlspecialchars($compte["prenom"]); 
+                                ?>
 
                                 <tr>
                                     <td><?= $nom ?></td>
@@ -146,9 +147,13 @@
                                     </td>
                                 </tr>
                             <?php } ?>
-                        <?php } catch(PDOException $pbRecuperationDonnees) {
-                            // TODO: Rediriger vers page d'erreur (code 500)
-                        } ?>
+                        <?php } catch(PDOException $pbRecuperationDonnees) { ?>
+                            <tr>
+                                <td colspan="6" class="text-err-recup-donnees-bdd">
+                                    La connexion à la base de données a été interrompue !
+                                </td>
+                            </tr>
+                        <?php } ?>
                     </tbody>
 
                     <!-- Nombre de résultats -->

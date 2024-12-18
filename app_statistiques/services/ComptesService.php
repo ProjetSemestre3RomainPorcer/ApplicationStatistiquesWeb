@@ -135,7 +135,12 @@ class ComptesService {
      * @param mixed $userId L'id de l'utilisateur cherché
      * @return bool ssi la requête s'est bien effectuée
      */
-    public function hasReservation(PDO $pdo): bool {
+    public function hasReservation(PDO $pdo): bool|null {
+
+        if ($pdo == null) {
+            return null;
+        }
+        
         try {
             $userId = HttpHelper::getParam(name: "userId") ?: "";
 
@@ -152,15 +157,19 @@ class ComptesService {
             $row = $stmt->fetch();
 
             return $row["nbReservations"] > 0;
-        } catch (PDOException $e) {
-            throw new Exception($e->getMessage());
+        } catch (PDOException $pbRequete) {
+            return null;
         }
     }
 
-    public function doesUserExists($pdo) {
+    public function doesUserExists($pdo): bool|null {
 
         $userId = HttpHelper::getParam(name: "userId") ?: "";
         $isUserExisting = false;
+
+        if ($pdo == null) {
+            return null;
+        }
 
         try {
 
@@ -172,7 +181,7 @@ class ComptesService {
             }
                  
         } catch (PDOException $pbRequete) {
-            // TODO ==> rediriger vers page d'erreur (code 500)
+            return null;
         }
 
         return $isUserExisting;
