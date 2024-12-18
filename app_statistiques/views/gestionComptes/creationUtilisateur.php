@@ -70,7 +70,9 @@
                             <h2>Informations personnelles</h2>
                             <div class="col-12 col-md-6 col-lg-4 mb-3 mb-md-none">
                                 <?php
-                                    if (isset($isUserCree) && array_key_exists("nom", $champsVides) || array_key_exists("homonymes", $champsInvalides)) {
+                                    if (isset($isUserCree) && array_key_exists("nom", $champsVides) 
+                                                           || array_key_exists("nom", $champsLongs)
+                                                           || array_key_exists("homonymes", $champsInvalides)) {
                                         echo "<label for='name' name='Nom' class='text-danger'>Nom</label><br>";
                                     } else {
                                         echo '<label for="name" name="Nom">Nom</label><br>';
@@ -81,7 +83,9 @@
                             </div>
                             <div class="col-12 col-md-6 col-lg-4 mb-3 mb-md-none">
                                 <?php    
-                                    if (isset($isUserCree) && array_key_exists("prenom", $champsVides) || array_key_exists("homonymes", $champsInvalides)) {
+                                    if (isset($isUserCree) && array_key_exists("prenom", $champsVides) 
+                                                           || array_key_exists("prenom", $champsLongs)
+                                                           || array_key_exists("homonymes", $champsInvalides)) {
                                         echo '<label for="firstname" name="Prénom" class="text-danger">Prénom</label><br>';
                                     } else {
                                         echo '<label for="firstname" name="Prénom">Prénom</label><br>';
@@ -102,7 +106,9 @@
                             <h2>Informations connexion</h2>
                             <div class="col-12 col-md-6 col-lg-4 mb-3 mb-md-none">
                                 <?php
-                                    if (isset($isUserCree) && array_key_exists("identifiant", $champsVides) || array_key_exists("idSimilaire", $champsInvalides)) {
+                                    if (isset($isUserCree) && array_key_exists("identifiant", $champsVides) 
+                                                           || array_key_exists("identifiant", $champsLongs)
+                                                           || array_key_exists("idSimilaire", $champsInvalides)) {
                                         echo '<label for="login" name="Identifiant" class="text-danger">Identifiant</label><br>';
                                     } else {
                                         echo '<label for="login" name="Identifiant">Identifiant</label><br>';
@@ -112,7 +118,8 @@
                             </div>
                             <div class="col-12 col-md-6 col-lg-4 mb-3 mb-md-none mb-5">
                                 <?php
-                                    if (isset($isUserCree) && array_key_exists("mdp", $champsVides)) {
+                                    if (isset($isUserCree) && array_key_exists("mdp", $champsVides)
+                                                           || array_key_exists("mdp", $champsLongs)) {
                                         echo '<label for="password" name="Mot de passe" class="text-danger">Mot de passe</label><br>';
                                     } else {
                                         echo '<label for="password" name="Mot de passe">Mot de passe</label><br>';
