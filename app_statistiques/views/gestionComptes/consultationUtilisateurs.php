@@ -142,7 +142,7 @@
                                            data-bs-description="<?= "Vous êtes sur le point de supprimer "
                                                                     . $prenom . " " . $nom
                                                                     . " de la liste des utilisateurs. "
-                                                                    . "Toutes données associées à ce compte seront perdues !" ?>"
+                                                                    . "Toutes les données associées à ce compte seront perdues." ?>"
                                         </a>
                                     </td>
                                 </tr>
