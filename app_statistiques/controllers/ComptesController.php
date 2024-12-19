@@ -528,7 +528,7 @@ class ComptesController {
         $view->setVar("isUserCree", $isUserCree);
 
         if ($isUserCree) { // Cas nominal => Succès de la création
-            $message = "La création de l'utilisateur à réussie";
+            $message = "La création de l'utilisateur a réussie";
             $view->setVar("toastType", "success");
             $view->setVar("toastMessage", $message);
         }

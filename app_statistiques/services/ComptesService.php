@@ -148,24 +148,6 @@ class ComptesService {
     }
 
     /**
-     * Récupère la liste des rôles utilisateurs.
-     * 
-     * @param PDO $pdo l'objet pdo
-     * @return PDOStatement les rôles utilisateurs trouvés ou null
-     *         en cas d'erreur
-     */
-    public function getRolesUtilisateur(PDO $pdo): ?PDOStatement {
-        try {
-            $stmt = $pdo->prepare("SELECT id, nomRole FROM RoleUtilisateur");
-            $stmt->execute();
-
-            return $stmt;
-        } catch (PDOException $pbExecution) {
-            return null;
-        }
-    } 
-
-    /**
      * Vérifie l'identifiant et le mot de passe d'un utilisateur.
      * 
      * @param PDO $pdo l'objet pdo lié à la base de données
