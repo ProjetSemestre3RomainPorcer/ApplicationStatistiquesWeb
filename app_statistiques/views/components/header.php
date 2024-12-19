@@ -18,7 +18,7 @@
             <img src="/app_statistiques/static/images/logo.png"
                 alt="Logo de l'application statistiques" draggable="false">
                 
-            <?php echo $_ENV["nomApplication"]; ?>
+            ApplicationStatistiquesWeb
         </a>
 
         <!-- Burger menu pour la version mobile -->

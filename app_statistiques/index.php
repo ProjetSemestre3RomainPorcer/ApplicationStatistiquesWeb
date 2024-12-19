@@ -13,7 +13,7 @@ $dotenv->load();
 $dotenv->required(["MYSQL_USER", "MYSQL_DATABASE", "MYSQL_PASSWORD"]);
 
 // Nom affiché sur les pages
-$_ENV["nomApplication"] = "ApplicationStatistiquesWeb";
+$_ENV["nomApplication"] = "ASW";
 
 /* Connexion à la base de données */
 $data_source = new DataSource(
