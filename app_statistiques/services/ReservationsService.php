@@ -21,11 +21,13 @@ class ReservationsService {
     public function getReservationsFutures(PDO $pdo, string $idUtilisateur): PDOStatement {
         $sql = "SELECT *
                 FROM informations_reservations
-                WHERE idEmploye = :idEmploye
+                WHERE idEmploye = (SELECT idPersonne
+                                   FROM Utilisateur
+                                   WHERE Utilisateur.id = :idUtilisateur)
                 AND date > CURDATE();";
 
         $stmt = $pdo->prepare($sql);
-        $stmt->bindParam("idEmploye", $idUtilisateur);
+        $stmt->bindParam("idUtilisateur", $idUtilisateur);
         $stmt->execute();
 
         return $stmt;

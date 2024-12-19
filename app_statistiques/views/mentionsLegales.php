@@ -21,7 +21,7 @@
     <body>
         <?php include 'components/header.php'; ?>
 
-        <div class="container">
+        <div class="container mentions_legales">
             <h1>Mentions légales</h1>
 
             <h2>1. Editeurs du site</h2>
@@ -136,5 +136,7 @@
                 <li>12000 Rodez - France</li>
             </ul>
         </div>
+        
+        <?php include 'components/footer.php'; ?>
     </body>
 </html>

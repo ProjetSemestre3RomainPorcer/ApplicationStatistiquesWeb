@@ -121,17 +121,18 @@ INSERT INTO Personne VALUES ('9','Legendre','Noëmie','0600000000','1');
 INSERT INTO Personne VALUES ('10','Leroux','Jacques','0600000001','1');
 INSERT INTO Personne VALUES ('11','Marin','Hector','0666666666','1');
 INSERT INTO Personne VALUES ('12','Tournefeuille','Michel','0655555555','1');
+INSERT INTO Personne VALUES ('13','<h1>balise</h1>','Jean','0755','0');
 
 -- Utilisateur
-INSERT INTO Utilisateur VALUES ('1','admin','W6ph5Mm5Pz8GgiULbPgzG37mj9g=','1','1');
-INSERT INTO Utilisateur VALUES ('2','dupontp','omhNDnQ0G2zxaTMtgB8wmQOUxHg=','2','1');
-INSERT INTO Utilisateur VALUES ('3','lexpertn','BDXWg492miscsdPgMLF0HIzIFgk=','2','2');
-INSERT INTO Utilisateur VALUES ('4','dujardino','wS97Tr9_czDgF0x1C_UZ2fBZ7jo=','2','3');
-INSERT INTO Utilisateur VALUES ('5','durandb','qZk-NkcGgWq6PiVxeFDCbJzQ2J0=','2','4');
-INSERT INTO Utilisateur VALUES ('6','dupontm','WJwiM1o4HxItEpIl9cC6MFbtWBE=','2','5');
-INSERT INTO Utilisateur VALUES ('7','martinm','SBdD1jK4DTm8J3HRm-PKMAWz-K8=','2','6');
-INSERT INTO Utilisateur VALUES ('8','legrandjp','fbisd8CRlPiosbKVxQfnhl3OJtY=','1','7');
-INSERT INTO Utilisateur VALUES ('9','deneuvez','73nhFDcvfecWI_fuuVrM-IhmgAs=','2','8');
+INSERT INTO Utilisateur VALUES ('1','dupontp',SHA1('dupontp'),'1','1');
+INSERT INTO Utilisateur VALUES ('3','user',SHA1('user'),'2','2');
+INSERT INTO Utilisateur VALUES ('4','dujardino',SHA1('dujardino'),'2','3');
+INSERT INTO Utilisateur VALUES ('5','admin',SHA1('admin'),'1','4');
+INSERT INTO Utilisateur VALUES ('6','dupontm',SHA1('dupontm'),'2','5');
+INSERT INTO Utilisateur VALUES ('7','martinm',SHA1('martinm'),'2','6');
+INSERT INTO Utilisateur VALUES ('8','legrandjp',SHA1('legrandjp'),'1','7');
+INSERT INTO Utilisateur VALUES ('9','deneuvez',SHA1('deneuvez'),'2','8');
+INSERT INTO Utilisateur VALUES ('10','<p>balisej</p>',SHA1('password'),'1','13');
 
 -- Salle
 INSERT INTO Salle VALUES ('1','A6','15','1','0','4','0','3');
@@ -176,3 +177,4 @@ INSERT INTO Reservation VALUES ('16',STR_TO_DATE('17/10/2024','%d/%m/%Y'),STR_TO
 INSERT INTO Reservation VALUES ('17',STR_TO_DATE('18/10/2024','%d/%m/%Y'),STR_TO_DATE('8h00','%Hh%i'),STR_TO_DATE('13h00','%Hh%i'),'réunion','Mairie','5','1','8','11');
 INSERT INTO Reservation VALUES ('18',STR_TO_DATE('18/10/2024','%d/%m/%Y'),STR_TO_DATE('13h00','%Hh%i'),STR_TO_DATE('19h00','%Hh%i'),'réunion','Département','5','1','5','12');
 INSERT INTO Reservation VALUES ('19',STR_TO_DATE('18/10/2025','%d/%m/%Y'),STR_TO_DATE('12h00','%Hh%i'),STR_TO_DATE('19h00','%Hh%i'),'réunion','Département','5','1','5','12');
+INSERT INTO Reservation VALUES ('20',STR_TO_DATE('08/10/2025','%d/%m/%Y'),STR_TO_DATE('10h00','%Hh%i'),STR_TO_DATE('12h00','%Hh%i'),NULL,NULL,'1','4','2',NULL);

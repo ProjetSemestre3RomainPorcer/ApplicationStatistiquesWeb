@@ -3,15 +3,29 @@
     --primary: #394EAC;
     --primary-shadow: #394eac55;
     --primary-hover: #445cc4;
+    --box: #F4F5F5;
     --secondary: #D9D9D9;
     --secondary-hover: #cbcbcb;
 
     --text: black;
     --text-hover: #494949;
     --danger: #e81919;
+    --danger-light: #ff9b9b;
     --danger-hover: #cb2222;
 
     --background: #fcfcfc;
+}
+
+html, body {
+    width: 100%;
+    /* Affichage en flex pour remplir l'espace autour du pied de page */
+    height: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+.container {
+    flex: 1; /* occupe l'espace restant et coller le pied de page en bas */
 }
 
 /* Styles par défaut */
@@ -61,7 +75,8 @@ table {
     --bs-table-border-color: var(--text)!important;
     border-radius: 8px;
     overflow: hidden;
-
+    width: 100%;
+    height: 100%;
     /* Simulation de bordures pour afficher les coins du tableau */
     border: none;
     outline-offset: -1px;
@@ -86,6 +101,7 @@ tfoot {
 /* Formulaires */
 .btn {
     padding: .3rem .75rem!important;
+    transition: all .3s!important;
 }
 .btn-primary { /* boutons d'actions */
     background-color: var(--primary)!important;
@@ -106,14 +122,35 @@ tfoot {
 .btn-secondary:hover {
     background-color: var(--secondary-hover)!important;
 }
+.btn-dark { /* boutons secondaires */
+    background-color: var(--text)!important;
+    color: var(--background)!important;
+    font-weight: 700!important;
+    --bs-btn-border-color: var(--text)!important;
+    --bs-btn-hover-border-color: var(--text-hover)!important;
+}
+.btn-dark:hover {
+    background-color: var(--text-hover)!important;
+}
+.btn-danger { /* boutons secondaires */
+    background-color: var(--background)!important;
+    color: var(--danger)!important;
+    font-weight: 500!important;
+    --bs-btn-border-color: var(--secondary)!important;
+    --bs-btn-hover-border-color: var(--secondary-hover)!important;
+}
+.btn-danger:hover {
+    color: var(--background)!important;
+    background-color: var(--danger)!important;
+}
 
-.form-control { /* champs pour les saisies */
+.form-control, .form-select { /* champs pour les saisies */
     width: auto!important;
     display: initial!important; /* pour pouvoir l'afficher en ligne */
     padding: .3rem .7rem!important;
     background-color: var(--secondary)!important;
 }
-.form-control:focus {
+.form-control:focus, .form-select:focus {
     border-color: var(--primary)!important;
     background-color: var(--secondary)!important;
     box-shadow: 0 0 0 .2rem #394eac8a!important;
@@ -232,15 +269,73 @@ header .nav-user {
 
 /* ======================================== */
 
-/* Pied de page */
+/* Pied de page général des pages */
 footer {
-    position: relative;
-    bottom: 0;
+    margin: 0!important;
+    margin-top: 20px!important;
+    padding-top: 20px;
     width: 100%;
+    justify-content: space-between;
+    align-items: flex-end;
     background-color: var(--secondary);
 }
 
-/* TODO */
+.classic-footer {
+    margin-top: 4rem!important;
+}
+
+/* Logo (partie gauche du footer */
+.footer-left {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+@media (max-width: 768px) {
+    .footer-left {
+        height: inherit;
+        margin-bottom: 15px;
+    } 
+}
+footer .footer-logo {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--text);
+}
+
+/* Liens (partie droite du footer) */
+.footer-links {
+    display: flex;
+}
+@media (max-width: 800px) {
+    .footer-links {
+        width: max-content!important;
+    } 
+}
+.footer-title { /* titres */
+    font-weight: 500;
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+footer .nav-link {
+    color: var(--text)!important;
+}
+footer .nav-link:hover {
+    color: var(--text-hover)!important;
+}
+
+/* Pied de page simplifié */
+.simple-footer {
+    position: fixed;
+    bottom: 0;
+    color: var(--text)!important;
+    background-color: var(--secondary);
+}
+.simple-footer .footer-content {
+    display: flex;
+    justify-content: space-between;
+}
 
 /* ======================================== */
 
@@ -250,3 +345,104 @@ footer {
 }
 
 /* ======================================== */
+
+/* Toaster */
+.toast {
+    background-color: var(--background)!important;
+}
+
+.inner-toast-body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.inner-toast-body span {
+    padding-left: 15px;
+    margin-left: 15px;
+    border-left-width: 2px;
+    border-left-style: solid;
+    border-left-color: #d5d5d5; /* Mettre la couleur secondaire */
+}
+
+/* Icônes du toast */
+.toast .fa-circle-check, .toast .fa-circle-xmark { /* icône de succès */
+    font-weight: 500;
+    border-radius: 40px;
+    font-size: 30px;
+}
+.toast .fa-circle-check { /* icône de succès */
+    background-color: #42c415;
+    color: white!important;
+}
+.toast .fa-circle-xmark { /* icône d'erreur */
+    background-color: #de1414;
+    color: white!important;
+} 
+
+/* Couleur de la croix pour fermer le toast */
+.close-toast {
+    color: var(--secondary)!important;
+}
+
+/* ======================================== */
+
+/* Zone centrée pour les formulaires de différentes pages */
+.zoneFormulaire {
+    margin: 0 auto;
+    border-radius: 10px;
+    background-color: var(--box);
+    overflow: hidden;
+    align-items: center;
+    padding: 35px 30px;
+    max-width: fit-content;
+}
+
+/* ======================================== */
+
+/* Toaster */
+.toast {
+    background-color: var(--background)!important;
+}
+
+.inner-toast-body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.inner-toast-body span {
+    padding-left: 15px;
+    margin-left: 15px;
+    border-left-width: 2px;
+    border-left-style: solid;
+    border-left-color: #d5d5d5; /* Mettre la couleur secondaire */
+}
+
+/* Icônes du toast */
+.toast .fa-circle-check, .toast .fa-circle-xmark { /* icône de succès */
+    font-weight: 500;
+    border-radius: 40px;
+    font-size: 30px;
+}
+.toast .fa-circle-check { /* icône de succès */
+    background-color: #42c415;
+    color: white!important;
+}
+.toast .fa-circle-xmark { /* icône d'erreur */
+    background-color: #de1414;
+    color: white!important;
+} 
+
+/* Couleur de la croix pour fermer le toast */
+.close-toast {
+    color: var(--secondary)!important;
+}
+
+/* ======================================== */
+
+/* Mentions légales */
+.mentions_legales a {
+    color: var(--primary)!important;
+}
+.mentions_legales a:hover {
+    color: var(--primary-hover)!important;
+}

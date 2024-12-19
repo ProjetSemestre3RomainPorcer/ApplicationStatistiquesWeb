@@ -29,8 +29,7 @@
             <h1>
                 Bonjour
                 <span class="fst-italic">
-                    <?= $_SESSION["name"] ?> <?= $_SESSION["surname"] ?>
-                </span>,
+                    <?= $_SESSION["name"] ?> <?= $_SESSION["surname"] ?></span>,
             </h1>
 
             <!-- Bouton d'accès rapide à l'ajout de réservations -->
@@ -97,5 +96,6 @@
                 </table>
             </div>
         </div>
+        <?php include "components/footer.php"; ?>
     </body>
 </html>
