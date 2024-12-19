@@ -86,7 +86,10 @@
                     </li>
                 <?php } else { /* employé non administrateur */ ?> 
                     <li class="nav-item">
-                        <a class="nav-link" href="#">Aide</a>
+                        <a class="nav-link" href="static/files/NoticeEmploye.pdf"
+                           target="_blank">
+                           Aide
+                        </a>
                     </li>
                 <?php } ?>
 
