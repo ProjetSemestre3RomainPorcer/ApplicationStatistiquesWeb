@@ -44,7 +44,8 @@ class AuthentificationController {
 
         /* Redirection si l'utilisateur est déjà authentifié */
         if (self::isUserLoggedIn()) {
-            return new View("views/home");
+            header("Location: index.php?controller=Home");
+            exit();
         }
 
         $login = HttpHelper::getParam("login");
@@ -63,7 +64,8 @@ class AuthentificationController {
                     $_SESSION["name"] = $userData["prenom"];
                     $_SESSION["role"] = $userData["nomRole"];
 
-                    $view = new View("views/home");
+                    header("Location: index.php?controller=Home");
+                    exit();
                 } else { // identifiants incorrects
                     $view = new View("views/connexion");
                     $view->setVar('login', $login);

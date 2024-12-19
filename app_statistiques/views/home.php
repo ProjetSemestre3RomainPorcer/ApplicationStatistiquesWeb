@@ -19,9 +19,6 @@
     </head>
 
     <body>
-        <script>
-            history.pushState({}, "", "index.php?controller=Home");
-        </script>
         <?php include 'components/header.php'; ?>
 
         <div class="container">
