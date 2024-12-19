@@ -70,6 +70,15 @@ h1 {
     }
 }
 
+/* Styles de texte */
+.text-danger {
+    color: var(--danger);
+}
+
+.text-italic {
+    font-style: italic;
+}
+
 /* Tableaux */
 table {
     --bs-table-border-color: var(--text)!important;

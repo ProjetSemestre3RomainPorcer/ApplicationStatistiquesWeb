@@ -427,7 +427,7 @@ class ComptesController {
         $view->setVar('roles', $roles);
 
         /* Récupération des paramètres HTTP */
-        $nom = HttpHelper::getParam("name");
+        $nom = HttpHelper::getParam("lastname");
         $prenom = HttpHelper::getParam("firstname");
         $telephone = HttpHelper::getParam("phone") ?: null;
         $login = HttpHelper::getParam("login");

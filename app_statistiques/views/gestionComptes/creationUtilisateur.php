@@ -12,6 +12,9 @@
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+        <!-- Scripts JS -->
+        <script src="/app_statistiques/views/scripts/gestionErreurCreation.js" defer></script>
     </head>
 
     <body>
@@ -60,78 +63,53 @@
                             <!-- Champs de saisie -->
                             <h2>Informations personnelles</h2>
                             <div class="col-12 col-md-6 col-lg-4 mb-3 mb-md-none">
-                                <?php
-                                    // if (isset($isUserCree) && array_key_exists("nom", $champsVides) 
-                                    //                        || array_key_exists("nom", $champsLongs)
-                                    //                        || array_key_exists("homonymes", $champsInvalides)) {
-                                    //     echo "<label for='name' name='Nom' class='text-danger'>Nom</label><br>";
-                                    // } else {
-                                    //     echo '<label for="name" name="Nom">Nom</label><br>';
-                                    // }
-                                
-                                ?>
-                                <input class="form-control col-12" type='text' 
-                                       name='name' 
+                                    <!-- if (isset($isUserCree) && array_key_exists("nom", $champsVides) 
+                                                           || array_key_exists("nom", $champsLongs)
+                                                           || array_key_exists("homonymes", $champsInvalides)) {
+                                        echo "<label for='name' name='Nom' class='text-danger'>Nom</label><br>";
+                                    } else {
+                                        echo '<label for="name" name="Nom">Nom</label><br>';
+                                    } -->
+                                <label for="name">Nom</label><br>
+                                <input class="form-control col-12" type='text'
+                                       name="lastname" id="lastname"
                                        value='<?=htmlspecialchars($nom);?>' 
                                        placeholder='ex: Kam'
                                        maxlength="50" required/>
+                                <p class="text-danger text-italic" id="lastnameError"></p>
                             </div>
                             <div class="col-12 col-md-6 col-lg-4 mb-3 mb-md-none">
-                                <?php    
-                                    // if (isset($isUserCree) && array_key_exists("prenom", $champsVides) 
-                                    //                        || array_key_exists("prenom", $champsLongs)
-                                    //                        || array_key_exists("homonymes", $champsInvalides)) {
-                                    //     echo '<label for="firstname" name="Prénom" class="text-danger">Prénom</label><br>';
-                                    // } else {
-                                    //     echo '<label for="firstname" name="Prénom">Prénom</label><br>';
-                                    // }
-                                ?>
+                                <label for="firstname">Prénom</label><br>
                                 <input class="form-control col-12" type="text" 
-                                       name="firstname" 
+                                       name="firstname" id="firstname"
                                        value="<?=htmlspecialchars($prenom);?>" 
                                        placeholder="ex: Casimir"
                                        maxlength="50" required/>
+                                <p class="text-danger text-italic" id="firstnameError"></p>       
                             </div>
                             <div class="col-12 col-md-6 col-lg-4 mb-5">
-                                <?php
-                                    // if (isset($isUserCree) && array_key_exists("telephone", $champsVides)) {
-                                    //     echo '<label for="phone" name="Téléphone" class="text-danger">N° de Téléphone</label><br>';
-                                    // } else {
-                                    //     echo '<label for="phone" name="Téléphone">N° de Téléphone</label><br>';
-                                    // }
-                                ?>
+                                <label for="phone">N° de Téléphone</label><br>
                                 <input class="form-control col-12" type="text" 
-                                       name="phone" 
+                                       name="phone" id="phone"
                                        value="<?=htmlspecialchars($tel);?>" 
                                        placeholder="ex: 1234 ou 0781890933"/>
+                                <p class="text-danger text-italic" id="phoneError"></p>
                             </div>
                             <h2>Informations connexion</h2>
                             <div class="col-12 col-md-6 col-lg-4 mb-3 mb-md-none">
-                                <?php
-                                    // if (isset($isUserCree) && array_key_exists("identifiant", $champsVides) 
-                                    //                        || array_key_exists("identifiant", $champsLongs)
-                                    //                        || array_key_exists("idSimilaire", $champsInvalides)) {
-                                    //     echo '<label for="login" name="Identifiant" class="text-danger">Identifiant</label><br>';
-                                    // } else {
-                                    //     echo '<label for="login" name="Identifiant">Identifiant</label><br>';
-                                    // }
-                                ?>
+                                <label for="login">Identifiant</label><br>
                                 <input type="text" class="form-control col-12" 
-                                       name="login" 
+                                       name="login" id="login"
                                        value="<?=htmlspecialchars($login);?>" 
                                        placeholder="ex: kamc" />
+                                <p class="text-danger text-italic" id="loginError"></p>
                             </div>
                             <div class="col-12 col-md-6 col-lg-4 mb-3 mb-md-none mb-5">
-                                <?php
-                                    // if (isset($isUserCree) && array_key_exists("mdp", $champsVides)
-                                    //                        || array_key_exists("mdp", $champsLongs)) {
-                                    //     echo '<label for="password" name="Mot de passe" class="text-danger">Mot de passe</label><br>';
-                                    // } else {
-                                    //     echo '<label for="password" name="Mot de passe">Mot de passe</label><br>';
-                                    // }
-                                ?>
+                                <label for="password">Mot de passe</label><br>
                                 <input type="password" class="form-control col-12" 
-                                       name="password" placeholder="Entrez le mot de passe"/>
+                                       name="password" id="password"
+                                       placeholder="Entrez le mot de passe"/>
+                                <p class="text-danger text-italic" id="passwordError"></p>
                             </div>
 
                             <!-- Liste des rôles -->
