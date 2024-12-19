@@ -9,7 +9,7 @@
     <div class="footer-left col-12 col-md-4">
         <!-- Logo -->
         <div class="footer-logo">            
-            <?php echo $_ENV["nomApplication"]; ?>
+            ApplicationStatistiquesWeb
         </div>
 
         <p>© 2024 ApplicationStatistiquesWeb</p>
