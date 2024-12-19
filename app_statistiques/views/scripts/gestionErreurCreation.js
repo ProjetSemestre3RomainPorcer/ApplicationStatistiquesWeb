@@ -32,18 +32,18 @@ phoneInput.addEventListener("input", () => {
     }
 });
 
-lastnameInput.addEventListener("input", () => {
-    if (lastnameInput.value.length == 0) {
-        lastnameError.innerHTML = "Le nom ne doit pas être vide";
+loginInput.addEventListener("input", () => {
+    if (loginInput.value.length == 0) {
+        loginError.innerHTML = "L'identifiant ne doit pas être vide";
     } else {
-        lastnameError.innerHTML = "";
+        loginError.innerHTML = "";
     }
 });
 
-lastnameInput.addEventListener("input", () => {
-    if (lastnameInput.value.length == 0) {
-        lastnameError.innerHTML = "Le nom ne doit pas être vide";
+passwordInput.addEventListener("input", () => {
+    if (passwordInput.value.length == 0) {
+        passwordError.innerHTML = "Le mot de passe ne doit pas être vide";
     } else {
-        lastnameError.innerHTML = "";
+        passwordError.innerHTML = "";
     }
 });
