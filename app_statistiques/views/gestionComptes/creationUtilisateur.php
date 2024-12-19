@@ -86,7 +86,7 @@
                                     }
                                 
                                 ?>
-                                <input class="col-12" type='text' name='name' value='<?=htmlspecialchars($nom);?>' placeholder='ex: Kam'/>
+                                <input class="form-control col-12" type='text' name='name' value='<?=htmlspecialchars($nom);?>' placeholder='ex: Kam'/>
                             </div>
                             <div class="col-12 col-md-6 col-lg-4 mb-3 mb-md-none">
                                 <?php    
@@ -98,7 +98,7 @@
                                         echo '<label for="firstname" name="Prénom">Prénom</label><br>';
                                     }
                                 ?>
-                                <input class="col-12" type="text" name="firstname" value="<?=htmlspecialchars($prenom);?>" placeholder="ex: Casimir"/>
+                                <input class="form-control  col-12" type="text" name="firstname" value="<?=htmlspecialchars($prenom);?>" placeholder="ex: Casimir"/>
                             </div>
                             <div class="col-12 col-md-6 col-lg-4 mb-5">
                                 <?php
@@ -108,7 +108,7 @@
                                         echo '<label for="phone" name="Téléphone">N° de Téléphone</label><br>';
                                     }
                                 ?>
-                                <input class="col-12" type="text" name="phone" value="<?=htmlspecialchars($tel);?>" placeholder="ex: 1234 ou 0781890933"/>
+                                <input class="form-control col-12" type="text" name="phone" value="<?=htmlspecialchars($tel);?>" placeholder="ex: 1234 ou 0781890933"/>
                             </div>
                             <h2>Informations connexion</h2>
                             <div class="col-12 col-md-6 col-lg-4 mb-3 mb-md-none">
@@ -121,7 +121,7 @@
                                         echo '<label for="login" name="Identifiant">Identifiant</label><br>';
                                     }
                                 ?>
-                                <input type="text" class="col-12" name="login" value="<?=htmlspecialchars($login);?>" placeholder="ex: kamc" />
+                                <input type="text" class="form-control col-12" name="login" value="<?=htmlspecialchars($login);?>" placeholder="ex: kamc" />
                             </div>
                             <div class="col-12 col-md-6 col-lg-4 mb-3 mb-md-none mb-5">
                                 <?php
@@ -132,13 +132,13 @@
                                         echo '<label for="password" name="Mot de passe">Mot de passe</label><br>';
                                     }
                                 ?>
-                                <input type="password" class="col-12" name="password" placeholder="Entrez le mot de passe"/>
+                                <input type="password" class="form-control col-12" name="password" placeholder="Entrez le mot de passe"/>
                             </div>
 
                             <!-- Liste des rôles -->
                             <h2>Catégorie</h2>
                             <div class="col-12 col-md-6 col-lg-4 mb-3 mb-md-5 mb-lg-1">
-                                <select name="role" id="role" required class="col-12">
+                                <select name="role" id="role" required class="form-select col-12">
                                     <?php
                                         while ($role = $roles->fetch()) {
                                             echo "<option value='".$role['id']."'>".$role['nomRole']."</option>";
@@ -149,8 +149,8 @@
 
                                 <!-- Bouton de validation/annulation -->
                             <div class="col-12 row d-flex flex-row-reverse">
-                                <input type="submit" value="Annuler" name ="cancel" class="btn boutonAnnuler me-md-3 order-2 order-md-2 col-12 col-md-4 col-lg-3 text-right"/>&nbsp;&nbsp;
-                                <input type="submit" value="Créer" name ="create" class="btn boutonCreer order-1 order-md-1 mb-3 col-12 col-md-4 col-lg-3 text-right"/>
+                                <button type="submit" name ="cancel" class="btn btn-secondary me-md-3 order-2 order-md-2 col-12 col-md-4 col-lg-3 text-right">Annuler</button>
+                                <button type="submit" name ="create" class="btn btn-primary order-1 order-md-1 col-12 col-md-4 col-lg-3 text-right">Créer</button>
                             </div>
                         </div>
                     </form>

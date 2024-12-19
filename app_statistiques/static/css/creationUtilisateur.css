@@ -3,26 +3,10 @@
     border-radius: 20px;
 }
 
-.boutonCreer {
-    width:200px;
-    height:50px;
-    border-radius: 10px!important;
-    background-color: var(--primary)!important;
-    color: white!important;
-    font-size: 20px!important;
-    font-weight: bold!important;
-    border-color: var(--primary)!important;
-}
-
-.boutonAnnuler {
-    width:200px;
-    height:50px;
-    border-radius: 10px!important;
-    background-color: var(--secondary)!important;
-    color: black!important;
-    font-size: 20px!important;
-    font-weight: bold!important;
-    border-color: var(--secondary)!important;
+.zoneCreation input, .zoneCreation input:focus,
+.zoneCreation select, .zoneCreation select:focus { /* champs */
+    width: 100%!important;
+    background-color: var(--background)!important;
 }
 
 label {
