@@ -397,6 +397,21 @@ class ComptesController {
      * @return View la vue de la création d'un utilisateur
      */
     public function creer(PDO $pdo): View {
+        /* Affichage d'erreur si base de données innaccessible */
+        if ($pdo == null) {
+            $view = new View("views/erreur");
+            $view->setVar("codeErreur", "503");
+            $view->setVar("nomErreur", "Base de données inaccessible");
+            return $view;
+        }
+
+        session_start();
+        /* Redirection vers la connexion si utilisateur non connecté */
+        if (!AuthentificationController::isUserLoggedIn()) {
+            header("Location: index.php?controller=Authentification");
+            exit();
+        }
+        
         $view = new View("views/gestionComptes/creationUtilisateur");
 
         /* Si le bouton annuler à été cliqué */

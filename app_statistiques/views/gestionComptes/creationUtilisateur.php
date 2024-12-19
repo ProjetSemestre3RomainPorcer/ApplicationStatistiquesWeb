@@ -1,23 +1,3 @@
-<?php
-    require $_SERVER[ 'DOCUMENT_ROOT' ] . PREFIX_TO_RELATIVE_PATH . '/lib/vendor/autoload.php';  
-
-    use yasmf\HttpHelper;
-
-    session_start();
-    if (!isset($_SESSION["id"])) {
-        header("Location: index.php?controller=Authentification");
-        exit();
-    }
-    
-    /* Déclaration des variables des champs du formulaire */
-    $nom = "";
-    $prenom = "";
-    $tel = "";
-    $login = "";
-    $role = "";
-
-?>
-
 <!DOCTYPE html>
 <html lang="fr">
     <head>
