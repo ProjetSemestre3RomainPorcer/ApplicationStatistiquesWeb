@@ -5,9 +5,10 @@ use controllers\HomeController;
 use controllers\AuthentificationController;
 use controllers\ComptesController;
 use controllers\MentionsLegalesController;
+use controllers\SallesController;
 use services\ComptesService;
 use services\ReservationsService;
-use services\UsersService;
+use services\SallesService;
 use yasmf\ComponentFactory;
 use yasmf\NoControllerAvailableForNameException;
 use yasmf\NoServiceAvailableForNameException;
@@ -21,6 +22,7 @@ class DefaultComponentFactory implements ComponentFactory {
 
     private ?ReservationsService $reservationsService = null;
     private ?ComptesService $comptesService = null;
+    private ?SallesService $sallesService = null;
 
     /**
      * @param string $controller_name le nom du contrôleur à instancier
@@ -34,6 +36,7 @@ class DefaultComponentFactory implements ComponentFactory {
             "Authentification" => $this->buildAuthentificationController(),
             "Comptes" => $this->buildComptesController(),
             "MentionsLegales" => $this->buildMentionsLegalesController(),
+            "Salles" => $this->buildSallesController(),
             default => throw new NoControllerAvailableForNameException($controller_name)
         };
     }
@@ -48,6 +51,7 @@ class DefaultComponentFactory implements ComponentFactory {
         return match($service_name) {
             "Reservations" => $this->buildReservationsService(),
             "Comptes" => $this->buildComptesService(),
+            "Salles" => $this->buildSallesService(),
             default => throw new NoServiceAvailableForNameException($service_name)
         };
     }
@@ -74,6 +78,17 @@ class DefaultComponentFactory implements ComponentFactory {
         return $this->comptesService;
     }
 
+    /**
+     * @return SallesService service contenant les traitements
+     *         des salles
+     */
+    private function buildSallesService(): SallesService {
+        if ($this->sallesService == null) {
+            $this->sallesService = new SallesService();
+        }
+        return $this->sallesService;
+    }
+
     /** @return HomeController le contrôleur de la page d'accueil */
     private function buildHomeController(): HomeController {
         return new HomeController($this->buildReservationsService());
@@ -98,5 +113,10 @@ class DefaultComponentFactory implements ComponentFactory {
      */
     private function buildMentionsLegalesController(): MentionsLegalesController {
         return new MentionsLegalesController();
+    }
+
+    /** @return SallesController le contrôleur de la gestion des salles */
+    private function buildSallesController(): SallesController {
+        return new SallesController($this->buildServiceByName("Salles"));
     }
 }
