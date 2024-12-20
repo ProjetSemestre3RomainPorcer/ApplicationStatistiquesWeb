@@ -47,11 +47,10 @@
                 </a>
             </div>
 
-            <div class="row mt-4">
+            <form class="row mt-4" action="<?= $urlController ?>" method="POST">
                 <!-- Formulaire des filtres -->
-                <form class="d-flex flex-column flex-lg-row flex-md-wrap flex-lg-nowrap gap-4 gap-xl-5"
-                      action="<?= $urlController ?>" method="POST">
-
+                <div class="d-flex flex-column flex-md-row gap-4 gap-md-5">
+                    <!-- Filtres constants -->
                     <div>
                         <label for="identifiant-filter" class="me-3 me-sm-2">
                             Identifiant :
@@ -71,25 +70,67 @@
                             value="<?= $capacite
                                        ? htmlspecialchars($capacite) : "0" ?>">
                     </div>
+                </div>
 
-                    <!-- Bouton d'actions sur les filtres -->
-                    <div class="d-flex flex-row gap-3 align-content-center ml-0 ml-md-2 mb-5">
-                        <div>
-                            <label></label> <!-- Label vide pour alignement -->
-                            <button type="submit" class="btn btn-primary">
-                                Appliquer
-                            </button>
-                        </div>
-                        <div>
-                            <label></label> <!-- Label vide pour alignement -->
-                            <a class="btn btn-secondary"
-                               href="<?= $urlController ?>&action=viderFiltres">
-                                Supprimer les filtres
-                            </a>
+                <!-- Bouton d'actions sur les filtres -->
+                <div class="mt-4 d-flex flex-column flex-sm-row gap-4 ml-0 ml-md-2">
+                    <!-- Bouton pour afficher les filtres avancés -->
+                    <div class="btn btn-border-primary collapsed me-4"
+                         data-bs-toggle="collapse"
+                         data-bs-target=".advanced-filters-collapse">
+                        Filtres avancés
+                    </div>
+
+                    <div class="d-flex gap-4">
+                        <button type="submit" class="btn btn-primary">
+                            Appliquer
+                        </button>
+                        <a class="btn btn-secondary"
+                           href="<?= $urlController ?>&action=viderFiltres">
+                            Supprimer les filtres
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="mt-3 collapse advanced-filters-collapse">
+                    <div class="advanced-filters">
+                        <!-- Vidéo projecteur -->
+                        <div class="d-flex gap-4 text-align-center">
+                            <span class="me-3 me-sm-2">
+                                Vidéo projecteur :
+                            </span>
+
+                            <div>
+                                <input type="radio" name="videoProjecteur"
+                                       id="videoProjecteur-yes"
+                                       value="yes"
+                                       <?= $videoProjecteur == "yes" ? "checked" : "" ?>>
+                                <label for="videoProjecteur-yes">Oui</label>
+                            </div>
+
+                            <div>
+                                <input type="radio" name="videoProjecteur"
+                                       id="videoProjecteur-no"
+                                       value="no"
+                                       <?= $videoProjecteur == "no" ? "checked" : "" ?>>
+                                <label for="videoProjecteur-no">Non</label>
+                            </div>
+
+                            <div>
+                                <input type="radio" name="videoProjecteur"
+                                       id="videoProjecteur-indifferent"
+                                       value="ind"
+                                       <?= $videoProjecteur == "ind" ? "checked" : "" ?>>
+                                <label for="videoProjecteur-indifferent">
+                                    Indifférent
+                                </label>
+                            </div>
                         </div>
                     </div>
-                </form>
+                </div>
+            </form>
 
+            <div class="row mt-5">
                 <table class="table table-bordered mt-2 mt-md-3">
                     <!-- En-tête du tableau -->
                     <thead>

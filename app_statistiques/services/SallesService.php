@@ -66,10 +66,10 @@ class SallesService {
         if ($capaciteMinimale != 0) {
             $conditions[] = "capacite >= :capacite";
         }
-        if ($hasVideoProjecteur != null) {
+        if ($hasVideoProjecteur !== null) {
             $conditions[] = "videoProjecteur = :videoProjecteur";
         }
-        if ($hasEcranXXL != null) {
+        if ($hasEcranXXL !== null) {
             $conditions[] = "ecranXXL = :ecranXXL";
         }
         if ($nbOrdinateurs != 0) {
@@ -81,7 +81,7 @@ class SallesService {
         if (count($logicielsInstalles) > 0) {
             $conditions[] = "Logiciel.nom IN :logicielsInstalles";
         }
-        if ($hasImprimante != null) {
+        if ($hasImprimante !== null) {
             $conditions[] = "imprimante = :hasImprimante";
         }
 
@@ -111,7 +111,7 @@ class SallesService {
             if ($capaciteMinimale != 0) {
                 $stmt->bindParam("capacite", $capaciteMinimale);
             }
-            if ($hasVideoProjecteur != null) {
+            if ($hasVideoProjecteur !== null) {
                 $hasVideoProjecteur = $hasVideoProjecteur ? '1' : '0';
                 $stmt->bindParam("videoProjecteur", $hasVideoProjecteur);
             }

@@ -61,10 +61,16 @@ class SallesController {
 
         $capacite = HttpHelper::getParam("capacite") ?: "0";
         $vue->setVar("capacite", $capacite);
+
+        $videoProjecteur = HttpHelper::getParam("videoProjecteur") ?: "ind";
+        $vue->setVar("videoProjecteur", $videoProjecteur);
+        $videoProjecteur = $videoProjecteur == "ind"
+                           ? null : $videoProjecteur == "yes";
         // TODO récupérer filtres pour la requête
         
-        $salles = $this->sallesService
-                       ->getSalles($pdo, $identifiant, intval($capacite));
+        $salles= $this->sallesService
+                       ->getSalles($pdo, $identifiant, intval($capacite),
+                                   $videoProjecteur);
         $vue->setVar("salles", $salles);
         
         /* Affichage d'erreur en cas d'erreur dans l'exécution de la requête */
@@ -88,6 +94,7 @@ class SallesController {
         /* Suppression des filtres */
         $_POST["identifiant"] = null;
         $_POST["capacite"] = null;
+        $_POST["videoProjecteur"] = null;
         // TODO autres filtres
 
         /* Récupération de la vue */
