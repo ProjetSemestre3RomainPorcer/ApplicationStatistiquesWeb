@@ -1,8 +1,10 @@
 <?php
 namespace controllers;
 
+use PDO;
 use services\SallesService;
 use yasmf\View;
+use yasmf\HttpHelper;
 
 /**
  * Contrôleur gérant la gestion des salles : consultation,
@@ -25,12 +27,66 @@ class SallesController {
     /**
      * Action par défaut pour afficher la consultation des salles.
      *
+     * @param PDO $pdo l'objet PDO lié à la base de données
      * @return View la vue avec la consultation des salles
      */
-    public function index(): View {
+    public function index(PDO $pdo = null): View {
+        /* Affichage d'erreur si base de données inaccessible */
+        if ($pdo == null) {
+            $view = new View("views/erreur");
+            $view->setVar("codeErreur", "503");
+            $view->setVar("nomErreur", "Base de données inaccessible");
+            return $view;
+        }
+
         session_start();
+        /* Redirection vers la connexion si utilisateur non connecté */
+        if (!AuthentificationController::isUserLoggedIn()) {
+            header("Location: index.php?controller=Authentification");
+            exit();
+        }
+        /* Affichage d'erreur si utilisateur non administrateur */
+        if (!AuthentificationController::isUserAdmin()) {
+            $view = new View("views/erreur");
+            $view->setVar("codeErreur", "403");
+            $view->setVar("nomErreur", "Permissions d'administrateur manquantes");
+            return $view;
+        }
+
+        $vue = new View("views/gestionSalles/consultationSalles");
+
+        $identifiant = HttpHelper::getParam('identifiant') ?: "";
+        if ($identifiant != "") {
+            $vue->setVar("identifiant", $identifiant);
+        }
+        // TODO récupérer filtres pour la requête
         
-        // TODO
-        return new View("views/mentionsLegales"); // STUB
+        $salles = $this->sallesService->getSalles($pdo, $identifiant);
+        $vue->setVar("salles", $salles);
+        
+        /* Affichage d'erreur en cas d'erreur dans l'exécution de la requête */
+        if ($salles == null) {
+            $view = new View("views/erreur");
+            $view->setVar("codeErreur", "500");
+            $view->setVar("nomErreur", "Erreur interne à la base de données");
+            return $view;
+        }
+
+        return $vue;
+    }
+
+    /**
+     * Suppression des filtres de la consultation des salles.
+     * 
+     * @param PDO $pdo l'objet PDO lié à la base de données
+     * @return View la page de consultation des salles
+     */
+    public function viderFiltres(PDO $pdo): View {
+        /* Suppression des filtres */
+        $_POST["identifiant"] = null;
+        // TODO autres filtres
+
+        /* Récupération de la vue */
+        return $this->index($pdo);
     }
 }

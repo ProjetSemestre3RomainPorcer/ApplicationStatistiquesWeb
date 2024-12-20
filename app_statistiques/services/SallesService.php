@@ -48,7 +48,6 @@ class SallesService {
         $sql = "SELECT Salle.id, Salle.nom, capacite, videoProjecteur,
                        ecranXXL, nbOrdinateurs, imprimante,
                        TypeMateriel.nom AS typeMateriel,
-                       /* Liste de logiciels séparés par une virgule */
                        GROUP_CONCAT(Logiciel.nom ORDER BY Logiciel.nom
                                     SEPARATOR ', ') AS logiciels
                 FROM Salle
@@ -95,7 +94,7 @@ class SallesService {
          * Pour n'avoir qu'une fois la salle si elle a des logiciels,
          * on ajoute un GROUP BY. Il doit être fait après les WHERE
          */
-        $sql .= "GROUP BY Salle.id, Salle.nom, capacite, videoProjecteur,
+        $sql .= " GROUP BY Salle.id, Salle.nom, capacite, videoProjecteur,
                           ecranXXL, nbOrdinateurs, imprimante, TypeMateriel.nom";
         
         // tri
