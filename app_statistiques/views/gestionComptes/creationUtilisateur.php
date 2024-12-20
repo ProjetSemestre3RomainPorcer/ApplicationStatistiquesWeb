@@ -92,7 +92,7 @@
                                 <input class="form-control col-12" type="text" 
                                        name="phone" id="phone"
                                        value="<?=htmlspecialchars($tel);?>" 
-                                       placeholder="ex: 1234 ou 0781890933"/>
+                                       placeholder="ex: 1234"/>
                                 <p class="text-danger text-italic" id="phoneError"></p>
                             </div>
                             <h2>Informations connexion</h2>
@@ -108,6 +108,7 @@
                                 <label for="password">Mot de passe</label><br>
                                 <input type="password" class="form-control col-12" 
                                        name="password" id="password"
+                                       value="<?=htmlspecialchars($pwd);?>" 
                                        placeholder="Entrez le mot de passe"/>
                                 <p class="text-danger text-italic" id="passwordError"></p>
                             </div>
@@ -117,8 +118,14 @@
                             <div class="col-12 col-md-6 col-lg-4 mb-3 mb-md-5 mb-lg-1">
                                 <select name="role" id="role" class="form-select col-12">
                                     <?php
-                                        while ($role = $roles->fetch()) {
-                                            echo "<option value='".$role['id']."'>".$role['nomRole']."</option>";
+                                        while ($listeRole = $roles->fetch()) {
+                                            echo '<option value="'.$listeRole['id'].'"';
+                                            if ($listeRole['id'] == $role) {
+                                                echo ' selected ';
+                                            }
+                                            echo ' >';
+                                            echo $listeRole['nomRole'];
+                                            echo '</option>';
                                         }
                                     ?> 
                                 </select>

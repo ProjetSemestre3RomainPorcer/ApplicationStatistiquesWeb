@@ -434,12 +434,36 @@ class ComptesController {
         $pwd = HttpHelper::getParam("password");
         $role = HttpHelper::getParam("role");
 
-        if ($nom === null && $prenom === null 
-            && $telephone === null && $login === null 
-            && $pwd === null && $role === null) {
-            echo 'premier coup';
-        } else {
+        var_dump($login);
+        var_dump($role);
+
+        if ($nom !== null || $prenom !== null 
+            || $login !== null 
+            || $pwd !== null || $role !== null) {
+            
+            /* Vérification de la validité des champs */
+            if (strlen($nom) > 0 && strlen($nom) <= 50
+                && strlen($prenom) > 0 && strlen($prenom) <= 50
+                && ($telephone == null || preg_match('/^[0-9]{4}$/', $telephone))
+                && strlen($login) > 0 && strlen($login) <= 50
+                && strlen($pwd) > 0 && strlen($role) > 0) {
+                
+                /* Les champs sont corrects */
+                echo 'tout ok';
+            } else {
+                /* On repasse les champs à la vue */
+                $view->setVar('nom', $nom);
+                $view->setVar('prenom', $prenom);
+                $view->setVar('tel', $telephone);
+                $view->setVar('login', $login);
+                $view->setVar('pwd', $pwd);
+                $view->setVar('role', $role);
+            }
+
+            /* On repasse les champs à la vue */
             echo 'pas premier coup';
+        } else {
+            echo 'premier coup';
         }
 
         return $view;
