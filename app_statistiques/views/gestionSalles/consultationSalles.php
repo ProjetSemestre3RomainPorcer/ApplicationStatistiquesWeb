@@ -62,7 +62,15 @@
                                           ? htmlspecialchars($identifiant) : "" ?>">
                     </div>
 
-                    <!-- TODO autres filtres -->
+                    <div>
+                        <label for="capacite-filter" class="me-3 me-sm-2">
+                            Capacité minimale :
+                        </label>
+                        <input type="number" name="capacite" id="capacite-filter"
+                            placeholder="ex: 2" class="form-control"
+                            value="<?= $capacite
+                                       ? htmlspecialchars($capacite) : "0" ?>">
+                    </div>
 
                     <!-- Bouton d'actions sur les filtres -->
                     <div class="d-flex flex-row gap-3 align-content-center ml-0 ml-md-2 mb-5">

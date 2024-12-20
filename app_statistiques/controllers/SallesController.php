@@ -55,13 +55,16 @@ class SallesController {
 
         $vue = new View("views/gestionSalles/consultationSalles");
 
-        $identifiant = HttpHelper::getParam('identifiant') ?: "";
-        if ($identifiant != "") {
-            $vue->setVar("identifiant", $identifiant);
-        }
+        /* Récupération des filtres */
+        $identifiant = HttpHelper::getParam("identifiant") ?: "";
+        $vue->setVar("identifiant", $identifiant);
+
+        $capacite = HttpHelper::getParam("capacite") ?: "0";
+        $vue->setVar("capacite", $capacite);
         // TODO récupérer filtres pour la requête
         
-        $salles = $this->sallesService->getSalles($pdo, $identifiant);
+        $salles = $this->sallesService
+                       ->getSalles($pdo, $identifiant, intval($capacite));
         $vue->setVar("salles", $salles);
         
         /* Affichage d'erreur en cas d'erreur dans l'exécution de la requête */
@@ -84,6 +87,7 @@ class SallesController {
     public function viderFiltres(PDO $pdo): View {
         /* Suppression des filtres */
         $_POST["identifiant"] = null;
+        $_POST["capacite"] = null;
         // TODO autres filtres
 
         /* Récupération de la vue */
