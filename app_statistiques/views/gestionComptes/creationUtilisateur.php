@@ -101,7 +101,8 @@
                                 <input type="text" class="form-control col-12" 
                                        name="login" id="login"
                                        value="<?=htmlspecialchars($login);?>" 
-                                       placeholder="ex: kamc" />
+                                       placeholder="ex: kamc"
+                                       required/>
                                 <p class="text-danger text-italic" id="loginError"></p>
                             </div>
                             <div class="col-12 col-md-6 col-lg-4 mb-3 mb-md-none mb-5">
@@ -109,14 +110,15 @@
                                 <input type="password" class="form-control col-12" 
                                        name="password" id="password"
                                        value="<?=htmlspecialchars($pwd);?>" 
-                                       placeholder="Entrez le mot de passe"/>
+                                       placeholder="Entrez le mot de passe"
+                                       required/>
                                 <p class="text-danger text-italic" id="passwordError"></p>
                             </div>
 
                             <!-- Liste des rôles -->
                             <h2>Catégorie</h2>
                             <div class="col-12 col-md-6 col-lg-4 mb-3 mb-md-5 mb-lg-1">
-                                <select name="role" id="role" class="form-select col-12">
+                                <select name="role" id="role" class="form-select col-12" required>
                                     <?php
                                         while ($listeRole = $roles->fetch()) {
                                             echo '<option value="'.$listeRole['id'].'"';

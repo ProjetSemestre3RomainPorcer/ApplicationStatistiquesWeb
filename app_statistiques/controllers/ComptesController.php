@@ -449,7 +449,15 @@ class ComptesController {
                 && strlen($pwd) > 0 && strlen($role) > 0) {
                 
                 /* Les champs sont corrects */
-                echo 'tout ok';
+                if ($this->comptesService
+                         ->creerUtilisateur($pdo, $login,
+                                            $pwd, $role, $nom, 
+                                            $prenom, $telephone)) {
+                    $toastType = "success";
+                    $toastMessage = "L'utilisateur ".$nom." ".$prenom
+                                    ." (".$login.")"
+                                    . " a été créé avec succès.";
+                }
             } else {
                 /* On repasse les champs à la vue */
                 $view->setVar('nom', $nom);
@@ -459,7 +467,8 @@ class ComptesController {
                 $view->setVar('pwd', $pwd);
                 $view->setVar('role', $role);
             }
-
+            $view->setVar("toastType", $toastType);
+            $view->setVar("toastMessage", $toastMessage);
             /* On repasse les champs à la vue */
             echo 'pas premier coup';
         } else {
