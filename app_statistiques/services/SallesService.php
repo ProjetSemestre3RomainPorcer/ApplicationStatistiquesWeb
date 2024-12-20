@@ -25,14 +25,15 @@ class SallesService {
      * @param bool $hasEcranXXL si la salle doit avoir un écran XXL,
      *             ou null si indifférent (null par défaut)
      * @param int $nbOrdinateurs nombre d'ordinateurs minimal que la
-     *            salle (0 par défaut)
+        *            salle (0 par défaut)
      * @param string $typeMateriel l'identifiant du type de matériel
      *               que la salle doit contenir
      * @param array $logicielsInstalles les identifiants des
      *                 logiciels que la salle doit contenir
      * @param bool $hasImprimante si la salle doit avoir une imprimante
      *             ou non, ou null si indifférent (null par défaut)
-     * @return PDOStatement les salles de l'application
+     * @return PDOStatement les salles de l'application ou null en cas
+     *         d'erreur de la base de données
      */
     public function getSalles(PDO $pdo,
         string $identifiant = "", int $capaciteMinimale = 0,
@@ -40,6 +41,108 @@ class SallesService {
         int $nbOrdinateurs = 0, string $typeMateriel = "",
         array $logicielsInstalles = [], bool $hasImprimante = null): ?PDOStatement {
 
-        // TODO
+        /*
+         * Requête pour récupérer la liste des salles, le type de
+         * matériel et les logiciels présents s'il y en a.
+         */
+        $sql = "SELECT Salle.id, Salle.nom, capacite, videoProjecteur,
+                       ecranXXL, nbOrdinateurs, imprimante,
+                       TypeMateriel.nom AS typeMateriel,
+                       /* Liste de logiciels séparés par une virgule */
+                       GROUP_CONCAT(Logiciel.nom ORDER BY Logiciel.nom
+                                    SEPARATOR ', ') AS logiciels
+                FROM Salle
+                LEFT OUTER JOIN TypeMateriel
+                ON idTypeMateriel = TypeMateriel.id
+                LEFT OUTER JOIN DetenirLogiciel
+                ON DetenirLogiciel.idSalle = Salle.id
+                LEFT OUTER JOIN Logiciel
+                ON Logiciel.id = DetenirLogiciel.idLogiciel";
+
+        /* Récupération des conditions possibles */
+        $conditions = [];
+        if ($identifiant != "") {
+            $conditions[] = "Salle.nom LIKE :identifiant";
+        }
+        if ($capaciteMinimale != 0) {
+            $conditions[] = "capacite >= :capacite";
+        }
+        if ($hasVideoProjecteur != null) {
+            $conditions[] = "videoProjecteur = :videoProjecteur";
+        }
+        if ($hasEcranXXL != null) {
+            $conditions[] = "ecranXXL = :ecranXXL";
+        }
+        if ($nbOrdinateurs != 0) {
+            $conditions[] = "nbOrdinateurs >= :nbOrdinateurs";
+        }
+        if ($typeMateriel != "") {
+            $conditions[] = "typeMateriel LIKE :typeMateriel";
+        }
+        if (count($logicielsInstalles) > 0) {
+            $conditions[] = "Logiciel.nom IN :logicielsInstalles";
+        }
+        if ($hasImprimante != null) {
+            $conditions[] = "imprimante = :hasImprimante";
+        }
+
+        // traitement des possibles conditions
+        if (count($conditions) > 0) {
+            $sql .= " WHERE " . implode(" AND ", $conditions);
+        }
+        
+        /*
+         * Pour n'avoir qu'une fois la salle si elle a des logiciels,
+         * on ajoute un GROUP BY. Il doit être fait après les WHERE
+         */
+        $sql .= "GROUP BY Salle.id, Salle.nom, capacite, videoProjecteur,
+                          ecranXXL, nbOrdinateurs, imprimante, TypeMateriel.nom";
+        
+        // tri
+        $sql .= " ORDER BY Salle.nom";
+
+        try {
+            $stmt = $pdo->prepare($sql);
+
+            /* Ajout des éventuels paramètres de la recherche */
+            if ($identifiant != "") {
+                $identifiant = "%" . $identifiant . "%";
+                $stmt->bindParam("identifiant", $identifiant);
+            }
+            if ($capaciteMinimale != 0) {
+                $stmt->bindParam("capacite", $capaciteMinimale);
+            }
+            if ($hasVideoProjecteur != null) {
+                $hasVideoProjecteur = $hasVideoProjecteur ? '1' : '0';
+                $stmt->bindParam("videoProjecteur", $hasVideoProjecteur);
+            }
+            if ($hasEcranXXL != null) {
+                $hasEcranXXL = $hasEcranXXL ? '1' : '0';
+                $stmt->bindParam("ecranXXL", $hasEcranXXL);
+            }
+            if ($nbOrdinateurs != 0) {
+                $stmt->bindParam("nbOrdinateurs", $nbOrdinateurs);
+            }
+            if ($typeMateriel != "") {
+                $typeMateriel = "%" . $typeMateriel . "%";
+                $stmt->bindParam("typeMateriel", $typeMateriel);
+            }
+            if (count($logicielsInstalles) > 0) {
+                $logicielsInstalles
+                = "'" . implode("', '", $logicielsInstalles) . "'";
+
+                $stmt->bindParam("logicielsInstalles", $logicielsInstalles);
+            }
+            if ($hasImprimante != null) {
+                $hasImprimante = $hasImprimante ? '1' : '0';
+                $stmt->bindParam("ecranXXL", $hasImprimante);
+            }
+
+            $stmt->execute();
+
+            return $stmt;
+        } catch (PDOException $pbExecution) {
+            return null;
+        }
     }
 }
