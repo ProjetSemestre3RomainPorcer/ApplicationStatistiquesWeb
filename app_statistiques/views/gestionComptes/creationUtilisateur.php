@@ -18,7 +18,6 @@
     </head>
 
     <body>
-        <!-- TODO faire l'affichage de la pop-up si création d'un administrateur -->
         <!-- Affichage de la barre de navigation -->
         <?php include "views/components/header.php";?>
 
@@ -33,24 +32,6 @@
             <div class="row">
                 <div class="col-12">
                     <h1 class="mb-3">Création d'un utilisateur</h1>
-                    <!-- Affichage de la réussite ou de l'échec de la création d'un utilisateur -->
-                    <?php
-                        // if (isset($isUserCree)) {
-                        //     echo '<div class="col-12">';
-                        //     if ($isUserCree == true) {
-                        //         echo '<p>'.$message.'</p>';
-                        //     } else {
-                        //         echo '<p class="text-danger">'.$message.'</p>';
-                        //         $nom = $_POST['name'];
-                        //         $prenom = $_POST['firstname'];
-                        //         $tel = $_POST['phone'];
-                        //         $login = $_POST['login'];
-                        //         $role = $_POST['role'];
-                        //     }
-                        //     echo '</div>';
-                        // }
-                        
-                    ?>
                     <!-- Zone de création de l'utilisateur -->
                     <form class="zoneCreation" method="post" action="index.php?controller=Comptes&action=creer">
                         <!-- Permet de vérifier s'il s'agit du 1er lancement de la page ou de l'envoi du formulaire -->
@@ -63,20 +44,17 @@
                             <!-- Champs de saisie -->
                             <h2>Informations personnelles</h2>
                             <div class="col-12 col-md-6 col-lg-4 mb-3 mb-md-none">
-                                    <!-- if (isset($isUserCree) && array_key_exists("nom", $champsVides) 
-                                                           || array_key_exists("nom", $champsLongs)
-                                                           || array_key_exists("homonymes", $champsInvalides)) {
-                                        echo "<label for='name' name='Nom' class='text-danger'>Nom</label><br>";
-                                    } else {
-                                        echo '<label for="name" name="Nom">Nom</label><br>';
-                                    } -->
                                 <label for="name">Nom</label><br>
                                 <input class="form-control col-12" type='text'
                                        name="lastname" id="lastname"
                                        value='<?=htmlspecialchars($nom);?>' 
                                        placeholder='ex: Kam'
                                        maxlength="50" required/>
-                                <p class="text-danger text-italic" id="lastnameError"></p>
+                                <p class="text-danger text-italic" id="lastnameError">
+                                    <?php if (isset($nom) && $nom == null) {
+                                        echo 'Le nom ne doit pas être vide'; 
+                                    } ?>
+                                </p>
                             </div>
                             <div class="col-12 col-md-6 col-lg-4 mb-3 mb-md-none">
                                 <label for="firstname">Prénom</label><br>
@@ -85,15 +63,24 @@
                                        value="<?=htmlspecialchars($prenom);?>" 
                                        placeholder="ex: Casimir"
                                        maxlength="50" required/>
-                                <p class="text-danger text-italic" id="firstnameError"></p>       
+                                <p class="text-danger text-italic" id="firstnameError">
+                                    <?php if (isset($prenom) && $prenom == null) {
+                                        echo 'Le prénom ne doit pas être vide'; 
+                                    } ?>
+                                </p>       
                             </div>
                             <div class="col-12 col-md-6 col-lg-4 mb-5">
                                 <label for="phone">N° de Téléphone</label><br>
                                 <input class="form-control col-12" type="text" 
                                        name="phone" id="phone"
                                        value="<?=htmlspecialchars($tel);?>" 
-                                       placeholder="ex: 1234"/>
-                                <p class="text-danger text-italic" id="phoneError"></p>
+                                       placeholder="ex: 1234"
+                                       maxlength="4"/>
+                                <p class="text-danger text-italic" id="phoneError">
+                                <?php if (isset($tel) && !preg_match('/^[0-9]{4}$/', $telephone)) {
+                                        echo 'Le numéro de téléphone doit avoir 4 chiffres'; 
+                                } ?>
+                                </p>
                             </div>
                             <h2>Informations connexion</h2>
                             <div class="col-12 col-md-6 col-lg-4 mb-3 mb-md-none">
@@ -103,7 +90,11 @@
                                        value="<?=htmlspecialchars($login);?>" 
                                        placeholder="ex: kamc"
                                        required/>
-                                <p class="text-danger text-italic" id="loginError"></p>
+                                <p class="text-danger text-italic" id="loginError">
+                                    <?php if (isset($login) && $login == null) {
+                                        echo 'Le login ne doit pas être vide'; 
+                                    } ?>
+                                </p>
                             </div>
                             <div class="col-12 col-md-6 col-lg-4 mb-3 mb-md-none mb-5">
                                 <label for="password">Mot de passe</label><br>
@@ -112,7 +103,11 @@
                                        value="<?=htmlspecialchars($pwd);?>" 
                                        placeholder="Entrez le mot de passe"
                                        required/>
-                                <p class="text-danger text-italic" id="passwordError"></p>
+                                <p class="text-danger text-italic" id="passwordError">
+                                    <?php if (isset($pwd) && $pwd == null) {
+                                        echo 'Le mot de passe ne doit pas être vide'; 
+                                    } ?>
+                                </p>
                             </div>
 
                             <!-- Liste des rôles -->
@@ -122,7 +117,9 @@
                                     <?php
                                         while ($listeRole = $roles->fetch()) {
                                             echo '<option value="'.$listeRole['id'].'"';
-                                            if ($listeRole['id'] == $role) {
+                                            if ($listeRole['id'] == $role
+                                                || $role == null && $listeRole['id'] == "2") {
+                                                /* Sélection de la précédente valeur, ou USER par défaut */
                                                 echo ' selected ';
                                             }
                                             echo ' >';

@@ -434,184 +434,68 @@ class ComptesController {
         $pwd = HttpHelper::getParam("password");
         $role = HttpHelper::getParam("role");
 
-        var_dump($login);
-        var_dump($role);
-
         if ($nom !== null || $prenom !== null 
             || $login !== null 
             || $pwd !== null || $role !== null) {
             
+            $erreur = false;
             /* Vérification de la validité des champs */
             if (strlen($nom) > 0 && strlen($nom) <= 50
                 && strlen($prenom) > 0 && strlen($prenom) <= 50
                 && ($telephone == null || preg_match('/^[0-9]{4}$/', $telephone))
                 && strlen($login) > 0 && strlen($login) <= 50
                 && strlen($pwd) > 0 && strlen($role) > 0) {
-                
+            
                 /* Les champs sont corrects */
-                if ($this->comptesService
+                $creerPersonne = true;
+                if ($this->comptesService->utilisateurExiste($pdo, $login)) {
+                    $erreur = true;
+                    $toastType = "error";
+                    $toastMessage = "L'utilisateur ".$login." existe déjà.";
+                }
+
+                if ($this->comptesService->personneExiste($pdo, $nom, $prenom)) {
+                    $creerPersonne = false;
+                    $personneId = $this->comptesService->getPersonneId($pdo, $nom, $prenom);
+                    if ($this->comptesService->hasUserAccount($pdo, $personneId)) {
+                        $erreur = true;
+                        $toastType = "error";
+                        $toastMessage = "Cette personne dispose déjà d'un compte.";
+                    }
+                }
+                if (!$erreur) {
+                    if($this->comptesService
                          ->creerUtilisateur($pdo, $login,
                                             $pwd, $role, $nom, 
-                                            $prenom, $telephone)) {
+                                            $prenom, $telephone, $creerPersonne)) {
                     $toastType = "success";
-                    $toastMessage = "L'utilisateur ".$nom." ".$prenom
-                                    ." (".$login.")"
-                                    . " a été créé avec succès.";
+                    $toastMessage = "L'";
+                    if ($role == "1") {
+                        $toastMessage .= "<b>administrateur</b> ";
+                    } else {
+                        $toastMessage .= "utilisateur ";
+                    }
+                    $toastMessage .= $nom." ".$prenom." a été créé avec succès.";
+                    } else {
+                        $toastType = "error";
+                        $toastMessage = "Erreur lors de l'insertion dans la base de données.";
+                    }
                 }
             } else {
-                /* On repasse les champs à la vue */
-                $view->setVar('nom', $nom);
-                $view->setVar('prenom', $prenom);
-                $view->setVar('tel', $telephone);
-                $view->setVar('login', $login);
-                $view->setVar('pwd', $pwd);
-                $view->setVar('role', $role);
+                $toastType = "error";
+                $toastMessage = "Veuillez vérifier les champs.";
             }
+            /* On repasse les champs à la vue */
+            $view->setVar('nom', $nom);
+            $view->setVar('prenom', $prenom);
+            $view->setVar('tel', $telephone);
+            $view->setVar('login', $login);
+            $view->setVar('pwd', $pwd);
+            $view->setVar('role', $role);
             $view->setVar("toastType", $toastType);
             $view->setVar("toastMessage", $toastMessage);
-            /* On repasse les champs à la vue */
-            echo 'pas premier coup';
-        } else {
-            echo 'premier coup';
         }
 
         return $view;
-
-        /* -------------------------------- */
-        /* Si le bouton annuler à été cliqué */
-        // if (HTTPHelper::getParam("cancel") != null) {
-        //     /* Déclaration des variables nécessaires à l'affichage
-        //      * de la vue */
-        //     $isUserCree = NULL;
-        //     $champsInvalides = [];
-        //     $champsVides = [];
-        //     $champsLongs = [];
-
-        //     /* Récupération des rôles */
-        //     $roles = $this->comptesService->getRolesUtilisateur($pdo);
-            
-        //     /* Mise à jour des champs de la vue */
-        //     $view->setVar("champsVides", $champsVides);
-        //     $view->setVar("champsLongs", $champsLongs);
-        //     $view->setVar("champsInvalides", $champsInvalides);
-        //     $view->setVar("roles", $roles);
-        //     $view->setVar("isUserCree", $isUserCree);
-        //     return $view;
-        // } // Le bouton annulé n'a pas été cliqué
-            
-        // /* Récupération des paramètres HTTP */
-        // $nom = HttpHelper::getParam("name") ?: "";
-        // $prenom = HttpHelper::getParam("firstname") ?: "";
-        // $telephone = HttpHelper::getParam("phone") ?: null;
-        // $login = HttpHelper::getParam("login") ?: "";
-        // $pwd = HttpHelper::getParam("password") ?: "";
-        // $role = HttpHelper::getParam("role") ?: "";
-        
-        // /* Création des variables avec des valeurs par défaut */
-        // $isUserCree = false;
-        // $pExiste = false;
-        // $uExiste = false;
-
-        // /* Vérification de l'existance d'un utilisateur et d'une personne
-        //  * ayant les mêmes paramètres d'enregistré dans la BDD  */
-        // $pExiste = $this->comptesService->personneExiste($pdo, $nom, $prenom);
-        // $uExiste = $this->comptesService->utilisateurExiste($pdo, $login);
-
-        // /* Vérification des champs de saisie */
-        // // Déclaration des variables
-        // $champsInvalides = [];
-        // $champsVides = [];
-        // $champsLongs = [];
-
-        // // Champs non saisis
-        // if ($nom == "") {
-        //     $champsVides["nom"] = "nom";
-        // }
-        // if ($prenom == "") {
-        //     $champsVides["prenom"] = "prénom";
-        // }
-        // if ($telephone != null && !preg_match('/^([0-9]{4}|[0-9]{10})$/', $telephone)) {
-        //     $champsVides["telephone"] = "téléphone";
-        // }
-        // if ($login == "") {
-        //     $champsVides["identifiant"] = "identifiant";
-        // }
-        // if ($pwd == "") {
-        //     $champsVides["mdp"] = "mot de passe";
-        // }
-
-        // // Champs trop longs 
-        // if (strlen($nom) > 50) {
-        //     $champsLongs["nom"] = "nom";
-        // }
-        // if (strlen($prenom) > 50) {
-        //     $champsLongs["prenom"] = "prénom";
-        // }
-        // if (strlen($login) > 50) {
-        //     $champsLongs["identifiant"] = "identifiant";
-        // }
-        // if (strlen($pwd) > 50) {
-        //     $champsLongs["mdp"] = "mot de passe";
-        // }
-
-        // // Valeurs déjà existantes dans la BDD
-        // if ($pExiste) {
-        //     $champsInvalides["homonymes"] = "homonyme";
-        // }
-        // if ($uExiste) {
-        //     $champsInvalides["idSimilaire"] = "identifiant similaire";
-        // }
-
-        // /* Message renvoyé après le clic sur le bouton créer */
-        // $message ="";
-
-        // if (!$pExiste && !$uExiste && $nom != "" && $prenom != "" && $login != "" 
-        //     && $pwd != "" && $role != "" 
-        //     && ($telephone == null || preg_match('/^([0-9]{4}|[0-9]{10})$/', $telephone))) {
-            
-        //     // Cas où tous les champs sont valides => création de l'utilisateur
-        //     $isUserCree = $this->comptesService->creerUtilisateur($pdo, $login,
-        //                                                     $pwd, $role, $nom, 
-        //                                                     $prenom, $telephone);
-            
-        // } else if (HttpHelper::getParam("creation") != "creationLancee") {
-        //     $isUserCree = NULL; //  Cas où on lance la page pour la 1ère fois
-        // } else {
-        //     // Cas ou il y a des champs vides
-        //     if (count($champsVides) != 0) { 
-        //         $message = "Les champs suivants sont incomplets ou incorrects: " 
-        //                    . implode(", ", $champsVides) . ". ";
-        //     }
-        //     // Cas ou les valeurs saisies dans les champs sont trop grandes
-        //     if (count($champsLongs) != 0) { 
-        //         $message .= "Les valeurs saisies dans les champs suivant sont "
-        //                  . "supérieurs à la taille maximale (50 caractères): " 
-        //                    . implode(", ", $champsLongs) . ". ";
-        //     }
-        //     // Cas où un utilisateur / une personne existe déjà
-        //     if ($pExiste || $uExiste) { 
-        //         $message .= "Un " . implode(" et ", $champsInvalides) 
-        //                   . " existe déjà. ";
-        //     }
-        // }
-        
-        // /* Récupère tous les rôles */
-        // $roles = $this->comptesService->getRolesUtilisateur($pdo); // TODO gerer les erreurs
-
-        // /* Mise à jour des champs de la vue */
-        // $view->setVar("champsVides", $champsVides);
-        // $view->setVar("champsLongs", $champsLongs);
-        // $view->setVar("champsInvalides", $champsInvalides);
-        // $view->setVar("roles", $roles);
-        // $view->setVar("message", $message);
-        // $view->setVar("isUserCree", $isUserCree);
-
-        // if ($isUserCree) { // Cas nominal => Succès de la création
-        //     $message = "La création de l'utilisateur a réussie";
-        //     $view->setVar("toastType", "success");
-        //     $view->setVar("toastMessage", $message);
-        // }
-
-        // return $view;
     }
 }
