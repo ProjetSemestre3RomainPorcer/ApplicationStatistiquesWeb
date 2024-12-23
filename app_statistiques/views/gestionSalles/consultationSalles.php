@@ -25,12 +25,18 @@
         <link rel="stylesheet" href="/app_statistiques/static/css/consultations.css">
 
         <!-- Frameworks -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css">
+        <script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js"></script>
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
         <!-- Scripts JS pour la gestion des pop-up -->
         <script src="/app_statistiques/views/scripts/gestionModals.js" defer></script>
+
+        <!-- Scripts -->
+        <script src="/app_statistiques/views/scripts/gestionChoixMultiples.js" defer></script>
+
     </head>
 
     <body>
@@ -95,7 +101,7 @@
                     </div>
 
                     <div class="d-flex gap-4">
-                        <button type="submit" class="btn btn-primary">
+                        <button type="submit" class="btn btn-primary" id="submit-btn">
                             Appliquer
                         </button>
                         <a class="btn btn-secondary"
@@ -213,30 +219,21 @@
                             <label for="logicielsInstalles-filter" class="me-3 me-sm-2">
                                 Logiciels installés :
                             </label>
-
+                            
                             <div class="dropdown show">
                                 <!-- Bouton pour afficher la liste de logiciels -->
-                                <div class="form-control me-4 dropdown-toggle"
-                                     id="dropdownLogiciels" role="button"
-                                     aria-expanded="false" aria-haspopup="true"
-                                     data-bs-toggle="dropdown">
-                                    Sélectionner des logiciels
-                                </div>
 
-                                <!-- Liste de logiciels -->
-                                <div class="dropdown-menu" aria-labelledby="dropdownLogiciels">
-                                    <select name="logicielsInstalles[]"
-                                            id="logicielsInstalles-filter"
-                                            class="form-control" multiple>
-                                        <?php foreach($logiciels as $logiciel) {
+                                <!-- Champ de sélection avec un placeholder -->
+                                <select id="logicielsInstalles-filter" name="logicielsInstalles[]" multiple>
+                                <?php foreach($logiciels as $logiciel) {
                                             echo "<option value='" . $logiciel["id"] . "'";
                                             if (in_array($logiciel["id"], $logicielsInstalles)) {
                                                 echo " selected";
                                             }
                                             echo ">" . $logiciel["nom"] . "</option>";
                                         } ?>
-                                    </select>
-                                </div>
+                                </select>
+                                <!-- Liste de logiciels -->
                             </div>
                         </div>
                         
