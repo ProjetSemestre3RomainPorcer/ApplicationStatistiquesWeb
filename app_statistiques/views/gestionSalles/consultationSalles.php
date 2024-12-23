@@ -103,6 +103,7 @@
                             <div>
                                 <input type="radio" name="videoProjecteur"
                                        id="videoProjecteur-yes"
+                                       class="form-check-input"
                                        value="yes"
                                        <?= $videoProjecteur == "yes" ? "checked" : "" ?>>
                                 <label for="videoProjecteur-yes">Oui</label>
@@ -111,6 +112,7 @@
                             <div>
                                 <input type="radio" name="videoProjecteur"
                                        id="videoProjecteur-no"
+                                       class="form-check-input"
                                        value="no"
                                        <?= $videoProjecteur == "no" ? "checked" : "" ?>>
                                 <label for="videoProjecteur-no">Non</label>
@@ -119,6 +121,7 @@
                             <div>
                                 <input type="radio" name="videoProjecteur"
                                        id="videoProjecteur-indifferent"
+                                       class="form-check-input"
                                        value="ind"
                                        <?= $videoProjecteur == "ind" ? "checked" : "" ?>>
                                 <label for="videoProjecteur-indifferent">
@@ -136,6 +139,7 @@
                             <div>
                                 <input type="radio" name="ecranXXL"
                                        id="ecranXXL-yes"
+                                       class="form-check-input"
                                        value="yes"
                                        <?= $ecranXXL == "yes" ? "checked" : "" ?>>
                                 <label for="ecranXXL-yes">Oui</label>
@@ -144,6 +148,7 @@
                             <div>
                                 <input type="radio" name="ecranXXL"
                                        id="ecranXXL-no"
+                                       class="form-check-input"
                                        value="no"
                                        <?= $ecranXXL == "no" ? "checked" : "" ?>>
                                 <label for="ecranXXL-no">Non</label>
@@ -151,6 +156,7 @@
 
                             <div>
                                 <input type="radio" name="ecranXXL"
+                                       class="form-check-input"
                                        id="ecranXXL-indifferent"
                                        value="ind"
                                        <?= $ecranXXL == "ind" ? "checked" : "" ?>>
@@ -171,6 +177,18 @@
                                    value="<?= $nbOrdinateurs
                                               ? htmlspecialchars($nbOrdinateurs)
                                               : "0" ?>">
+                        </div>
+
+                        <!-- Type de matériel -->
+                        <div>
+                            <label for="typeMateriel-filter" class="me-3 me-sm-2">
+                                Type de matériel :
+                            </label>
+                            <input type="text" name="typeMateriel"
+                                   id="typeMateriel-filter"
+                                   placeholder="ex: PC Windows" class="form-control"
+                                   value="<?= isset($typeMateriel)
+                                               ? htmlspecialchars($typeMateriel) : "" ?>">
                         </div>
                     </div>
                 </div>

@@ -31,14 +31,6 @@ class SallesController {
      * @return View la vue avec la consultation des salles
      */
     public function index(PDO $pdo = null): View {
-        /* Affichage d'erreur si base de données inaccessible */
-        if ($pdo == null) {
-            $view = new View("views/erreur");
-            $view->setVar("codeErreur", "503");
-            $view->setVar("nomErreur", "Base de données inaccessible");
-            return $view;
-        }
-
         session_start();
         /* Redirection vers la connexion si utilisateur non connecté */
         if (!AuthentificationController::isUserLoggedIn()) {
@@ -53,7 +45,23 @@ class SallesController {
             return $view;
         }
 
+        if ($pdo != null) {
+            /* Récupération des types de matériel que l'on peut filtrer */
+            $typesMateriel = $this->sallesService->getTypesMateriel($pdo);
+        }
+        
+        /* Affichage d'erreur si base de données inaccessible */
+        if ($pdo == null || $typesMateriel == null) {
+            $view = new View("views/erreur");
+            $view->setVar("codeErreur", "503");
+            $view->setVar("nomErreur", "Base de données inaccessible");
+            return $view;
+        }
+
         $vue = new View("views/gestionSalles/consultationSalles");
+
+        /* Passage des informations des listes */
+        $vue->setVar("typesMateriel", $typesMateriel);
 
         /* Récupération des filtres */
         $identifiant = HttpHelper::getParam("identifiant") ?: "";
@@ -74,11 +82,15 @@ class SallesController {
         $nbOrdinateurs = HttpHelper::getParam("nbOrdinateurs") ?: "0";
         $vue->setVar("nbOrdinateurs", $nbOrdinateurs);
         
+        $typeMateriel = HttpHelper::getParam("typeMateriel") ?: "";
+        $vue->setVar("typeMateriel", $typeMateriel);
+        
         // TODO récupérer filtres pour la requête
         
         $salles= $this->sallesService
                        ->getSalles($pdo, $identifiant, intval($capacite),
-                                   $videoProjecteur, $ecranXXL, $nbOrdinateurs);
+                                   $videoProjecteur, $ecranXXL, $nbOrdinateurs,
+                                   $typeMateriel);
         $vue->setVar("salles", $salles);
         
         /* Affichage d'erreur en cas d'erreur dans l'exécution de la requête */

@@ -76,7 +76,7 @@ class SallesService {
             $conditions[] = "nbOrdinateurs >= :nbOrdinateurs";
         }
         if ($typeMateriel != "") {
-            $conditions[] = "typeMateriel LIKE :typeMateriel";
+            $conditions[] = "TypeMateriel.nom LIKE :typeMateriel";
         }
         if (count($logicielsInstalles) > 0) {
             $conditions[] = "Logiciel.nom IN :logicielsInstalles";
@@ -143,5 +143,30 @@ class SallesService {
         } catch (PDOException $pbExecution) {
             return null;
         }
+    }
+
+    /**
+     * Récupère les types de matériel possibles pour une salle.
+     * 
+     * @param PDO $pdo l'objet pdo lié à la base de données
+     * @return array la liste des types avec leur identifiant et
+     *         leur nom, ou null si une erreur est survenue
+     */
+    public function getTypesMateriel(PDO $pdo): array {
+        $typesMateriel = [];
+
+        try {
+            $stmt = $pdo->prepare("SELECT * FROM TypeMateriel");
+            $stmt->execute();
+
+            /* Ajout des types de matériel à un tableau */
+            while ($type = $stmt->fetch()) {
+                $typesMateriel[] = $type;
+            }
+        } catch (PDOException $pbExecution) {
+            $typesMateriel = null;
+        }
+
+        return $typesMateriel; // renvoie la liste, ou null en cas d'erreur
     }
 }
