@@ -1,5 +1,15 @@
 <?php
     $urlController = "index.php?controller=Salles";
+
+    /*
+     * Vérification des filtres avancés pour ouvrir la zone si
+     * un des filtres a été saisi
+     */
+    $hasFiltreAvanceSelectionne
+    = (isset($videoProjecteur) && $videoProjecteur != "ind")
+      || (isset($ecranXXL) && $ecranXXL != "ind")
+      || ($nbOrdinateurs && intval($nbOrdinateurs) > 0)
+      || (isset($typeMateriel) && $typeMateriel != "");
 ?>
 
 <!DOCTYPE html>
@@ -75,9 +85,10 @@
                 <!-- Bouton d'actions sur les filtres -->
                 <div class="mt-4 d-flex flex-column flex-sm-row gap-4 ml-0 ml-md-2">
                     <!-- Bouton pour afficher les filtres avancés -->
-                    <div class="btn btn-border-primary collapsed me-4"
+                    <div class="btn btn-border-primary me-4<?= $hasFiltreAvanceSelectionne ? "" : " collapsed" ?>"
                          data-bs-toggle="collapse"
-                         data-bs-target=".advanced-filters-collapse">
+                         data-bs-target=".advanced-filters-collapse"
+                         aria-expanded="<?= $hasFiltreAvanceSelectionne ?>">
                         Filtres avancés
                     </div>
 
@@ -92,7 +103,7 @@
                     </div>
                 </div>
                 
-                <div class="mt-3 collapse advanced-filters-collapse">
+                <div class="mt-3 collapse advanced-filters-collapse <?= $hasFiltreAvanceSelectionne ? "show" : "" ?>">
                     <div class="advanced-filters d-flex flex-column gap-3">
                         <!-- Vidéo projecteur -->
                         <div class="d-flex gap-4 text-align-center">

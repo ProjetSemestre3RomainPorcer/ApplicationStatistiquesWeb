@@ -115,7 +115,9 @@ class SallesController {
         $_POST["identifiant"] = null;
         $_POST["capacite"] = null;
         $_POST["videoProjecteur"] = null;
-        // TODO autres filtres
+        $_POST["ecranXXL"] = null;
+        $_POST["nbOrdinateurs"] = null;
+        $_POST["typeMateriel"] = null;
 
         /* Récupération de la vue */
         return $this->index($pdo);
