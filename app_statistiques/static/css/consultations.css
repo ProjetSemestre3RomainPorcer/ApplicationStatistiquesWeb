@@ -76,6 +76,10 @@ input[type="number"] {
 }
 
 /* Sélection de logiciels installés pour la consultation de salles */
-.form-control[data-bs-toggle="collapse"] {
-    cursor: pointer;
+#logicielsInstalles-filter {
+    display: block!important;
+    width: 100%!important;
+}
+.dropdown-menu:has(> #logicielsInstalles-filter) {
+    width: 100%;
 }
