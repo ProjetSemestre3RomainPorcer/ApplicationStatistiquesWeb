@@ -134,7 +134,7 @@ class SallesService {
             }
             if ($hasImprimante !== null) {
                 $hasImprimante = $hasImprimante ? '1' : '0';
-                $stmt->bindParam("ecranXXL", $hasImprimante);
+                $stmt->bindParam("hasImprimante", $hasImprimante);
             }
 
             $stmt->execute();

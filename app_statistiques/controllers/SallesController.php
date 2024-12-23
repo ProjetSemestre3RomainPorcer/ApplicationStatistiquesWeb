@@ -85,12 +85,16 @@ class SallesController {
         $typeMateriel = HttpHelper::getParam("typeMateriel") ?: "";
         $vue->setVar("typeMateriel", $typeMateriel);
         
-        // TODO récupérer filtres pour la requête
+        // TODO filtre logiciels
+
+        $imprimante = HttpHelper::getParam("imprimante") ?: "ind";
+        $vue->setVar("imprimante", $imprimante);
+        $imprimante = $imprimante == "ind" ? null : $imprimante == "yes";
         
         $salles= $this->sallesService
                        ->getSalles($pdo, $identifiant, intval($capacite),
                                    $videoProjecteur, $ecranXXL, $nbOrdinateurs,
-                                   $typeMateriel);
+                                   $typeMateriel, [], $imprimante);
         $vue->setVar("salles", $salles);
         
         /* Affichage d'erreur en cas d'erreur dans l'exécution de la requête */

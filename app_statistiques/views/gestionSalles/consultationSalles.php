@@ -9,7 +9,8 @@
     = (isset($videoProjecteur) && $videoProjecteur != "ind")
       || (isset($ecranXXL) && $ecranXXL != "ind")
       || ($nbOrdinateurs && intval($nbOrdinateurs) > 0)
-      || (isset($typeMateriel) && $typeMateriel != "");
+      || (isset($typeMateriel) && $typeMateriel != "")
+      || (isset($imprimante) && $imprimante != "ind");
 ?>
 
 <!DOCTYPE html>
@@ -106,74 +107,78 @@
                 <div class="mt-3 collapse advanced-filters-collapse <?= $hasFiltreAvanceSelectionne ? "show" : "" ?>">
                     <div class="advanced-filters d-flex flex-column gap-3">
                         <!-- Vidéo projecteur -->
-                        <div class="d-flex gap-4 text-align-center">
+                        <div class="d-flex gap-2 gap-sm-4 flex-column flex-sm-row">
                             <span class="me-3 me-sm-2">
                                 Vidéo projecteur :
                             </span>
 
-                            <div>
-                                <input type="radio" name="videoProjecteur"
-                                       id="videoProjecteur-yes"
-                                       class="form-check-input"
-                                       value="yes"
-                                       <?= $videoProjecteur == "yes" ? "checked" : "" ?>>
-                                <label for="videoProjecteur-yes">Oui</label>
-                            </div>
+                            <div class="d-flex gap-3 gap-sm-4 text-align-center">
+                                <div>
+                                    <input type="radio" name="videoProjecteur"
+                                        id="videoProjecteur-yes"
+                                        class="form-check-input"
+                                        value="yes"
+                                        <?= $videoProjecteur == "yes" ? "checked" : "" ?>>
+                                    <label for="videoProjecteur-yes">Oui</label>
+                                </div>
 
-                            <div>
-                                <input type="radio" name="videoProjecteur"
-                                       id="videoProjecteur-no"
-                                       class="form-check-input"
-                                       value="no"
-                                       <?= $videoProjecteur == "no" ? "checked" : "" ?>>
-                                <label for="videoProjecteur-no">Non</label>
-                            </div>
+                                <div>
+                                    <input type="radio" name="videoProjecteur"
+                                        id="videoProjecteur-no"
+                                        class="form-check-input"
+                                        value="no"
+                                        <?= $videoProjecteur == "no" ? "checked" : "" ?>>
+                                    <label for="videoProjecteur-no">Non</label>
+                                </div>
 
-                            <div>
-                                <input type="radio" name="videoProjecteur"
-                                       id="videoProjecteur-indifferent"
-                                       class="form-check-input"
-                                       value="ind"
-                                       <?= $videoProjecteur == "ind" ? "checked" : "" ?>>
-                                <label for="videoProjecteur-indifferent">
-                                    Indifférent
-                                </label>
+                                <div>
+                                    <input type="radio" name="videoProjecteur"
+                                        id="videoProjecteur-indifferent"
+                                        class="form-check-input"
+                                        value="ind"
+                                        <?= $videoProjecteur == "ind" ? "checked" : "" ?>>
+                                    <label for="videoProjecteur-indifferent">
+                                        Indifférent
+                                    </label>
+                                </div>
                             </div>
                         </div>
                         
                         <!-- Ecran XXL -->
-                        <div class="d-flex gap-4 text-align-center">
+                        <div class="d-flex gap-2 gap-sm-4 flex-column flex-sm-row">
                             <span class="me-3 me-sm-2">
                                 Écran XXL :
                             </span>
 
-                            <div>
-                                <input type="radio" name="ecranXXL"
-                                       id="ecranXXL-yes"
-                                       class="form-check-input"
-                                       value="yes"
-                                       <?= $ecranXXL == "yes" ? "checked" : "" ?>>
-                                <label for="ecranXXL-yes">Oui</label>
-                            </div>
+                            <div class="d-flex gap-3 gap-sm-4 text-align-center">
+                                <div>
+                                    <input type="radio" name="ecranXXL"
+                                        id="ecranXXL-yes"
+                                        class="form-check-input"
+                                        value="yes"
+                                        <?= $ecranXXL == "yes" ? "checked" : "" ?>>
+                                    <label for="ecranXXL-yes">Oui</label>
+                                </div>
 
-                            <div>
-                                <input type="radio" name="ecranXXL"
-                                       id="ecranXXL-no"
-                                       class="form-check-input"
-                                       value="no"
-                                       <?= $ecranXXL == "no" ? "checked" : "" ?>>
-                                <label for="ecranXXL-no">Non</label>
-                            </div>
+                                <div>
+                                    <input type="radio" name="ecranXXL"
+                                        id="ecranXXL-no"
+                                        class="form-check-input"
+                                        value="no"
+                                        <?= $ecranXXL == "no" ? "checked" : "" ?>>
+                                    <label for="ecranXXL-no">Non</label>
+                                </div>
 
-                            <div>
-                                <input type="radio" name="ecranXXL"
-                                       class="form-check-input"
-                                       id="ecranXXL-indifferent"
-                                       value="ind"
-                                       <?= $ecranXXL == "ind" ? "checked" : "" ?>>
-                                <label for="ecranXXL-indifferent">
-                                    Indifférent
-                                </label>
+                                <div>
+                                    <input type="radio" name="ecranXXL"
+                                        id="ecranXXL-indifferent"
+                                        class="form-check-input"
+                                        value="ind"
+                                        <?= $ecranXXL == "ind" ? "checked" : "" ?>>
+                                    <label for="ecranXXL-indifferent">
+                                        Indifférent
+                                    </label>
+                                </div>
                             </div>
                         </div>
 
@@ -200,6 +205,46 @@
                                    placeholder="ex: PC Windows" class="form-control"
                                    value="<?= isset($typeMateriel)
                                                ? htmlspecialchars($typeMateriel) : "" ?>">
+                        </div>
+
+                        <!-- TODO filtre logiciels -->
+                        
+                        <!-- Imprimante -->
+                        <div class="d-flex gap-2 gap-sm-4 flex-column flex-sm-row">
+                            <span class="me-3 me-sm-2">
+                                Imprimante :
+                            </span>
+
+                            <div class="d-flex gap-3 gap-sm-4 text-align-center">
+                                <div>
+                                    <input type="radio" name="imprimante"
+                                        id="imprimante-yes"
+                                        class="form-check-input"
+                                        value="yes"
+                                        <?= $imprimante == "yes" ? "checked" : "" ?>>
+                                    <label for="imprimante-yes">Oui</label>
+                                </div>
+
+                                <div>
+                                    <input type="radio" name="imprimante"
+                                        id="imprimante-no"
+                                        class="form-check-input"
+                                        value="no"
+                                        <?= $imprimante == "no" ? "checked" : "" ?>>
+                                    <label for="imprimante-no">Non</label>
+                                </div>
+
+                                <div>
+                                    <input type="radio" name="imprimante"
+                                        id="imprimante-indifferent"
+                                        class="form-check-input"
+                                        value="ind"
+                                        <?= $imprimante == "ind" ? "checked" : "" ?>>
+                                    <label for="imprimante-indifferent">
+                                        Indifférent
+                                    </label>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
