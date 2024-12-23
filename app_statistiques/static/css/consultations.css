@@ -49,18 +49,18 @@ input[type="number"] {
 }
 
 /* Bouton de filtres avancés pour la consultation des salles */
-.btn[data-bs-toggle="collapse"].collapsed:after,
-.btn[data-bs-toggle="collapse"]:not(.collapsed):after {
+[data-bs-toggle="collapse"].collapsed:after,
+[data-bs-toggle="collapse"]:not(.collapsed):after {
     font-family: "Font Awesome 5 Free";
     font-weight: 900;
     content: "\f078";
     color: var(--text);
     margin-left: 3px;
 }
-.btn[data-bs-toggle="collapse"].collapsed:after {
+[data-bs-toggle="collapse"].collapsed:after {
     content: "\f078";
 }
-.btn[data-bs-toggle="collapse"]:not(.collapsed):after {
+[data-bs-toggle="collapse"]:not(.collapsed):after {
     content: "\f077";
 }
 
@@ -73,4 +73,9 @@ input[type="number"] {
     border: 1px solid var(--secondary);
     border-radius: 10px;
     padding: 10px;
+}
+
+/* Sélection de logiciels installés pour la consultation de salles */
+.form-control[data-bs-toggle="collapse"] {
+    cursor: pointer;
 }

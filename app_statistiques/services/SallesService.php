@@ -58,31 +58,60 @@ class SallesService {
                 LEFT OUTER JOIN Logiciel
                 ON Logiciel.id = DetenirLogiciel.idLogiciel";
 
+        $conditions = $parametres = [];
+
         /* Récupération des conditions possibles */
-        $conditions = [];
         if ($identifiant != "") {
             $conditions[] = "Salle.nom LIKE :identifiant";
+            $parametres[':identifiant'] = "%" . $identifiant . "%";
         }
         if ($capaciteMinimale != 0) {
             $conditions[] = "capacite >= :capacite";
+            $parametres[':capacite'] = $capaciteMinimale;
         }
         if ($hasVideoProjecteur !== null) {
             $conditions[] = "videoProjecteur = :videoProjecteur";
+            $parametres[':videoProjecteur'] = $hasVideoProjecteur ? '1' : '0';
         }
         if ($hasEcranXXL !== null) {
             $conditions[] = "ecranXXL = :ecranXXL";
+            $parametres[':ecranXXL'] = $hasEcranXXL ? '1' : '0';
         }
         if ($nbOrdinateurs != 0) {
             $conditions[] = "nbOrdinateurs >= :nbOrdinateurs";
+            $parametres[':nbOrdinateurs'] = $nbOrdinateurs;
         }
         if ($typeMateriel != "") {
             $conditions[] = "TypeMateriel.nom LIKE :typeMateriel";
+            $parametres[':typeMateriel'] = "%" . $typeMateriel . "%";
         }
         if (count($logicielsInstalles) > 0) {
-            $conditions[] = "Logiciel.nom IN :logicielsInstalles";
+            /* On prépare une liste de paramètres logiciel1, logiciel2, etc. */
+            $parametresLogiciels = [];
+            foreach ($logicielsInstalles as $indiceLogiciel => $idLogiciel) {
+                $parametreLogiciel = ":logiciel" . $indiceLogiciel;
+                $parametresLogiciels[] = $parametreLogiciel;
+
+                $parametres[$parametreLogiciel] = $idLogiciel;
+            }
+
+            /*
+             * Sous-requête pour s'assurer que la salle contient
+             * tous les logiciels demandés.
+             */
+            $conditions[] = "Salle.id IN (
+                SELECT DetenirLogiciel.idSalle
+                FROM DetenirLogiciel
+                WHERE DetenirLogiciel.idLogiciel IN ("
+                    . implode(", ", $parametresLogiciels) . ")
+                GROUP BY DetenirLogiciel.idSalle
+                HAVING COUNT(DISTINCT DetenirLogiciel.idLogiciel) = "
+                    . count($logicielsInstalles) . "
+            )";
         }
         if ($hasImprimante !== null) {
             $conditions[] = "imprimante = :hasImprimante";
+            $parametres[':hasImprimante'] = $hasImprimante ? '1' : '0';
         }
 
         // traitement des possibles conditions
@@ -104,37 +133,8 @@ class SallesService {
             $stmt = $pdo->prepare($sql);
 
             /* Ajout des éventuels paramètres de la recherche */
-            if ($identifiant != "") {
-                $identifiant = "%" . $identifiant . "%";
-                $stmt->bindParam("identifiant", $identifiant);
-            }
-            if ($capaciteMinimale != 0) {
-                $stmt->bindParam("capacite", $capaciteMinimale);
-            }
-            if ($hasVideoProjecteur !== null) {
-                $hasVideoProjecteur = $hasVideoProjecteur ? '1' : '0';
-                $stmt->bindParam("videoProjecteur", $hasVideoProjecteur);
-            }
-            if ($hasEcranXXL !== null) {
-                $hasEcranXXL = $hasEcranXXL ? '1' : '0';
-                $stmt->bindParam("ecranXXL", $hasEcranXXL);
-            }
-            if ($nbOrdinateurs != 0) {
-                $stmt->bindParam("nbOrdinateurs", $nbOrdinateurs);
-            }
-            if ($typeMateriel != "") {
-                $typeMateriel = "%" . $typeMateriel . "%";
-                $stmt->bindParam("typeMateriel", $typeMateriel);
-            }
-            if (count($logicielsInstalles) > 0) {
-                $logicielsInstalles
-                = "'" . implode("', '", $logicielsInstalles) . "'";
-
-                $stmt->bindParam("logicielsInstalles", $logicielsInstalles);
-            }
-            if ($hasImprimante !== null) {
-                $hasImprimante = $hasImprimante ? '1' : '0';
-                $stmt->bindParam("hasImprimante", $hasImprimante);
+            foreach ($parametres as $nomParametre => $valeurParametre) {
+                $stmt->bindValue($nomParametre, $valeurParametre);
             }
 
             $stmt->execute();
@@ -146,27 +146,27 @@ class SallesService {
     }
 
     /**
-     * Récupère les types de matériel possibles pour une salle.
+     * Récupère les logiciels installés possibles pour une salle.
      * 
      * @param PDO $pdo l'objet pdo lié à la base de données
-     * @return array la liste des types avec leur identifiant et
+     * @return array la liste des logiciels avec leur identifiant et
      *         leur nom, ou null si une erreur est survenue
      */
-    public function getTypesMateriel(PDO $pdo): array {
-        $typesMateriel = [];
+    public function getLogiciels(PDO $pdo): array {
+        $logiciels = [];
 
         try {
-            $stmt = $pdo->prepare("SELECT * FROM TypeMateriel");
+            $stmt = $pdo->prepare("SELECT * FROM Logiciel");
             $stmt->execute();
 
-            /* Ajout des types de matériel à un tableau */
+            /* Ajout des logiciels à un tableau */
             while ($type = $stmt->fetch()) {
-                $typesMateriel[] = $type;
+                $logiciels[] = $type;
             }
         } catch (PDOException $pbExecution) {
-            $typesMateriel = null;
+            $logiciels = null;
         }
 
-        return $typesMateriel; // renvoie la liste, ou null en cas d'erreur
+        return $logiciels; // renvoie la liste, ou null en cas d'erreur
     }
 }

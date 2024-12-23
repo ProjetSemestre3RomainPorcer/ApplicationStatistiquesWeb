@@ -10,7 +10,8 @@
       || (isset($ecranXXL) && $ecranXXL != "ind")
       || ($nbOrdinateurs && intval($nbOrdinateurs) > 0)
       || (isset($typeMateriel) && $typeMateriel != "")
-      || (isset($imprimante) && $imprimante != "ind");
+      || (isset($imprimante) && $imprimante != "ind")
+      || (isset($logicielsInstalles) && count($logicielsInstalles) > 0);
 ?>
 
 <!DOCTYPE html>
@@ -207,7 +208,37 @@
                                                ? htmlspecialchars($typeMateriel) : "" ?>">
                         </div>
 
-                        <!-- TODO filtre logiciels -->
+                        <!-- Logiciels installés -->
+                        <div class="d-flex align-items-center">
+                            <label for="logicielsInstalles-filter" class="me-3 me-sm-2">
+                                Logiciels installés :
+                            </label>
+
+                            <div class="dropdown show">
+                                <!-- Bouton pour afficher la liste de logiciels -->
+                                <div class="form-control me-4 dropdown-toggle"
+                                     id="dropdownLogiciels" role="button"
+                                     aria-expanded="false" aria-haspopup="true"
+                                     data-bs-toggle="dropdown">
+                                    Sélectionner des logiciels
+                                </div>
+
+                                <!-- Liste de logiciels -->
+                                <div class="dropdown-menu" aria-labelledby="dropdownLogiciels">
+                                    <select name="logicielsInstalles[]"
+                                            id="logicielsInstalles-filter"
+                                            class="form-control" multiple>
+                                        <?php foreach($logiciels as $logiciel) {
+                                            echo "<option value='" . $logiciel["id"] . "'";
+                                            if (in_array($logiciel["id"], $logicielsInstalles)) {
+                                                echo " selected";
+                                            }
+                                            echo ">" . $logiciel["nom"] . "</option>";
+                                        } ?>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
                         
                         <!-- Imprimante -->
                         <div class="d-flex gap-2 gap-sm-4 flex-column flex-sm-row">

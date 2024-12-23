@@ -46,12 +46,12 @@ class SallesController {
         }
 
         if ($pdo != null) {
-            /* Récupération des types de matériel que l'on peut filtrer */
-            $typesMateriel = $this->sallesService->getTypesMateriel($pdo);
+            /* Récupération des logiciels que l'on peut filtrer */
+            $logiciels = $this->sallesService->getLogiciels($pdo);
         }
         
         /* Affichage d'erreur si base de données inaccessible */
-        if ($pdo == null || $typesMateriel == null) {
+        if ($pdo == null || $logiciels == null) {
             $view = new View("views/erreur");
             $view->setVar("codeErreur", "503");
             $view->setVar("nomErreur", "Base de données inaccessible");
@@ -61,7 +61,7 @@ class SallesController {
         $vue = new View("views/gestionSalles/consultationSalles");
 
         /* Passage des informations des listes */
-        $vue->setVar("typesMateriel", $typesMateriel);
+        $vue->setVar("logiciels", $logiciels);
 
         /* Récupération des filtres */
         $identifiant = HttpHelper::getParam("identifiant") ?: "";
@@ -85,7 +85,9 @@ class SallesController {
         $typeMateriel = HttpHelper::getParam("typeMateriel") ?: "";
         $vue->setVar("typeMateriel", $typeMateriel);
         
-        // TODO filtre logiciels
+        $logicielsInstalles = isset($_POST["logicielsInstalles"])
+                              ? $_POST["logicielsInstalles"] : [];
+        $vue->setVar("logicielsInstalles", $logicielsInstalles);
 
         $imprimante = HttpHelper::getParam("imprimante") ?: "ind";
         $vue->setVar("imprimante", $imprimante);
@@ -93,8 +95,9 @@ class SallesController {
         
         $salles= $this->sallesService
                        ->getSalles($pdo, $identifiant, intval($capacite),
-                                   $videoProjecteur, $ecranXXL, $nbOrdinateurs,
-                                   $typeMateriel, [], $imprimante);
+                                   $videoProjecteur, $ecranXXL,
+                                   $nbOrdinateurs, $typeMateriel,
+                                   $logicielsInstalles, $imprimante);
         $vue->setVar("salles", $salles);
         
         /* Affichage d'erreur en cas d'erreur dans l'exécution de la requête */
