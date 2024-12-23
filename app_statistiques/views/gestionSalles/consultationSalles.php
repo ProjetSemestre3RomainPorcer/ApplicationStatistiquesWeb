@@ -93,7 +93,7 @@
                 </div>
                 
                 <div class="mt-3 collapse advanced-filters-collapse">
-                    <div class="advanced-filters">
+                    <div class="advanced-filters d-flex flex-column gap-3">
                         <!-- Vidéo projecteur -->
                         <div class="d-flex gap-4 text-align-center">
                             <span class="me-3 me-sm-2">
@@ -125,6 +125,52 @@
                                     Indifférent
                                 </label>
                             </div>
+                        </div>
+                        
+                        <!-- Ecran XXL -->
+                        <div class="d-flex gap-4 text-align-center">
+                            <span class="me-3 me-sm-2">
+                                Écran XXL :
+                            </span>
+
+                            <div>
+                                <input type="radio" name="ecranXXL"
+                                       id="ecranXXL-yes"
+                                       value="yes"
+                                       <?= $ecranXXL == "yes" ? "checked" : "" ?>>
+                                <label for="ecranXXL-yes">Oui</label>
+                            </div>
+
+                            <div>
+                                <input type="radio" name="ecranXXL"
+                                       id="ecranXXL-no"
+                                       value="no"
+                                       <?= $ecranXXL == "no" ? "checked" : "" ?>>
+                                <label for="ecranXXL-no">Non</label>
+                            </div>
+
+                            <div>
+                                <input type="radio" name="ecranXXL"
+                                       id="ecranXXL-indifferent"
+                                       value="ind"
+                                       <?= $ecranXXL == "ind" ? "checked" : "" ?>>
+                                <label for="ecranXXL-indifferent">
+                                    Indifférent
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Nombre d'ordinateurs -->
+                        <div>
+                            <label for="nbOrdinateurs-filter" class="me-3 me-sm-2">
+                                Nombre d'ordinateurs :
+                            </label>
+                            <input type="number" name="nbOrdinateurs"
+                                   id="nbOrdinateurs-filter"
+                                   placeholder="ex: 2" class="form-control"
+                                   value="<?= $nbOrdinateurs
+                                              ? htmlspecialchars($nbOrdinateurs)
+                                              : "0" ?>">
                         </div>
                     </div>
                 </div>

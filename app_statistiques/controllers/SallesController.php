@@ -66,11 +66,19 @@ class SallesController {
         $vue->setVar("videoProjecteur", $videoProjecteur);
         $videoProjecteur = $videoProjecteur == "ind"
                            ? null : $videoProjecteur == "yes";
+
+        $ecranXXL = HttpHelper::getParam("ecranXXL") ?: "ind";
+        $vue->setVar("ecranXXL", $ecranXXL);
+        $ecranXXL = $ecranXXL == "ind" ? null : $ecranXXL == "yes";
+
+        $nbOrdinateurs = HttpHelper::getParam("nbOrdinateurs") ?: "0";
+        $vue->setVar("nbOrdinateurs", $nbOrdinateurs);
+        
         // TODO récupérer filtres pour la requête
         
         $salles= $this->sallesService
                        ->getSalles($pdo, $identifiant, intval($capacite),
-                                   $videoProjecteur);
+                                   $videoProjecteur, $ecranXXL, $nbOrdinateurs);
         $vue->setVar("salles", $salles);
         
         /* Affichage d'erreur en cas d'erreur dans l'exécution de la requête */

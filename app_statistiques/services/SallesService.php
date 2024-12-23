@@ -115,7 +115,7 @@ class SallesService {
                 $hasVideoProjecteur = $hasVideoProjecteur ? '1' : '0';
                 $stmt->bindParam("videoProjecteur", $hasVideoProjecteur);
             }
-            if ($hasEcranXXL != null) {
+            if ($hasEcranXXL !== null) {
                 $hasEcranXXL = $hasEcranXXL ? '1' : '0';
                 $stmt->bindParam("ecranXXL", $hasEcranXXL);
             }
@@ -132,7 +132,7 @@ class SallesService {
 
                 $stmt->bindParam("logicielsInstalles", $logicielsInstalles);
             }
-            if ($hasImprimante != null) {
+            if ($hasImprimante !== null) {
                 $hasImprimante = $hasImprimante ? '1' : '0';
                 $stmt->bindParam("ecranXXL", $hasImprimante);
             }
