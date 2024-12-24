@@ -12,6 +12,8 @@
         <!-- Feuille CSS -->
         <link rel="stylesheet" href="/app_statistiques/static/css/style.css">
         <link rel="stylesheet" href="/app_statistiques/static/css/connexion.css">
+
+        <script src="/app_statistiques/views/scripts/showHidePassword.js" defer></script>
     </head>
 
     <body>
@@ -53,11 +55,14 @@
                         <h2>Mot de passe</h2>
                     </label>
 
-                    <div class="user-input">
+                    <div class="user-input password-group">
                         <i class="fa-solid fa-lock"></i>
-                        <input type="password" class="form-control" 
-                               id="password" name="password"
-                               placeholder="Entrez votre mot de passe">
+                        <input type="password" class="form-control pwd" 
+                            id="password" name="password"
+                            placeholder="Entrez votre mot de passe">
+                        <span class="input-group-btn">
+                            <button class="btn btn-default reveal" type="button" id="password-eye"><i class="fa fa-eye-slash" aria-hidden="true"></i></button>
+                        </span>          
                     </div>
                 </div>
 

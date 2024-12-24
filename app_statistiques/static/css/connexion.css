@@ -53,3 +53,17 @@
     font-size: 20px;
     width: 40%;
 }
+
+/* ======================================== */
+
+/* Gestion des zones de saisies des mdp */
+
+.form-control .password-group {
+    width: 10%!important;
+}
+
+.pwd {
+    width: 65%!important;
+    display: flex;
+    justify-content: space-evenly;
+}
