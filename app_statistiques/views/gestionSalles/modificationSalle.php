@@ -1,0 +1,241 @@
+<?php
+    use yasmf\HttpHelper;
+
+    $urlController = "index.php?controller=Salles&action=edit";
+
+    $nom = "A60";
+    $roomId = "2";
+    $videoProjecteur = "yes";
+    $ecranXXL = "yes";
+    $imprimante = "yes";
+
+    $typesMateriel = [["id" => "1", "nom" => "PC Portable"], ["id" => "2", "nom" => "PC Fixe"]];
+    $typeMateriel = "1";
+    $logiciels = [
+        ["id" => "1", "nom" => "Un"],
+        ["id" => "2", "nom" => "Deux"],
+        ["id" => "3", "nom" => "Trois"]
+    ];
+    $logicielsInstalles = ["1", "2"];
+?>
+
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <title>
+            <?= $_ENV["nomApplication"] ?> - Salles - Modification
+        </title>
+
+        <!-- Feuilles CSS -->
+        <link rel="stylesheet" href="/app_statistiques/static/css/style.css">
+        <link rel="stylesheet" href="/app_statistiques/static/css/modification.css">
+
+        <!-- Frameworks -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        <!-- Choice JS -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css">
+        <script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js"></script>
+
+        <!-- Script JS -->
+        <script src="/app_statistiques/views/scripts/listesDeroulantes/modificationSalle.js" defer></script>
+    </head>
+
+    <body>
+        <?php include 'views/components/header.php'; ?>
+
+        <!-- Toaster pour message de succès ou d'erreur -->
+        <?php
+            if (isset($toastType) && isset($toastMessage)) {
+                include 'views/components/toaster.php';
+            }
+        ?>
+
+        <div class="container">
+            <div class="zoneFormulaire">
+                <a class="btn btn-dark" href="index.php?controller=Salles">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Retour
+                </a>
+
+                <!-- Titre de la page -->
+                <h1 class="col-12 mt-4 mb-4 mb-md-5">
+                    Modification de la salle
+                    "<?= htmlspecialchars($nom) ?>"
+                </h1>
+                
+                <form action="<?= $urlController ?>&roomId=<?= $roomId ?>"
+                      method="POST" class="d-flex flex-column gap-2">
+
+                    <div> <!-- Nom -->
+                        <label for="nom">Nom</label>
+                        <input type="text" id="nom" name="nom" class="form-control"
+                               value="<?= htmlspecialchars($nom) ?>" 
+                               maxlength="150" required>
+                    </div>
+
+                    <div> <!-- Capacité -->
+                        <label for="capacite">Capacité</label>
+                        <input type="number" id="capacite" name="capacite"
+                               class="form-control"
+                               value="<?= htmlspecialchars($capacite) ?>"
+                               required>
+                    </div>
+
+                    <div> <!-- Vidéo projecteur -->
+                        <label for="videoProjecteur">Présence de vidéo projecteur</label>
+
+                        <div class="d-flex justify-content-between text-align-center">
+                            <div>
+                                <input type="radio" name="videoProjecteur"
+                                    id="videoProjecteur-yes"
+                                    class="form-check-input"
+                                    value="yes"
+                                    <?= $videoProjecteur == "yes" ? "checked" : "" ?>>
+                                <label for="videoProjecteur-yes">Oui</label>
+                            </div>
+
+                            <div>
+                                <input type="radio" name="videoProjecteur"
+                                    id="videoProjecteur-no"
+                                    class="form-check-input"
+                                    value="no"
+                                    <?= $videoProjecteur == "no" ? "checked" : "" ?>>
+                                <label for="videoProjecteur-no">Non</label>
+                            </div>
+
+                            <div>
+                                <input type="radio" name="videoProjecteur"
+                                    id="videoProjecteur-unspecified"
+                                    class="form-check-input"
+                                    value="unspecified"
+                                    <?= $videoProjecteur == "ind" ? "checked" : "" ?>>
+                                <label for="videoProjecteur-unspecified">
+                                    Non précisé
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div> <!-- Écran XXL -->
+                        <label for="ecranXXL">Présence d'un écran XXL</label>
+
+                        <div class="d-flex justify-content-between text-align-center">
+                            <div>
+                                <input type="radio" name="ecranXXL"
+                                    id="ecranXXL-yes"
+                                    class="form-check-input"
+                                    value="yes"
+                                    <?= $ecranXXL == "yes" ? "checked" : "" ?>>
+                                <label for="ecranXXL-yes">Oui</label>
+                            </div>
+
+                            <div>
+                                <input type="radio" name="ecranXXL"
+                                    id="ecranXXL-no"
+                                    class="form-check-input"
+                                    value="no"
+                                    <?= $ecranXXL == "no" ? "checked" : "" ?>>
+                                <label for="ecranXXL-no">Non</label>
+                            </div>
+
+                            <div>
+                                <input type="radio" name="ecranXXL"
+                                    id="ecranXXL-unspecified"
+                                    class="form-check-input"
+                                    value="unspecified"
+                                    <?= $ecranXXL == "ind" ? "checked" : "" ?>>
+                                <label for="ecranXXL-unspecified">
+                                    Non précisé
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div> <!-- Nombre d'ordinateurs -->
+                        <label for="nbOrdinateurs">Nombre d'ordinateurs</label>
+                        <input type="number" id="nbOrdinateurs" name="nbOrdinateurs"
+                               class="form-control"
+                               value="<?= htmlspecialchars($nbOrdinateurs) ?>">
+                    </div>
+
+                    <div> <!-- Type de matériel -->
+                        <label for="typeMateriel">Type de matériel</label>
+
+                        <!-- Champ de sélection du type de matériel -->
+                        <select id="typeMateriel" name="typeMateriel">
+                            <?php foreach($typesMateriel as $type) {
+                                echo "<option value='" . $type["id"] . "'";
+                                if (in_array($type["id"], $typesMateriel)) {
+                                    echo " selected";
+                                }
+                                echo ">" . $type["nom"] . "</option>";
+                            } ?>
+                        </select>
+                    </div>
+
+                    <div> <!-- Logiciels -->
+                        <label for="logicielsInstalles">Logiciels installés</label>
+
+                        <!-- Champ de sélection du type de matériel -->
+                        <select id="logicielsInstalles"
+                                name="logicielsInstalles[]" multiple>
+
+                            <?php foreach($logiciels as $logiciel) {
+                                echo "<option value='" . $logiciel["id"] . "'";
+                                if (in_array($logiciel["id"], $logicielsInstalles)) {
+                                    echo " selected";
+                                }
+                                echo ">" . $logiciel["nom"] . "</option>";
+                            } ?>
+                        </select>
+                    </div>
+
+                    <div> <!-- Imprimante -->
+                        <label for="imprimante">Présence d'une imprimante</label>
+
+                        <div class="d-flex justify-content-between text-align-center">
+                            <div>
+                                <input type="radio" name="imprimante"
+                                    id="imprimante-yes"
+                                    class="form-check-input"
+                                    value="yes"
+                                    <?= $imprimante == "yes" ? "checked" : "" ?>>
+                                <label for="imprimante-yes">Oui</label>
+                            </div>
+
+                            <div>
+                                <input type="radio" name="imprimante"
+                                    id="imprimante-no"
+                                    class="form-check-input"
+                                    value="no"
+                                    <?= $imprimante == "no" ? "checked" : "" ?>>
+                                <label for="imprimante-no">Non</label>
+                            </div>
+
+                            <div>
+                                <input type="radio" name="imprimante"
+                                    id="imprimante-unspecified"
+                                    class="form-check-input"
+                                    value="unspecified"
+                                    <?= $imprimante == "ind" ? "checked" : "" ?>>
+                                <label for="imprimante-unspecified">
+                                    Non précisé
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bouton de validation -->
+                    <button class="btn btn-primary mt-3" type="submit">
+                        Enregistrer les modifications
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <?php include 'views/components/footer.php'; ?>
+    </body>
+</html>
