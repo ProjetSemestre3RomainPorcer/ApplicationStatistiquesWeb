@@ -1,11 +1,11 @@
 <?php
     use yasmf\HttpHelper;
 
-    $urlController = "index.php?controller=Comptes";
+    $urlController = "index.php?controller=Reservations";
 
-    /* Filtres de la recherche */
-    $employeeName = HttpHelper::getParam('employeeName');
-    $employeeSurname = HttpHelper::getParam('employeeSurname');
+    // /* Filtres de la recherche */
+    // $employeeName = HttpHelper::getParam('employeeName');
+    // $employeeSurname = HttpHelper::getParam('employeeSurname');
 ?>
 
 <!DOCTYPE html>
@@ -46,7 +46,7 @@
 
             <!-- Bouton d'accès à l'ajout de comptes -->
             <div class="col-12 mt-4 mt-sm-5">
-                <a href="index.php?controller=Comptes&action=creer"
+                <a href="index.php?controller=Reservations&action=creer"
                    class="btn btn-primary">
                     <i class="fa-solid fa-plus"></i>
                     Créer une réservation
@@ -54,118 +54,174 @@
             </div>
 
             <div class="row mt-4">
+                
                 <!-- Formulaire des filtres -->
                 <form class="d-flex flex-column flex-lg-row flex-md-wrap flex-lg-nowrap gap-4 gap-xl-5"
                       action="<?= $urlController ?>" method="POST">
 
-                    <div>
-                        <label for="surname-filter" class="me-3 me-sm-2">Nom :</label>
-                        <input type="text" name="employeeSurname" id="surname-filter"
-                               placeholder="ex: Doe" class="form-control"
-                               value="<?= $employeeSurname
-                                          ? htmlspecialchars($employeeSurname) : "" ?>">
+                    <div class="row">
+                        <div class="show-own-reservations-filter m-2">
+                            <label for="own-reservation">Je ne veux que mes réservations</label>
+                            <input type="checkbox" name="own-reservation" id="own-reservation-btn-id"
+                            <?= isset($_POST["own-reservation"]) ? " checked" : ""?>>
+                        </div>
+
+                        <?php if (!isset($_POST["own-reservation"])) { ?>
+                        <div class="mb-2 col-4">
+                            <label for="name-filter" class="me-2">Employé :</label>
+                            <input type="text" name="employeeName" id="name-filter"
+                                placeholder="ex: John Doe" class="form-control"
+                                value="<?= isset($_POST["employeeName"]) ? $_POST["employeeName"] : ""?>">
+                        </div>
+                        <?php } ?>
+
+                        <div class="mb-2 col-4">
+                            <label for="name-filter" class="me-2">Activité :</label>
+                            <input type="text" name="activityName" id="activity-filter"
+                                placeholder="ex: Réunion" class="form-control"
+                                value="<?= isset($_POST["activityName"]) ? $_POST["activityName"] : ""?>">
+
+                        </div>
+                        
+                        <div class="mb-2 col-4">
+                            <label for="name-filter" class="me-2">Salle :</label>
+                            <input type="text" name="roomName" id="room-filter"
+                                placeholder="ex: A7" class="form-control"
+                                value="<?= isset($_POST["roomName"]) ? $_POST["roomName"] : ""?>">
+                        </div>
+                        
+                        <div class="col-12"></div>
+                        <div class="mb-2 col-3">
+                            <label for="name-filter" class="me-2">Entre le :</label>
+                            <input type="date" name="dateMin" id="max-date-filter"
+                                 class="form-control"
+                                value="<?= isset($_POST["dateMin"]) ? $_POST["dateMin"] : ""?>">
+                        </div>
+
+                                                
+                        <div class="mb-2 col-3">
+                            <label for="name-filter" class="me-2"> Et le :</label>
+                            <input type="date" name="dateMax" id="min-date-filter"
+                                  class="form-control"
+                                value="<?= isset($_POST["dateMax"]) ? $_POST["dateMax"] : ""?>">
+                        </div>
+
+                        <div class="mb-2 col-3">
+                            <label for="name-filter" class="me-2">Depuis </label>
+                            <input type="time" name="hourMin" id="min-hour-filter"
+                                 class="form-control"
+                                value="<?= isset($_POST["hourMin"]) ? $_POST["hourMin"] : ""?>">
+                        </div>
+
+                                                
+                        <div class="mb-2 col-3">
+                            <label for="name-filter" class="me-2"> Jusqu'à </label>
+                            <input type="time" name="hourMax" id="max-hour-filter"
+                                  class="form-control"
+                                value="<?= isset($_POST["hourMax"]) ? $_POST["hourMax"] : ""?>">
+                        </div>
+
+
+                        <!-- Bouton d'actions sur les filtres -->
+                        <div class="d-flex flex-row gap-3 align-content-center ml-0 ml-md-2 mb-5">
+                            <div>
+                                <label></label> <!-- Label vide pour alignement -->
+                                <button type="submit" class="btn btn-primary">Appliquer</button>
+                            </div>
+                            <div>
+                                <label></label> <!-- Label vide pour alignement -->
+                                <a class="btn btn-secondary"
+                                href="<?= $urlController ?>&action=viderFiltres">
+                                    Supprimer les filtres
+                                </a>
+                            </div>
+                        </div>
                     </div>
 
-                    <div>
-                        <label for="name-filter" class="me-2">Prénom :</label>
-                        <input type="text" name="employeeName" id="name-filter"
-                               placeholder="ex: John" class="form-control"
-                               value="<?= $employeeName
-                                          ? htmlspecialchars($employeeName) : "" ?>">
-                    </div>
 
-                    <!-- Bouton d'actions sur les filtres -->
-                    <div class="d-flex flex-row gap-3 align-content-center ml-0 ml-md-2 mb-5">
-                        <div>
-                            <label></label> <!-- Label vide pour alignement -->
-                            <button type="submit" class="btn btn-primary">Appliquer</button>
-                        </div>
-                        <div>
-                            <label></label> <!-- Label vide pour alignement -->
-                            <a class="btn btn-secondary"
-                               href="<?= $urlController ?>&action=viderFiltres">
-                                Supprimer les filtres
-                            </a>
-                        </div>
-                    </div>
                 </form>
 
-                <table class="table table-bordered mt-2 mt-md-3">
+            <!-- Tableau des réservations de l'utilisateur à venir  -->
+            <div class="mt-4">
+                <h2>Réservations à venir</h2>
+                <table class="table table-bordered">
                     <!-- En-tête du tableau -->
                     <thead>
                         <tr>
-                            <th>Nom</th>
-                            <th>Prénom</th>
-                            <th>N° de téléphone</th>
-                            <th>Identifiant de connexion</th>
-                            <th>Rôle</th>
+                            <th>Salle</th>
+                            <th>Employé</th>
+                            <th>Activité</th>
+                            <th>Date</th>
+                            <th>Heure de début</th>
+                            <th>Heure de fin</th>
+                            <th>Détail</th>
+                            <th>Intervenant</th>
+                            <th>Organisme</th>
                             <th>Actions</th>
                         </tr>
                     </thead>
 
-                    <!-- Données -->
-                    <tbody class="table-group-divider">
-                        <?php try {
-                            while ($compte = $comptes->fetch()) {
-                                $nom = htmlspecialchars($compte["nom"]);
-                                $prenom = htmlspecialchars($compte["prenom"]); 
+                    <!-- Données du tableau -->
+                    <?php
+                        if (!isset($recherche) || $recherche->rowCount() == 0) {
+                            /* Aucune réservation */
+                            echo "<tbody><tr>";
+                            echo "    <td colspan='10'>Aucune réservation à venir.</td>";
+                            echo "</tr></tbody>";
+                        } else {
+                            /* Affichage des réservations futures */
+                            echo "<tbody>";
+                            while ($ligne = $recherche->fetch()) {
+                                echo "<tr>";
+                                echo "    <td>" . $ligne["salle"] . "</td>";
+                                echo "    <td>" . $ligne["employe"] . "</td>";
+                                echo "    <td>" . $ligne["activite"] . "</td>";
+                                echo "    <td>" . $ligne["date"] . "</td>";
+                                echo "    <td>" . $ligne["heureDebut"] . "</td>";
+                                echo "    <td>" . $ligne["heureFin"] . "</td>";
+                                echo "    <td>" . $ligne["detail"] . "</td>";
+                                echo "    <td>" . $ligne["intervenant"] . "</td>";
+                                echo "    <td>" . $ligne["organisme"] . "</td>";
                                 ?>
-
-                                <tr>
-                                    <td><?= $nom ?></td>
-                                    <td><?= $prenom ?></td>
-                                    <td>
-                                        <?= $compte["telephone"]
-                                            ? htmlspecialchars($compte["telephone"]) : ""
-                                        ?>
-                                    </td>
-                                    <td><?= htmlspecialchars($compte["login"]) ?></td>
-                                    <td><?= htmlspecialchars($compte["nomRole"]) ?></td>
-
-                                    <!-- Actions -->
-                                    <td class="text-center">
-                                        <!-- Modification du compte -->
-                                        <a class="fa-regular fa-pen-to-square"
-                                           href="<?= $urlController ?>&action=edit&userId=<?= $compte["id"] ?>">
-                                        </a>
-                                        
-                                        <!--
-                                        Suppression du compte avec toutes les informations
-                                        pour la pop-up de confirmation
-                                        -->
-                                        <a class="fa-regular fa-trash-can <?= $compte["id"] == $_SESSION["id"] ? "disable" : "" ?>"
-                                        <?php if ($compte["id"] != $_SESSION["id"]) { /* on peut supprimer l'utilisateur */ ?>
-                                            data-bs-toggle="modal"
-                                            data-bs-target="#modal"
-                                            data-bs-action="<?= $urlController ?>&action=deleteUser&userId=<?= $compte["id"] ?>"
-                                            data-bs-title="Êtes-vous sûr de vouloir supprimer <?= $prenom . " " . $nom ?> ?"
-                                            data-bs-description="<?= "Vous êtes sur le point de supprimer "
-                                                                        . $prenom . " " . $nom
-                                                                        . " de la liste des utilisateurs. "
-                                                                        . "Toutes les données associées à ce compte seront perdues." ?>"
-                                        <?php } ?>>
-                                        </a>
-                                    </td>
-                                </tr>
-                            <?php } ?>
-                        <?php } catch(PDOException $pbRecuperationDonnees) { ?>
-                            <tr>
-                                <td colspan="6" class="texte-erreur">
-                                    La connexion à la base de données a été interrompue.
+                                <!-- Actions -->
+                                <td class="text-center">
+                                    <!-- Modification du compte -->
+                                    <a class="fa-regular fa-pen-to-square <?= $ligne["idEmploye"] == $_SESSION["id"] ? "" : "disable" ?>"
+                                        href="<?= $urlController ?>&action=edit&reservationId=<?= $ligne["id"] ?>">
+                                    </a>
+                                    
+                                    <!--
+                                    Suppression du compte avec toutes les informations
+                                    pour la pop-up de confirmation
+                                    -->
+                                    <a class="fa-regular fa-trash-can <?= $ligne["idEmploye"] == $_SESSION["id"] ? "" : "disable" ?>"
+                                    <?php if ($compte["id"] != $_SESSION["id"]) { /* on peut supprimer l'utilisateur */ ?>
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#modal"
+                                        data-bs-action="<?= $urlController ?>&action=deleteUser&userId=<?= $compte["id"] ?>"
+                                        data-bs-title="Êtes-vous sûr de vouloir supprimer cette réservation ?"
+                                        data-bs-description="<?= "Vous êtes sur le point de supprimer la réservation de la salle "
+                                                                    . $ligne["salle"] . " effectuée pour le " . $ligne["date"]
+                                                                    . " entre ". $ligne["heureDebut"] . " et " . $ligne["heureFin"]
+                                                                    . " de la liste des réservations. "
+                                                                    . "Cette action est irréversible." ?>"
+                                    <?php } ?>>
+                                    </a>
                                 </td>
-                            </tr>
-                        <?php } ?>
-                    </tbody>
+                                <?php
+                                echo "</tr>";
+                            }
+                            echo "</tbody>";
 
-                    <!-- Nombre de résultats -->
-                     <tfoot>
-                        <tr>
-                            <td colspan="6">
-                                <?= $comptes->rowCount() ?> utilisateur(s) trouvé(s)
-                            </td>
-                        </tr>
-                     </tfoot>
+                            /* Nombre de résultats dans le footer */
+                            echo "<tfoot><tr>";
+                            echo "    <td colspan='10'>" . $recherche->rowCount();
+                            echo " réservation(s) trouvée(s)</td>";
+                            echo "</tr></tfoot>";
+                        }
+                    ?>
                 </table>
+            </div>
             </div>
         </div>
 

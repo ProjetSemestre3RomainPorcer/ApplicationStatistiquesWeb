@@ -57,8 +57,41 @@ class ReservationsController {
 
         $vue = new View("views/gestionReservations/consultationReservations");
 
+        /* Vérifie si on ne veut que les réservations de la personne connectée */
+        $userId = -1;
+
+        if (isset($_POST["own-reservation"]) && $_POST["own-reservation"] == "on") {
+            $userId = $_SESSION["id"];
+        }
+
+        $employeeName = HttpHelper::getParam('employeeName') ?: "";
+        $activityName = HttpHelper::getParam('activityName') ?: "";
+        $roomName = HttpHelper::getParam("roomName") ?: "";
+        $minDate = HttpHelper::getParam("dateMin") ?: "";
+        $maxDate = HttpHelper::getParam("dateMax") ?: "";
+        $minHours = HttpHelper::getParam("hourMin") ?: "";
+        $maxHours = HttpHelper::getParam("hourMax") ?: "";
+        /* 
+         * Récupération des réservations de tous les utilisateurs
+         * ou de celui connecté 
+         */
+        $vue->setVar("recherche",
+                     $this->reservationsService
+                          ->getReservations($pdo, $userId, 
+                                            $employeeName, $activityName, 
+                                            $roomName, $minDate, $maxDate, $minHours, $maxHours));
         return $vue;
     }
+
+    public function viderFiltres(PDO $pdo): View {
+        /* Suppression des filtres */
+        $_POST["own-reservation"] = null;
+        $_POST["employeeName"] = null;
+
+        /* Récupération de la vue */
+        return $this->index($pdo);
+    }
+
 
     /* TODO : Modification d'une réservation */
 
