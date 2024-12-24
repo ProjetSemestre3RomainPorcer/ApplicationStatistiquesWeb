@@ -32,4 +32,20 @@ class ReservationsService {
 
         return $stmt;
     }
+
+    /**
+     * Récupère toutes les réservations faites
+     * @param \PDO $pdo
+     * @return \PDOStatement
+     */
+    public function getReservations(PDO $pdo): PDOStatement {
+        $sql =    "SELECT nom AS Salle, identiteEmploye AS employe, nomActivite AS" 
+                . " Activite, DATE_FORMAT(date, '%d/%m/%Y') AS Date, heureDebut AS "
+                . "debut, heureFin AS fin, detail, identiteIntervenant AS " 
+                . "intervenant, organisme FROM `informations_reservations`";
+    
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute();
+        return $stmt;
+    }
 }
