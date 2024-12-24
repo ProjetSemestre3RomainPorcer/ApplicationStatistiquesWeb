@@ -25,15 +25,15 @@ class SallesService {
      * @param bool $hasEcranXXL si la salle doit avoir un écran XXL,
      *             ou null si indifférent (null par défaut)
      * @param int $nbOrdinateurs nombre d'ordinateurs minimal que la
-        *            salle doit posséder (0 par défaut)
+        *         salle doit posséder (0 par défaut)
      * @param string $typeMateriel l'identifiant du type de matériel
      *               que la salle doit contenir
      * @param array $logicielsInstalles les identifiants des
-     *                 logiciels que la salle doit contenir
+     *              logiciels que la salle doit contenir
      * @param bool $hasImprimante si la salle doit avoir une imprimante
      *             ou non, ou null si indifférent (null par défaut)
-     * @return PDOStatement les salles de l'application ou null en cas
-     *         d'erreur de la base de données
+     * @return PDOStatement les salles de l'application répondant aux filtres,
+     *         ou null en cas d'erreur de la base de données
      */
     public function getSalles(PDO $pdo,
         string $identifiant = "", int $capaciteMinimale = 0,
