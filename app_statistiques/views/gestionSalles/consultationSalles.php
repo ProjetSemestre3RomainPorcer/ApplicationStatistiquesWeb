@@ -84,7 +84,7 @@
                             Capacité minimale :
                         </label>
                         <input type="number" name="capacite" id="capacite-filter"
-                            placeholder="ex: 2" class="form-control"
+                            placeholder="ex: 2" class="form-control" min="0"
                             value="<?= $capacite
                                        ? htmlspecialchars($capacite) : "0" ?>">
                     </div>
