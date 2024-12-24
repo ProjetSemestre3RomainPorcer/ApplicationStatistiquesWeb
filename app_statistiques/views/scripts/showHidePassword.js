@@ -31,3 +31,9 @@ btnShowHidePassword.addEventListener("mouseup", function() {
     eye.classList.remove("fa-eye");
     eye.classList.add("fa-eye-slash");
 });
+
+btnShowHidePassword.addEventListener("mouseout", function() {
+    password.type = 'password';
+    eye.classList.remove("fa-eye");
+    eye.classList.add("fa-eye-slash");
+});
