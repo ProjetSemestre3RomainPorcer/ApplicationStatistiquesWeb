@@ -25,7 +25,7 @@ class SallesService {
      * @param bool $hasEcranXXL si la salle doit avoir un écran XXL,
      *             ou null si indifférent (null par défaut)
      * @param int $nbOrdinateurs nombre d'ordinateurs minimal que la
-        *            salle (0 par défaut)
+        *            salle doit posséder (0 par défaut)
      * @param string $typeMateriel l'identifiant du type de matériel
      *               que la salle doit contenir
      * @param array $logicielsInstalles les identifiants des
