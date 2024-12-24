@@ -44,8 +44,11 @@
     font-size: 25px;
 }
 .form-control, .form-control:focus {
-    width: 80%!important;
     background-color: var(--background)!important;
+}
+
+.form-control, .login-input:focus {
+    width: 80%!important;
 }
 
 /* Modification du bouton primaire pour la page de connexion */

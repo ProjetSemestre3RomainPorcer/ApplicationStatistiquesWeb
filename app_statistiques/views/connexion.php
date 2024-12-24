@@ -42,7 +42,7 @@
 
                     <div class="user-input">
                         <i class="fa-solid fa-user"></i>
-                        <input type="text" class="form-control" id="login" 
+                        <input type="text" class="form-control login-input" id="login" 
                                name="login" 
                                placeholder="Entrez votre identifiant"
                                value="<?= isset($login) ? htmlspecialchars($login) : "" ?>">
