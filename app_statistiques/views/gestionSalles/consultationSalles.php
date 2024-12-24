@@ -195,7 +195,7 @@
                                 Nombre d'ordinateurs :
                             </label>
                             <input type="number" name="nbOrdinateurs"
-                                   id="nbOrdinateurs-filter"
+                                   id="nbOrdinateurs-filter" min="0"
                                    placeholder="ex: 2" class="form-control"
                                    value="<?= $nbOrdinateurs
                                               ? htmlspecialchars($nbOrdinateurs)
