@@ -17,12 +17,9 @@ const softwareChoices = new Choices(softwareFilter, {
   searchEnabled: true // Activer la recherche dans le menu déroulant
 });
 
-// Ajouter un événement au bouton
+// Envoi les données choisies
 document.getElementById('submit-btn').addEventListener('click', () => {
   // Récupérer les valeurs sélectionnées
   const selectedValues = Array.from(softwareFilter.selectedOptions).map(option => option.value);
 
-  // Afficher les valeurs sélectionnées
-  const output = document.getElementById('output');
-  output.innerHTML = `<p>Selected Values: ${selectedValues.join(', ')}</p>`;
 });
