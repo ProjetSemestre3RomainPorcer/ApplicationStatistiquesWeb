@@ -82,3 +82,7 @@ input[type="number"] {
 .dropdown-menu:has(> #logicielsInstalles-filter) {
     width: 100%;
 }
+
+.installedSoftwaresList {
+    width: 80%;
+}

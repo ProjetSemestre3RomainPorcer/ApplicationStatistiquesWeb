@@ -220,7 +220,7 @@
                                 Logiciels installés :
                             </label>
                             
-                            <div class="dropdown show">
+                            <div class="dropdown show installedSoftwaresList">
                                 <!-- Bouton pour afficher la liste de logiciels -->
 
                                 <!-- Champ de sélection avec un placeholder -->
