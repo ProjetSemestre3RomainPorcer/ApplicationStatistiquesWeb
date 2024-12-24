@@ -114,7 +114,7 @@ class SallesService {
             $parametres[':hasImprimante'] = $hasImprimante ? '1' : '0';
         }
 
-        // traitement des possibles conditions
+        // traitement des conditions éventuelles
         if (count($conditions) > 0) {
             $sql .= " WHERE " . implode(" AND ", $conditions);
         }
