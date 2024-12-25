@@ -2,10 +2,6 @@
     use yasmf\HttpHelper;
 
     $urlController = "index.php?controller=Reservations";
-
-    // /* Filtres de la recherche */
-    // $employeeName = HttpHelper::getParam('employeeName');
-    // $employeeSurname = HttpHelper::getParam('employeeSurname');
 ?>
 
 <!DOCTYPE html>
@@ -186,7 +182,8 @@
                                 <!-- Actions -->
                                 <td class="text-center">
                                     <!-- Modification du compte -->
-                                    <a class="fa-regular fa-pen-to-square <?= $ligne["idEmploye"] == $_SESSION["id"] ? "" : "disable" ?>"
+                                    <a class="fa-regular fa-pen-to-square 
+                                              <?= $ligne["idEmploye"] == $_SESSION["id"] ? "" : "disable" ?>"
                                         href="<?= $urlController ?>&action=edit&reservationId=<?= $ligne["id"] ?>">
                                     </a>
                                     
@@ -200,11 +197,14 @@
                                         data-bs-target="#modal"
                                         data-bs-action="<?= $urlController ?>&action=deleteUser&userId=<?= $compte["id"] ?>"
                                         data-bs-title="Êtes-vous sûr de vouloir supprimer cette réservation ?"
-                                        data-bs-description="<?= "Vous êtes sur le point de supprimer la réservation de la salle "
-                                                                    . $ligne["salle"] . " effectuée pour le " . $ligne["date"]
-                                                                    . " entre ". $ligne["heureDebut"] . " et " . $ligne["heureFin"]
-                                                                    . " de la liste des réservations. "
-                                                                    . "Cette action est irréversible." ?>"
+                                        data-bs-description="
+                                        <?= "Vous êtes sur le point de supprimer la réservation de la salle "
+                                            . $ligne["salle"] . " effectuée pour le " 
+                                            . $ligne["date"] . " entre "
+                                            . $ligne["heureDebut"] . " et " 
+                                            . $ligne["heureFin"]
+                                            . " de la liste des réservations. "
+                                            . "Cette action est irréversible." ?>"
                                     <?php } ?>>
                                     </a>
                                 </td>

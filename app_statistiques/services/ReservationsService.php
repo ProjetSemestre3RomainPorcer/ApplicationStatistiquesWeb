@@ -40,13 +40,14 @@ class ReservationsService {
      *                    que ses réservations
      * @return \PDOStatement le résultat de la requête
      */
-    public function getReservations(PDO $pdo, int $userId = -1,$employeeName = null,
-                                    $activityName = null, $roomName = null, $minDate = null,
-                                    $maxDate = null, $minHours = null, $maxHours = null): PDOStatement {
+    public function getReservations(PDO $pdo, int $userId = -1, $employeeName = null,
+                                    $activityName = null, $roomName = null, 
+                                    $minDate = null, $maxDate = null, 
+                                    $minHours = null, $maxHours = null): PDOStatement {
 
-        $sql =    "SELECT id, idEmploye, nom AS salle, identiteEmploye AS employe, nomActivite AS" 
-                . " activite, DATE_FORMAT(date, '%d/%m/%Y') AS date, heureDebut, "
-                ."heureFin, detail, identiteIntervenant AS " 
+        $sql =    "SELECT id, idEmploye, nom AS salle, identiteEmploye AS employe,"
+                . " nomActivite AS activite, DATE_FORMAT(date, '%d/%m/%Y') AS date,"
+                . " heureDebut, heureFin, detail, identiteIntervenant AS " 
                 . "intervenant, organisme FROM informations_reservations";
 
         /* On cherche les réservations de l'utilisateur connecté */
@@ -111,19 +112,15 @@ class ReservationsService {
         if ($roomName != "") {
             $stmt->bindParam("salle", $roomName);
         }
-
         if ($minDate != "") {
             $stmt->bindParam("minDate", $minDate);
         }
-        
         if ($maxDate != "") {
             $stmt->bindParam("maxDate", $maxDate);
         }
-
         if ($minHours != "") {
             $stmt->bindParam("minHours", $minHours);
         }
-
         if ($maxHours != "") {
             $stmt->bindParam("maxHours", $maxHours);
         }
