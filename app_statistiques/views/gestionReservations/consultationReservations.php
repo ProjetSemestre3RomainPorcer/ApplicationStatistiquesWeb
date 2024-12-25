@@ -66,57 +66,55 @@
                         <div class="mb-2 col-4">
                             <label for="name-filter" class="me-2">Employé :</label>
                             <input type="text" name="employeeName" id="name-filter"
-                                placeholder="ex: John Doe" class="form-control"
-                                value="<?= isset($_POST["employeeName"]) ? $_POST["employeeName"] : ""?>">
+                                   placeholder="ex: John Doe" class="form-control"
+                                   value="<?= isset($_POST["employeeName"]) ? $_POST["employeeName"] : ""?>">
                         </div>
                         <?php } ?>
 
                         <div class="mb-2 col-4">
                             <label for="name-filter" class="me-2">Activité :</label>
                             <input type="text" name="activityName" id="activity-filter"
-                                placeholder="ex: Réunion" class="form-control"
-                                value="<?= isset($_POST["activityName"]) ? $_POST["activityName"] : ""?>">
-
+                                   placeholder="ex: Réunion" class="form-control"
+                                   value="<?= isset($_POST["activityName"]) ? $_POST["activityName"] : ""?>">
                         </div>
                         
                         <div class="mb-2 col-4">
                             <label for="name-filter" class="me-2">Salle :</label>
                             <input type="text" name="roomName" id="room-filter"
-                                placeholder="ex: A7" class="form-control"
-                                value="<?= isset($_POST["roomName"]) ? $_POST["roomName"] : ""?>">
+                                   placeholder="ex: A7" class="form-control"
+                                   value="<?= isset($_POST["roomName"]) ? $_POST["roomName"] : ""?>">
                         </div>
                         
                         <div class="col-12"></div>
                         <div class="mb-2 col-3">
                             <label for="name-filter" class="me-2">Entre le :</label>
                             <input type="date" name="dateMin" id="max-date-filter"
-                                 class="form-control"
-                                value="<?= isset($_POST["dateMin"]) ? $_POST["dateMin"] : ""?>">
+                                   class="form-control"
+                                   value="<?= isset($_POST["dateMin"]) ? $_POST["dateMin"] : ""?>">
                         </div>
 
-                                                
+                        <!-- TODO ?? Bouton pour n'avoir que les résa futures ?? --> 
+                        
                         <div class="mb-2 col-3">
                             <label for="name-filter" class="me-2"> Et le :</label>
                             <input type="date" name="dateMax" id="min-date-filter"
-                                  class="form-control"
-                                value="<?= isset($_POST["dateMax"]) ? $_POST["dateMax"] : ""?>">
+                                   class="form-control"
+                                   value="<?= isset($_POST["dateMax"]) ? $_POST["dateMax"] : ""?>">
                         </div>
 
                         <div class="mb-2 col-3">
                             <label for="name-filter" class="me-2">Depuis </label>
                             <input type="time" name="hourMin" id="min-hour-filter"
-                                 class="form-control"
-                                value="<?= isset($_POST["hourMin"]) ? $_POST["hourMin"] : ""?>">
+                                   class="form-control"
+                                   value="<?= isset($_POST["hourMin"]) ? $_POST["hourMin"] : ""?>">
                         </div>
-
-                                                
+                    
                         <div class="mb-2 col-3">
                             <label for="name-filter" class="me-2"> Jusqu'à </label>
                             <input type="time" name="hourMax" id="max-hour-filter"
-                                  class="form-control"
-                                value="<?= isset($_POST["hourMax"]) ? $_POST["hourMax"] : ""?>">
+                                   class="form-control"
+                                   value="<?= isset($_POST["hourMax"]) ? $_POST["hourMax"] : ""?>">
                         </div>
-
 
                         <!-- Bouton d'actions sur les filtres -->
                         <div class="d-flex flex-row gap-3 align-content-center ml-0 ml-md-2 mb-5">
@@ -127,7 +125,7 @@
                             <div>
                                 <label></label> <!-- Label vide pour alignement -->
                                 <a class="btn btn-secondary"
-                                href="<?= $urlController ?>&action=viderFiltres">
+                                   href="<?= $urlController ?>&action=viderFiltres">
                                     Supprimer les filtres
                                 </a>
                             </div>
@@ -139,7 +137,7 @@
 
             <!-- Tableau des réservations de l'utilisateur à venir  -->
             <div class="mt-4">
-                <h2>Réservations à venir</h2>
+                <h2>Réservations enregistrées</h2>
                 <table class="table table-bordered">
                     <!-- En-tête du tableau -->
                     <thead>
@@ -184,21 +182,24 @@
                                     <!-- Modification du compte -->
                                     <a class="fa-regular fa-pen-to-square 
                                               <?= $ligne["idEmploye"] == $_SESSION["id"] ? "" : "disable" ?>"
+                                        <?php if ($ligne["idEmploye"] == $_SESSION["id"]) { /* C'est une réservation de l'utilisateur */?>
                                         href="<?= $urlController ?>&action=edit&reservationId=<?= $ligne["id"] ?>">
+                                        <?php } ?>
                                     </a>
                                     
                                     <!--
-                                    Suppression du compte avec toutes les informations
+                                    Suppression de la réservation avec toutes les informations
                                     pour la pop-up de confirmation
                                     -->
-                                    <a class="fa-regular fa-trash-can <?= $ligne["idEmploye"] == $_SESSION["id"] ? "" : "disable" ?>"
-                                    <?php if ($compte["id"] != $_SESSION["id"]) { /* on peut supprimer l'utilisateur */ ?>
+                                    <a class="fa-regular fa-trash-can 
+                                       <?= $ligne["idEmploye"] == $_SESSION["id"] ? "" : "disable" ?>"
+                                    <?php if ($ligne["idEmploye"] == $_SESSION["id"]) { /* C'est une réservation de l'utilisateur */ ?>
                                         data-bs-toggle="modal"
                                         data-bs-target="#modal"
-                                        data-bs-action="<?= $urlController ?>&action=deleteUser&userId=<?= $compte["id"] ?>"
+                                        data-bs-action="<?= $urlController ?>&action=deleteResa&resaId=<?= $ligne["id"] ?>"
                                         data-bs-title="Êtes-vous sûr de vouloir supprimer cette réservation ?"
                                         data-bs-description="
-                                        <?= "Vous êtes sur le point de supprimer la réservation de la salle "
+                                        <?=   "Vous êtes sur le point de supprimer la réservation de la salle "
                                             . $ligne["salle"] . " effectuée pour le " 
                                             . $ligne["date"] . " entre "
                                             . $ligne["heureDebut"] . " et " 
