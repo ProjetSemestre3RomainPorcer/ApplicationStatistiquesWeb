@@ -181,8 +181,8 @@
                                 <td class="text-center">
                                     <!-- Modification du compte -->
                                     <a class="fa-regular fa-pen-to-square 
-                                              <?= $ligne["idEmploye"] == $_SESSION["id"] ? "" : "disable" ?>"
-                                        <?php if ($ligne["idEmploye"] == $_SESSION["id"]) { /* C'est une réservation de l'utilisateur */?>
+                                              <?= $ligne["idUser"] == $_SESSION["id"] ? "" : "disable" ?>"
+                                        <?php if ($ligne["idUser"] == $_SESSION["id"]) { /* C'est une réservation de l'utilisateur */?>
                                         href="<?= $urlController ?>&action=edit&reservationId=<?= $ligne["id"] ?>">
                                         <?php } ?>
                                     </a>
@@ -192,8 +192,8 @@
                                     pour la pop-up de confirmation
                                     -->
                                     <a class="fa-regular fa-trash-can 
-                                       <?= $ligne["idEmploye"] == $_SESSION["id"] ? "" : "disable" ?>"
-                                    <?php if ($ligne["idEmploye"] == $_SESSION["id"]) { /* C'est une réservation de l'utilisateur */ ?>
+                                       <?= $ligne["idUser"] == $_SESSION["id"] ? "" : "disable" ?>"
+                                    <?php if ($ligne["idUser"] == $_SESSION["id"]) { /* C'est une réservation de l'utilisateur */ ?>
                                         data-bs-toggle="modal"
                                         data-bs-target="#modal"
                                         data-bs-action="<?= $urlController ?>&action=deleteResa&resaId=<?= $ligne["id"] ?>"

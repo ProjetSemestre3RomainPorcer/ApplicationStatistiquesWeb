@@ -45,10 +45,13 @@ class ReservationsService {
                                     $minDate = null, $maxDate = null, 
                                     $minHours = null, $maxHours = null): PDOStatement {
 
-        $sql =    "SELECT id, idEmploye, nom AS salle, identiteEmploye AS employe,"
-                . " nomActivite AS activite, DATE_FORMAT(date, '%d/%m/%Y') AS date,"
-                . " heureDebut, heureFin, detail, identiteIntervenant AS " 
-                . "intervenant, organisme FROM informations_reservations";
+        $sql =  "SELECT ir.id AS resaId, idEmploye, ir.nom AS salle, "
+              . "identiteEmploye AS employe, nomActivite AS activite,"
+              ." DATE_FORMAT(date, '%d/%m/%Y') AS date, heureDebut, heureFin"
+              .", detail, identiteIntervenant AS intervenant, organisme, u.id "
+              ."AS idUser FROM informations_reservations ir INNER JOIN Personne"
+              ." p ON p.id = ir.idEmploye INNER JOIN Utilisateur u ON p.id ="
+              ." u.idPersonne;";
 
         /* On cherche les réservations de l'utilisateur connecté */
         if ($userId > -1 && isset($_SESSION["id"])) {
