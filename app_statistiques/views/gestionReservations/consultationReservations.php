@@ -183,7 +183,7 @@
                                     <a class="fa-regular fa-pen-to-square 
                                               <?= $ligne["idUser"] == $_SESSION["id"] ? "" : "disable" ?>"
                                         <?php if ($ligne["idUser"] == $_SESSION["id"]) { /* C'est une réservation de l'utilisateur */?>
-                                        href="<?= $urlController ?>&action=edit&reservationId=<?= $ligne["id"] ?>">
+                                        href="<?= $urlController ?>&action=edit&resaId=<?= $ligne["resaId"] ?>">
                                         <?php } ?>
                                     </a>
                                     
@@ -196,7 +196,7 @@
                                     <?php if ($ligne["idUser"] == $_SESSION["id"]) { /* C'est une réservation de l'utilisateur */ ?>
                                         data-bs-toggle="modal"
                                         data-bs-target="#modal"
-                                        data-bs-action="<?= $urlController ?>&action=deleteResa&resaId=<?= $ligne["id"] ?>"
+                                        data-bs-action="<?= $urlController ?>&action=delete&resaId=<?= $ligne["resaId"] ?>&userId=<?=$_SESSION["id"]?>"
                                         data-bs-title="Êtes-vous sûr de vouloir supprimer cette réservation ?"
                                         data-bs-description="
                                         <?=   "Vous êtes sur le point de supprimer la réservation de la salle '"

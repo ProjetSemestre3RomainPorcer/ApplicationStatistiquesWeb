@@ -95,5 +95,32 @@ class ReservationsController {
 
     /* TODO : Modification d'une réservation */
 
-    /* TODO : Suppression d'une réservation */
+    public function delete(PDO $pdo): View {
+        /* On renverra la vue de la consultation si tout se déroule bien */
+        $view = $this->index($pdo);
+
+        /* Récupération de la réservation à supprimer et de l'id de session*/
+        $resaId = HttpHelper::getParam("resaId") ?: "";
+        $userId = HttpHelper::getParam("userId") ?: "";
+
+        /* Vérification que la réservation existe et ne soit pas réservée */
+        if ($resaId == "" || !$this->reservationsService->isValidReservationId($pdo, $resaId)) {
+            // Cette réservation n'existe pas dans la BDD ou est érronée
+            $view->setVar('toastType', 'error');
+            $view->setVar('toastMessage', 
+                          "La réservation à supprimer n'existe pas ou plus.");
+        } else if (!$this->reservationsService->isUsersReservation($pdo, $userId, $resaId)) {
+            // Ce n'est pas une réservation de l'utilisateur
+            $view->setVar('toastType', 'error');
+            $view->setVar('toastMessage', 
+                          "La réservation à supprimer n'est pas associée à ce compte ! $userId , $resaId");
+        } else { // La réservation existe et n'est pas réservée 
+            $this->reservationsService->deleteReservation($pdo, $resaId);
+            $view = $this->index($pdo); // La page a été actualisée
+            $view->setVar('toastType', 'success');
+            $view->setVar('toastMessage', 
+                          "La réservation $resaId a été supprimée avec succès !");
+        }
+        return $view;
+    }
 }

@@ -3,6 +3,7 @@ namespace services;
 
 use PDO;
 use PDOStatement;
+use PDOException;
 
 /**
  * Contient les traitements liés aux réservations des salles.
@@ -133,5 +134,69 @@ class ReservationsService {
         $stmt->execute();                
 
         return $stmt;
+    }
+
+    /**
+     * Vérifie si l'id passé en paramètre est celui d'une réservation
+     * @param \PDO $pdo la connexion à la BDD
+     * @param int $resaId l'id de la réservation à vérifier
+     * @return bool vrai ssi l'id de la réservation est valide
+     */
+    public function isValidReservationId(PDO $pdo, int $resaId): bool {
+       
+        $isValidResaId = false;
+        $sql = "SELECT DISTINCT id FROM Reservation";
+
+        try {
+            $stmt = $pdo->query($sql);
+            while (($row = $stmt->fetch()) && !$isValidResaId) {
+                $isValidResaId = $row['id'] == $resaId;
+            }
+            return true;
+
+        } catch (PDOException $e) {
+            return false;
+        }
+    }
+
+    /**
+     * Vérifie si l'id de l'utilisateur est associé à la réservation 
+     * liée à l'id de réservation donné
+     * @param \PDO $pdo la connexion à la BDD
+     * @param int $userId l'id de l'utilisateur connecté
+     * @param int $resaId l'id de la réservation
+     * @return bool vrai ssi l'utilisateur est à l'origine de la réservation
+     */
+    public function isUsersReservation(PDO $pdo, int $userId, int $resaId): bool {
+        $sql = "SELECT idEmploye FROM Reservation WHERE id = :id";
+        try {
+            $stmt = $pdo->prepare($sql);
+            $stmt->bindParam("id", $resaId);
+            $stmt->execute();
+
+            $row = $stmt->fetch();
+            return $row["idEmploye"] == $userId;
+        } catch (PDOException $e) { 
+            return false;
+        }
+    }
+
+    /**
+     * Tente la suppression d'une réservation à l'aide de son id
+     * @param \PDO $pdo la connexion à la BDD
+     * @param int $resaId l'id de la réservation à supprimer
+     * @return bool vrai ssi la reservation est supprimée
+     */
+    public function deleteReservation(PDO $pdo, int $resaId): bool {
+        $sql = "DELETE FROM Reservation WHERE id = :id";
+
+        try {
+            $stmt = $pdo->prepare($sql);
+            $stmt->bindParam("id", $resaId);
+            $stmt->execute();
+            return true;
+        } catch (PDOException $e) {
+            return false;
+        }
     }
 }
