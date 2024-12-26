@@ -51,11 +51,11 @@ class ReservationsService {
               .", detail, identiteIntervenant AS intervenant, organisme, u.id "
               ."AS idUser FROM informations_reservations ir INNER JOIN Personne"
               ." p ON p.id = ir.idEmploye INNER JOIN Utilisateur u ON p.id ="
-              ." u.idPersonne;";
+              ." u.idPersonne";
 
         /* On cherche les réservations de l'utilisateur connecté */
         if ($userId > -1 && isset($_SESSION["id"])) {
-            $sql .= " WHERE idEmploye = :idEmploye";
+            $sql .= " WHERE u.id = :idUser";
         }  else if ($employeeName != "") {
             $employeeName = "%" . $employeeName . "%";
             $sql .= " WHERE identiteEmploye LIKE :identiteEmploye";
@@ -72,7 +72,7 @@ class ReservationsService {
         if ($roomName != "") {
             $roomName = "%" . $roomName . "%";
             $sql .= strpos($sql, "WHERE") 
-                    ? " AND nom LIKE :salle" 
+                    ? " AND ir.nom LIKE :salle" 
                     : " WHERE nom LIKE :salle";
         }
 
@@ -101,10 +101,13 @@ class ReservationsService {
                     : " WHERE heureFin <= :maxHours";
         }
 
+        echo "<script>console.log(\"$sql\");</script>";
+
         $stmt = $pdo->prepare(query: $sql);
 
+
         if ($userId > -1 && isset($_SESSION["id"])) {
-            $stmt->bindParam("idEmploye", $userId);
+            $stmt->bindParam("idUser", $userId);
         } else if ($employeeName != "") {
             $stmt->bindParam("identiteEmploye", $employeeName);
         }
