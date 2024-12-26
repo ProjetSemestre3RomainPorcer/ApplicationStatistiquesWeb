@@ -228,7 +228,7 @@
                                         /* Réservation de l'utilisateur */ ?>
                                         data-bs-toggle="modal"
                                         data-bs-target="#modal"
-                                        data-bs-action="<?= $urlController ?>&action=deleteResa&resaId=<?= htmlspecialchars($ligne["resaId"]) ?>"
+                                        data-bs-action="<?= $urlController ?>&action=deleteResa&resaId=<?= $ligne["id"] ?>"
                                         data-bs-title="Êtes-vous sûr de vouloir supprimer cette réservation ?"
                                         data-bs-description="<?=
                                             "Vous êtes sur le point de supprimer la réservation de la salle '"
