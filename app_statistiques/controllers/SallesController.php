@@ -144,6 +144,7 @@ class SallesController {
                           "La salle à supprimer n'existe pas ou plus.");
             
         } else if ($this->sallesService->isRoomReserved($pdo, $roomId)) {
+            // TODO ?? Mettre dans le toast le nom de la salle concernée ??
             $view->setVar('toastType', 'error');
             $view->setVar('toastMessage', 
                           "La salle est réservée et ne peux pas être supprimée !");
