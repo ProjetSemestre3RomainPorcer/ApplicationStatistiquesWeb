@@ -199,8 +199,8 @@
                                         data-bs-action="<?= $urlController ?>&action=deleteResa&resaId=<?= $ligne["id"] ?>"
                                         data-bs-title="Êtes-vous sûr de vouloir supprimer cette réservation ?"
                                         data-bs-description="
-                                        <?=   "Vous êtes sur le point de supprimer la réservation de la salle "
-                                            . $ligne["salle"] . " effectuée pour le " 
+                                        <?=   "Vous êtes sur le point de supprimer la réservation de la salle '"
+                                            . $ligne["salle"] . "' effectuée pour le " 
                                             . $ligne["date"] . " entre "
                                             . $ligne["heureDebut"] . " et " 
                                             . $ligne["heureFin"]
