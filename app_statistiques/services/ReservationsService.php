@@ -155,7 +155,7 @@ class ReservationsService {
             while (($row = $stmt->fetch()) && !$isValidResaId) {
                 $isValidResaId = $row['id'] == $resaId;
             }
-            return true;
+            return $isValidResaId;
 
         } catch (PDOException $e) {
             return false;
