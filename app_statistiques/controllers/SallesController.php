@@ -129,4 +129,33 @@ class SallesController {
         /* Récupération de la vue */
         return $this->index($pdo);
     }
+
+    public function delete(PDO $pdo): View {
+        /* On renverra quoi la vue de la consultation si tout se déroule bien */
+        $view = $this->index($pdo);
+
+        /* Récupération de la salle à supprimer */
+        $roomId = HttpHelper::getParam("roomId") ?: "";
+
+        /* Vérification que la salle existe et ne soit pas réservée */
+        if ($roomId == "" || !$this->sallesService->isValidRoomId($pdo, $roomId)) {
+            $view->setVar('toastType', 'error');
+            $view->setVar('toastMessage', 
+                          "La salle à supprimer n'existe pas ou plus.");
+            
+        } else if ($this->sallesService->isRoomReserved($pdo, $roomId)) {
+            $view->setVar('toastType', 'error');
+            $view->setVar('toastMessage', 
+                          "La salle est réservée et ne peux pas être supprimée !");
+        
+        } else { // La salle existe et n'est pas réservée 
+            $this->sallesService->deleteRoom($pdo, $roomId);
+            $view = $this->index($pdo); // La page a été actualisée
+            $view->setVar('toastType', 'success');
+            $view->setVar('toastMessage', 
+                          "La salle a été supprimée avec succès !");
+
+        }
+        return $view;
+    }
 }

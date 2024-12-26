@@ -169,4 +169,92 @@ class SallesService {
 
         return $logiciels; // renvoie la liste, ou null en cas d'erreur
     }
+
+    /**
+     * Vérifie si l'id de la salle passée en paramètre est associée
+     * à une salle réservée
+     * @param \PDO $pdo La connexion à la BDD
+     * @param int $roomId l'id de la salle à vérifier
+     * @return bool <p>
+     *                 vrai ssi la salle est réservée au moins 1 fois
+     *                 Cependant, si une erreur se produit, la méthode
+     *                 renvoie null
+     *              </p>
+     */
+    public function isRoomReserved(PDO $pdo, int $roomId): bool|null {
+
+        /* La salle est considérée comme non réservée au départ */
+        $isReserved = false;
+
+        /* Récupération des id de salles réservées */
+        $sql = "SELECT DISTINCT idSalle FROM Reservation";
+        try {
+            $stmt = $pdo->query($sql);
+        } catch (PDOException $pdo) { 
+            return null;
+        }
+
+        while (($row = $stmt->fetch()) && !$isReserved) {
+            /* 
+             * Si la salle n'est pas trouvée comme réservée
+             * ou que la liste des salles réservées n'est pas
+             * épuisée
+             */
+
+            if ($row["idSalle"] == $roomId) {
+                $isReserved = true;
+            }
+        }
+
+        return $isReserved;
+    }
+
+    /**
+     * Vérifie si l'id saisi correspond à l'id d'une salle
+     * @param \PDO $pdo la connexion à la BDD
+     * @param int $roomId l'id de la salle à vérifier
+     * @return bool <p>
+     *                 vrai ssi l'id saisie est l'id d'une salle
+     *                 Cependant, si une erreur se produit, la méthode
+     *                 renvoie null
+     *              </p>     */
+    public function isValidRoomId(PDO $pdo, int $roomId): bool|null { 
+        
+        /* On part du principe que l'id est érroné */
+        $isValidId = false;
+
+        /* Récupération des id de salles */
+        $sql = "SELECT id FROM Salle";
+        try {
+            $stmt = $pdo->query($sql);
+        } catch (PDOException $pdo) {
+            return null;
+        }
+
+        /* Vérification de l'id */
+        while (($row = $stmt->fetch()) && !$isValidId) {
+            if ($row["id"] == $roomId) {
+                $isValidId = true;
+            }
+        } 
+        return $isValidId;
+    }
+
+    /**
+     * Tente de supprimer la salle associée à l'id donné de la BDD
+     * @param \PDO $pdo la connexion à la BDD
+     * @param int $roomId L'id de la salle à supprimer de la BDD
+     * @return bool vrai ssi la salle a bien été supprimée
+     */
+    public function deleteRoom(PDO $pdo, int $roomId): bool {
+        try {
+            $sql = "DELETE FROM Salle WHERE id = :roomId";
+            $stmt = $pdo->prepare($sql);
+            $stmt->bindParam("roomId", $roomId);
+            $stmt->execute();
+            return true; // Aucune erreur n'est parvenue
+        } catch (PDOException $pdo) {
+            return false;
+        }
+    }
 }
