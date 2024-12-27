@@ -65,7 +65,7 @@
                 </a>
             </div>
 
-            <form class="row mt-4" action="<?= $urlController ?>" method="POST">
+            <form class="row mt-5" action="<?= $urlController ?>" method="POST">
                 <!-- Formulaire des filtres -->
                 <div class="d-flex flex-column flex-md-row gap-4 gap-md-5">
                     <!-- Filtres constants -->
