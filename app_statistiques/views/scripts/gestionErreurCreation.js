@@ -23,7 +23,7 @@ firstnameInput.addEventListener("input", () => {
 });
 
 phoneInput.addEventListener("input", () => {
-    if (phoneInput.value.length != 0 && !Number.isInteger(parseInt(phoneInput.value))) {
+    if (phoneInput.value.length != 0 && isNaN(phoneInput.value)) {
         phoneError.innerHTML = "Uniquement des chiffres sont autorisés";
     } else if (phoneInput.value.length != 0 && phoneInput.value.length != 4) {
         phoneError.innerHTML = "Le numéro de téléphone doit avoir 4 chiffres";
