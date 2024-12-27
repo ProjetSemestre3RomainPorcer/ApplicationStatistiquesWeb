@@ -145,6 +145,8 @@ class SallesService {
         }
     }
 
+    
+
     /**
      * Récupère les logiciels installés possibles pour une salle.
      * 
@@ -168,5 +170,30 @@ class SallesService {
         }
 
         return $logiciels; // renvoie la liste, ou null en cas d'erreur
+    }
+
+    /**
+     * Récupère les types de matériel possibles pour une salle.
+     * 
+     * @param PDO $pdo l'objet pdo lié à la base de données
+     * @return array la liste des types de matériel avec leur identifiant et
+     *         leur nom, ou null si une erreur est survenue
+     */
+    public function getTypesMateriel(PDO $pdo): array {
+        $typeMateiel = [];
+
+        try {
+            $stmt = $pdo->prepare("SELECT id, nom FROM TypeMateriel");
+            $stmt->execute();
+
+            /* Ajout des types à un tableau */
+            while ($type = $stmt->fetch()) {
+                $typeMateiel[$type["id"]] = $type["nom"];
+            }
+        } catch (PDOException $pbExecution) {
+            $typeMateiel = null;
+        }        
+
+        return $typeMateiel;
     }
 }

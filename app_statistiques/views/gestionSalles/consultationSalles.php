@@ -58,7 +58,7 @@
 
             <!-- Bouton d'accès à l'ajout de comptes -->
             <div class="col-12 mt-4 mt-sm-5">
-                <a href="<?= $urlController ?>&action=create"
+                <a href="<?= $urlController ?>&action=creer"
                    class="btn btn-primary">
                     <i class="fa-solid fa-plus"></i>
                     Créer une salle

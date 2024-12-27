@@ -112,6 +112,31 @@ class SallesController {
     }
 
     /**
+     * Gère la vue de la création d'une salle
+     * @param \PDO $pdo la connexion à la BDD
+     * @return \yasmf\View la vue à renvoyer au routeur
+     */
+    public function creer(PDO $pdo): View {
+        $vue = new View("views/gestionSalles/creationSalle");
+
+        /* Récupération des données du formulaire */
+        $hasProjector = HttpHelper::getParam("hasProjector") ?: "";
+        $hasXXLScreen = HttpHelper::getParam("hasXXLScreen") ?: "";
+        $hasPrinter = HttpHelper::getParam("hasPrinter") ?: "";
+
+        $typesMateriel = $this->sallesService->getTypesMateriel(pdo: $pdo);
+        $logiciels = $this->sallesService->getLogiciels($pdo);
+
+        $vue->setVar("hasProjector", $hasProjector);
+        $vue->setVar("hasXXLScreen", $hasXXLScreen);
+        $vue->setVar("hasPrinter", $hasPrinter);
+        $vue->setVar("typesMateriel", $typesMateriel);
+        $vue->setVar("logiciels", $logiciels);
+
+        return $vue;
+    }
+
+    /**
      * Suppression des filtres de la consultation des salles.
      * 
      * @param PDO $pdo l'objet PDO lié à la base de données

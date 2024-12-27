@@ -1,0 +1,44 @@
+.zoneCreation{
+    background-color: rgb(241, 241, 241);
+    border-radius: 20px;
+}
+
+.zoneCreation input, .zoneCreation input:focus,
+.zoneCreation select, .zoneCreation select:focus { /* champs */
+    width: 100%!important;
+    background-color: var(--background)!important;
+}
+
+label {
+    font-size: 18px;
+}
+
+.custom-radio .form-check-input:checked{
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+.radio-label {
+    display: flex;
+}
+
+.radio-label label {
+    padding-right: 20px;
+}
+
+.radio-label input {
+    width: 20px!important;
+}
+
+.radio-label input:focus {
+    width: 20px!important;
+}
+
+.radiobutton-container {
+    display: flex
+;
+    justify-content: space-between;
+    align-items: center;
+    align-content: stretch;
+    flex-wrap: wrap;
+}
