@@ -71,7 +71,7 @@ input[type="number"] {
 .advanced-filters {
     width: 100%;
     border: 1px solid var(--secondary);
-    border-radius: 10px;
+    border-radius: 8px;
     padding: 10px;
 }
 
