@@ -11,15 +11,23 @@ const loginInput = document.getElementById('login');
 const passwordInput = document.getElementById('password');
 
 lastnameInput.addEventListener("input", () => {
-    lastnameInput.value.length == 0 
-    ? lastnameError.innerHTML = "Le nom ne doit pas être vide" 
-    : lastnameError.innerHTML = "";
+    if (lastnameInput.value.length == 0 ) {
+        lastnameError.innerHTML = "Le nom ne doit pas être vide";
+    } else if (lastnameInput.value.length > 50) {
+        lastnameError.innerHTML = "Le nom doit être inférieur à 50 caractères";
+    } else {
+        lastnameError.innerHTML = "";
+    }
 });
 
 firstnameInput.addEventListener("input", () => {
-    firstnameInput.value.length == 0
-    ? firstnameError.innerHTML = "Le prénom ne doit pas être vide"
-    : firstnameError.innerHTML = "";
+    if (firstnameInput.value.length == 0 ) {
+        firstnameError.innerHTML = "Le prénom ne doit pas être vide";
+    } else if (firstnameInput.value.length > 50) {
+        firstnameError.innerHTML = "Le prénom doit être inférieur à 50 caractères";
+    } else {
+        firstnameError.innerHTML = "";
+    }
 });
 
 phoneInput.addEventListener("input", () => {

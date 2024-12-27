@@ -53,7 +53,9 @@
                                 <p class="text-danger text-italic" id="lastnameError">
                                     <?php if (isset($nom) && $nom == null) {
                                         echo 'Le nom ne doit pas être vide'; 
-                                    } ?>
+                                    } else if (isset($nom) && strlen($nom) > 50) {
+                                        echo 'Le nom ne doit pas dépasser 50 caractères';
+                                    }?>
                                 </p>
                             </div>
                             <div class="col-12 col-md-6 col-lg-4 mb-3 mb-md-none">
@@ -64,9 +66,11 @@
                                        placeholder="ex: Casimir"
                                        maxlength="50" required/>
                                 <p class="text-danger text-italic" id="firstnameError">
-                                    <?php if (isset($prenom) && $prenom == null) {
+                                <?php if (isset($prenom) && $prenom == null) {
                                         echo 'Le prénom ne doit pas être vide'; 
-                                    } ?>
+                                    } else if (isset($prenom) && strlen($prenom) > 50) {
+                                        echo 'Le prénom ne doit pas dépasser 50 caractères';
+                                    }?>
                                 </p>       
                             </div>
                             <div class="col-12 col-md-6 col-lg-4 mb-5">
@@ -77,7 +81,7 @@
                                        placeholder="ex: 1234"
                                        maxlength="4"/>
                                 <p class="text-danger text-italic" id="phoneError">
-                                <?php if (isset($tel) && !preg_match('/^[0-9]{4}$/', $telephone)) {
+                                <?php if (isset($tel) && !preg_match('/^[0-9]{4}$/', $tel)) {
                                         echo 'Le numéro de téléphone doit avoir 4 chiffres'; 
                                 } ?>
                                 </p>
