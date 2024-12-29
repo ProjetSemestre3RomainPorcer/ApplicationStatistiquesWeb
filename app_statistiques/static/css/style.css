@@ -455,3 +455,35 @@ footer .nav-link:hover {
 .mentions_legales a:hover {
     color: var(--primary-hover)!important;
 }
+
+/* ======================================== */
+
+/* Listes à choix multiple (choices.js) */
+.choices__inner { /* zone de sélection */
+    padding: .3rem .7rem!important;
+}
+.choices__inner,
+.choices__list--dropdown, .choices__list[aria-expanded] { /* zone de sélection */
+    font-size: 1rem!important;
+    background-color: var(--background)!important;
+    border: var(--bs-border-width) solid var(--bs-border-color)!important;
+    border-radius: var(--bs-border-radius)!important;
+}
+.choices__input,
+.choices__list--dropdown .choices__item,
+.choices__list[aria-expanded] .choices__item {
+    /* Taille des textes */
+    font-size: 1rem!important;
+}
+.choices__list--multiple .choices__item { /* items sélectionnés */
+    background-color: var(--primary)!important;
+    border-color: var(--primary)!important;
+    margin-top: 5px;
+}
+.choices__placeholder, .choices__input::placeholder {
+    opacity: 1!important;
+    color: var(--bs-secondary-color)!important;
+}
+.choices__input {
+    margin-bottom: 0!important;
+}
