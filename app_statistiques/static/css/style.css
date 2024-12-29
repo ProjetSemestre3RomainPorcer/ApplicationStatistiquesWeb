@@ -459,6 +459,9 @@ footer .nav-link:hover {
 /* ======================================== */
 
 /* Listes à choix multiple (choices.js) */
+.choices__list--multiple {
+    display: block!important;
+}
 .choices__inner { /* zone de sélection */
     padding: .3rem .7rem!important;
 }
