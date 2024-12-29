@@ -61,7 +61,7 @@
                 </a>
 
                 <!-- Titre de la page -->
-                <h1 class="col-12 mt-4 mb-4 mb-md-5">
+                <h1 class="col-12 mt-5 mb-3 mb-md-4">
                     Modification de la salle
                     "<?= htmlspecialchars($nom) ?>"
                 </h1>
@@ -229,7 +229,7 @@
                     </div>
 
                     <!-- Bouton de validation -->
-                    <button class="btn btn-primary mt-3" type="submit">
+                    <button class="btn btn-primary mt-4" type="submit">
                         Enregistrer les modifications
                     </button>
                 </form>
