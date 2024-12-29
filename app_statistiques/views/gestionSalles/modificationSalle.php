@@ -2,21 +2,6 @@
     use yasmf\HttpHelper;
 
     $urlController = "index.php?controller=Salles&action=edit";
-
-    $nom = "A60";
-    $roomId = "2";
-    $videoProjecteur = "yes";
-    $ecranXXL = "yes";
-    $imprimante = "yes";
-
-    $typesMateriel = [["id" => "1", "nom" => "PC Portable"], ["id" => "2", "nom" => "PC Fixe"]];
-    $typeMateriel = "1";
-    $logiciels = [
-        ["id" => "1", "nom" => "Un"],
-        ["id" => "2", "nom" => "Deux"],
-        ["id" => "3", "nom" => "Trois"]
-    ];
-    $logicielsInstalles = ["1", "2"];
 ?>
 
 <!DOCTYPE html>
@@ -63,7 +48,7 @@
                 <!-- Titre de la page -->
                 <h1 class="col-12 mt-5 mb-3 mb-md-4">
                     Modification de la salle
-                    "<?= htmlspecialchars($nom) ?>"
+                    "<?= htmlspecialchars($nomActuel) ?>"
                 </h1>
                 
                 <form action="<?= $urlController ?>&roomId=<?= $roomId ?>"
@@ -111,7 +96,7 @@
                                     id="videoProjecteur-unspecified"
                                     class="form-check-input"
                                     value="unspecified"
-                                    <?= $videoProjecteur == "ind" ? "checked" : "" ?>>
+                                    <?= $videoProjecteur == "unspecified" ? "checked" : "" ?>>
                                 <label for="videoProjecteur-unspecified">
                                     Non précisé
                                 </label>
@@ -146,7 +131,7 @@
                                     id="ecranXXL-unspecified"
                                     class="form-check-input"
                                     value="unspecified"
-                                    <?= $ecranXXL == "ind" ? "checked" : "" ?>>
+                                    <?= $ecranXXL == "unspecified" ? "checked" : "" ?>>
                                 <label for="ecranXXL-unspecified">
                                     Non précisé
                                 </label>
@@ -166,9 +151,9 @@
 
                         <!-- Champ de sélection du type de matériel -->
                         <select id="typeMateriel" name="typeMateriel">
-                            <?php foreach($typesMateriel as $type) {
-                                echo "<option value='" . $type["id"] . "'";
-                                if (in_array($type["id"], $typesMateriel)) {
+                            <?php foreach($typesMaterielPossibles as $type) {
+                                echo "<option value='" . $type["nom"] . "'";
+                                if ($type["nom"] == $typeMateriel) {
                                     echo " selected";
                                 }
                                 echo ">" . $type["nom"] . "</option>";
@@ -183,9 +168,9 @@
                         <select id="logicielsInstalles"
                                 name="logicielsInstalles[]" multiple>
 
-                            <?php foreach($logiciels as $logiciel) {
-                                echo "<option value='" . $logiciel["id"] . "'";
-                                if (in_array($logiciel["id"], $logicielsInstalles)) {
+                            <?php foreach($logicielsPossibles as $logiciel) {
+                                echo "<option value='" . $logiciel["nom"] . "'";
+                                if (in_array($logiciel["nom"], $logicielsInstalles)) {
                                     echo " selected";
                                 }
                                 echo ">" . $logiciel["nom"] . "</option>";
@@ -220,7 +205,7 @@
                                     id="imprimante-unspecified"
                                     class="form-check-input"
                                     value="unspecified"
-                                    <?= $imprimante == "ind" ? "checked" : "" ?>>
+                                    <?= $imprimante == "unspecified" ? "checked" : "" ?>>
                                 <label for="imprimante-unspecified">
                                     Non précisé
                                 </label>

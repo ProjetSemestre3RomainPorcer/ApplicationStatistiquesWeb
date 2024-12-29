@@ -22,6 +22,7 @@ class DefaultComponentFactory implements ComponentFactory {
 
     private ?ReservationsService $reservationsService = null;
     private ?ComptesService $comptesService = null;
+    private ?SallesService $sallesService = null;
 
     /**
      * @param string $controller_name le nom du contrôleur à instancier
