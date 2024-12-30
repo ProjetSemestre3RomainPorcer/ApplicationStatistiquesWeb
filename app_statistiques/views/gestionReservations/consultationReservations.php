@@ -180,33 +180,38 @@
                                 <!-- Actions -->
                                 <td class="text-center">
                                     <!-- Modification du compte -->
-                                    <a class="fa-regular fa-pen-to-square 
-                                              <?= $ligne["idUser"] == $_SESSION["id"] ? "" : "disable" ?>"
-                                        <?php if ($ligne["idUser"] == $_SESSION["id"]) { /* C'est une réservation de l'utilisateur */?>
-                                        href="<?= $urlController ?>&action=edit&reservationId=<?= $ligne["id"] ?>">
-                                        <?php } ?>
+                                    <a class="<?= "fa-regular fa-pen-to-square"
+                                                  . ($ligne["idUser"] == $_SESSION["id"]
+                                                    ? "" : " disable") ?>"
+                                        <?php if ($ligne["idUser"] == $_SESSION["id"]) {
+                                            /* Réservation de l'utilisateur */
+                                            echo 'href="' . $urlController;
+                                            echo '&action=edit&reservationId=' . $ligne["resaId"] . '"';
+                                        } ?>>
                                     </a>
                                     
                                     <!--
                                     Suppression de la réservation avec toutes les informations
                                     pour la pop-up de confirmation
                                     -->
-                                    <a class="fa-regular fa-trash-can 
-                                       <?= $ligne["idUser"] == $_SESSION["id"] ? "" : "disable" ?>"
-                                    <?php if ($ligne["idUser"] == $_SESSION["id"]) { /* C'est une réservation de l'utilisateur */ ?>
-                                        data-bs-toggle="modal"
-                                        data-bs-target="#modal"
-                                        data-bs-action="<?= $urlController ?>&action=deleteResa&resaId=<?= $ligne["id"] ?>"
-                                        data-bs-title="Êtes-vous sûr de vouloir supprimer cette réservation ?"
-                                        data-bs-description="
-                                        <?=   "Vous êtes sur le point de supprimer la réservation de la salle '"
-                                            . $ligne["salle"] . "' effectuée pour le " 
-                                            . $ligne["date"] . " entre "
-                                            . $ligne["heureDebut"] . " et " 
-                                            . $ligne["heureFin"]
-                                            . " de la liste des réservations. "
-                                            . "Cette action est irréversible." ?>"
-                                    <?php } ?>>
+                                    <a class="<?= "fa-regular fa-trash-can"
+                                                  . ($ligne["idUser"] == $_SESSION["id"]
+                                                     ? "" : " disable") ?>"
+                                        <?php if ($ligne["idUser"] == $_SESSION["id"]) {
+                                            /* Réservation de l'utilisateur */ ?>
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#modal"
+                                            data-bs-action="<?= $urlController ?>&action=deleteResa&resaId=<?= $ligne["resaId"] ?>"
+                                            data-bs-title="Êtes-vous sûr de vouloir supprimer cette réservation ?"
+                                            data-bs-description="<?=
+                                                "Vous êtes sur le point de supprimer la réservation de la salle '"
+                                                . $ligne["salle"] . "' effectuée pour le " 
+                                                . $ligne["date"] . " entre "
+                                                . $ligne["heureDebut"] . " et " 
+                                                . $ligne["heureFin"]
+                                                . " de la liste des réservations. "
+                                                . "Cette action est irréversible." ?>"
+                                        <?php } ?>>
                                     </a>
                                 </td>
                                 <?php
