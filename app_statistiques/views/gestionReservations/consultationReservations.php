@@ -50,7 +50,6 @@
             </div>
 
             <div class="row mt-4">
-                
                 <!-- Formulaire des filtres -->
                 <form class="d-flex flex-column flex-lg-row flex-md-wrap flex-lg-nowrap gap-4 gap-xl-5"
                       action="<?= $urlController ?>" method="POST">
@@ -131,9 +130,8 @@
                             </div>
                         </div>
                     </div>
-
-
                 </form>
+            </div>
 
             <!-- Tableau des réservations de l'utilisateur à venir  -->
             <div class="mt-4">
@@ -227,7 +225,6 @@
                         }
                     ?>
                 </table>
-            </div>
             </div>
         </div>
 
