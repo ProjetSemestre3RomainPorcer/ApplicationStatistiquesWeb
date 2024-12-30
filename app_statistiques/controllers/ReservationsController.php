@@ -69,6 +69,7 @@ class ReservationsController {
          * Récupération des réservations de tous les utilisateurs
          * ou de celui connecté 
          */
+        // TODO gérer erreur !
         $vue->setVar("recherche",
                      $this->reservationsService
                           ->getReservations($pdo, $userId, 

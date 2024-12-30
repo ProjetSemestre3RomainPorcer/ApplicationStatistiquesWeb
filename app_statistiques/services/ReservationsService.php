@@ -60,83 +60,57 @@ class ReservationsService {
                 INNER JOIN Utilisateur
                 ON Personne.id = Utilisateur.idPersonne";
 
-        /* On cherche les réservations de l'utilisateur connecté */
+        $conditions = $parametres = [];
+
         if ($userId > -1 && isset($_SESSION["id"])) {
-            $sql .= " WHERE u.id = :idUser";
-        }  else if ($employeeName != "") {
-            $employeeName = "%" . $employeeName . "%";
-            $sql .= " WHERE identiteEmploye LIKE :identiteEmploye";
+            /* L'utilisateur ne veut que ses réservations */
+            $conditions[] = "Utilisateur.id = :idUser";
+            $parametres[':idUser'] = $userId;
+        }  else if ($employeeName != "") { // filtre du nom d'employé
+            $conditions[] = "identiteEmploye LIKE :identiteEmploye";
+            $parametres[':identiteEmploye'] = "%" . $employeeName . "%";
         }
+
+        /* Récupération des conditions possibles */
+        if ($activityName != "") {
+            $conditions[] = "nomActivite LIKE :activite";
+            $parametres[':activite'] = "%" . $activityName . "%";
+        }
+        if ($roomName != "") {
+            $conditions[] = "ir.nom LIKE :salle";
+            $parametres[':salle'] = "%" . $roomName . "%";
+        }
+        if ($minDate != "") { 
+            $conditions[] = "date >= :minDate";
+            $parametres[':minDate'] = $minDate;
+        }
+        if ($maxDate != "") { 
+            $conditions[] = "date <= :maxDate";
+            $parametres[':maxDate'] = $maxDate;
+        }
+        if ($minHours != "") { 
+            $conditions[] = "heureDebut >= :minHours";
+            $parametres[':minHours'] = $minHours;
+        }
+        if ($maxHours != "") { 
+            $conditions[] = "heureDebut >= :maxHours";
+            $parametres[':maxHours'] = $maxHours;
+        }
+
+        // traitement des conditions éventuelles
+        if (count($conditions) > 0) {
+            $sql .= " WHERE " . implode(" AND ", $conditions);
+        }
+
+        // TODO tri
+
+        $stmt = $pdo->prepare($sql);
 
         /* Ajout des éventuels paramètres de la recherche */
-
-        if ($activityName != "") {
-            $activityName = "%" . $activityName . "%";
-            $sql .= strpos($sql, "WHERE") 
-                    ? " AND nomActivite LIKE :activite" 
-                    : " WHERE nomActivite LIKE :activite";
+        foreach ($parametres as $nomParametre => $valeurParametre) {
+            $stmt->bindValue($nomParametre, $valeurParametre);
         }
-        if ($roomName != "") {
-            $roomName = "%" . $roomName . "%";
-            $sql .= strpos($sql, "WHERE") 
-                    ? " AND ir.nom LIKE :salle" 
-                    : " WHERE nom LIKE :salle";
-        }
-
-        if ($minDate != "") { 
-            $sql .= strpos($sql, "WHERE") 
-                    ? " AND date >= :minDate" 
-                    : " WHERE date >= :minDate";
-        }
-
         
-        if ($maxDate != "") { 
-            $sql .= strpos($sql, "WHERE") 
-                    ? " AND date <= :maxDate" 
-                    : " WHERE date <= :maxDate";
-        }
-
-        if ($minHours != "") { 
-            $sql .= strpos($sql, "WHERE") 
-                    ? " AND heureDebut >= :minHours" 
-                    : " WHERE heureDebut >= :minHours";
-        }
-
-        if ($maxHours != "") { 
-            $sql .= strpos($sql, "WHERE") 
-                    ? " AND heureFin <= :maxHours" 
-                    : " WHERE heureFin <= :maxHours";
-        }
-
-        echo "<script>console.log(\"$sql\");</script>";
-
-        $stmt = $pdo->prepare(query: $sql);
-
-
-        if ($userId > -1 && isset($_SESSION["id"])) {
-            $stmt->bindParam("idUser", $userId);
-        } else if ($employeeName != "") {
-            $stmt->bindParam("identiteEmploye", $employeeName);
-        }
-
-        if ($activityName != "") {
-            $stmt->bindParam("activite", $activityName);
-        }
-        if ($roomName != "") {
-            $stmt->bindParam("salle", $roomName);
-        }
-        if ($minDate != "") {
-            $stmt->bindParam("minDate", $minDate);
-        }
-        if ($maxDate != "") {
-            $stmt->bindParam("maxDate", $maxDate);
-        }
-        if ($minHours != "") {
-            $stmt->bindParam("minHours", $minHours);
-        }
-        if ($maxHours != "") {
-            $stmt->bindParam("maxHours", $maxHours);
-        }
         $stmt->execute();                
 
         return $stmt;
