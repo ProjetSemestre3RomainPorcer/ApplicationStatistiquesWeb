@@ -105,18 +105,18 @@
                             <label for="name-filter" class="me-2">Depuis </label>
                             <input type="time" name="hourMin" id="min-hour-filter"
                                    class="form-control"
-                                   value="<?= isset($_POST["hourMin"]) ? $_POST["hourMin"] : ""?>">
+                                   value="<?= isset($_POST["hourMin"]) ? $_POST["hourMin"] : "" ?>">
                         </div>
                     
                         <div class="mb-2 col-3">
                             <label for="name-filter" class="me-2"> Jusqu'à </label>
                             <input type="time" name="hourMax" id="max-hour-filter"
                                    class="form-control"
-                                   value="<?= isset($_POST["hourMax"]) ? $_POST["hourMax"] : ""?>">
+                                   value="<?= isset($_POST["hourMax"]) ? $_POST["hourMax"] : "" ?>">
                         </div>
 
                         <!-- Bouton d'actions sur les filtres -->
-                        <div class="d-flex flex-row gap-3 align-content-center ml-0 ml-md-2 mb-5">
+                        <div class="d-flex flex-row gap-3 align-content-center ml-0 ml-md-2 mt-3 mb-5">
                             <div>
                                 <label></label> <!-- Label vide pour alignement -->
                                 <button type="submit" class="btn btn-primary">Appliquer</button>
@@ -134,98 +134,95 @@
             </div>
 
             <!-- Tableau des réservations de l'utilisateur à venir  -->
-            <div class="mt-4">
-                <h2>Réservations enregistrées</h2>
-                <table class="table table-bordered">
-                    <!-- En-tête du tableau -->
-                    <thead>
-                        <tr>
-                            <th>Salle</th>
-                            <th>Employé</th>
-                            <th>Activité</th>
-                            <th>Date</th>
-                            <th>Heure de début</th>
-                            <th>Heure de fin</th>
-                            <th>Détail</th>
-                            <th>Intervenant</th>
-                            <th>Organisme</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
+            <table class="table table-bordered mt-4">
+                <!-- En-tête du tableau -->
+                <thead>
+                    <tr>
+                        <th>Salle</th>
+                        <th>Employé</th>
+                        <th>Activité</th>
+                        <th>Date</th>
+                        <th>Heure de début</th>
+                        <th>Heure de fin</th>
+                        <th>Détail</th>
+                        <th>Intervenant</th>
+                        <th>Organisme</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
 
-                    <!-- Données du tableau -->
-                    <?php
-                        if (!isset($recherche) || $recherche->rowCount() == 0) {
-                            /* Aucune réservation */
-                            echo "<tbody><tr>";
-                            echo "    <td colspan='10'>Aucune réservation à venir.</td>";
-                            echo "</tr></tbody>";
-                        } else {
-                            /* Affichage des réservations futures */
-                            echo "<tbody>";
-                            while ($ligne = $recherche->fetch()) {
-                                echo "<tr>";
-                                echo "    <td>" . $ligne["salle"] . "</td>";
-                                echo "    <td>" . $ligne["employe"] . "</td>";
-                                echo "    <td>" . $ligne["activite"] . "</td>";
-                                echo "    <td>" . $ligne["date"] . "</td>";
-                                echo "    <td>" . $ligne["heureDebut"] . "</td>";
-                                echo "    <td>" . $ligne["heureFin"] . "</td>";
-                                echo "    <td>" . $ligne["detail"] . "</td>";
-                                echo "    <td>" . $ligne["intervenant"] . "</td>";
-                                echo "    <td>" . $ligne["organisme"] . "</td>";
-                                ?>
-                                <!-- Actions -->
-                                <td class="text-center">
-                                    <!-- Modification du compte -->
-                                    <a class="<?= "fa-regular fa-pen-to-square"
-                                                  . ($ligne["idUser"] == $_SESSION["id"]
-                                                    ? "" : " disable") ?>"
-                                        <?php if ($ligne["idUser"] == $_SESSION["id"]) {
-                                            /* Réservation de l'utilisateur */
-                                            echo 'href="' . $urlController;
-                                            echo '&action=edit&reservationId=' . $ligne["resaId"] . '"';
-                                        } ?>>
-                                    </a>
-                                    
-                                    <!--
-                                    Suppression de la réservation avec toutes les informations
-                                    pour la pop-up de confirmation
-                                    -->
-                                    <a class="<?= "fa-regular fa-trash-can"
-                                                  . ($ligne["idUser"] == $_SESSION["id"]
-                                                     ? "" : " disable") ?>"
-                                        <?php if ($ligne["idUser"] == $_SESSION["id"]) {
-                                            /* Réservation de l'utilisateur */ ?>
-                                            data-bs-toggle="modal"
-                                            data-bs-target="#modal"
-                                            data-bs-action="<?= $urlController ?>&action=deleteResa&resaId=<?= $ligne["resaId"] ?>"
-                                            data-bs-title="Êtes-vous sûr de vouloir supprimer cette réservation ?"
-                                            data-bs-description="<?=
-                                                "Vous êtes sur le point de supprimer la réservation de la salle '"
-                                                . $ligne["salle"] . "' effectuée pour le " 
-                                                . $ligne["date"] . " entre "
-                                                . $ligne["heureDebut"] . " et " 
-                                                . $ligne["heureFin"]
-                                                . " de la liste des réservations. "
-                                                . "Cette action est irréversible." ?>"
-                                        <?php } ?>>
-                                    </a>
-                                </td>
-                                <?php
-                                echo "</tr>";
-                            }
-                            echo "</tbody>";
-
-                            /* Nombre de résultats dans le footer */
-                            echo "<tfoot><tr>";
-                            echo "    <td colspan='10'>" . $recherche->rowCount();
-                            echo " réservation(s) trouvée(s)</td>";
-                            echo "</tr></tfoot>";
+                <!-- Données du tableau -->
+                <?php
+                    if (!isset($recherche) || $recherche->rowCount() == 0) {
+                        /* Aucune réservation */
+                        echo "<tbody><tr>";
+                        echo "    <td colspan='10'>Aucune réservation à venir.</td>";
+                        echo "</tr></tbody>";
+                    } else {
+                        /* Affichage des réservations futures */
+                        echo "<tbody>";
+                        while ($ligne = $recherche->fetch()) {
+                            echo "<tr>";
+                            echo "    <td>" . $ligne["salle"] . "</td>";
+                            echo "    <td>" . $ligne["employe"] . "</td>";
+                            echo "    <td>" . $ligne["activite"] . "</td>";
+                            echo "    <td>" . $ligne["date"] . "</td>";
+                            echo "    <td>" . $ligne["heureDebut"] . "</td>";
+                            echo "    <td>" . $ligne["heureFin"] . "</td>";
+                            echo "    <td>" . $ligne["detail"] . "</td>";
+                            echo "    <td>" . $ligne["intervenant"] . "</td>";
+                            echo "    <td>" . $ligne["organisme"] . "</td>";
+                            ?>
+                            <!-- Actions -->
+                            <td class="text-center">
+                                <!-- Modification du compte -->
+                                <a class="<?= "fa-regular fa-pen-to-square"
+                                              . ($ligne["idUser"] == $_SESSION["id"]
+                                                 ? "" : " disable") ?>"
+                                    <?php if ($ligne["idUser"] == $_SESSION["id"]) {
+                                        /* Réservation de l'utilisateur */
+                                        echo 'href="' . $urlController;
+                                        echo '&action=edit&reservationId=' . $ligne["resaId"] . '"';
+                                    } ?>>
+                                </a>
+                                
+                                <!--
+                                Suppression de la réservation avec toutes les informations
+                                pour la pop-up de confirmation
+                                -->
+                                <a class="<?= "fa-regular fa-trash-can"
+                                              . ($ligne["idUser"] == $_SESSION["id"]
+                                                 ? "" : " disable") ?>"
+                                    <?php if ($ligne["idUser"] == $_SESSION["id"]) {
+                                        /* Réservation de l'utilisateur */ ?>
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#modal"
+                                        data-bs-action="<?= $urlController ?>&action=deleteResa&resaId=<?= $ligne["resaId"] ?>"
+                                        data-bs-title="Êtes-vous sûr de vouloir supprimer cette réservation ?"
+                                        data-bs-description="<?=
+                                            "Vous êtes sur le point de supprimer la réservation de la salle '"
+                                            . $ligne["salle"] . "' effectuée pour le " 
+                                            . $ligne["date"] . " entre "
+                                            . $ligne["heureDebut"] . " et " 
+                                            . $ligne["heureFin"]
+                                            . " de la liste des réservations. "
+                                            . "Cette action est irréversible." ?>"
+                                    <?php } ?>>
+                                </a>
+                            </td>
+                            <?php
+                            echo "</tr>";
                         }
-                    ?>
-                </table>
-            </div>
+                        echo "</tbody>";
+
+                        /* Nombre de résultats dans le footer */
+                        echo "<tfoot><tr>";
+                        echo "    <td colspan='10'>" . $recherche->rowCount();
+                        echo " réservation(s) trouvée(s)</td>";
+                        echo "</tr></tfoot>";
+                    }
+                ?>
+            </table>
         </div>
 
         <?php include "views/components/footer.php"; ?>
