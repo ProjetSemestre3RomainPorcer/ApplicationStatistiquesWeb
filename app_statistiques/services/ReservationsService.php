@@ -18,7 +18,9 @@ class ReservationsService {
      * @param string $idUtilisateur id de l'employé
      * @return PDOStatement les réservations à venir de l'employé
      */
-    public function getReservationsFutures(PDO $pdo, string $idUtilisateur): PDOStatement {
+    public function getReservationsFutures(PDO $pdo,
+                                           string $idUtilisateur): PDOStatement {
+
         $sql = "SELECT *
                 FROM informations_reservations
                 WHERE idEmploye = (SELECT idPersonne
@@ -34,24 +36,29 @@ class ReservationsService {
     }
 
     /**
-     * Récupère toutes les réservations faites
-     * @param \PDO $pdo le lien avec la base de données
+     * Récupère toutes les réservations.
+     * 
+     * @param PDO $pdo le lien avec la base de données
      * @param int $userId l'id de l'utilisateur connecté ssi on ne veut 
      *                    que ses réservations
-     * @return \PDOStatement le résultat de la requête
+     * @return PDOStatement le résultat de la requête
      */
-    public function getReservations(PDO $pdo, int $userId = -1, $employeeName = null,
-                                    $activityName = null, $roomName = null, 
-                                    $minDate = null, $maxDate = null, 
-                                    $minHours = null, $maxHours = null): PDOStatement {
+    public function getReservations(PDO $pdo, int $userId = -1,
+        $employeeName = null, $activityName = null, $roomName = null, 
+        $minDate = null, $maxDate = null,
+        $minHours = null, $maxHours = null): PDOStatement {
 
-        $sql =  "SELECT ir.id AS resaId, idEmploye, ir.nom AS salle, "
-              . "identiteEmploye AS employe, nomActivite AS activite,"
-              ." DATE_FORMAT(date, '%d/%m/%Y') AS date, heureDebut, heureFin"
-              .", detail, identiteIntervenant AS intervenant, organisme, u.id "
-              ."AS idUser FROM informations_reservations ir INNER JOIN Personne"
-              ." p ON p.id = ir.idEmploye INNER JOIN Utilisateur u ON p.id ="
-              ." u.idPersonne";
+        $sql = "SELECT ir.id AS resaId, idEmploye, ir.nom AS salle, 
+                       identiteEmploye AS employe, nomActivite AS activite,
+                       DATE_FORMAT(date, '%d/%m/%Y') AS date,
+                       heureDebut, heureFin, detail,
+                       identiteIntervenant AS intervenant, organisme,
+                       Utilisateur.id AS idUser
+                FROM informations_reservations ir
+                INNER JOIN Personne
+                ON Personne.id = ir.idEmploye
+                INNER JOIN Utilisateur
+                ON Personne.id = Utilisateur.idPersonne";
 
         /* On cherche les réservations de l'utilisateur connecté */
         if ($userId > -1 && isset($_SESSION["id"])) {
