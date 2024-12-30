@@ -79,6 +79,12 @@ class ReservationsController {
         return $vue;
     }
 
+    /**
+     * Suppression des filtres de la consultation des réservations.
+     * 
+     * @param PDO $pdo l'objet PDO lié à la base de données
+     * @return View la page de consultation des réservations
+     */
     public function viderFiltres(PDO $pdo): View {
         /* Suppression des filtres */
         $_POST["own-reservation"] = null;
