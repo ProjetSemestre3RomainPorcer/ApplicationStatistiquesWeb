@@ -406,6 +406,16 @@ footer .nav-link:hover {
     max-width: fit-content;
 }
 
+/* Champs des formulaire de la zone */
+.zoneFormulaire input, .zoneFormulaire input:focus,
+.zoneFormulaire select, .zoneFormulaire select:focus {
+    background-color: var(--background)!important;
+}
+.zoneFormulaire label {
+    font-weight: 500;
+    margin-bottom: 2px;
+}
+
 /* ======================================== */
 
 /* Toaster */

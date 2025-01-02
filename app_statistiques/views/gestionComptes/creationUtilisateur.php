@@ -6,7 +6,7 @@
 
         <!-- Feuilles CSS -->
         <link rel="stylesheet" href="/app_statistiques/static/css/style.css">
-        <link rel="stylesheet" href="/app_statistiques/static/css/creationUtilisateur.css">
+        <link rel="stylesheet" href="/app_statistiques/static/css/creation.css">
 
         <!-- Frameworks -->
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
@@ -32,16 +32,20 @@
             <div class="row">
                 <div class="col-12">
                     <h1 class="mb-3">Création d'un utilisateur</h1>
+                    
                     <!-- Zone de création de l'utilisateur -->
-                    <form class="zoneCreation" method="post" action="index.php?controller=Comptes&action=creer">
+                    <form class="zoneFormulaire" method="POST"
+                          action="index.php?controller=Comptes&action=creer">
+
                         <!-- Permet de vérifier s'il s'agit du 1er lancement de la page ou de l'envoi du formulaire -->
                         <input type="text" name="creation" value="creationLancee" hidden  />
                         <a class="btn btn-dark ms-3 mt-3" href="index.php?controller=Comptes">
                             <i class="fa-solid fa-arrow-left"></i>
                             Retour
                         </a>
-                        <div class="row p-3">
-                            <!-- Champs de saisie -->
+
+                        <div class="row p-3"> <!-- Champs de saisie -->
+                            <!-- Informations personnelles -->
                             <h2>Informations personnelles</h2>
                             <div class="col-12 col-md-6 col-lg-4 mb-3 mb-md-none">
                                 <label for="name">Nom</label><br>
@@ -58,6 +62,7 @@
                                     }?>
                                 </p>
                             </div>
+
                             <div class="col-12 col-md-6 col-lg-4 mb-3 mb-md-none">
                                 <label for="firstname">Prénom</label><br>
                                 <input class="form-control col-12" type="text" 
@@ -73,6 +78,7 @@
                                     }?>
                                 </p>       
                             </div>
+
                             <div class="col-12 col-md-6 col-lg-4 mb-5">
                                 <label for="phone">N° de Téléphone</label><br>
                                 <input class="form-control col-12" type="text" 
@@ -86,7 +92,9 @@
                                 } ?>
                                 </p>
                             </div>
-                            <h2>Informations connexion</h2>
+
+                            <!-- Informations de connexion -->
+                            <h2>Informations de connexion</h2>
                             <div class="col-12 col-md-6 col-lg-4 mb-3 mb-md-none">
                                 <label for="login">Identifiant</label><br>
                                 <input type="text" class="form-control col-12" 
@@ -100,6 +108,7 @@
                                     } ?>
                                 </p>
                             </div>
+
                             <div class="col-12 col-md-6 col-lg-4 mb-3 mb-md-none mb-5">
                                 <label for="password">Mot de passe</label><br>
                                 <input type="password" class="form-control col-12" 
@@ -118,25 +127,26 @@
                             <h2>Catégorie</h2>
                             <div class="col-12 col-md-6 col-lg-4 mb-3 mb-md-5 mb-lg-1">
                                 <select name="role" id="role" class="form-select col-12" required>
-                                    <?php
-                                        while ($listeRole = $roles->fetch()) {
-                                            echo '<option value="'.$listeRole['id'].'"';
-                                            if ($listeRole['id'] == $role
-                                                || $role == null && $listeRole['id'] == "2") {
-                                                /* Sélection de la précédente valeur, ou USER par défaut */
-                                                echo ' selected ';
-                                            }
-                                            echo ' >';
-                                            echo $listeRole['nomRole'];
-                                            echo '</option>';
+                                    <?php while ($listeRole = $roles->fetch()) {
+                                        echo '<option value="'.$listeRole['id'].'"';
+                                        if ($listeRole['id'] == $role
+                                            || $role == null && $listeRole['id'] == "2") {
+                                            /* Sélection de la précédente valeur, ou USER par défaut */
+                                            echo ' selected ';
                                         }
-                                    ?> 
+                                        echo ' >';
+                                        echo $listeRole['nomRole'];
+                                        echo '</option>';
+                                    } ?> 
                                 </select>
                             </div>
 
                                 <!-- Bouton de validation/annulation -->
                             <div class="col-12 row d-flex flex-row-reverse">
-                                <button type="submit" name ="create" class="btn btn-primary order-1 order-md-1 col-12 col-md-4 col-lg-3 text-right">Créer</button>
+                                <button type="submit" name="create"
+                                        class="btn btn-primary order-1 order-md-1 col-12 col-md-4 col-lg-3">
+                                    Créer
+                                </button>
                             </div>
                         </div>
                     </form>
