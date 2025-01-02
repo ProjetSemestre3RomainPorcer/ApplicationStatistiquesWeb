@@ -442,17 +442,25 @@ class ComptesService {
 
     /**
      * Récupère l'identifiant d'une personne.
+     * 
      * @param PDO $pdo l'objet pdo lié à la base de données
      * @param string $lastname le nom de famille
      * @param string $firstname le prénom
      * @return string l'identifiant de la personne, null si elle n'existe pas
      */
-    public function getPersonneId(PDO $pdo, string $lastname, string $firstname): ?string {
+    public function getPersonneId(PDO $pdo,
+                                  string $lastname, string $firstname): ?string {
+
         try {
-            $stmt = $pdo->prepare("SELECT id FROM Personne WHERE nom = :lastname AND prenom = :firstname");
+            $stmt = $pdo->prepare("SELECT id
+                                   FROM Personne
+                                   WHERE nom = :lastname
+                                   AND prenom = :firstname");
+
             $stmt->bindParam("lastname", $lastname);
             $stmt->bindParam("firstname", $firstname);
             $stmt->execute();
+
             return $stmt->fetch()['id'];
         } catch (PDOException $pbRequete) {
             return null;
@@ -461,6 +469,7 @@ class ComptesService {
 
     /**
      * Vérifie si une personne possède un compte.
+     * 
      * @param PDO $pdo l'objet pdo lié à la base de données
      * @param string $personneId l'identifiant de la personne
      * @return bool true si la personne a un compte, false sinon,
@@ -468,9 +477,13 @@ class ComptesService {
      */
     public function hasUserAccount(PDO $pdo, string $personneId): ?bool {
         try {
-            $stmt = $pdo->prepare("SELECT id FROM Utilisateur WHERE idPersonne = :id");
+            $stmt = $pdo->prepare("SELECT id
+                                   FROM Utilisateur
+                                   WHERE idPersonne = :id");
+
             $stmt->bindParam("id", $personneId);
             $stmt->execute();
+            
             return $stmt->fetch() ? true : false;
         } catch (PDOException $pbRequete) {
             return null;
