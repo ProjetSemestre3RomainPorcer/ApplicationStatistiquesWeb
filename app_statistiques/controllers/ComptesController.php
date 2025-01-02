@@ -495,7 +495,6 @@ class ComptesController {
             }
 
             /* On repasse les champs à la vue */
-            $view->setVar('roles', $roles);
             $view->setVar('nom', $nom);
             $view->setVar('prenom', $prenom);
             $view->setVar('tel', $telephone);
@@ -505,6 +504,7 @@ class ComptesController {
             $view->setVar("toastType", $toastType);
             $view->setVar("toastMessage", $toastMessage);
         }
+        $view->setVar('roles', $roles);
 
         return $view;
     }
