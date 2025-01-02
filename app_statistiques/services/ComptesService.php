@@ -176,23 +176,26 @@ class ComptesService {
         
         $pdo->beginTransaction();
         $idPersonne = -1;
-        if ($creerPersonne) {
-            $idPersonne = ComptesService::creerPersonne($pdo, $nom, $prenom, $tel, 0);
-            if ($idPersonne == -1) {
+
+        /* Récupération de l'identifiant de la "Personne" */
+        if ($creerPersonne) { // création de la personne associée au compte
+            $idPersonne
+            = ComptesService::creerPersonne($pdo, $nom, $prenom, $tel, 0);
+
+            if ($idPersonne == -1) { // erreur
                 $pdo->rollBack();
                 return false;
             }
-        } else {
+        } else { // personne déjà présente dans la base de données
             $idPersonne = ComptesService::getPersonneId($pdo, $nom, $prenom);
         }
-        try {
 
-            /* Tentative d'insertion d'un utilisateur dans la BDD */
-            $sql = "INSERT INTO Utilisateur (login, password, roleUtilisateur,
-                                             idPersonne) 
+        try { // tentative d'insertion de l'utilisateur
+            $sql = "INSERT INTO Utilisateur (login, password,
+                                             roleUtilisateur, idPersonne) 
                     VALUES (:login, :password, 
-                    (SELECT id FROM RoleUtilisateur WHERE id = :role), 
-                    :idPersonne)";
+                            (SELECT id FROM RoleUtilisateur WHERE id = :role), 
+                            :idPersonne)";
 
             $stmt = $pdo->prepare($sql);
             $stmt->execute([ 'login'      => $login,
@@ -200,8 +203,7 @@ class ComptesService {
                              'role'       => $role,
                              'idPersonne' => $idPersonne ]);
             $pdo->commit();
-        } catch (PDOException $e){
-            // Erreur lors de l'insertion
+        } catch (PDOException $e){ // erreur lors de l'insertion
             $pdo->rollBack();
             return false;
         }
@@ -222,11 +224,11 @@ class ComptesService {
     private static function creerPersonne(PDO $pdo, string $nom, string $prenom,
                                           ?string $tel, int $estExterne): string {
 
-        $idPersonne = -1; // Echec de la création d'une personne
-        try {
-            /* Tente d'insérer une personne dans la base de données */
+        $idPersonne = -1; // pour échec de la création de la personne
+        try { // tentative d'insertion de la personne
             $sql = "INSERT INTO Personne (nom, prenom, telephone, estExterne) 
                     VALUES (:nom, :prenom, :telephone, :estExterne)";
+
             $stmt = $pdo->prepare($sql);
             $stmt->execute([ 'nom'        => $nom,
                              'prenom'     => $prenom,
@@ -234,7 +236,7 @@ class ComptesService {
                              'estExterne' => $estExterne ]);
             $idPersonne = $pdo->lastInsertId();
         } catch(PDOException $e) {
-            return $idPersonne; // -1 <=> Echec de la création
+            return $idPersonne; // échec de la création donc -1
         }
         return $idPersonne;
     }
@@ -249,13 +251,12 @@ class ComptesService {
      * @return true si la personne existe déjà, false sinon
      */
     public function personneExiste(PDO $pdo, string $nom, string $prenom):bool {
-        /* Par défaut on considère que la personne n'existe pas */
-        $doesPersonExists = false;
+        $doesPersonExists = false; // pour contrôle d'initialisation
 
         try {
             /*
-             * On vérifie si une personne avec le même nom et le même prénom
-             * est enregistré dans la BDD
+             * On vérifie si une personne avec le même nom et
+             * le même prénom est enregistré dans la base de données.
              */
             $sql = "SELECT nom, prenom 
                     FROM Personne 
@@ -266,15 +267,10 @@ class ComptesService {
             $stmt->execute([ 'nom'    => $nom,
                              'prenom' => $prenom ]);
 
-            /*
-             * Si au moins 1 personne est répertorié avec le nom et 
-             * le prénom passé en paramètres
-             */
-            if ($stmt->rowCount() != 0) { 
-                $doesPersonExists = true;
-            }
+            /* Si une personne est trouvée alors la personne existe */
+            $doesPersonExists = $stmt->rowCount() != 0;
         } catch(PDOException $e) {
-            // erreur BD
+            // erreur de base de données
         }
         return $doesPersonExists;
     }
@@ -288,18 +284,17 @@ class ComptesService {
      * @return true si la personne existe déjà, false sinon
      */
     public function utilisateurExiste(PDO $pdo, string $login): bool {
-        
-        /* Par défaut on considère que l'utilisateur n'existe pas */
-        $doesUserExists = false;       
-         try {
+        $doesUserExists = false; // pour contrôle d'initialisation   
+
+        try {
             $sql = "SELECT login FROM Utilisateur WHERE login LIKE :login";
             $stmt = $pdo->prepare($sql);
             $stmt->execute(['login' => $login ]);
-            if ($stmt->rowCount() != 0) {
-                $doesUserExists = true;
-            }
+
+            /* Si un utilisateur est trouvé alors l'utilisateur existe */
+            $doesUserExists = $stmt->rowCount() != 0;
         } catch(PDOException $e) {
-            // erreur BD
+            // erreur base de données
         }
         return $doesUserExists;
     }
