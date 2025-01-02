@@ -19,7 +19,7 @@ class ComptesController {
 
     /**
      * Créé un nouveau contrôleur gérant les comptes utilisateurs.
-     * @param ComptesService $comptesService le modèle associé au controleur 
+     * @param ComptesService $comptesService le modèle associé au contrôleur 
      */
     public function __construct(ComptesService $comptesService) {
         $this->comptesService = $comptesService;
@@ -391,7 +391,8 @@ class ComptesController {
     }
 
     /**
-     * Action pour afficher la page de création.
+     * Action pour afficher la page de création d'un utilisateur
+     * ou créer un utilisateur.
      * 
      * @param PDO $pdo la connexion à la BDD
      * @return View la vue de la création d'un utilisateur

@@ -14,7 +14,7 @@ use yasmf\HttpHelper;
 class ComptesService {
 
     /**
-     * Crée un compte utilisateur
+     * Crée un compte utilisateur.
      * 
      * @param PDO $pdo l'objet pdo
      * @param string $login l'identifiant de l'utilisateur
@@ -23,12 +23,13 @@ class ComptesService {
      * @param string $nom le nom de l'utilisateur
      * @param string $prenom le prénom de l'utilisateur
      * @param string $tel le numéro de téléphone de l'utilisateur
+     * @param bool $creerPersonne true si l'utilisateur n'a pas de
+     *        personne associée, false s'il en a déjà une
      * @return bool true si l'insertion à réussi, false sinon
      */
     public function creerUtilisateur(PDO $pdo, string $login, string $pwd,
-                                            int $role, string $nom,
-                                            string $prenom, ?string $tel, 
-                                            bool $creerPersonne): bool {
+                                     int $role, string $nom, string $prenom,
+                                     ?string $tel, bool $creerPersonne): bool {
         
         $pdo->beginTransaction();
         $idPersonne = -1;
@@ -65,7 +66,7 @@ class ComptesService {
     }
 
     /** 
-     * Crée une personne
+     * Crée une personne.
      * 
      * @param PDO $pdo l'objet pdo
      * @param string $nom le nom de la personne
@@ -76,7 +77,8 @@ class ComptesService {
      * @return string l'id de la personne ou -1 si la création a échouée
      */
     private static function creerPersonne(PDO $pdo, string $nom, string $prenom,
-                                   ?string $tel, int $estExterne): string {
+                                          ?string $tel, int $estExterne): string {
+
         $idPersonne = -1; // Echec de la création d'une personne
         try {
             /* Tente d'insérer une personne dans la base de données */
@@ -96,20 +98,22 @@ class ComptesService {
 
     /**
      * Vérifie si une personne avec les noms et prénoms fournis 
-     * est déjà présente dans la base de données
+     * est déjà présente dans la base de données.
      * 
      * @param PDO $pdo la connexion à la BD
      * @param string $nom le nom de la personne
      * @param string $prenom le prénom de la personne
-     * @return true ssi la personne existe déjà
+     * @return true si la personne existe déjà, false sinon
      */
     public function personneExiste(PDO $pdo, string $nom, string $prenom):bool {
         /* Par défaut on considère que la personne n'existe pas */
         $doesPersonExists = false;
 
         try {
-            /* On vérifie si une personne avec le même nom et le même prénom
-             * est enregistré dans la BDD */
+            /*
+             * On vérifie si une personne avec le même nom et le même prénom
+             * est enregistré dans la BDD
+             */
             $sql = "SELECT nom, prenom 
                     FROM Personne 
                     WHERE nom LIKE :nom 
@@ -119,8 +123,10 @@ class ComptesService {
             $stmt->execute([ 'nom'    => $nom,
                              'prenom' => $prenom ]);
 
-            /* Si au moins 1 personne est répertorié avec le nom et 
-             * le prénom passé en paramètres */
+            /*
+             * Si au moins 1 personne est répertorié avec le nom et 
+             * le prénom passé en paramètres
+             */
             if ($stmt->rowCount() != 0) { 
                 $doesPersonExists = true;
             }
@@ -132,11 +138,11 @@ class ComptesService {
 
     /**
      * Vérifie si un utilisateur avec l'identifiant fournis 
-     * est déjà présent dans la base de données
+     * est déjà présent dans la base de données.
      * 
      * @param PDO $pdo la connexion à la BD
      * @param string $login l'identifiant de l'utilisateur
-     * @return true ssi la personne existe déjà
+     * @return true si la personne existe déjà, false sinon
      */
     public function utilisateurExiste(PDO $pdo, string $login): bool {
         
