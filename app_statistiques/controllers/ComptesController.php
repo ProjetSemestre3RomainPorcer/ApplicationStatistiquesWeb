@@ -394,12 +394,17 @@ class ComptesController {
      * Action pour afficher la page de création d'un utilisateur
      * ou créer un utilisateur.
      * 
-     * @param PDO $pdo la connexion à la BDD
+     * @param PDO $pdo la connexion à la base de données
      * @return View la vue de la création d'un utilisateur
      */
     public function creer(PDO $pdo): View {
+        if ($pdo != null) {
+            /* Récupération des rôles */
+            $roles = $this->comptesService->getRolesUtilisateur($pdo);
+        }
+
         /* Affichage d'erreur si base de données innaccessible */
-        if ($pdo == null) {
+        if ($pdo == null || $roles == null) {
             $view = new View("views/erreur");
             $view->setVar("codeErreur", "503");
             $view->setVar("nomErreur", "Base de données inaccessible");
@@ -422,11 +427,6 @@ class ComptesController {
         }
 
         $view = new View("views/gestionComptes/creationUtilisateur");
-        
-        /* Récupération des rôles */
-        $roles = $this->comptesService->getRolesUtilisateur($pdo); 
-        // TODO gestion erreur BD
-        $view->setVar('roles', $roles);
 
         /* Récupération des paramètres HTTP */
         $nom = HttpHelper::getParam("lastname");
@@ -495,6 +495,7 @@ class ComptesController {
             }
 
             /* On repasse les champs à la vue */
+            $view->setVar('roles', $roles);
             $view->setVar('nom', $nom);
             $view->setVar('prenom', $prenom);
             $view->setVar('tel', $telephone);
