@@ -178,16 +178,15 @@ class ComptesService {
         $idPersonne = -1;
 
         /* Récupération de l'identifiant de la "Personne" */
-        if ($creerPersonne) { // création de la personne associée au compte
-            $idPersonne
-            = ComptesService::creerPersonne($pdo, $nom, $prenom, $tel, 0);
-
-            if ($idPersonne == -1) { // erreur
-                $pdo->rollBack();
-                return false;
-            }
-        } else { // personne déjà présente dans la base de données
-            $idPersonne = ComptesService::getPersonneId($pdo, $nom, $prenom);
+        $idPersonne
+        = $creerPersonne
+          ? ComptesService::creerPersonne($pdo, $nom, $prenom, $tel, 0)
+          /* Personne déjà présente dans la base de données */
+          : ComptesService::getPersonneId($pdo, $nom, $prenom);
+        
+        if ($idPersonne == -1 || $idPersonne === null) { // erreur
+            $pdo->rollBack();
+            return false;
         }
 
         try { // tentative d'insertion de l'utilisateur
@@ -483,7 +482,7 @@ class ComptesService {
 
             $stmt->bindParam("id", $personneId);
             $stmt->execute();
-            
+
             return $stmt->fetch() ? true : false;
         } catch (PDOException $pbRequete) {
             return null;
