@@ -425,6 +425,7 @@ class ComptesController {
         
         /* Récupération des rôles */
         $roles = $this->comptesService->getRolesUtilisateur($pdo); 
+        // TODO gestion erreur BD
         $view->setVar('roles', $roles);
 
         /* Récupération des paramètres HTTP */
@@ -436,56 +437,63 @@ class ComptesController {
         $role = HttpHelper::getParam("role");
 
         if ($nom !== null || $prenom !== null 
-            || $login !== null 
-            || $pwd !== null || $role !== null) {
+            || $login !== null || $pwd !== null || $role !== null) { // création
             
-            $erreur = false;
+            $erreur = false; // pour contrôle d'initialisation
+            $toastType = "error"; // type de toast le plus fréquent
+
             /* Vérification de la validité des champs */
             if (strlen($nom) > 0 && strlen($nom) <= 50
                 && strlen($prenom) > 0 && strlen($prenom) <= 50
                 && ($telephone == null || preg_match('/^[0-9]{4}$/', $telephone))
                 && strlen($login) > 0 && strlen($login) <= 50
-                && strlen($pwd) > 0 && strlen($role) > 0) {
+                && strlen($pwd) > 0 && strlen($role) > 0) { // champs corrects
             
-                /* Les champs sont corrects */
-                $creerPersonne = true;
+                /* On vérifie que l'utilisateur n'existe pas déjà */
                 if ($this->comptesService->utilisateurExiste($pdo, $login)) {
                     $erreur = true;
-                    $toastType = "error";
-                    $toastMessage = "L'utilisateur ".$login." existe déjà.";
+                    $toastMessage = "L'utilisateur " . $login . " existe déjà.";
                 }
 
-                if ($this->comptesService->personneExiste($pdo, $nom, $prenom)) {
-                    $creerPersonne = false;
-                    $personneId = $this->comptesService->getPersonneId($pdo, $nom, $prenom);
-                    if ($this->comptesService->hasUserAccount($pdo, $personneId)) {
+                $personneExiste
+                = $this->comptesService->personneExiste($pdo, $nom, $prenom);
+                
+                /* Si la personne existe, on vérifie qu'elle n'a pas de compte */
+                if ($personneExiste) {
+                    $personneId
+                    = $this->comptesService->getPersonneId($pdo, $nom, $prenom);
+
+                    if ($this->comptesService
+                             ->hasUserAccount($pdo, $personneId)) {
+
                         $erreur = true;
-                        $toastType = "error";
                         $toastMessage = "Cette personne dispose déjà d'un compte.";
                     }
                 }
-                if (!$erreur) {
+
+                if (!$erreur) { // création de l'utilisateur
                     if($this->comptesService
-                         ->creerUtilisateur($pdo, $login,
-                                            $pwd, $role, $nom, 
-                                            $prenom, $telephone, $creerPersonne)) {
-                    $toastType = "success";
-                    $toastMessage = "L'";
-                    if ($role == "1") {
-                        $toastMessage .= "<b>administrateur</b> ";
-                    } else {
-                        $toastMessage .= "utilisateur ";
-                    }
-                    $toastMessage .= $nom." ".$prenom." a été créé avec succès.";
-                    } else {
-                        $toastType = "error";
-                        $toastMessage = "Erreur lors de l'insertion dans la base de données.";
+                            ->creerUtilisateur($pdo, $login,
+                                               $pwd, $role, $nom, 
+                                               $prenom, $telephone,
+                                               !$personneExiste)) {
+
+                        // succès de la création
+                        $toastType = "success";
+                        $toastMessage = "L'" . ($role == "1"
+                                                ? "<b>administrateur</b> "
+                                                : "utilisateur ");
+                        $toastMessage .= $nom . " " . $prenom;
+                        $toastMessage .= " a été créé avec succès.";
+                    } else { // échec de la création
+                        $toastMessage
+                        = "Erreur lors de la création de l'utilisateur.";
                     }
                 }
             } else {
-                $toastType = "error";
                 $toastMessage = "Veuillez vérifier les champs.";
             }
+
             /* On repasse les champs à la vue */
             $view->setVar('nom', $nom);
             $view->setVar('prenom', $prenom);
