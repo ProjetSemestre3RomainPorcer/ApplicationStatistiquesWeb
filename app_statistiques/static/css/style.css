@@ -112,6 +112,15 @@ tfoot {
 .btn-primary:hover {
     background-color: var(--primary-hover)!important;
 }
+.btn-border-primary {
+    background-color: transparent!important;
+    color: var(--text)!important;
+    font-weight: 700!important;
+    border: 2px solid var(--primary)!important;
+}
+.btn-border-primary:hover {
+    background-color: var(--secondary)!important;
+}
 .btn-secondary { /* boutons secondaires */
     background-color: var(--secondary)!important;
     color: var(--text)!important;
@@ -154,6 +163,15 @@ tfoot {
     border-color: var(--primary)!important;
     background-color: var(--secondary)!important;
     box-shadow: 0 0 0 .2rem #394eac8a!important;
+}
+
+input[type="radio"]:checked {
+    background-color: var(--primary)!important;
+    border-color: var(--primary)!important;
+    accent-color: var(--primary)!important;
+}
+input[type="radio"]:focus {
+    box-shadow: 0 0 0 .2rem var(--primary-shadow)!important;
 }
 
 /* Scrollbar */

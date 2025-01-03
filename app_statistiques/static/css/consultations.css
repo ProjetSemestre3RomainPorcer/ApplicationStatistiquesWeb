@@ -42,3 +42,47 @@
     color: red;
     font-weight: bold;
 }
+
+/* Champs numériques */
+input[type="number"] {
+    width: 120px!important;
+}
+
+/* Bouton de filtres avancés pour la consultation des salles */
+[data-bs-toggle="collapse"].collapsed:after,
+[data-bs-toggle="collapse"]:not(.collapsed):after {
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    content: "\f078";
+    color: var(--text);
+    margin-left: 3px;
+}
+[data-bs-toggle="collapse"].collapsed:after {
+    content: "\f078";
+}
+[data-bs-toggle="collapse"]:not(.collapsed):after {
+    content: "\f077";
+}
+
+/* Filtres avancés */
+.btn-border-primary {
+    width: fit-content;
+}
+.advanced-filters {
+    width: 100%;
+    border: 1px solid var(--secondary);
+    border-radius: 8px;
+    padding: 10px;
+}
+
+/* Sélection de logiciels installés pour la consultation de salles */
+#logicielsInstalles-filter {
+    width: 100%!important;
+}
+.dropdown-menu:has(> #logicielsInstalles-filter) {
+    width: 100%;
+}
+
+.installedSoftwaresList {
+    width: 80%;
+}

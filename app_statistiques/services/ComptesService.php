@@ -4,7 +4,6 @@ namespace services;
 use PDO;
 use PDOStatement;
 use PDOException;
-use yasmf\HttpHelper;
 
 /**
  * Contient les traitements liés aux comptes utilisateurs.
