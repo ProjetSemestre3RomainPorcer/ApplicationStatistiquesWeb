@@ -147,7 +147,20 @@ class SallesController {
 
                     $vue->setVar('toastType', 'success');
                     $vue->setVar('toastMessage', 
-                                    "La salle $roomName a été créée avec succès.");                    
+                                    "La salle $roomName a été créée avec succès.");        
+                                    
+                    /* Remise à 0 des paramètres */
+
+                    $vue->setVar("roomName", "");
+                    $vue->setVar("roomCapacity", "undefined");
+                    $vue->setVar( "nbComputer", "");
+                    $vue->setVar("hasProjector", "undefined");
+                    $vue->setVar("hasXXLScreen", "undefined");
+                    $vue->setVar("hasPrinter", "");
+                    $vue->setVar("logicielsPossibles", $logicielsPossibles);
+                    $vue->setVar("typesMaterielPossibles", $typesMaterielPossibles);
+                    $vue->setVar("logicielsSelectionnes", null);
+                    $vue->setVar("typeMaterielSelectionne", null);
                 } else {
                     $vue->setVar('toastType', 'error');
                     $vue->setVar('toastMessage', 
