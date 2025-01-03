@@ -96,7 +96,7 @@
                                 </p>       
                             </div>   
 
-                            <label for="hasProjector">Présence d'un vidéo projecteur ?</label><br>
+                            <label for="hasProjector" class="mt-4 mb-2">Présence d'un vidéo projecteur ?</label><br>
                             <div class="radiobutton-container">
                                 <div class="radio-label">
                                     <label for="hasProjYes">Oui</label>
@@ -112,7 +112,7 @@
                                 </div>
                             </div>    
 
-                            <label for="hasXXLScreen" class="mt-4">Présence d'un écran XXL ?</label><br>
+                            <label for="hasXXLScreen" class="mt-4 mb-2">Présence d'un écran XXL ?</label><br>
                             <div class="radiobutton-container">
                                 <div class="radio-label">
                                     <label for="hasXXLScreenYes">Oui</label>
@@ -128,7 +128,7 @@
                                 </div>
                             </div>    
 
-                            <label for="hasPrinter" class="mt-4">Présence d'une imprimante ?</label><br>
+                            <label for="hasPrinter" class="mt-4 mb-2">Présence d'une imprimante ?</label><br>
                             <div class="radiobutton-container">
                                 <div class="radio-label">
                                     <label for="hasPrinterYes">Oui</label>
@@ -145,32 +145,44 @@
                             </div>   
                             
                             <div>
+                                <label for="typeMateriel" class="mt-3 mb-2">Type de matériel</label>
                                 <!-- Champ de sélection du type de matériel -->
                                 <select id="typeMateriel" name="typeMateriel">
-                                    <?php foreach($typesMaterielPossibles as $type) {
-                                        echo "<option value='" . $type["nom"] . "'";
-                                        if ($type["nom"] == $typeMateriel) {
+                                    <?php var_dump($typesMaterielPossibles); foreach($typesMaterielPossibles as $id => $type) {
+                                        echo "<option value='" . $id . "'";
+                                        if ($id == $typeMaterielSelectionne) {
                                             echo " selected";
                                         }
-                                        echo ">" . $type["nom"] . "</option>";
+                                        echo ">" . $type . "</option>";
                                     } ?>
                                 </select>
                             </div>
 
                             <div> <!-- Logiciels -->
-                                <label for="logicielsInstalles">Logiciels installés</label>
+                                <label for="logicielsInstalles" class="mt-3 mb-2">Logiciels installés</label>
 
                                 <!-- Champ de sélection du type de matériel -->
                                 <select id="logicielsInstalles"
-                                        name="logicielsInstalles[]" multiple>
+                                        name="logicielsInstalles[]"  multiple>
 
-                                    <?php foreach($logicielsPossibles as $logiciel) {
-                                        echo "<option value='" . $logiciel["nom"] . "'";
-                                        if (in_array($logiciel["nom"], $logicielsInstalles)) {
-                                            echo " selected";
-                                        }
-                                        echo ">" . $logiciel["nom"] . "</option>";
-                                    } ?>
+                                    <?php //TODO A Optimiser
+                                    var_dump($logicielsSelectionnes);
+                                    if ($logicielsSelectionnes != null) {
+                                        foreach($logicielsPossibles as $logiciel) {
+                                            echo "<option value='" . $logiciel["id"] . "'";
+                                            if (in_array($logiciel["id"], $logicielsSelectionnes)) {
+                                                echo " selected";
+                                            }
+                                            echo ">" . $logiciel["nom"] . "</option>";
+                                        } 
+                                    } else {
+                                        foreach($logicielsPossibles as $logiciel) {
+                                            echo "<option value='" . $logiciel["id"] . "'";
+                                            echo ">" . $logiciel["nom"] . "</option>";
+                                        } 
+                                    } 
+
+                                    ?>
                                 </select>
                             </div>
 

@@ -116,22 +116,61 @@ class SallesController {
      * @param \PDO $pdo la connexion à la BDD
      * @return \yasmf\View la vue à renvoyer au routeur
      */
-    public function creer(PDO $pdo): View {
+    public function creer(PDO $pdo = null): View {
         $vue = new View("views/gestionSalles/creationSalle");
 
         /* Récupération des données du formulaire */
+        $roomName = HttpHelper::getParam("roomName") ?: "";
+        $roomCapacity = HttpHelper::getParam("roomCapacity") ?: "";
+        $nbComputer = HttpHelper::getParam("nbComputer") ?: "";
         $hasProjector = HttpHelper::getParam("hasProjector") ?: "";
         $hasXXLScreen = HttpHelper::getParam("hasXXLScreen") ?: "";
         $hasPrinter = HttpHelper::getParam("hasPrinter") ?: "";
+        $typeMaterielSelectionne = HttpHelper::getParam("typeMateriel") ?: "";
+        $logicielsSelectionnes = isset($_POST["logicielsInstalles"]) ? $_POST["logicielsInstalles"] : "";
 
-        $typesMateriel = $this->sallesService->getTypesMateriel(pdo: $pdo);
-        $logiciels = $this->sallesService->getLogiciels($pdo);
+        $typesMaterielPossibles = $this->sallesService->getTypesMateriel($pdo);
+        $logicielsPossibles = $this->sallesService->getLogiciels($pdo);
 
+        $isRoomNameTaken = $this->sallesService->isRoomNameAlreadyTaken($pdo, $roomName);
+
+        if ($roomName != "" 
+            && !$isRoomNameTaken
+            && is_numeric($roomCapacity) && $roomCapacity > 0
+            && is_numeric($nbComputer) && $nbComputer > 0) {
+                
+                if ($this->sallesService->createNewRoom($pdo, $roomName, $roomCapacity, 
+                                                        $hasProjector, $hasXXLScreen, 
+                                                        $nbComputer, $hasPrinter, 
+                                                        $typeMaterielSelectionne, 
+                                                        $logicielsSelectionnes)) {
+
+                    $vue->setVar('toastType', 'success');
+                    $vue->setVar('toastMessage', 
+                                    "La salle $roomName a été créée avec succès.");                    
+                } else {
+                    $vue->setVar('toastType', 'error');
+                    $vue->setVar('toastMessage', 
+                                  "La salle $roomName n'a pas pu être créée.");
+                }
+                
+                return $vue;
+        } else if ($isRoomNameTaken) {
+            $vue->setVar('toastType', 'error');
+            $vue->setVar('toastMessage', 
+                          "Une salle existe déjà au nom de $roomName.");
+        }
+
+        $vue->setVar("roomName", $roomName);
+        $vue->setVar("roomCapacity", $roomCapacity);
+        $vue->setVar( "nbComputer", $nbComputer);
         $vue->setVar("hasProjector", $hasProjector);
         $vue->setVar("hasXXLScreen", $hasXXLScreen);
         $vue->setVar("hasPrinter", $hasPrinter);
-        $vue->setVar("typesMateriel", $typesMateriel);
-        $vue->setVar("logiciels", $logiciels);
+        $vue->setVar("logicielsPossibles", $logicielsPossibles);
+        $vue->setVar("typesMaterielPossibles", $typesMaterielPossibles);
+        $vue->setVar("logicielsSelectionnes", $logicielsSelectionnes);
+        $vue->setVar("typeMaterielSelectionne", $typeMaterielSelectionne);
 
         return $vue;
     }

@@ -196,4 +196,78 @@ class SallesService {
 
         return $typeMateiel;
     }
+
+    /**
+     * Vérifie si le nom de la salle saisi est déjà utilisé dans la
+     * base de données par une salle déjà enregistrée
+     * @param \PDO $pdo la connexion à la BDD
+     * @param string $roomName le nom à vérifier
+     * @return bool vrai ssi le nom est déjà utilisé par une autre salle
+     */
+    public function isRoomNameAlreadyTaken(PDO $pdo, string $roomName): bool|null {
+        $sql = "SELECT id FROM Salle WHERE nom = :nom";
+
+        try {
+            $stmt = $pdo->prepare($sql);
+            $stmt->bindParam("nom", $roomName);
+            $stmt->execute();
+            return $stmt->rowCount() != 0;
+        } catch (PDOException $pbRecuperationIdSalle) {
+            return null;
+        }
+    }
+
+    /**
+     * Crée une nouvelle salle en fonction des paramètres donnés
+     * @param PDO $pdo le lien à la BDD
+     * @param string $roomName le nom de la salle à creer
+     * @param string $roomCapacity la capacité de la salle créée
+     * @param string $hasProjector si la salle a un projecteur
+     * @param string $hasXXLScreen si la salle a un écran XXL
+     * @param int $nbComputer le nombre d'ordinateurs dans la salle
+     * @param string $hasPrinter si la salle a une imprimante
+     * @param string $materielSelectionne le type de matériel dans la salle
+     * @param array $logicielSelectionnes les logiciels installés dans la salle
+     * @return bool vrai ssi la salle est créée dans la BDD
+     */
+    public function createNewRoom(PDO $pdo, string $roomName, string $roomCapacity,string $hasProjector, 
+                                  string $hasXXLScreen, int $nbComputer,string $hasPrinter,
+                                 string $materielSelectionne, Array $logicielSelectionnes): bool {
+
+        $projector = $hasProjector == "yes" ? 1 : ($hasProjector == "no" ? 0 : null);
+        $xxlScreen = $hasXXLScreen == "yes" ? 1 : ($hasXXLScreen == "no" ? 0 : null);
+        $printer = $hasPrinter == "yes" ? 1 : ($hasPrinter == "no" ? 0 : null);
+
+        $sql = "INSERT INTO Salle(nom, capacite, videoProjecteur, ecranXXL, 
+                nbOrdinateurs, imprimante, idTypeMateriel) 
+                VALUES (:nom, :capacite, :projecteur, :ecranXXL, :nbComputer, 
+                :imprimante, :idMateriel)";
+
+        // try {
+            $stmt = $pdo->prepare($sql);
+            $stmt->bindParam("nom", $roomName); 
+            $stmt->bindParam("capacite", $roomCapacity); 
+            $stmt->bindParam("projecteur", $projector); 
+            $stmt->bindParam("ecranXXL", $xxlScreen); 
+            $stmt->bindParam("nbComputer", $nbComputer); 
+            $stmt->bindParam("imprimante", $printer); 
+            $stmt->bindParam("idMateriel", $materielSelectionne);
+            $stmt->execute();
+
+            $idSalle = $pdo->lastInsertId();
+
+            foreach ($logicielSelectionnes as $idLogiciel) {
+                $stmt = $pdo->prepare("INSERT INTO DetenirLogiciel(idLogiciel, idSalle)
+                                       VALUES (:idLogiciel, :idSalle)");
+                
+                $stmt->bindParam("idLogiciel", $idLogiciel);
+                $stmt->bindParam("idSalle", $idSalle);
+                $stmt->execute();
+            }
+
+            return true;
+        // } catch (PDOException $pbInsertion) {
+        //     return false;
+        // }
+    }
 }
