@@ -135,7 +135,37 @@
                                     <label for="hasPrinterUnd">Non précisé</label>
                                     <input type="radio" name="hasPrinter" id="hasPrinterUnd" value="undefined" <?= $hasPrinter == "" || $hasPrinter == 'undefined' ? " checked" : ""?>>
                                 </div>
-                            </div>    
+                            </div>   
+                            
+                            <div>
+                                <!-- Champ de sélection du type de matériel -->
+                                <select id="typeMateriel" name="typeMateriel">
+                                    <?php foreach($typesMaterielPossibles as $type) {
+                                        echo "<option value='" . $type["nom"] . "'";
+                                        if ($type["nom"] == $typeMateriel) {
+                                            echo " selected";
+                                        }
+                                        echo ">" . $type["nom"] . "</option>";
+                                    } ?>
+                                </select>
+                            </div>
+
+                            <div> <!-- Logiciels -->
+                                <label for="logicielsInstalles">Logiciels installés</label>
+
+                                <!-- Champ de sélection du type de matériel -->
+                                <select id="logicielsInstalles"
+                                        name="logicielsInstalles[]" multiple>
+
+                                    <?php foreach($logicielsPossibles as $logiciel) {
+                                        echo "<option value='" . $logiciel["nom"] . "'";
+                                        if (in_array($logiciel["nom"], $logicielsInstalles)) {
+                                            echo " selected";
+                                        }
+                                        echo ">" . $logiciel["nom"] . "</option>";
+                                    } ?>
+                                </select>
+                            </div>
 
                             <!-- Bouton de validation/annulation -->
                             <div class="col-12 row d-flex flex-row-reverse mt-5">
