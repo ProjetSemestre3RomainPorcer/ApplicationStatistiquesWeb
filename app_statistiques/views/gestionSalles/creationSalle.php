@@ -13,8 +13,15 @@
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
+        <!-- Choice JS -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css">
+        <script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js"></script>
+
         <!-- Scripts JS -->
         <script src="/app_statistiques/views/scripts/gestionErreurCreationSalle.js" defer></script>
+
+        <!-- Script JS -->
+        <script src="/app_statistiques/views/scripts/listesDeroulantes/creationSalle.js" defer></script>
     </head>
 
     <body>
