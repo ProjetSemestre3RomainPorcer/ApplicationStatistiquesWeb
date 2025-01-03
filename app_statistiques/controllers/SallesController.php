@@ -37,13 +37,6 @@ class SallesController {
             header("Location: index.php?controller=Authentification");
             exit();
         }
-        /* Affichage d'erreur si utilisateur non administrateur */
-        if (!AuthentificationController::isUserAdmin()) {
-            $view = new View("views/erreur");
-            $view->setVar("codeErreur", "403");
-            $view->setVar("nomErreur", "Permissions d'administrateur manquantes");
-            return $view;
-        }
 
         if ($pdo != null) {
             /* Récupération des logiciels que l'on peut filtrer */
