@@ -54,6 +54,8 @@
                 <form action="<?= $urlController ?>&roomId=<?= $roomId ?>"
                       method="POST" class="d-flex flex-column gap-2">
 
+                    <input type="text" name="edition" value="oui" hidden>
+
                     <div> <!-- Nom -->
                         <label for="nom">Nom</label>
                         <input type="text" id="nom" name="nom" class="form-control"
