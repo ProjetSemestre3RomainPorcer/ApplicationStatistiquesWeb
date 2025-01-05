@@ -85,6 +85,9 @@ table {
 thead {
     --bs-table-bg: var(--secondary-hover);
 }
+thead th {
+    align-content: center;
+}
 tfoot {
     --bs-table-bg: var(--secondary);
 }

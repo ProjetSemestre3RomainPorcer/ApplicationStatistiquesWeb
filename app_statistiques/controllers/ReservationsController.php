@@ -27,7 +27,7 @@ class ReservationsController {
 
     /**
      * Action par défaut pour afficher la page de consultation
-     * des comptes utilisateurs.
+     * des réservations.
      *
      * @param PDO $pdo l'objet PDO lié à la base de données
      * @return View la vue de la page de consultation
@@ -47,13 +47,6 @@ class ReservationsController {
             header("Location: index.php?controller=Authentification");
             exit();
         }
-        /* Affichage d'erreur si utilisateur non administrateur */
-        if (!AuthentificationController::isUserAdmin()) {
-            $view = new View("views/erreur");
-            $view->setVar("codeErreur", "403");
-            $view->setVar("nomErreur", "Permissions d'administrateur manquantes");
-            return $view;
-        }
 
         $vue = new View("views/gestionReservations/consultationReservations");
 
@@ -71,18 +64,28 @@ class ReservationsController {
         $maxDate = HttpHelper::getParam("dateMax") ?: "";
         $minHours = HttpHelper::getParam("hourMin") ?: "";
         $maxHours = HttpHelper::getParam("hourMax") ?: "";
+
         /* 
          * Récupération des réservations de tous les utilisateurs
          * ou de celui connecté 
          */
+        // TODO gérer erreur !
         $vue->setVar("recherche",
                      $this->reservationsService
                           ->getReservations($pdo, $userId, 
                                             $employeeName, $activityName, 
-                                            $roomName, $minDate, $maxDate, $minHours, $maxHours));
+                                            $roomName, $minDate,
+                                            $maxDate, $minHours, $maxHours));
+
         return $vue;
     }
 
+    /**
+     * Suppression des filtres de la consultation des réservations.
+     * 
+     * @param PDO $pdo l'objet PDO lié à la base de données
+     * @return View la page de consultation des réservations
+     */
     public function viderFiltres(PDO $pdo): View {
         /* Suppression des filtres */
         $_POST["own-reservation"] = null;
@@ -91,7 +94,6 @@ class ReservationsController {
         /* Récupération de la vue */
         return $this->index($pdo);
     }
-
 
     /* TODO : Modification d'une réservation */
 
