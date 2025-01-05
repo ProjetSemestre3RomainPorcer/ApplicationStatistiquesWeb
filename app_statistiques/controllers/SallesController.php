@@ -173,6 +173,9 @@ class SallesController {
                     $succesModificationLogiciels
                     = true; // stub
                 }
+                
+                $succesModificationMateriel = true; // stub
+                $succesModificationLogiciels = true; // stub
 
                 if ($succesModificationInformations
                     && $succesModificationMateriel
@@ -190,6 +193,9 @@ class SallesController {
                                     . 'ou réessayer plus tard.';
                 }
             }
+
+            $view->setVar("toastType", $toastType);
+            $view->setVar("toastMessage", $toastMessage);
         }
 
         return $view;

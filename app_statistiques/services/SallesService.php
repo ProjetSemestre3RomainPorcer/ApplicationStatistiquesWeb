@@ -146,4 +146,60 @@ class SallesService {
 
         return $logiciels; // renvoie la liste, ou null en cas d'erreur
     }
+
+    /**
+     * Modifie les informations d'une salle.
+     * 
+     * @param PDO $pdo l'objet pdo lié à la base de données
+     * @param string $id identifiant de la salle
+     * @param string $nom nouveau nom
+     * @param string $capacite nouvelle capacité
+     * @param string $videoProjecteur présence d'un vidéo-projecteur
+     * @param string $ecranXXL présence d'un écran XXL
+     * @param string $nbOrdinateurs nouveau nombre d'ordinateurs
+     * @param string $imprimante présence d'une imprimante
+     * @return bool true si la modification a été effectuée, false sinon
+     */
+    public function updateRoomInformation(PDO $pdo, string $id,
+        string $nom, string $capacite,
+        string $videoProjecteur, string $ecranXXL,
+        string $nbOrdinateurs, string $imprimante): bool {
+
+        /* Mise à null des champs vides */
+        if ($nbOrdinateurs == "") { // champ saisi vide
+            $nbOrdinateurs = null;
+        }
+        $videoProjecteur = $videoProjecteur == "unspecified"
+                           ? null : ($videoProjecteur == "yes" ? "1" : "0");
+        $ecranXXL = $ecranXXL == "unspecified"
+                    ? null : ($ecranXXL == "yes" ? "1" : "0");
+        $imprimante = $imprimante == "unspecified"
+                      ? null : ($imprimante == "yes" ? "1" : "0");
+                        
+        $sql = "UPDATE Salle
+                SET nom = :nom, capacite = :capacite,
+                    videoProjecteur = :videoProjecteur, ecranXXL = :ecranXXL,
+                    nbOrdinateurs = :nbOrdinateurs, imprimante = :imprimante
+                WHERE Salle.id = :id";
+
+        try {
+            $stmt = $pdo->prepare($sql);
+
+            /* Affectation des paramètres */
+            $stmt->bindParam("nom", $nom);
+            $stmt->bindParam("capacite", $capacite);
+            $stmt->bindParam("videoProjecteur", $videoProjecteur);
+            $stmt->bindParam("ecranXXL", $ecranXXL);
+            $stmt->bindParam("nbOrdinateurs", $nbOrdinateurs);
+            $stmt->bindParam("imprimante", $imprimante);
+            $stmt->bindParam("id", $id);
+
+            $stmt->execute();
+
+            return true; // succès
+        } catch (PDOException $pbExecution) {
+            var_dump($pbExecution->getMessage());
+            return false; // erreur
+        }
+    }
 }
