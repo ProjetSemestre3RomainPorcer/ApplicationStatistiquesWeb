@@ -166,26 +166,34 @@ class SallesController {
         $toastType = "error"; // type de toast le plus fréquent
 
         /* Mise à null des champs vides */
-        if ($videoProjecteur == "unspecified") {
-            $videoProjecteur = null;
-        }
-        if ($ecranXXL == "unspecified") {
-            $ecranXXL = null;
-        }
-        if ($imprimante == "unspecified") {
-            $imprimante = null;
-        }
         if ($nbOrdinateurs == "") { // champ saisi vide
             $nbOrdinateurs = null;
         }
+        $videoProjecteur = $videoProjecteur == "unspecified"
+                           ? null : ($videoProjecteur == "yes");
+        $ecranXXL = $ecranXXL == "unspecified" ? null : ($ecranXXL == "yes");
+        $imprimante = $imprimante == "unspecified"
+                      ? null : ($imprimante == "yes");
 
         /* Vérification de validité des champs */
-        // TODO vérification des champs
+        if (strlen($nom) < 1 || ctype_space($nom)) {
+            $toastMessage = "Le nom de la salle ne peut pas être vide.";
+        } else if (strlen($nom) > 150) {
+            $toastMessage
+            = "Le nom de la salle ne peut pas excéder 150 caractères.";
+        } else if (!is_numeric($capacite) || $capacite < 0) {
+            $toastMessage = "La capacité doit être un nombre positif.";
+        } else if ($nbOrdinateurs != null // champ saisi non vide
+                   && (!is_numeric($nbOrdinateurs) || $nbOrdinateurs < 0)) {
+            $toastMessage
+            = "Le nombre d'ordinateurs doit être un nombre positif.";
 
-        // TODO modification de salle (UPDATE)
+        } else {
+            // TODO modification de salle (UPDATE)
+        }
 
         $view->setVar("toastType", $toastType);
-        // $view->setVar("toastMessage", $toastMessage);
+        $view->setVar("toastMessage", $toastMessage);
     }
 
     /**
