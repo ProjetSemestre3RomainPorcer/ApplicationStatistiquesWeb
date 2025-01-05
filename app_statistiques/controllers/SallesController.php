@@ -84,14 +84,18 @@ class SallesController {
         $view->setVar("typesMaterielPossibles", $typesMaterielPossibles);
         $view->setVar("logicielsPossibles", $logicielsPossibles);
 
+        $isModificationEnCours = HttpHelper::getParam("edition") != null;
+
         /* Récupération des informations courantes ou modifiées de la salle */
         $nomActuel = $salle["nom"];
         $nom = HttpHelper::getParam("nom") ?: $nomActuel;
         $capacite = HttpHelper::getParam("capacite") ?: $salle["capacite"];
-        $nbOrdinateurs
-        = HttpHelper::getParam("nbOrdinateurs") ?: $salle["nbOrdinateurs"];
-        $typeMateriel
-        = HttpHelper::getParam("typeMateriel") ?: $salle["typeMateriel"];
+        $nbOrdinateurs = $isModificationEnCours
+                         ? HttpHelper::getParam("nbOrdinateurs")
+                         : $salle["nbOrdinateurs"];
+        $typeMateriel = $isModificationEnCours
+                        ? HttpHelper::getParam("typeMateriel")
+                        : $salle["typeMateriel"];
 
         // informations booléennes
         $videoProjecteur = HttpHelper::getParam("videoProjecteur")
@@ -122,7 +126,7 @@ class SallesController {
         $view->setVar("imprimante", $imprimante);
         $view->setVar("logicielsInstalles", $logicielsInstalles);
 
-        if (HttpHelper::getParam("edition") != null) { // formulaire envoyé
+        if ($isModificationEnCours) { // formulaire envoyé
             /* Modification des informations de la salle */
             self::editRoomInformation($pdo, $view, $nom, $capacite, 
                                       $videoProjecteur, $ecranXXL,
@@ -130,7 +134,7 @@ class SallesController {
 
             /* Modification du type de matériel */
             if ($typeMateriel != $salle["typeMateriel"]) {
-                self::editRoomEquipment($pdo, $view, $typeMateriel);
+                self::editRoomEquipment($pdo, $view, $typeMateriel ?: "");
             }
 
             /* Modification des logiciels installés */
@@ -161,6 +165,21 @@ class SallesController {
 
         $toastType = "error"; // type de toast le plus fréquent
 
+        /* Mise à null des champs vides */
+        if ($videoProjecteur == "unspecified") {
+            $videoProjecteur = null;
+        }
+        if ($ecranXXL == "unspecified") {
+            $ecranXXL = null;
+        }
+        if ($imprimante == "unspecified") {
+            $imprimante = null;
+        }
+        if ($nbOrdinateurs == "") { // champ saisi vide
+            $nbOrdinateurs = null;
+        }
+
+        /* Vérification de validité des champs */
         // TODO vérification des champs
 
         // TODO modification de salle (UPDATE)
@@ -178,6 +197,10 @@ class SallesController {
      */
     private function editRoomEquipment(PDO $pdo,
                                        View &$view, string $typeMateriel) {
+                                        
+        if ($typeMateriel == "") { // aucun type de matériel sélectionné
+            $typeMateriel = null;
+        }
 
         // TODO vérification des champs
         
@@ -198,6 +221,8 @@ class SallesController {
         // TODO vérification des champs
         
         // TODO modif logiciels (plusieurs rqt)
+
+        // TODO cas où aucun logiciel n'est sélectionné
         
         // TODO logiciel supprimé + présent dans aucune salle => supprimer de la BD
     }
