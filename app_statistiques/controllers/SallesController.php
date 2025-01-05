@@ -127,111 +127,71 @@ class SallesController {
         $view->setVar("logicielsInstalles", $logicielsInstalles);
 
         if ($isModificationEnCours) { // formulaire envoyé
-            /* Modification des informations de la salle */
-            self::editRoomInformation($pdo, $view, $nom, $capacite, 
-                                      $videoProjecteur, $ecranXXL,
-                                      $nbOrdinateurs, $imprimante);
+            $toastType = "error"; // type de toast le plus courant
+    
+            /* Vérification de validité des champs */
+            if (strlen($nom) < 1 || ctype_space($nom)) {
+                $toastMessage = "Le nom de la salle ne peut pas être vide.";
+            } else if (strlen($nom) > 150) {
+                $toastMessage
+                = "Le nom de la salle ne peut pas excéder 150 caractères.";
+            } else if (!is_numeric($capacite) || $capacite < 0) {
+                $toastMessage = "La capacité doit être un nombre positif.";
+            } else if ($nbOrdinateurs != "" // champ saisi non vide
+                       && (!is_numeric($nbOrdinateurs) || $nbOrdinateurs < 0)) {
+                $toastMessage
+                = "Le nombre d'ordinateurs doit être un nombre positif.";
+    
+            } else { // champs valides
+                $succesModificationMateriel = false; // contrôle d'initialisation
+                $succesModificationLogiciels = false; // contrôle d'initialisation
 
-            /* Modification du type de matériel */
-            if ($typeMateriel != $salle["typeMateriel"]) {
-                self::editRoomEquipment($pdo, $view, $typeMateriel ?: "");
-            }
+                $pdo->beginTransaction(); // début transaction
 
-            /* Modification des logiciels installés */
-            if ($logicielsInstalles != $logicielsActuels) {
-                self::editRoomSoftware($pdo, $view,
-                                       $logicielsInstalles, $logicielsActuels);
+                /* Modification des informations de la salle */
+                $succesModificationInformations
+                = $this->sallesService
+                       ->updateRoomInformation($pdo, $id, $nom, $capacite,
+                                               $videoProjecteur, $ecranXXL,
+                                               $nbOrdinateurs, $imprimante);
+                
+                /* Modification du type de matériel */
+                if ($succesModificationInformations // succès première requête
+                    && $typeMateriel != $salle["typeMateriel"]) {
+
+                    // TODO
+                    $succesModificationMateriel
+                    = true; // stub
+                }
+
+                /* Modification des logiciels installés */
+                if ($succesModificationInformations // succès première requête
+                    && $succesModificationMateriel // succès deuxième requête
+                    && $logicielsInstalles != $logicielsActuels) {
+
+                    // TODO
+                    $succesModificationLogiciels
+                    = true; // stub
+                }
+
+                if ($succesModificationInformations
+                    && $succesModificationMateriel
+                    && $succesModificationLogiciels) { // succès des requêtes
+
+                    $pdo->commit(); // fin de transaction
+
+                    /* Message de succès */                        
+                    $toastType = 'success';
+                    $toastMessage = 'Les modifications ont été enregistrées.';
+                } else {
+                    $pdo->rollBack(); // fin de transaction
+                    $toastMessage = 'Une erreur est survenue, '
+                                    . 'veuillez vérifier les champs '
+                                    . 'ou réessayer plus tard.';
+                }
             }
         }
 
         return $view;
-    }
-
-    /**
-     * Modifie les informations d'une salle.
-     * 
-     * @param PDO $pdo l'objet PDO lié à la base de données
-     * @param View $view la vue de la page de modification
-     * @param string $nom nom de la salle
-     * @param string $capacite capacité de la salle
-     * @param string $videoProjecteur présence d'un vidéo projecteur
-     * @param string $ecranXXL présence d'un écran XXL
-     * @param string $nbOrdinateurs le nombre d'ordinateurs de la salle
-     * @param string $imprimante présence d'une imprimante
-     */
-    private function editRoomInformation(PDO $pdo, View &$view, 
-        string $nom, string $capacite, string $videoProjecteur,
-        string $ecranXXL, string $nbOrdinateurs, string $imprimante) {
-
-        $toastType = "error"; // type de toast le plus fréquent
-
-        /* Mise à null des champs vides */
-        if ($nbOrdinateurs == "") { // champ saisi vide
-            $nbOrdinateurs = null;
-        }
-        $videoProjecteur = $videoProjecteur == "unspecified"
-                           ? null : ($videoProjecteur == "yes");
-        $ecranXXL = $ecranXXL == "unspecified" ? null : ($ecranXXL == "yes");
-        $imprimante = $imprimante == "unspecified"
-                      ? null : ($imprimante == "yes");
-
-        /* Vérification de validité des champs */
-        if (strlen($nom) < 1 || ctype_space($nom)) {
-            $toastMessage = "Le nom de la salle ne peut pas être vide.";
-        } else if (strlen($nom) > 150) {
-            $toastMessage
-            = "Le nom de la salle ne peut pas excéder 150 caractères.";
-        } else if (!is_numeric($capacite) || $capacite < 0) {
-            $toastMessage = "La capacité doit être un nombre positif.";
-        } else if ($nbOrdinateurs != null // champ saisi non vide
-                   && (!is_numeric($nbOrdinateurs) || $nbOrdinateurs < 0)) {
-            $toastMessage
-            = "Le nombre d'ordinateurs doit être un nombre positif.";
-
-        } else {
-            // TODO modification de salle (UPDATE)
-        }
-
-        $view->setVar("toastType", $toastType);
-        $view->setVar("toastMessage", $toastMessage);
-    }
-
-    /**
-     * Modifie le type de matériel d'une salle.
-     * 
-     * @param PDO $pdo l'objet PDO lié à la base de données
-     * @param View $view la vue de la page de modification
-     * @param string $typeMateriel le type de matériel à modifier
-     */
-    private function editRoomEquipment(PDO $pdo,
-                                       View &$view, string $typeMateriel) {
-                                        
-        if ($typeMateriel == "") { // aucun type de matériel sélectionné
-            $typeMateriel = null;
-        }
-
-        // TODO vérification des champs
-        
-        // TODO modif types matériel (plusieurs rqt)
-    }
-
-    /**
-     * Modifie les logiciels installés dans une salle.
-     * 
-     * @param PDO $pdo l'objet PDO lié à la base de données
-     * @param View $view la vue de la page de modification
-     * @param string $installes les logiciels à avoir dans la salle
-     * @param string $anciens les logiciels anciennement installés
-     */
-    private function editRoomSoftware(PDO $pdo, View &$view,
-                                      array $installes, array $anciens) {
-
-        // TODO vérification des champs
-        
-        // TODO modif logiciels (plusieurs rqt)
-
-        // TODO cas où aucun logiciel n'est sélectionné
-        
-        // TODO logiciel supprimé + présent dans aucune salle => supprimer de la BD
     }
 }
