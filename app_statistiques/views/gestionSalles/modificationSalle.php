@@ -153,13 +153,24 @@
 
                         <!-- Champ de sélection du type de matériel -->
                         <select id="typeMateriel" name="typeMateriel">
-                            <?php foreach($typesMaterielPossibles as $type) {
-                                echo "<option value='" . $type["nom"] . "'";
-                                if ($type["nom"] == $typeMateriel) {
-                                    echo " selected";
+                            <?php
+                                foreach($typesMaterielPossibles as $type) {
+                                    echo "<option value='" . $type["nom"] . "'";
+                                    if ($type["nom"] == $typeMateriel) {
+                                        echo " selected";
+                                    }
+                                    echo ">" . $type["nom"] . "</option>";
                                 }
-                                echo ">" . $type["nom"] . "</option>";
-                            } ?>
+
+                                /* Cas où le type de matériel vient d'être ajouté */
+                                if ($typeMateriel != "" // type bien sélectionné
+                                    && !in_array($typeMateriel, $typesMaterielPossibles)) {
+
+                                    echo "<option value='" . $typeMateriel . "'";
+                                    echo " selected";
+                                    echo ">" . $typeMateriel . "</option>";
+                                }
+                            ?>
                         </select>
                     </div>
 

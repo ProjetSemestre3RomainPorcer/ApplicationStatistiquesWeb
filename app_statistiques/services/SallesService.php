@@ -198,7 +198,56 @@ class SallesService {
 
             return true; // succès
         } catch (PDOException $pbExecution) {
-            var_dump($pbExecution->getMessage());
+            return false; // erreur
+        }
+    }
+
+    /**
+     * Modifie le type de matériel présent dans une salle.
+     * 
+     * @param PDO $pdo l'objet pdo lié à la base de données
+     * @param string $id identifiant de la salle
+     * @param string $typeMateriel nouveau type de matériel, ou null
+     *               pour aucun type de matériel
+     * @return bool true si la modification a été effectuée, false sinon
+     */
+    public function updateRoomEquipment(PDO $pdo, string $id,
+                                        ?string $typeMateriel): bool {
+
+        try {
+            if ($typeMateriel !== null) {
+                /*
+                * Essai d'insertion de type de matériel, sinon
+                * récupération de l'identifiant du matériel présent
+                */
+                $sql = "INSERT INTO TypeMateriel (nom)
+                        VALUES (:typeMateriel)
+                        ON DUPLICATE KEY UPDATE id = LAST_INSERT_ID(id)";
+
+                $stmt = $pdo->prepare($sql);
+                $stmt->bindParam("typeMateriel", $typeMateriel);
+                $stmt->execute();
+
+                $idTypeMateriel = $pdo->lastInsertId(); // id inséré ou récupéré
+            } // else aucun matériel, pas besoin d'id
+            
+            /* Changement du matériel */
+            $sql = "UPDATE Salle
+                    SET idTypeMateriel = :idTypeMateriel
+                    WHERE id = :id";
+                    
+            $stmt = $pdo->prepare($sql);
+
+            $stmt->bindParam("id", $id);
+            $idTypeMateriel = isset($idTypeMateriel)
+                              ? $idTypeMateriel // id inséré ou récupéré
+                              : null; // aucun matériel renseigné
+            $stmt->bindParam("idTypeMateriel", $idTypeMateriel);
+
+            $stmt->execute();
+
+            return true; // succès
+        } catch (PDOException $pbExecution) {
             return false; // erreur
         }
     }

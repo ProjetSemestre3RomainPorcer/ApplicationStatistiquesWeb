@@ -141,10 +141,15 @@ class SallesController {
                        && (!is_numeric($nbOrdinateurs) || $nbOrdinateurs < 0)) {
                 $toastMessage
                 = "Le nombre d'ordinateurs doit être un nombre positif.";
+            } else if ($typeMateriel != null && ctype_space($typeMateriel)) {
+                $toastMessage = "Le type de matériel ne peut pas être vide.";
+            } else if ($typeMateriel != null && strlen($typeMateriel) > 150) {
+                $toastMessage
+                = "Le type de matériel ne peut pas excéder 150 caractères.";
     
             } else { // champs valides
-                $succesModificationMateriel = false; // contrôle d'initialisation
-                $succesModificationLogiciels = false; // contrôle d'initialisation
+                $succesModificationMateriel = true; // contrôle d'initialisation
+                $succesModificationLogiciels = true; // contrôle d'initialisation
 
                 $pdo->beginTransaction(); // début transaction
 
@@ -159,9 +164,9 @@ class SallesController {
                 if ($succesModificationInformations // succès première requête
                     && $typeMateriel != $salle["typeMateriel"]) {
 
-                    // TODO
                     $succesModificationMateriel
-                    = true; // stub
+                    = $this->sallesService
+                           ->updateRoomEquipment($pdo, $id, $typeMateriel);
                 }
 
                 /* Modification des logiciels installés */
@@ -173,9 +178,6 @@ class SallesController {
                     $succesModificationLogiciels
                     = true; // stub
                 }
-                
-                $succesModificationMateriel = true; // stub
-                $succesModificationLogiciels = true; // stub
 
                 if ($succesModificationInformations
                     && $succesModificationMateriel
