@@ -4,6 +4,7 @@ namespace application;
 use controllers\HomeController;
 use controllers\AuthentificationController;
 use controllers\ComptesController;
+use controllers\DownloadController;
 use controllers\MentionsLegalesController;
 use controllers\SallesController;
 use services\ComptesService;
@@ -35,6 +36,7 @@ class DefaultComponentFactory implements ComponentFactory {
             "Home" => $this->buildHomeController(),
             "Authentification" => $this->buildAuthentificationController(),
             "Comptes" => $this->buildComptesController(),
+            "Download" => $this->buildDownloadController(),
             "MentionsLegales" => $this->buildMentionsLegalesController(),
             "Salles" => $this->buildSallesController(),
             default => throw new NoControllerAvailableForNameException($controller_name)
@@ -105,6 +107,14 @@ class DefaultComponentFactory implements ComponentFactory {
      */
     private function buildAuthentificationController(): AuthentificationController {
         return new AuthentificationController($this->buildServiceByName("Comptes"));
+    }
+
+    /**
+     * @return DownloadController contrôleur pour la gestion
+     *         d'authentification
+     */
+    private function buildDownloadController(): DownloadController {
+        return new DownloadController();
     }
 
     /**
