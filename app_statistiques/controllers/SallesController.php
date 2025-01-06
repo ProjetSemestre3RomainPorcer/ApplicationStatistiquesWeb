@@ -67,11 +67,12 @@ class SallesController {
         $logicielsActuels = $this->sallesService->getLogicielsSalle($pdo, $id);
         $typesMaterielPossibles = $this->sallesService->getTypesMateriel($pdo);
         $logicielsPossibles = $this->sallesService->getLogiciels($pdo);
+        $isRoomBooked = $this->sallesService->isRoomBooked($pdo, $id);
 
         if ($salle == null
             || $logicielsActuels === null
             || $typesMaterielPossibles == null
-            || $logicielsPossibles == null) {
+            || $logicielsPossibles == null || $isRoomBooked == null) {
                 
             $view = new View("views/erreur");
             $view->setVar("codeErreur", "503");
@@ -132,6 +133,7 @@ class SallesController {
         $view->setVar("ecranXXL", $ecranXXL);
         $view->setVar("imprimante", $imprimante);
         $view->setVar("logicielsInstalles", $logicielsInstalles);
+        $view->setVar("isRoomBooked", $isRoomBooked);
 
         if ($isModificationEnCours) { // formulaire envoyé
             $toastType = "error"; // type de toast le plus courant

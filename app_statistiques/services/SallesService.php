@@ -148,6 +148,30 @@ class SallesService {
     }
 
     /**
+     * Vérifie si une salle est réservée ou non.
+     * 
+     * @param PDO $pdo l'objet pdo lié à la base de données
+     * @param string $id identifiant de la salle à vérifier
+     * @return bool true si la salle a été reservée, false sinon
+     */
+    public function isRoomBooked(PDO $pdo, string $id): bool|null {
+        $sql = "SELECT id FROM Reservation WHERE idSalle = :id";
+
+        try {
+            $stmt = $pdo->prepare($sql);
+
+            /* Ajout du paramètre d'identifiant */
+            $stmt->bindValue("id", $id);
+
+            $stmt->execute();
+
+            return $stmt->rowCount() > 0;
+        } catch (PDOException $pbExecution) {
+            return null;
+        }
+    }
+
+    /**
      * Modifie les informations d'une salle.
      * 
      * @param PDO $pdo l'objet pdo lié à la base de données
