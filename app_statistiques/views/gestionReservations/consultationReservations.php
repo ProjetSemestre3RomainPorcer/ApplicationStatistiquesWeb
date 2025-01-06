@@ -62,7 +62,7 @@
                         </div>
 
                         <?php if (!isset($_POST["own-reservation"])) { ?>
-                        <div class="mb-2 col-4">
+                        <div class="mb-2 col-md-4 col-sm-12">
                             <label for="name-filter" class="me-2">Employé :</label>
                             <input type="text" name="employeeName" id="name-filter"
                                    placeholder="ex: John Doe" class="form-control"
@@ -70,14 +70,14 @@
                         </div>
                         <?php } ?>
 
-                        <div class="mb-2 col-4">
+                        <div class="mb-2 col-md-4  col-sm-12">
                             <label for="name-filter" class="me-2">Activité :</label>
                             <input type="text" name="activityName" id="activity-filter"
                                    placeholder="ex: Réunion" class="form-control"
                                    value="<?= isset($_POST["activityName"]) ? $_POST["activityName"] : ""?>">
                         </div>
                         
-                        <div class="mb-2 col-4">
+                        <div class="mb-2 col-md-4  col-sm-12">
                             <label for="name-filter" class="me-2">Salle :</label>
                             <input type="text" name="roomName" id="room-filter"
                                    placeholder="ex: A7" class="form-control"
@@ -85,7 +85,7 @@
                         </div>
                         
                         <div class="col-12"></div>
-                        <div class="mb-2 col-3">
+                        <div class="mb-2 col-md-3  col-sm-12">
                             <label for="name-filter" class="me-2">Entre le :</label>
                             <input type="date" name="dateMin" id="max-date-filter"
                                    class="form-control"
@@ -94,21 +94,21 @@
 
                         <!-- TODO ?? Bouton pour n'avoir que les résa futures ?? --> 
                         
-                        <div class="mb-2 col-3">
+                        <div class="mb-2 col-md-3 col-sm-12">
                             <label for="name-filter" class="me-2"> Et le :</label>
                             <input type="date" name="dateMax" id="min-date-filter"
                                    class="form-control"
                                    value="<?= isset($_POST["dateMax"]) ? $_POST["dateMax"] : ""?>">
                         </div>
 
-                        <div class="mb-2 col-3">
+                        <div class="mb-2 col-md-3 col-sm-12">
                             <label for="name-filter" class="me-2">Depuis </label>
                             <input type="time" name="hourMin" id="min-hour-filter"
                                    class="form-control"
                                    value="<?= isset($_POST["hourMin"]) ? $_POST["hourMin"] : "" ?>">
                         </div>
                     
-                        <div class="mb-2 col-3">
+                        <div class="mb-2 col-md-3 col-sm-12">
                             <label for="name-filter" class="me-2"> Jusqu'à </label>
                             <input type="time" name="hourMax" id="max-hour-filter"
                                    class="form-control"
