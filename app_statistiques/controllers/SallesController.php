@@ -124,7 +124,6 @@ class SallesController {
 
         /* Passage des paramètres à la vue */
         $view->setVar("roomId", $id);
-        $view->setVar("nomActuel", $nomActuel);
         $view->setVar("nom", $nom);
         $view->setVar("capacite", $capacite);
         $view->setVar("nbOrdinateurs", $nbOrdinateurs);
@@ -184,6 +183,8 @@ class SallesController {
                     /* Message de succès */                        
                     $toastType = 'success';
                     $toastMessage = 'Les modifications ont été enregistrées.';
+
+                    $nomActuel = $nom; // actualisation du nom de la salle
                 } else {
                     $pdo->rollBack(); // fin de transaction
 
@@ -199,6 +200,7 @@ class SallesController {
                 }
             }
 
+            $view->setVar("nomActuel", $nomActuel);
             $view->setVar("toastType", $toastType);
             $view->setVar("toastMessage", $toastMessage);
         }
