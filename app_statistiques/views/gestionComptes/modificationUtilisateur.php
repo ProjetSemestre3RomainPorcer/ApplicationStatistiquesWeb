@@ -1,6 +1,4 @@
 <?php
-    use yasmf\HttpHelper;
-
     $urlController = "index.php?controller=Comptes&action=edit";
 ?>
 

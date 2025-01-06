@@ -33,8 +33,8 @@ class DefaultComponentFactory implements ComponentFactory {
     public function buildControllerByName(string $controller_name): mixed {
         return match ($controller_name) {
             "Home" => $this->buildHomeController(),
-            "Authentification" => $this->buildAuthentificationController(),
             "Comptes" => $this->buildComptesController(),
+            "Authentification" => $this->buildAuthentificationController(),
             "MentionsLegales" => $this->buildMentionsLegalesController(),
             "Salles" => $this->buildSallesController(),
             default => throw new NoControllerAvailableForNameException($controller_name)

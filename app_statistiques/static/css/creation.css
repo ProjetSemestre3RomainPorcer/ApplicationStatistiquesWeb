@@ -1,0 +1,6 @@
+/* ==== Pages de création */
+
+.zoneFormulaire input, .zoneFormulaire input:focus,
+.zoneFormulaire select, .zoneFormulaire select:focus { /* champs */
+    width: 100%!important;
+}

@@ -70,6 +70,15 @@ h1 {
     }
 }
 
+/* Styles de texte */
+.text-danger {
+    color: var(--danger);
+}
+
+.text-italic {
+    font-style: italic;
+}
+
 /* Tableaux */
 table {
     --bs-table-border-color: var(--text)!important;
@@ -413,6 +422,16 @@ footer .nav-link:hover {
     align-items: center;
     padding: 35px 30px;
     max-width: fit-content;
+}
+
+/* Champs des formulaire de la zone */
+.zoneFormulaire input, .zoneFormulaire input:focus,
+.zoneFormulaire select, .zoneFormulaire select:focus {
+    background-color: var(--background)!important;
+}
+.zoneFormulaire label {
+    font-weight: 500;
+    margin-bottom: 2px;
 }
 
 /* ======================================== */
