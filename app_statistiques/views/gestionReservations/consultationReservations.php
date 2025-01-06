@@ -71,10 +71,19 @@
                         <?php } ?>
 
                         <div class="mb-2 col-md-4  col-sm-12">
-                            <label for="name-filter" class="me-2">Activité :</label>
-                            <input type="text" name="activityName" id="activity-filter"
-                                   placeholder="ex: Réunion" class="form-control"
-                                   value="<?= isset($_POST["activityName"]) ? $_POST["activityName"] : ""?>">
+                            <label for="activity-filter" class="me-2">Activité :</label>
+                            <select name="activityName" id="activity-filter">
+                                <option value=''>Sélectionnez une activité</option>
+                                <?php 
+                                while ($activite = $listeActivites->fetch()) {
+                                    echo '<option value='.$activite["nomActivite"];
+                                    if (isset($_POST["activityName"]) && $_POST["activityName"] == $activite["nomActivite"]) {
+                                        echo ' selected ';
+                                    }
+                                    echo '>'.$activite["nomActivite"].'</option>';
+                                }
+                                ?>
+                            </select>
                         </div>
                         
                         <div class="mb-2 col-md-4  col-sm-12">

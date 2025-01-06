@@ -120,4 +120,21 @@ class ReservationsService {
             return null;
         }
     }
+
+    /**
+     * Récupère toutes les activités
+     * @param PDO $pdo le lien avec la base de données
+     * @return PDOStatement le résultat de la requête ou null si la base est
+     *         inaccessible
+     */
+    public function getActivites(PDO $pdo): ?PDOStatement {
+        $sql = "SELECT id, nomActivite
+                FROM Activite";
+        try {
+            $stmt = $pdo->query($sql);
+            return $stmt;
+        } catch (PDOException $e) {
+            return null;
+        }
+    }
 }

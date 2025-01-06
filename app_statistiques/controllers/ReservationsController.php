@@ -74,7 +74,7 @@ class ReservationsController {
                                                 $employeeName, $activityName, 
                                                 $roomName, $minDate,
                                                 $maxDate, $minHours, $maxHours);
-        
+        $vue->setVar("listeActivites", $this->reservationsService->getActivites($pdo));
         if ($reservations != null) {
             $vue->setVar("recherche", $reservations);
         }
