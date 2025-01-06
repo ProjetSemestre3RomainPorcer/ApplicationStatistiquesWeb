@@ -181,13 +181,24 @@
                         <select id="logicielsInstalles"
                                 name="logicielsInstalles[]" multiple>
 
-                            <?php foreach($logicielsPossibles as $logiciel) {
-                                echo "<option value='" . $logiciel["nom"] . "'";
-                                if (in_array($logiciel["nom"], $logicielsInstalles)) {
-                                    echo " selected";
+                            <?php
+                                /* Cas où un ou plusieurs logiciels viennent d'être ajoutés */
+                                foreach($logicielsInstalles as $logiciel) {
+                                    if (!in_array($logiciel, $logicielsPossibles)) {
+                                        $logicielsPossibles[] = $logiciel;
+                                    }
                                 }
-                                echo ">" . $logiciel["nom"] . "</option>";
-                            } ?>
+
+                                foreach($logicielsPossibles as $logiciel) {
+                                    echo "<option value='" . $logiciel . "'";
+                                    if ($logicielsInstalles !== null
+                                        && in_array($logiciel, $logicielsInstalles)) {
+                                            
+                                        echo " selected";
+                                    }
+                                    echo ">" . $logiciel . "</option>";
+                                }
+                            ?>
                         </select>
                     </div>
 

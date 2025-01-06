@@ -124,8 +124,8 @@ class SallesService {
      * Récupère les logiciels installés possibles pour une salle.
      * 
      * @param PDO $pdo l'objet pdo lié à la base de données
-     * @return array la liste des logiciels avec leur identifiant et
-     *         leur nom, ou null si une erreur est survenue
+     * @return array la liste des logiciels avec leur nom,
+     *               ou null si une erreur est survenue
      */
     public function getLogiciels(PDO $pdo): array {
         $logiciels = [];
@@ -138,7 +138,7 @@ class SallesService {
 
             /* Ajout des logiciels à un tableau */
             while ($type = $stmt->fetch()) {
-                $logiciels[] = $type;
+                $logiciels[] = $type["nom"];
             }
         } catch (PDOException $pbExecution) {
             $logiciels = null;
@@ -217,9 +217,9 @@ class SallesService {
         try {
             if ($typeMateriel !== null) {
                 /*
-                * Essai d'insertion de type de matériel, sinon
-                * récupération de l'identifiant du matériel présent
-                */
+                 * Essai d'insertion de type de matériel, sinon
+                 * récupération de l'identifiant du matériel présent
+                 */
                 $sql = "INSERT INTO TypeMateriel (nom)
                         VALUES (:typeMateriel)
                         ON DUPLICATE KEY UPDATE id = LAST_INSERT_ID(id)";
@@ -245,6 +245,72 @@ class SallesService {
             $stmt->bindParam("idTypeMateriel", $idTypeMateriel);
 
             $stmt->execute();
+
+            return true; // succès
+        } catch (PDOException $pbExecution) {
+            return false; // erreur
+        }
+    }
+
+    /**
+     * Modifie les logiciels installés dans une salle.
+     * 
+     * @param PDO $pdo l'objet pdo lié à la base de données
+     * @param string $id identifiant de la salle
+     * @param ?array $logiciels nouveaux logiciels, ou null
+     *              pour supprimer les logiciels
+     * @return bool true si la modification a été effectuée, false sinon
+     */
+    public function updateRoomSoftware(PDO $pdo, string $id,
+                                       ?array $logiciels): bool {
+
+        try {
+            /*
+             * Suppression des logiciels de la salle pour faciliter
+             * les insertions et suppression des logiciels qui ne sont
+             * plus présents dans la salle.
+             */
+            $sql = "DELETE FROM DetenirLogiciel
+                    WHERE idSalle = :id";
+            
+            $stmt = $pdo->prepare($sql);
+            $stmt->bindParam("id", $id);
+            $stmt->execute();
+
+            // début de la requête d'ajout des logiciels à la salle
+            $sqlSalle = "INSERT INTO DetenirLogiciel
+                         (idLogiciel, idSalle)
+                         VALUES ";
+
+            /* Parcours des logiciels à installer */
+            $idLogiciels = [];
+            foreach ($logiciels as $logiciel) {
+                /* Récupération de l'identifiant à insérer */
+                $sqlLogiciel = "INSERT INTO Logiciel (nom)
+                                VALUES (:logiciel)
+                                ON DUPLICATE KEY UPDATE id = LAST_INSERT_ID(id)";
+                
+                $stmt = $pdo->prepare($sqlLogiciel);
+                $stmt->bindParam("logiciel", $logiciel);
+                $stmt->execute();
+
+                $idLogiciel = $pdo->lastInsertId(); // id inséré ou récupéré
+                $idLogiciels[] = $idLogiciel;
+
+                /* Ajout du logiciel à la requête de la salle */
+                $sqlSalle .= "(:logiciel$idLogiciel, :id$idLogiciel),";
+            }
+            $sqlSalle = substr($sqlSalle, 0, -1); // supprime la dernière virgule
+
+            /* Ajout des logiciels à la salle */
+            if ($logiciels !== null && count($logiciels) > 0) {
+                $stmt = $pdo->prepare($sqlSalle);
+                foreach ($idLogiciels as $idLogiciel) { // ajout des paramètres
+                    $stmt->bindValue("id$idLogiciel", $id);
+                    $stmt->bindValue("logiciel$idLogiciel", $idLogiciel);
+                }
+                $stmt->execute();
+            }
 
             return true; // succès
         } catch (PDOException $pbExecution) {

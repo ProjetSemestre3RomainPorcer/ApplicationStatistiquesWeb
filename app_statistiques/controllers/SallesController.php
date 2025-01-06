@@ -69,7 +69,7 @@ class SallesController {
         $logicielsPossibles = $this->sallesService->getLogiciels($pdo);
 
         if ($salle == null
-            || $logicielsActuels == null
+            || $logicielsActuels === null
             || $typesMaterielPossibles == null
             || $logicielsPossibles == null) {
                 
@@ -112,7 +112,9 @@ class SallesController {
                         : ($salle["imprimante"] == 1 ? "yes" : "no"));
 
         // liste de logiciels
-        $logicielsInstalles = $_POST["logicielsInstalles"] ?: $logicielsActuels;
+        $logicielsInstalles = $isModificationEnCours
+                              ? $_POST["logicielsInstalles"]
+                              : $logicielsActuels;
 
         /* Passage des paramètres à la vue */
         $view->setVar("roomId", $id);
@@ -172,11 +174,12 @@ class SallesController {
                 /* Modification des logiciels installés */
                 if ($succesModificationInformations // succès première requête
                     && $succesModificationMateriel // succès deuxième requête
-                    && $logicielsInstalles != $logicielsActuels) {
+                    && ($logicielsInstalles != $logicielsActuels
+                        || $logicielsInstalles === null)) {
 
-                    // TODO
                     $succesModificationLogiciels
-                    = true; // stub
+                    = $this->sallesService
+                           ->updateRoomSoftware($pdo, $id, $logicielsInstalles);
                 }
 
                 if ($succesModificationInformations
