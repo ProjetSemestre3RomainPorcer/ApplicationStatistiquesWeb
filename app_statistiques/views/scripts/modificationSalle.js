@@ -1,7 +1,12 @@
+const listes = document.querySelectorAll(".choices__input, .choices");
+
 document.addEventListener("keydown", function(event) { // Touche pressée
-    if (event.key === "Enter") { // Touche entrée pressée
+    if (event.key === "Enter" // Touche entrée pressée
+        /* Touche entrée pressée en dehors des champs des listes */
+        && !Array.from(listes).includes(document.activeElement)) { 
         
-        /* Force l'interaction avec le bouton d'enregistrement */
+        /* Force l'envoi du formulaire via le bouton d'enregistrement */
         document.getElementById("btn-enregistrement-modifications").click();
+        event.preventDefault();
     }
 });
