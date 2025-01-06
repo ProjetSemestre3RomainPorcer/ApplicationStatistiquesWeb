@@ -93,7 +93,7 @@ class ReservationsService {
             $parametres[':minHours'] = $minHours;
         }
         if ($maxHours != "") { 
-            $conditions[] = "heureDebut >= :maxHours";
+            $conditions[] = "heureFin <= :maxHours";
             $parametres[':maxHours'] = $maxHours;
         }
 
