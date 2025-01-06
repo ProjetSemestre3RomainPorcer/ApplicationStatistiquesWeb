@@ -72,7 +72,7 @@ class SallesController {
         if ($salle == null
             || $logicielsActuels === null
             || $typesMaterielPossibles == null
-            || $logicielsPossibles == null || $isRoomBooked == null) {
+            || $logicielsPossibles == null || $isRoomBooked === null) {
                 
             $view = new View("views/erreur");
             $view->setVar("codeErreur", "503");
