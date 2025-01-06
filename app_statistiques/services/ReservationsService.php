@@ -102,7 +102,8 @@ class ReservationsService {
             $sql .= " WHERE " . implode(" AND ", $conditions);
         }
 
-        // TODO tri
+        // tri
+        $sql .= " ORDER BY date";
 
         $stmt = $pdo->prepare($sql);
 
