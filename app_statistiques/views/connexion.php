@@ -51,7 +51,7 @@
 
                 <!-- Mot de passe -->
                 <div class="col-12 d-flex flex-column align-items-center">
-                    <label for="password">
+                    <label for="passwordField">
                         <h2>Mot de passe</h2>
                     </label>
 
@@ -59,13 +59,12 @@
                         <i class="fa-solid fa-lock"></i>
                         <div class="password-group">
                             <input type="password" class="form-control pwd" 
-                                id="password" name="password"
+                                id="passwordField" name="password"
                                 placeholder="Entrez votre mot de passe">
                             <span class="input-group-btn">
                                 <button class="btn btn-default reveal" type="button" id="password-eye"><i id="eye-icon" class="fa fa-eye-slash" aria-hidden="true"></i></button>
                             </span>   
                         </div>
-       
                     </div>
                 </div>
 
