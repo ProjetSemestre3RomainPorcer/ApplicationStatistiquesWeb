@@ -9,6 +9,7 @@ use controllers\MentionsLegalesController;
 use controllers\SallesController;
 use services\ComptesService;
 use services\ReservationsService;
+use services\DownloadService;
 use services\SallesService;
 use yasmf\ComponentFactory;
 use yasmf\NoControllerAvailableForNameException;
@@ -24,6 +25,7 @@ class DefaultComponentFactory implements ComponentFactory {
     private ?ReservationsService $reservationsService = null;
     private ?ComptesService $comptesService = null;
     private ?SallesService $sallesService = null;
+    private ?DownloadService $downloadService = null;
 
     /**
      * @param string $controller_name le nom du contrôleur à instancier
@@ -53,6 +55,7 @@ class DefaultComponentFactory implements ComponentFactory {
         return match($service_name) {
             "Reservations" => $this->buildReservationsService(),
             "Comptes" => $this->buildComptesService(),
+            "Download" => $this->buildDownloadService(),
             "Salles" => $this->buildSallesService(),
             default => throw new NoServiceAvailableForNameException($service_name)
         };
@@ -67,6 +70,16 @@ class DefaultComponentFactory implements ComponentFactory {
             $this->reservationsService = new ReservationsService();
         }
         return $this->reservationsService;
+    }
+
+    /**
+     * @return DownloadService service contenant les téléchargements
+     */
+    private function buildDownloadService(): DownloadService {
+        if ($this->downloadService == null) {
+            $this->downloadService = new DownloadService();
+        }
+        return $this->downloadService;
     }
 
     /**
@@ -114,7 +127,7 @@ class DefaultComponentFactory implements ComponentFactory {
      *         d'authentification
      */
     private function buildDownloadController(): DownloadController {
-        return new DownloadController();
+        return new DownloadController($this->buildServiceByName("Download"));
     }
 
     /**

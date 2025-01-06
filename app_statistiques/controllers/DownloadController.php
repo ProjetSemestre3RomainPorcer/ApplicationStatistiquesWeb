@@ -2,6 +2,7 @@
 namespace controllers;
 
 use PDO;
+use services\DownloadService;
 use yasmf\View;
 
 /**
@@ -11,6 +12,15 @@ use yasmf\View;
  * @autor Groupe S3
  */
 class DownloadController {
+
+    private DownloadService $downloadService;
+
+    /**
+     * Créé un nouveau contrôleur de téléchargement
+     */
+    public function __construct(DownloadService $downloadService) {
+        $this->downloadService = $downloadService;
+    }
 
     /**
      * Action par défaut pour afficher la page.
@@ -35,6 +45,10 @@ class DownloadController {
         }
 
         $vue = new View("views/download");
+        $vue->setVar("reservations", $this->downloadService->getReservations($pdo));
+        $vue->setVar("activites", $this->downloadService->getActivites($pdo));
+        $vue->setVar("employes", $this->downloadService->getEmployes($pdo));
+        $vue->setVar("salles", $this->downloadService->getSalles($pdo));
 
         return $vue;
     }
