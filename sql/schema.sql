@@ -23,7 +23,7 @@ CREATE TABLE RoleUtilisateur (
 -- Données avec dépendances
 CREATE TABLE Salle (
     id INT PRIMARY KEY AUTO_INCREMENT,
-    nom VARCHAR(150) NOT NULL,
+    nom VARCHAR(150) NOT NULL UNIQUE,
     capacite INT NOT NULL CHECK(capacite >= 0),
     videoProjecteur BOOLEAN DEFAULT FALSE,
     ecranXXL BOOLEAN DEFAULT FALSE,

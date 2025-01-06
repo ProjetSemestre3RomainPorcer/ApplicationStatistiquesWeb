@@ -183,11 +183,12 @@ class SallesService {
      * @param string $nbOrdinateurs nouveau nombre d'ordinateurs
      * @param string $imprimante présence d'une imprimante
      * @return bool true si la modification a été effectuée, false sinon
+     *              et null si le nom de la salle est déjà utilisé
      */
     public function updateRoomInformation(PDO $pdo, string $id,
         string $nom, string $capacite,
         string $videoProjecteur, string $ecranXXL,
-        string $nbOrdinateurs, string $imprimante): bool {
+        string $nbOrdinateurs, string $imprimante): bool|null {
 
         /* Mise à null des champs vides */
         if ($nbOrdinateurs == "") { // champ saisi vide
@@ -222,7 +223,11 @@ class SallesService {
 
             return true; // succès
         } catch (PDOException $pbExecution) {
-            return false; // erreur
+            if ($pbExecution->errorInfo[1] == 1062) { // duplicate entry error 
+                return null; // le nom de la salle est en double 
+            }
+
+            return false; // erreur autre
         }
     }
 

@@ -186,9 +186,16 @@ class SallesController {
                     $toastMessage = 'Les modifications ont été enregistrées.';
                 } else {
                     $pdo->rollBack(); // fin de transaction
-                    $toastMessage = 'Une erreur est survenue, '
-                                    . 'veuillez vérifier les champs '
-                                    . 'ou réessayer plus tard.';
+
+                    if ($succesModificationInformations === null) {
+                        /* Le nom est déjà utilisé */
+                        $toastMessage = "Ce nom de salle est déjà utilisé.";
+                    } else { // erreur d'insertion autre
+                        $toastMessage = 'Une erreur est survenue, '
+                        . 'veuillez vérifier les champs '
+                        . 'ou réessayer plus tard.';
+                    }
+
                 }
             }
 
