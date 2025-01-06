@@ -26,6 +26,7 @@
 
         <!-- Script JS -->
         <script src="/app_statistiques/views/scripts/listesDeroulantes/modificationSalle.js" defer></script>
+        <script src="/app_statistiques/views/scripts/modificationSalle.js" defer></script>
     </head>
 
     <body>
@@ -52,7 +53,8 @@
                 </h1>
                 
                 <form action="<?= $urlController ?>&roomId=<?= $roomId ?>"
-                      method="POST" class="d-flex flex-column gap-2">
+                      method="POST" class="d-flex flex-column gap-2" 
+                      id="form-modif-salles">
 
                     <input type="text" name="edition" value="oui" hidden>
 
@@ -278,8 +280,12 @@
                     
                     <!-- Bouton de validation -->
                     <?php
+                        /*
+                         * Balise a pour ouvrir la pop-up ou
+                         * button pour valider le formularie
+                         */
                         echo "<" . ($isRoomBooked ? "a" : "button type='submit'");
-                        echo " class='btn btn-primary mt-4'";
+                        echo " class='btn btn-primary mt-4' id='btn-enregistrement-modifications'";
                         if ($isRoomBooked) {
                             echo ' data-bs-toggle="modal"';
                             echo ' data-bs-target="#modal"';
