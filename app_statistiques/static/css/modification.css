@@ -11,7 +11,7 @@
     background-color: var(--background)!important;
 }
 
-.zoneFormulaire .btn-primary { /* bouton principal */
+.zoneFormulaire :not(.modal-footer) > .btn-primary { /* bouton principal */
     width: 100%;
 }
 
