@@ -12,6 +12,8 @@
         <!-- Feuille CSS -->
         <link rel="stylesheet" href="/app_statistiques/static/css/style.css">
         <link rel="stylesheet" href="/app_statistiques/static/css/connexion.css">
+
+        <script src="/app_statistiques/views/scripts/showHidePassword.js" defer></script>
     </head>
 
     <body>
@@ -40,7 +42,7 @@
 
                     <div class="user-input">
                         <i class="fa-solid fa-user"></i>
-                        <input type="text" class="form-control" id="login" 
+                        <input type="text" class="form-control login-input" id="login" 
                                name="login" 
                                placeholder="Entrez votre identifiant"
                                value="<?= isset($login) ? htmlspecialchars($login) : "" ?>">
@@ -49,15 +51,20 @@
 
                 <!-- Mot de passe -->
                 <div class="col-12 d-flex flex-column align-items-center">
-                    <label for="password">
+                    <label for="passwordField">
                         <h2>Mot de passe</h2>
                     </label>
 
                     <div class="user-input">
                         <i class="fa-solid fa-lock"></i>
-                        <input type="password" class="form-control" 
-                               id="password" name="password"
-                               placeholder="Entrez votre mot de passe">
+                        <div class="password-group">
+                            <input type="password" class="form-control pwd" 
+                                id="passwordField" name="password"
+                                placeholder="Entrez votre mot de passe">
+                            <span class="input-group-btn">
+                                <button class="btn btn-default reveal" type="button" id="password-eye"><i id="eye-icon" class="fa fa-eye-slash" aria-hidden="true"></i></button>
+                            </span>   
+                        </div>
                     </div>
                 </div>
 
