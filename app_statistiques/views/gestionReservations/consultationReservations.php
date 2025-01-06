@@ -81,7 +81,7 @@
                                     if (isset($_POST["activityName"]) && $_POST["activityName"] == $activite["nomActivite"]) {
                                         echo ' selected ';
                                     }
-                                    echo '>'.$activite["nomActivite"].'</option>';
+                                    echo '>'.htmlspecialchars($activite["nomActivite"]).'</option>';
                                 }
                                 ?>
                             </select>
@@ -99,30 +99,28 @@
                             <label for="name-filter" class="me-2">Entre le :</label>
                             <input type="date" name="dateMin" id="max-date-filter"
                                    class="form-control"
-                                   value="<?= isset($_POST["dateMin"]) ? $_POST["dateMin"] : ""?>">
+                                   value="<?= isset($_POST["dateMin"]) ? htmlspecialchars($_POST["dateMin"]) : ""?>">
                         </div>
-
-                        <!-- TODO ?? Bouton pour n'avoir que les résa futures ?? --> 
                         
                         <div class="mb-2 col-md-3 col-sm-12">
                             <label for="name-filter" class="me-2"> Et le :</label>
                             <input type="date" name="dateMax" id="min-date-filter"
                                    class="form-control"
-                                   value="<?= isset($_POST["dateMax"]) ? $_POST["dateMax"] : ""?>">
+                                   value="<?= isset($_POST["dateMax"]) ? htmlspecialchars($_POST["dateMax"]) : ""?>">
                         </div>
 
                         <div class="mb-2 col-md-3 col-sm-12">
                             <label for="name-filter" class="me-2">Depuis </label>
                             <input type="time" name="hourMin" id="min-hour-filter"
                                    class="form-control"
-                                   value="<?= isset($_POST["hourMin"]) ? $_POST["hourMin"] : "" ?>">
+                                   value="<?= isset($_POST["hourMin"]) ? htmlspecialchars($_POST["hourMin"]) : "" ?>">
                         </div>
                     
                         <div class="mb-2 col-md-3 col-sm-12">
                             <label for="name-filter" class="me-2"> Jusqu'à </label>
                             <input type="time" name="hourMax" id="max-hour-filter"
                                    class="form-control"
-                                   value="<?= isset($_POST["hourMax"]) ? $_POST["hourMax"] : "" ?>">
+                                   value="<?= isset($_POST["hourMax"]) ? htmlspecialchars($_POST["hourMax"]) : "" ?>">
                         </div>
 
                         <!-- Bouton d'actions sur les filtres -->
@@ -178,15 +176,15 @@
                         echo "<tbody>";
                         while ($ligne = $recherche->fetch()) {
                             echo "<tr>";
-                            echo "    <td>" . $ligne["salle"] . "</td>";
-                            echo "    <td>" . $ligne["employe"] . "</td>";
-                            echo "    <td>" . $ligne["activite"] . "</td>";
-                            echo "    <td>" . $ligne["date"] . "</td>";
-                            echo "    <td>" . $ligne["heureDebut"] . "</td>";
-                            echo "    <td>" . $ligne["heureFin"] . "</td>";
-                            echo "    <td>" . $ligne["detail"] . "</td>";
-                            echo "    <td>" . $ligne["intervenant"] . "</td>";
-                            echo "    <td>" . $ligne["organisme"] . "</td>";
+                            echo "    <td>" . htmlspecialchars($ligne["salle"]) . "</td>";
+                            echo "    <td>" . htmlspecialchars($ligne["employe"]) . "</td>";
+                            echo "    <td>" . htmlspecialchars($ligne["activite"]) . "</td>";
+                            echo "    <td>" . htmlspecialchars($ligne["date"]) . "</td>";
+                            echo "    <td>" . htmlspecialchars($ligne["heureDebut"]) . "</td>";
+                            echo "    <td>" . htmlspecialchars($ligne["heureFin"]) . "</td>";
+                            echo "    <td>" . htmlspecialchars($ligne["detail"]) . "</td>";
+                            echo "    <td>" . htmlspecialchars($ligne["intervenant"]) . "</td>";
+                            echo "    <td>" . htmlspecialchars($ligne["organisme"]) . "</td>";
                             ?>
                             <!-- Actions -->
                             <td class="text-center">
@@ -197,7 +195,7 @@
                                     <?php if ($ligne["idUser"] == $_SESSION["id"]) {
                                         /* Réservation de l'utilisateur */
                                         echo 'href="' . $urlController;
-                                        echo '&action=edit&reservationId=' . $ligne["resaId"] . '"';
+                                        echo '&action=edit&reservationId=' . htmlspecialchars($ligne["resaId"]) . '"';
                                     } ?>>
                                 </a>
                                 
@@ -216,10 +214,10 @@
                                         data-bs-title="Êtes-vous sûr de vouloir supprimer cette réservation ?"
                                         data-bs-description="<?=
                                             "Vous êtes sur le point de supprimer la réservation de la salle '"
-                                            . $ligne["salle"] . "' effectuée pour le " 
-                                            . $ligne["date"] . " entre "
-                                            . $ligne["heureDebut"] . " et " 
-                                            . $ligne["heureFin"]
+                                            . htmlspecialchars($ligne["salle"]) . "' effectuée pour le " 
+                                            . htmlspecialchars($ligne["date"] . " entre "
+                                            . htmlspecialchars($ligne["heureDebut"]) . " et " 
+                                            . htmlspecialchars($ligne["heureFin"])
                                             . " de la liste des réservations. "
                                             . "Cette action est irréversible." ?>"
                                     <?php } ?>>
