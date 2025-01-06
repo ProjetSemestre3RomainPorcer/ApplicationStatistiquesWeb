@@ -245,10 +245,48 @@
                         </div>
                     </div>
 
+                    <!-- Pop-up de confirmation pour la modification d'une salle réservée -->
+                    <div class="modal fade" id="modal" tabindex="-1" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content">
+                                <!-- En-tête de la pop-up -->
+                                <div class="modal-header">
+                                    <!-- titre -->
+                                    <h1 class="modal-title fs-5">Êtes-vous sûr de modifier la salle ?</h1>
+
+                                    <button type="button" class="btn-close"
+                                            data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+
+                                <!-- Corps (description) de la pop-up -->
+                                <div class="modal-body">
+                                    Vous êtes sur le point de modifier la salle  
+                                    <?= htmlspecialchars($nom); ?>
+                                    qui fait l'objet d'une ou plusieurs réservations.
+                                </div>
+                                
+                                <!-- Boutons d'action -->
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" 
+                                            data-bs-dismiss="modal">Annuler</button>
+                                    <button type="submit" class="btn btn-primary" 
+                                            id="btn-confirm">Confirmer</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
                     <!-- Bouton de validation -->
-                    <button class="btn btn-primary mt-4" type="submit">
-                        Enregistrer les modifications
-                    </button>
+                    <?php
+                        echo "<" . ($isRoomBooked ? "a" : "button type='submit'");
+                        echo " class='btn btn-primary mt-4'";
+                        if ($isRoomBooked) {
+                            echo ' data-bs-toggle="modal"';
+                            echo ' data-bs-target="#modal"';
+                        }
+                        echo ">Enregistrer les modifications</"; 
+                        echo ($isRoomBooked ? "a" : "button") . ">";
+                    ?>
                 </form>
             </div>
         </div>
