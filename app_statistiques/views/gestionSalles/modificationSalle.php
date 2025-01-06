@@ -154,12 +154,20 @@
                         <!-- Champ de sélection du type de matériel -->
                         <select id="typeMateriel" name="typeMateriel">
                             <?php
+                                /* Element par défaut */
+                                echo "<option value='null'";
+                                if ($typeMateriel == ""
+                                    || $typeMateriel == "null") {
+                                    echo " selected";
+                                }
+                                echo ">Aucun</option>";
+
                                 foreach($typesMaterielPossibles as $type) {
-                                    echo "<option value='" . $type["nom"] . "'";
-                                    if ($type["nom"] == $typeMateriel) {
+                                    echo "<option value='" . $type . "'";
+                                    if ($type == $typeMateriel) {
                                         echo " selected";
                                     }
-                                    echo ">" . $type["nom"] . "</option>";
+                                    echo ">" . $type . "</option>";
                                 }
 
                                 /* Cas où le type de matériel vient d'être ajouté */
@@ -193,7 +201,7 @@
                                     echo "<option value='" . $logiciel . "'";
                                     if ($logicielsInstalles !== null
                                         && in_array($logiciel, $logicielsInstalles)) {
-                                            
+
                                         echo " selected";
                                     }
                                     echo ">" . $logiciel . "</option>";

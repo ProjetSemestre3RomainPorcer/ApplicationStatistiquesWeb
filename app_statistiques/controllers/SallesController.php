@@ -97,6 +97,11 @@ class SallesController {
                         ? HttpHelper::getParam("typeMateriel")
                         : $salle["typeMateriel"];
 
+        /* Mise à null si l'élément par défaut est sélectionné */
+        if ($typeMateriel == "null") {
+            $typeMateriel = null;
+        }
+
         // informations booléennes
         $videoProjecteur = HttpHelper::getParam("videoProjecteur")
                            ?: ($salle["videoProjecteur"] === null
@@ -132,24 +137,10 @@ class SallesController {
             $toastType = "error"; // type de toast le plus courant
     
             /* Vérification de validité des champs */
-            if (strlen($nom) < 1 || ctype_space($nom)) {
-                $toastMessage = "Le nom de la salle ne peut pas être vide.";
-            } else if (strlen($nom) > 150) {
-                $toastMessage
-                = "Le nom de la salle ne peut pas excéder 150 caractères.";
-            } else if (!is_numeric($capacite) || $capacite < 0) {
-                $toastMessage = "La capacité doit être un nombre positif.";
-            } else if ($nbOrdinateurs != "" // champ saisi non vide
-                       && (!is_numeric($nbOrdinateurs) || $nbOrdinateurs < 0)) {
-                $toastMessage
-                = "Le nombre d'ordinateurs doit être un nombre positif.";
-            } else if ($typeMateriel != null && ctype_space($typeMateriel)) {
-                $toastMessage = "Le type de matériel ne peut pas être vide.";
-            } else if ($typeMateriel != null && strlen($typeMateriel) > 150) {
-                $toastMessage
-                = "Le type de matériel ne peut pas excéder 150 caractères.";
-    
-            } else { // champs valides
+            $toastMessage = null; // pour contrôle d'initialisation
+            if (self::areEditedFieldsValid($toastMessage, $nom, $capacite,
+                                           $nbOrdinateurs, $typeMateriel)) {
+
                 $succesModificationMateriel = true; // contrôle d'initialisation
                 $succesModificationLogiciels = true; // contrôle d'initialisation
 
@@ -164,7 +155,7 @@ class SallesController {
                 
                 /* Modification du type de matériel */
                 if ($succesModificationInformations // succès première requête
-                    && $typeMateriel != $salle["typeMateriel"]) {
+                    && $typeMateriel !== $salle["typeMateriel"]) {
 
                     $succesModificationMateriel
                     = $this->sallesService
@@ -204,5 +195,45 @@ class SallesController {
         }
 
         return $view;
+    }
+
+    /**
+     * Vérifie les champs de la modification d'une salle.
+     * Si les champs sont invalides, le message d'erreur est modifié.
+     * 
+     * @param string $toastMessage message d'erreur à créer
+     * @param string $nom nom de la salle
+     * @param string $capacite capacité de la salle
+     * @param string $nbOrdinateurs le nombre d'ordinateurs de la salle
+     * @param string $typeMateriel type de matériel de la salle
+     * @return bool true si les champs sont valides, false sinon
+     */
+    private function areEditedFieldsValid(?string &$toastMessage, string $nom,
+        string $capacite, ?string $nbOrdinateurs, ?string $typeMateriel): bool {
+
+        $erreur = true; // cas le plus fréquent
+
+        /* Vérification de validité des champs */
+        if (strlen($nom) < 1 || ctype_space($nom)) {
+            $toastMessage = "Le nom de la salle ne peut pas être vide.";
+        } else if (strlen($nom) > 150) {
+            $toastMessage
+            = "Le nom de la salle ne peut pas excéder 150 caractères.";
+        } else if (!is_numeric($capacite) || $capacite < 0) {
+            $toastMessage = "La capacité doit être un nombre positif.";
+        } else if ($nbOrdinateurs != "" // champ saisi non vide
+                    && (!is_numeric($nbOrdinateurs) || $nbOrdinateurs < 0)) {
+            $toastMessage
+            = "Le nombre d'ordinateurs doit être un nombre positif.";
+        } else if ($typeMateriel != null && ctype_space($typeMateriel)) {
+            $toastMessage = "Le type de matériel ne peut pas être vide.";
+        } else if ($typeMateriel != null && strlen($typeMateriel) > 150) {
+            $toastMessage
+            = "Le type de matériel ne peut pas excéder 150 caractères.";
+        } else {
+            $erreur = false;
+        }
+
+        return !$erreur;
     }
 }

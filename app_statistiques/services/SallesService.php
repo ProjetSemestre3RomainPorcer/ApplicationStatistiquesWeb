@@ -98,7 +98,7 @@ class SallesService {
      * 
      * @param PDO $pdo l'objet pdo lié à la base de données
      * @return array la liste des types de matériel avec leur
-     *         identifiant et leur nom, ou null si une erreur est survenue
+     *               nom, ou null si une erreur est survenue
      */
     public function getTypesMateriel(PDO $pdo): array {
         $typesMateriel = [];
@@ -111,7 +111,7 @@ class SallesService {
 
             /* Ajout des types de matériel à un tableau */
             while ($type = $stmt->fetch()) {
-                $typesMateriel[] = $type;
+                $typesMateriel[] = $type["nom"];
             }
         } catch (PDOException $pbExecution) {
             $typesMateriel = null;
