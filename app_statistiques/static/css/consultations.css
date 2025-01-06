@@ -42,3 +42,7 @@
     color: red;
     font-weight: bold;
 }
+
+#name-filter {
+    transition: 0.25s ease-in-out;
+}

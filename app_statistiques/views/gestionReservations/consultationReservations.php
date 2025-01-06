@@ -21,6 +21,7 @@
 
         <!-- Scripts JS pour la gestion des pop-up -->
         <script src="/app_statistiques/views/scripts/gestionModals.js" defer></script>
+        <script src="/app_statistiques/views/scripts/consultationResa.js" defer></script>
     </head>
 
     <body>
