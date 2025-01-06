@@ -165,20 +165,20 @@
                                 echo ">Aucun</option>";
 
                                 foreach($typesMaterielPossibles as $type) {
-                                    echo "<option value='" . $type . "'";
+                                    echo "<option value='" . htmlspecialchars($type) . "'";
                                     if ($type == $typeMateriel) {
                                         echo " selected";
                                     }
-                                    echo ">" . $type . "</option>";
+                                    echo ">" . htmlspecialchars($type) . "</option>";
                                 }
 
                                 /* Cas où le type de matériel vient d'être ajouté */
                                 if ($typeMateriel != "" // type bien sélectionné
                                     && !in_array($typeMateriel, $typesMaterielPossibles)) {
 
-                                    echo "<option value='" . $typeMateriel . "'";
+                                    echo "<option value='" . htmlspecialchars($typeMateriel) . "'";
                                     echo " selected";
-                                    echo ">" . $typeMateriel . "</option>";
+                                    echo ">" . htmlspecialchars($typeMateriel) . "</option>";
                                 }
                             ?>
                         </select>
@@ -200,13 +200,13 @@
                                 }
 
                                 foreach($logicielsPossibles as $logiciel) {
-                                    echo "<option value='" . $logiciel . "'";
+                                    echo "<option value='" . htmlspecialchars($logiciel) . "'";
                                     if ($logicielsInstalles !== null
                                         && in_array($logiciel, $logicielsInstalles)) {
 
                                         echo " selected";
                                     }
-                                    echo ">" . $logiciel . "</option>";
+                                    echo ">" . htmlspecialchars($logiciel) . "</option>";
                                 }
                             ?>
                         </select>
