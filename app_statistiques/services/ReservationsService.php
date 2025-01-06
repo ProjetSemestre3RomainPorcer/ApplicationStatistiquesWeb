@@ -46,7 +46,7 @@ class ReservationsService {
     public function getReservations(PDO $pdo, int $userId = -1,
         $employeeName = null, $activityName = null, $roomName = null, 
         $minDate = null, $maxDate = null,
-        $minHours = null, $maxHours = null): PDOStatement {
+        $minHours = null, $maxHours = null): ?PDOStatement {
 
         $sql = "SELECT ir.id AS resaId, idEmploye, ir.nom AS salle, 
                        identiteEmploye AS employe, nomActivite AS activite,
@@ -105,15 +105,19 @@ class ReservationsService {
         // tri
         $sql .= " ORDER BY date";
 
-        $stmt = $pdo->prepare($sql);
+        try {
+            $stmt = $pdo->prepare($sql);
 
-        /* Ajout des éventuels paramètres de la recherche */
-        foreach ($parametres as $nomParametre => $valeurParametre) {
-            $stmt->bindValue($nomParametre, $valeurParametre);
+            /* Ajout des éventuels paramètres de la recherche */
+            foreach ($parametres as $nomParametre => $valeurParametre) {
+                $stmt->bindValue($nomParametre, $valeurParametre);
+            }
+            
+            $stmt->execute();                
+
+            return $stmt;
+        } catch (PDOException $e) {
+            return null;
         }
-        
-        $stmt->execute();                
-
-        return $stmt;
     }
 }

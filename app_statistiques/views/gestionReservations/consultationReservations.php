@@ -153,7 +153,12 @@
 
                 <!-- Données du tableau -->
                 <?php
-                    if (!isset($recherche) || $recherche->rowCount() == 0) {
+                    if (!isset($recherche)) {
+                        /* Base inaccessible */
+                        echo "<tbody><tr>";
+                        echo "    <td colspan='10'>Impossible de récupérer les réservations.</td>";
+                        echo "</tr></tbody>";
+                    } else if ($recherche->rowCount() == 0) {
                         /* Aucune réservation */
                         echo "<tbody><tr>";
                         echo "    <td colspan='10'>Aucune réservation à venir.</td>";
