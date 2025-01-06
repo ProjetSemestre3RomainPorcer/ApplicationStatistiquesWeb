@@ -19,7 +19,6 @@
 html, body {
     width: 100%;
     /* Affichage en flex pour remplir l'espace autour du pied de page */
-    height: 100%;
     margin: 0;
     display: flex;
     flex-direction: column;
@@ -279,7 +278,6 @@ footer {
     padding-top: 20px;
     width: 100%;
     justify-content: space-between;
-    align-items: flex-end;
     background-color: var(--secondary);
 }
 
