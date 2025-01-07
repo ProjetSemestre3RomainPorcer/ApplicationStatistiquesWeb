@@ -154,7 +154,7 @@ class DownloadService {
                            .$salle['nbOrdinateurs'].';'
                            .$salle['type'].';'
                            .$salle['logiciels'].';'
-                           .$salle['imprimante']
+                           .($salle['imprimante'] != 'non' ? $salle['imprimante'] : "")
                            ."\r\n";
             }
             return $chaine;
