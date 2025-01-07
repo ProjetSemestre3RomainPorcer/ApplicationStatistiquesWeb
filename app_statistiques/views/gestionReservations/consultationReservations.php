@@ -215,11 +215,11 @@
                                         data-bs-description="<?=
                                             "Vous êtes sur le point de supprimer la réservation de la salle '"
                                             . htmlspecialchars($ligne["salle"]) . "' effectuée pour le " 
-                                            . htmlspecialchars($ligne["date"] . " entre "
+                                            . htmlspecialchars($ligne["date"]) . " entre "
                                             . htmlspecialchars($ligne["heureDebut"]) . " et " 
                                             . htmlspecialchars($ligne["heureFin"])
                                             . " de la liste des réservations. "
-                                            . "Cette action est irréversible." ?>"
+                                            . "Cette action est irréversible."; ?>"
                                     <?php } ?>>
                                 </a>
                             </td>
