@@ -195,18 +195,18 @@
                                 /* Cas où un ou plusieurs logiciels viennent d'être ajoutés */
                                 foreach($logicielsInstalles as $logiciel) {
                                     if (!in_array($logiciel, $logicielsPossibles)) {
-                                        $logicielsPossibles[] = $logiciel;
+                                        $logicielsPossibles[]["nom"] = $logiciel;
                                     }
                                 }
 
                                 foreach($logicielsPossibles as $logiciel) {
-                                    echo "<option value='" . htmlspecialchars($logiciel) . "'";
+                                    echo "<option value='" . htmlspecialchars($logiciel["nom"]) . "'";
                                     if ($logicielsInstalles !== null
-                                        && in_array($logiciel, $logicielsInstalles)) {
+                                        && in_array($logiciel["nom"], $logicielsInstalles)) {
 
                                         echo " selected";
                                     }
-                                    echo ">" . htmlspecialchars($logiciel) . "</option>";
+                                    echo ">" . htmlspecialchars($logiciel["nom"]) . "</option>";
                                 }
                             ?>
                         </select>
