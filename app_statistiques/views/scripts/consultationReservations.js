@@ -35,12 +35,10 @@ changeNameFilterState();
 function changeNameFilterState() {
     if (checkboxReservationsPersonnelles.checked) {
         filtreNomEmploye.disabled = true;
-        filtreNomEmploye.placeholder = "";
         filtreNomEmploye.classList.add("filtre-desactive")
     } else {
         filtreNomEmploye.disabled = false;
         filtreNomEmploye.style.opacity = 1;
-        filtreNomEmploye.placeholder = "ex: John Doe";
         filtreNomEmploye.classList.remove("filtre-desactive")
     }
 }
