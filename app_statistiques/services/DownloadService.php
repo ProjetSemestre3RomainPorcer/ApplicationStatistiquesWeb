@@ -5,7 +5,7 @@ use PDO;
 use PDOStatement;
 
 /**
- * Contient les traitements liés aux réservations des salles.
+ * Contient les traitements liés au téléchargement des données en CSV.
  * 
  * @author Groupe S3
  */
