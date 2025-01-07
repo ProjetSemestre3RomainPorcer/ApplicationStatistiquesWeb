@@ -46,3 +46,8 @@
 #name-filter {
     transition: 0.25s ease-in-out;
 }
+
+.action-column {
+    /* Permet d'éviter de supperposer les boutons d'action */
+    min-width: 100px;
+}
