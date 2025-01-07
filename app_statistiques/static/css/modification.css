@@ -4,12 +4,13 @@
     min-width: 42%; /* pour le confort visuel */
 }
 
-.zoneFormulaire input, .zoneFormulaire input:focus,
+.zoneFormulaire input:not([type="radio"]),
+.zoneFormulaire input:not([type="radio"]):focus,
 .zoneFormulaire select, .zoneFormulaire select:focus { /* champs */
     width: 100%!important;
 }
 
-.zoneFormulaire .btn-primary { /* bouton principal */
+.zoneFormulaire :not(.modal-footer) > .btn-primary { /* bouton principal */
     width: 100%;
 }
 
