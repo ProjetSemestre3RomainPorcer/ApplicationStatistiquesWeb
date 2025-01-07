@@ -182,7 +182,6 @@ class ReservationsService {
             $stmt->execute();
 
             $row = $stmt->fetch();
-            echo "<script>console.log('".var_dump($row)."');</script>";
             return $row["id"] == $userId;
         } catch (PDOException $e) { 
             return false;
