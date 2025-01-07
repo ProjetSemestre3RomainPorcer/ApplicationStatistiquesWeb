@@ -33,14 +33,6 @@ class ReservationsController {
      * @return View la vue de la page de consultation
      */
     public function index(PDO $pdo = null): View {
-        /* Affichage d'erreur si base de données inaccessible */
-        if ($pdo == null) {
-            $view = new View("views/erreur");
-            $view->setVar("codeErreur", "503");
-            $view->setVar("nomErreur", "Base de données inaccessible");
-            return $view;
-        }
-
         session_start();
         /* Redirection vers la connexion si utilisateur non connecté */
         if (!AuthentificationController::isUserLoggedIn()) {
@@ -48,12 +40,26 @@ class ReservationsController {
             exit();
         }
 
+        if ($pdo !== null) {
+            $listeActivites = $this->reservationsService->getActivites($pdo);
+        }
+
+        /* Affichage d'erreur si base de données inaccessible */
+        if ($pdo == null || $listeActivites == null) {
+            $view = new View("views/erreur");
+            $view->setVar("codeErreur", "503");
+            $view->setVar("nomErreur", "Base de données inaccessible");
+            return $view;
+        }
+
         $vue = new View("views/gestionReservations/consultationReservations");
 
         /* Vérifie si on ne veut que les réservations de la personne connectée */
         $userId = -1;
 
-        if (isset($_POST["own-reservation"]) && $_POST["own-reservation"] == "on") {
+        if (isset($_POST["own-reservation"])
+            && $_POST["own-reservation"] == "on") {
+
             $userId = $_SESSION["id"];
         }
 
@@ -74,10 +80,10 @@ class ReservationsController {
                                                 $employeeName, $activityName, 
                                                 $roomName, $minDate,
                                                 $maxDate, $minHours, $maxHours);
-        $vue->setVar("listeActivites", $this->reservationsService->getActivites($pdo));
         if ($reservations != null) {
             $vue->setVar("recherche", $reservations);
         }
+        $vue->setVar("listeActivites", $listeActivites);
 
         return $vue;
     }
@@ -88,7 +94,7 @@ class ReservationsController {
      * @param PDO $pdo l'objet PDO lié à la base de données
      * @return View la page de consultation des réservations
      */
-    public function viderFiltres(PDO $pdo): View {
+    public function viderFiltres(PDO $pdo = null): View {
         /* Suppression des filtres */
         $_POST["own-reservation"] = null;
         $_POST["employeeName"] = null;

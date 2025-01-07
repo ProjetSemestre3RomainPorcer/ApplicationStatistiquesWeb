@@ -179,7 +179,7 @@
                 <!-- Données du tableau -->
                 <?php
                     if (!isset($recherche)) {
-                        /* Base inaccessible */
+                        /* Base de données inaccessible */
                         echo "<tbody><tr>";
                         echo "    <td colspan='10'>Impossible de récupérer les réservations.</td>";
                         echo "</tr></tbody>";
