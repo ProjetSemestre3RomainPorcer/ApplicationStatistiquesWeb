@@ -49,18 +49,18 @@ input[type="number"] {
 }
 
 /* Bouton de filtres avancés pour la consultation des salles */
-[data-bs-toggle="collapse"].collapsed:after,
-[data-bs-toggle="collapse"]:not(.collapsed):after {
+.btnFiltresAvances.collapsed:after,
+.btnFiltresAvances:not(.collapsed):after {
     font-family: "Font Awesome 5 Free";
     font-weight: 900;
     content: "\f078";
     color: var(--text);
     margin-left: 3px;
 }
-[data-bs-toggle="collapse"].collapsed:after {
+.btnFiltresAvances.collapsed:after {
     content: "\f078";
 }
-[data-bs-toggle="collapse"]:not(.collapsed):after {
+.btnFiltresAvances:not(.collapsed):after {
     content: "\f077";
 }
 

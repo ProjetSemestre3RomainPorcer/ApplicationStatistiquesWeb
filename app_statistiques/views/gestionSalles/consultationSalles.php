@@ -97,7 +97,7 @@
                 <!-- Bouton d'actions sur les filtres -->
                 <div class="mt-4 d-flex flex-column flex-sm-row gap-4 ml-0 ml-md-2">
                     <!-- Bouton pour afficher les filtres avancés -->
-                    <div class="btn btn-border-primary me-4<?= $hasFiltreAvanceSelectionne ? "" : " collapsed" ?>"
+                    <div class="btn btn-border-primary btnFiltresAvances me-4<?= $hasFiltreAvanceSelectionne ? "" : " collapsed" ?>"
                          data-bs-toggle="collapse"
                          data-bs-target=".advanced-filters-collapse"
                          aria-expanded="<?= $hasFiltreAvanceSelectionne ?>">
