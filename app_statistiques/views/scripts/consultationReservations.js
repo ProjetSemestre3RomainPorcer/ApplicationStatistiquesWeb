@@ -1,4 +1,5 @@
-checkboxReservationsPersonnelles = document.getElementById("own-reservation-btn-id");
+checkboxReservationsPersonnelles
+= document.getElementById("own-reservation-btn-id");
 filtreNomEmploye = document.getElementById("name-filter");
 
 /* Champs des saisies */
@@ -35,11 +36,11 @@ changeNameFilterState();
 function changeNameFilterState() {
     if (checkboxReservationsPersonnelles.checked) {
         filtreNomEmploye.disabled = true;
-        filtreNomEmploye.classList.add("filtre-desactive")
+        filtreNomEmploye.classList.add("filtre-desactive");
     } else {
         filtreNomEmploye.disabled = false;
         filtreNomEmploye.style.opacity = 1;
-        filtreNomEmploye.classList.remove("filtre-desactive")
+        filtreNomEmploye.classList.remove("filtre-desactive");
     }
 }
 
@@ -47,7 +48,7 @@ function changeNameFilterState() {
 nameFilter.addEventListener("input", () => {
     if (nameFilter.value.length > 150) {
         nameFilterError.innerHTML
-        = "Le nom de l'employé  doit être inférieur à 150 caractères";
+        = "Le nom de l'employé doit être inférieur à 150 caractères";
     } else {
         nameFilterError.innerHTML = "";
     }
@@ -87,7 +88,7 @@ function dateFiltersCheck(event = null) {
         && maxDateInput != undefined && maxDateInput != ""
         && minDateInput > maxDateInput) { // Cas limite
         
-        minDateFilterError.innerHTML =   "Dates incorrectes";
+        minDateFilterError.innerHTML = "Dates incorrectes";
     } else {
         minDateFilterError.innerHTML = "";
     }
