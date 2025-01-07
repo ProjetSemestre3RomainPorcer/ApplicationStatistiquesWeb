@@ -107,11 +107,27 @@ class ReservationsController {
     /**
      * Tente de supprimer une réservation de la liste des réservations.
      * Les seules personnes ayant le droit de supprimer une réservation
-     * sont les utilisateurs ayant effectués la réservation
-     * @param \PDO $pdo la connexion à la base de données
-     * @return \yasmf\View la vue à afficher
+     * sont les utilisateurs ayant effectués la réservation.
+     * 
+     * @param PDO $pdo la connexion à la base de données
+     * @return View la vue à afficher
      */
-    public function delete(PDO $pdo): View {
+    public function delete(PDO $pdo = null): View {
+        /* Affichage d'erreur si base de données inaccessible */
+        if ($pdo == null) {
+            $view = new View("views/erreur");
+            $view->setVar("codeErreur", "503");
+            $view->setVar("nomErreur", "Base de données inaccessible");
+            return $view;
+        }
+
+        session_start();
+        /* Redirection vers la connexion si utilisateur non connecté */
+        if (!AuthentificationController::isUserLoggedIn()) {
+            header("Location: index.php?controller=Authentification");
+            exit();
+        }
+        
         /* On renverra la vue de la consultation si tout se déroule bien */
         $view = $this->index($pdo);
 
