@@ -61,9 +61,10 @@
                       action="<?= $urlController ?>" method="POST">
 
                     <div class="row">
-                        <div class="show-own-reservations-filter m-2">
+                        <div class="show-own-reservations-filter mt-2 mb-3">
                             <label for="own-reservation">Je ne veux que mes réservations</label>
                             <input type="checkbox" name="own-reservation" id="own-reservation-btn-id"
+                                   class="form-check-input ms-1"
                             <?= isset($_POST["own-reservation"]) ? " checked" : ""?>>
                         </div>
 

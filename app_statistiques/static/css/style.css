@@ -159,6 +159,12 @@ tfoot {
     box-shadow: 0 0 0 .2rem #394eac8a!important;
 }
 
+.form-check-input:checked { /* cases à cocher */
+    background-color: var(--primary)!important;
+    border-color: var(--primary)!important;
+    box-shadow: none!important;
+}
+
 form .error-message {
     width: 80%;
     font-size: 14px;
