@@ -105,6 +105,7 @@
                         <div class="col-12"></div>
                         <div class="mb-2 col-md-3 col-sm-6 col-12">
                             <label for="min-date-filter" class="me-2">Entre le :</label>
+                            <br class="d-none d-lg-block"> <!-- Rend la mise en page uniforme -->
                             <input type="date" name="dateMin" id="min-date-filter"
                                    class="form-control"
                                    value="<?= isset($_POST["dateMin"]) ? htmlspecialchars($_POST["dateMin"]) : ""?>">
@@ -113,13 +114,15 @@
                         
                         <div class="mb-2 col-md-3 col-sm-6 col-12">
                             <label for="max-date-filter" class="me-2"> Et le :</label>
+                            <br class="d-none d-lg-block"> <!-- Rend la mise en page uniforme -->
                             <input type="date" name="dateMax" id="max-date-filter"
                                    class="form-control"
                                    value="<?= isset($_POST["dateMax"]) ? htmlspecialchars($_POST["dateMax"]) : ""?>">
                         </div>
 
-                        <div class="mb-2 mt-sm-0 mt-4 col-md-3 col-sm-6 col-12">
+                        <div class="mb-2 mt-sm-0 mt-4 col-lg-2 offset-lg-1 offset-0 col-md-3 col-sm-6 col-12">
                             <label for="min-hour-filter" class="me-2">Depuis </label>
+                            <br class="d-none d-lg-block"> <!-- Rend la mise en page uniforme -->
                             <input type="time" name="hourMin" id="min-hour-filter"
                                    class="form-control"
                                    value="<?= isset($_POST["hourMin"]) ? htmlspecialchars($_POST["hourMin"]) : "" ?>">
@@ -129,6 +132,7 @@
                     
                         <div class="mb-2 col-md-3 col-sm-6 col-12">
                             <label for="max-hour-filter" class="me-2"> Jusqu'à </label>
+                            <br class="d-none d-lg-block"> <!-- Rend la mise en page uniforme -->
                             <input type="time" name="hourMax" id="max-hour-filter"
                                    class="form-control"
                                    value="<?= isset($_POST["hourMax"]) ? htmlspecialchars($_POST["hourMax"]) : "" ?>">
