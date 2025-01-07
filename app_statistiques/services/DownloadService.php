@@ -146,16 +146,26 @@ class DownloadService {
 
             $chaine = "Ident;Nom;Capacite;videoproj;ecranXXL;ordinateur;type;logiciels;imprimante\r\n";
             while ($salle = $stmt->fetch()) {
+
                 $chaine .=  $salle['id'].';'
                            .$salle['nom'].';'
                            .$salle['capacite'].';'
                            .$salle['videoproj'].';'
-                           .$salle['ecranXXL'].';'
-                           .$salle['nbOrdinateurs'].';'
-                           .$salle['type'].';'
-                           .$salle['logiciels'].';'
-                           .($salle['imprimante'] != 'non' ? $salle['imprimante'] : "")
-                           ."\r\n";
+                           .$salle['ecranXXL'].';';
+                if (($salle['nbOrdinateurs'] != null && $salle['nbOrdinateurs'] > 0)
+                    || $salle['type'] != null 
+                    || $salle['logiciels'] != null
+                    || ($salle['imprimante'] != null && $salle['imprimante'] != 'non') ) { // c'est une salle informatique
+                    
+                    $chaine .= ($salle['nbOrdinateurs'] != null ? $salle['nbOrdinateurs'] : 'non').';'
+                              .($salle['type'] != null ? $salle['type'] : 'non').';'
+                              .($salle['logiciels'] != null ? $salle['logiciels'] : 'non').';'
+                              .($salle['imprimante'] != null ? $salle['imprimante'] : 'non');
+                } else {
+                    $chaine .= ";;;";
+                }
+
+                $chaine .= "\r\n";
             }
             return $chaine;
         } catch (PDOException $e) {
