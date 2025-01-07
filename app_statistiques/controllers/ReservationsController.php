@@ -62,78 +62,50 @@ class ReservationsController {
         $activites = $this->reservationsService->getActivites($pdo);
 
         /* Récupération des paramètres HTTP */
+        $salle = HttpHelper::getParam("salle");
+        $activite = HttpHelper::getParam("activite");
+        $details = HttpHelper::getParam("details");
+        $date = HttpHelper::getParam("date");
+        $heureDebut = HttpHelper::getParam("heureDebut");
+        $heureFin = HttpHelper::getParam("heureFin");
+
+        $intervenantExterieur = HttpHelper::getParam("intervenantExterieur");
         $nom = HttpHelper::getParam("lastname");
         $prenom = HttpHelper::getParam("firstname");
         $telephone = HttpHelper::getParam("phone") ?: null;
-        $login = HttpHelper::getParam("login");
-        $pwd = HttpHelper::getParam("password");
-        $role = HttpHelper::getParam("role");
+        $organisme = HttpHelper::getParam("organisme");
 
-        if ($nom !== null || $prenom !== null 
-            || $login !== null || $pwd !== null) { // création
+        if ($salle !== null || $activite !== null 
+            || $details !== null || $date !== null
+            || $heureDebut !== null || $heureFin !== null
+            || $intervenantExterieur !== null
+            || $nom !== null || $prenom !== null
+            || $telephone !== null || $organisme !== null) { // création
             
             $erreur = false; // pour contrôle d'initialisation
             $toastType = "error"; // type de toast le plus fréquent
 
+            //TODO geestion des erreurs
+            //TODO heureMax > heureMin, longueur champs, ... champs non vides, etc
             /* Vérification de la validité des champs */
-            if (strlen($nom) > 0 && strlen($nom) <= 50
-                && strlen($prenom) > 0 && strlen($prenom) <= 50
-                && ($telephone == null || preg_match('/^[0-9]{4}$/', $telephone))
-                && strlen($login) > 0 && strlen($login) <= 50
-                && strlen($pwd) > 0 && strlen($role) > 0) { // champs corrects
-            
-                /* On vérifie que l'utilisateur n'existe pas déjà */
-                if ($this->comptesService->utilisateurExiste($pdo, $login)) {
-                    $erreur = true;
-                    $toastMessage = "L'utilisateur " . $login . " existe déjà.";
-                }
 
-                $personneExiste
-                = $this->comptesService->personneExiste($pdo, $nom, $prenom);
-                
-                /* Si la personne existe, on vérifie qu'elle n'a pas de compte */
-                if ($personneExiste) {
-                    $personneId
-                    = $this->comptesService->getPersonneId($pdo, $nom, $prenom);
-
-                    if ($this->comptesService
-                             ->hasUserAccount($pdo, $personneId)) {
-
-                        $erreur = true;
-                        $toastMessage = "Cette personne dispose déjà d'un compte.";
-                    }
-                }
-
-                if (!$erreur) { // création de l'utilisateur
-                    if($this->comptesService
-                            ->creerUtilisateur($pdo, $login,
-                                               $pwd, $role, $nom, 
-                                               $prenom, $telephone,
-                                               !$personneExiste)) {
-
-                        // succès de la création
-                        $toastType = "success";
-                        $toastMessage = "L'" . ($role == "1"
-                                                ? "<b>administrateur</b> "
-                                                : "utilisateur ");
-                        $toastMessage .= $nom . " " . $prenom;
-                        $toastMessage .= " a été créé avec succès.";
-                    } else { // échec de la création
-                        $toastMessage
-                        = "Erreur lors de la création de l'utilisateur.";
-                    }
-                }
-            } else {
-                $toastMessage = "Veuillez vérifier les champs.";
-            }
+            $intervenant = $intervenantExterieur == 'on';
+            $this->reservationsService->creerReservation($pdo, $salle, $_SESSION["id"], $activite,
+                                                        $date, $heureDebut, $heureFin, $details,
+                                                        $intervenant, $nom, $prenom, $telephone, $organisme);
 
             /* On repasse les champs à la vue */
+            $view->setVar('salle', $salle);
+            $view->setVar('activite', $activite);
+            $view->setVar('details', $details);
+            $view->setVar('date', $date);
+            $view->setVar('heureDebut', $heureDebut);
+            $view->setVar('heureFin', $heureFin);
+            $view->setVar('intervenantExterieur', $intervenantExterieur);
             $view->setVar('nom', $nom);
             $view->setVar('prenom', $prenom);
             $view->setVar('tel', $telephone);
-            $view->setVar('login', $login);
-            $view->setVar('pwd', $pwd);
-            $view->setVar('role', $role);
+            $view->setVar('organisme', $organisme);
             $view->setVar("toastType", $toastType);
             $view->setVar("toastMessage", $toastMessage);
         }

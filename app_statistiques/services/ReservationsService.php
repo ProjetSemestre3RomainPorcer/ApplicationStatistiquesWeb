@@ -50,4 +50,62 @@ class ReservationsService {
             return null;
         }
     }
+
+        /** 
+     * Crée une personne.
+     * 
+     * @param PDO $pdo l'objet pdo
+     * @param string $nom le nom de la personne
+     * @param string $prenom le prénom de la personne
+     * @param string $tel le numéro de téléphone de la personne
+     * @param int $estExterne 0 si la personne est interne, 1 si
+     *            la personne est externe
+     * @return bool true si la réservation est créée, false sinon
+     */
+    public static function creerReservation(PDO $pdo, string $salle,
+                                              string $employe, string $activite,
+                                              string $date, string $heureDebut,
+                                              string $heureFin, string $details,
+                                              bool $intervenant,
+                                              ?string $nom, ?string $prenom,
+                                              ?string $tel, ?string $organisme): bool {
+
+                                
+        $pdo->beginTransaction();
+        $idPersonne = null;
+        if ($intervenant) {
+            $idPersonne = -1;
+
+            /* Récupération de l'identifiant de la "Personne" */
+            $idPersonne = ComptesService::creerPersonne($pdo, $nom, $prenom, $tel, 1);
+            if ($idPersonne == -1 || $idPersonne === null) { // erreur
+                $pdo->rollBack();
+                return false;
+            } else {
+                echo '<script>console.log("'.$idPersonne.'")</script>';
+            }
+        }
+
+        try { // tentative d'insertion de la réservation
+            $sql = "INSERT INTO Reservation(date, heureDebut, heureFin, detail, organisme, idActivite, idSalle, idEmploye, idIntervenant) 
+                    VALUES (STR_TO_DATE(:date, '%Y-%m-%d'),STR_TO_DATE(:heureDebut, '%H:%i'),STR_TO_DATE(:heureFin, '%H:%i'),:details,:organisme,:idActivite,:idSalle,:idEmploye,:idIntervenant)";
+
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute([ 'date'       => $date,
+                             'heureDebut' => $heureDebut,
+                             'heureFin'       => $heureFin,
+                             'details' => $details,
+                             'organisme' => $organisme,
+                             'idActivite' => $activite,
+                             'idSalle' => $salle,
+                             'idEmploye' => $employe,
+                             'idIntervenant' => $idPersonne
+                            ]);
+            $pdo->commit();
+        } catch (PDOException $e){ // erreur lors de l'insertion
+            $pdo->rollBack();
+            return false;
+        }
+        return true;
+    }
 }

@@ -219,7 +219,7 @@ class ComptesService {
      *            la personne est externe
      * @return string l'id de la personne ou -1 si la création a échouée
      */
-    private static function creerPersonne(PDO $pdo, string $nom, string $prenom,
+    public static function creerPersonne(PDO $pdo, string $nom, string $prenom,
                                           ?string $tel, int $estExterne): string {
 
         $idPersonne = -1; // pour échec de la création de la personne

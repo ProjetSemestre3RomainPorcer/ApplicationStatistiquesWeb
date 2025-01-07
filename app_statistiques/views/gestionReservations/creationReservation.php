@@ -14,7 +14,7 @@
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
         <!-- Scripts JS -->
-        <script src="/app_statistiques/views/scripts/gestionErreurCreation.js" defer></script>
+        <script src="/app_statistiques/views/scripts/gestionCreationReservation.js" defer></script>
     </head>
 
     <body>
@@ -73,6 +73,13 @@
                                 } ?> 
                             </select>    
                         </div>
+                        <div class="col-12 col-md-6 col-lg-4 mb-2 mb-md-none">
+                            <label for="details">Détails</label><br>
+                            <input class="form-control col-12" type='text'
+                                    name="details" id="details"
+                                    value='<?= isset($details) ? htmlspecialchars($details) : ""; ?>' 
+                                    max-length="255" required>
+                        </div>
                     </div>
                     <div class="row p-3"> <!-- Champs de saisie -->
                         <!-- Temps -->
@@ -82,6 +89,47 @@
                                     name="date" id="date"
                                     value='<?= isset($date) ? htmlspecialchars($date) : ""; ?>' 
                                     required>
+                        </div>
+
+                        <div class="col-12 col-md-6 col-lg-4 mb-2 mb-md-none">
+                            <label for="heureDebut">Heure de début</label><br>
+                            <input class="form-control col-12" type="time" 
+                                    name="heureDebut" id="heureDebut"
+                                    value="<?= isset($heureDebut) ? htmlspecialchars($heureDebut) : ""; ?>" 
+                                    required>
+                        </div>
+
+                        <div class="col-12 col-md-6 col-lg-4 mb-5">
+                            <label for="heureFin">Heure de fin</label><br>
+                            <input class="form-control col-12" type="time" 
+                                    name="heureFin" id="heureFin"
+                                    value="<?= isset($heureFin) ? htmlspecialchars($heureFin) : ""; ?>" >
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-2">
+                            <label for="intervenantExterieur">Intervenant extérieur ?</label>
+                        </div>
+                        <div class="col-1">
+                            <input class="form-control" type="checkbox" 
+                                   name="intervenantExterieur" id="intervenantExterieur"
+                            <?php 
+                                if(isset($intervenantExterieur) && $intervenantExterieur == "on") {
+                                    echo ' checked ';
+                                }
+                            ?>
+                            >
+                        </div>
+                    </div>
+                    <div class="row p-3" id="zoneIntervenant">
+                        <!-- Informations personnelles -->
+                        <div class="col-md-6 col-lg-4 mb-2 mb-md-none">
+                            <label for="name">Nom</label><br>
+                            <input class="form-control col-12" type='text'
+                                    name="lastname" id="lastname"
+                                    value='<?= isset($nom) ? htmlspecialchars($nom) : ""; ?>' 
+                                    placeholder='ex: Dupont'
+                                    maxlength="50">
 
                             <!-- Message d'erreur de saisie -->
                             <p class="text-danger text-italic" id="lastnameError">
@@ -94,11 +142,12 @@
                         </div>
 
                         <div class="col-12 col-md-6 col-lg-4 mb-2 mb-md-none">
-                            <label for="heureDebut">Heure de début</label><br>
-                            <input class="form-control col-12" type="time" 
-                                    name="heureDebut" id="heureDebut"
-                                    value="<?= isset($heureDebut) ? htmlspecialchars($heureDebut) : ""; ?>" 
-                                    required>
+                            <label for="firstname">Prénom</label><br>
+                            <input class="form-control col-12" type="text" 
+                                    name="firstname" id="firstname"
+                                    value="<?= isset($prenom) ? htmlspecialchars($prenom) : ""; ?>" 
+                                    placeholder="ex: Jean"
+                                    maxlength="50">
                                     
                             <!-- Message d'erreur de saisie -->
                             <p class="text-danger text-italic" id="firstnameError">
@@ -111,19 +160,30 @@
                         </div>
 
                         <div class="col-12 col-md-6 col-lg-4 mb-5">
-                            <label for="heureFin">Heure de fin</label><br>
-                            <input class="form-control col-12" type="time" 
-                                    name="heureFin" id="heureFin"
-                                    value="<?= isset($heureFin) ? htmlspecialchars($heureFin) : ""; ?>" >
+                            <label for="phone">N° de Téléphone</label><br>
+                            <input class="form-control col-12" type="text" 
+                                    name="phone" id="phone"
+                                    value="<?= isset($tel) ? htmlspecialchars($tel) : ""; ?>" 
+                                    placeholder="ex: 0666666666"
+                                    maxlength="10">
                                     
                             <!-- Message d'erreur de saisie -->
                             <p class="text-danger text-italic" id="phoneError">
-                            <?php if (isset($tel) && !preg_match('/^[0-9]{4}$/', $tel)) {
-                                    echo 'Le numéro de téléphone doit avoir 4 chiffres'; 
+                            <?php if (isset($tel) && !preg_match('/^[0-9]{10}$/', $tel)) {
+                                    echo 'Le numéro de téléphone doit avoir 10 chiffres'; 
                             } ?>
                             </p>
                         </div>
 
+                        <div class="col-12 col-md-6 col-lg-4 mb-5">
+                            <label for="organisme">Organisme</label><br>
+                            <input class="form-control col-12" type="text" 
+                                    name="organisme" id="organisme"
+                                    value="<?= isset($organisme) ? htmlspecialchars($organisme) : ""; ?>" 
+                                    maxlength="255">
+                        </div>
+                    </div>
+                    <div class="row p-3">
                         <!-- Bouton de validation/annulation -->
                         <div class="col-12 d-flex flex-row-reverse">
                             <button type="submit" name="create"
