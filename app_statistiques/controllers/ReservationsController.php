@@ -128,7 +128,7 @@ class ReservationsController {
             header("Location: index.php?controller=Authentification");
             exit();
         }
-        
+
         /* On renverra la vue de la consultation si tout se déroule bien */
         $view = $this->index($pdo);
 
@@ -137,21 +137,25 @@ class ReservationsController {
         $userId = $_SESSION["id"] ?: "";
 
         /* Vérification que la réservation existe et ne soit pas réservée */
+        // TODO erreur BD
         if ($resaId == "" 
             || !$this->reservationsService->isValidReservationId($pdo, $resaId)) {
             // Cette réservation n'existe pas dans la BDD ou est érronée
             $view->setVar('toastType', 'error');
             $view->setVar('toastMessage', 
                           "La réservation à supprimer n'existe pas ou plus.");
-        } else if (!$this->reservationsService->isUsersReservation($pdo, 
-                                                                   $userId, 
-                                                                   $resaId)) {
+        // TODO erreur BD
+        } else if (!$this->reservationsService
+                         ->isUsersReservation($pdo, $userId, $resaId)) {
+
             // Ce n'est pas une réservation de l'utilisateur
             $view->setVar('toastType', 'error');
             $view->setVar('toastMessage', 
                           "La réservation à supprimer n'est pas associée"
                           . " à ce compte ! $userId , $resaId");
+
         } else { // La réservation existe et n'est pas réservée 
+            // TODO erreur BD
             $this->reservationsService->deleteReservation($pdo, $resaId);
             $view = $this->index($pdo); // La page a été actualisée
             $view->setVar('toastType', 'success');

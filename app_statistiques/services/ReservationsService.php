@@ -141,12 +141,11 @@ class ReservationsService {
 
     /**
      * Vérifie si l'id passé en paramètre est celui d'une réservation
-     * @param \PDO $pdo la connexion à la BDD
+     * @param PDO $pdo la connexion à la BDD
      * @param int $resaId l'id de la réservation à vérifier
      * @return bool vrai ssi l'id de la réservation est valide
      */
     public function isValidReservationId(PDO $pdo, int $resaId): bool {
-       
         $isValidResaId = false;
         $sql = "SELECT DISTINCT id FROM Reservation";
 
@@ -165,7 +164,7 @@ class ReservationsService {
     /**
      * Vérifie si l'id de l'utilisateur est associé à la réservation 
      * liée à l'id de réservation donné
-     * @param \PDO $pdo la connexion à la BDD
+     * @param PDO $pdo la connexion à la BDD
      * @param int $userId l'id de l'utilisateur connecté
      * @param int $resaId l'id de la réservation
      * @return bool vrai ssi l'utilisateur est à l'origine de la réservation
