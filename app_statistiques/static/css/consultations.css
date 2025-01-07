@@ -90,22 +90,9 @@
 
 .date-hour-container {
     display: flex;
-    justify-content: space-between;
 }
 
 .action-column {
     /* Permet d'eviter de supperposer les boutons d'action */
     min-width: 100px;
-}
-
-@media screen and (max-width: 767px) {
-    .date-hour-container {
-        flex-direction: column;
-    }
-}
-
-@media screen and (min-width: 1200px) {
-    .date-hour-container {
-        justify-content: space-around;
-    }
 }

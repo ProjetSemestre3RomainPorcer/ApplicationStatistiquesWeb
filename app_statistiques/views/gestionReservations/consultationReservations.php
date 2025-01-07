@@ -104,13 +104,13 @@
                             <p id="room-filter-error" class="error-message"></p>
                         </div>
                         
-                        <div class="date-hour-container">
-                            <div class="date-container gap-4">
+                        <div class="date-hour-container flex-column flex-lg-row justify-content-lg-between justify-content-xl-start">
+                            <div class="date-container gap-4 me-xl-5 pe-xl-3">
                                 <div>
                                     <label for="min-date-filter" class="me-2">Entre le :</label>
                                     <input type="date" name="dateMin" id="min-date-filter"
                                         class="form-control"
-                                        value="<?= isset($_POST["dateMin"]) ? htmlspecialchars($_POST["dateMin"]) : ""?>">
+                                        value="<?= isset($_POST["dateMin"]) ? htmlspecialchars($_POST["dateMin"]) : "" ?>">
                                     <p id="min-date-filter-error" class="error-message"></p>
                                 </div>
                                 
@@ -118,10 +118,10 @@
                                     <label for="max-date-filter" class="me-2"> Et le :</label>
                                     <input type="date" name="dateMax" id="max-date-filter"
                                         class="form-control"
-                                        value="<?= isset($_POST["dateMax"]) ? htmlspecialchars($_POST["dateMax"]) : ""?>">
+                                        value="<?= isset($_POST["dateMax"]) ? htmlspecialchars($_POST["dateMax"]) : "" ?>">
                                 </div>
                             </div>
-                            <div class="hour-container gap-4">
+                            <div class="hour-container gap-4 ms-xl-5">
                                 <div>
                                     <label for="min-hour-filter" class="me-2">Depuis </label>
                                     <input type="time" name="hourMin" id="min-hour-filter"
