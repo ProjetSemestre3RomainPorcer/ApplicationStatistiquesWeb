@@ -48,7 +48,8 @@ function changeNameFilterState() {
 /* Validité du nom */
 nameFilter.addEventListener("input", () => {
     if (nameFilter.value.length > 150) {
-        nameFilterError.innerHTML = "Le nom de l'employé  doit être inférieur à 150 caractères";
+        nameFilterError.innerHTML
+        = "Le nom de l'employé  doit être inférieur à 150 caractères";
     } else {
         nameFilterError.innerHTML = "";
     }
@@ -57,7 +58,8 @@ nameFilter.addEventListener("input", () => {
 /* Validité de la salle */
 roomFilter.addEventListener("input", () => {
     if (roomFilter.value.length > 150) {
-        roomFilterError.innerHTML = "Le nom de la salle doit être inférieur à 150 caractères";
+        roomFilterError.innerHTML
+        = "Le nom de la salle doit être inférieur à 150 caractères";
     } else {
         roomFilterError.innerHTML = "";
     }
@@ -73,13 +75,10 @@ maxDateFilter.addEventListener("blur", dateFiltersCheck);
  * @param event les données du champ de saisi
  */
 function dateFiltersCheck(event = null) {
-    
     /* Récupération des données saisies par l'utilisateur */
     if (event == null) { // la méthode est appelée sans les champs
-
         minDateInput = minDateFilter.value;
         maxDateInput = maxDateFilter.value;
-        console.log(minDateFilter);
     } else if (event.srcElement.name == "dateMin") {
         minDateInput = event.target.value;
     } else if (event.srcElement.name == "dateMax") {
@@ -96,7 +95,6 @@ function dateFiltersCheck(event = null) {
     }
 }
 
-
 /* Cohérence des heures */
 minHourFilter.addEventListener("blur", hourFiltersCheck);
 maxHourFilter.addEventListener("blur", hourFiltersCheck);
@@ -107,7 +105,6 @@ maxHourFilter.addEventListener("blur", hourFiltersCheck);
  * @param event les données du champ de saisi
  */
 function hourFiltersCheck(event = null) {
-    
     /* Récupération des données saisies par l'utilisateur */
     if (event == null) { // la méthode est appelée sans les champs
         minHourInput = minHourFilter.value;
@@ -122,7 +119,7 @@ function hourFiltersCheck(event = null) {
         && maxHourInput != undefined && maxHourInput != ""
         && minHourInput > maxHourInput) { // Cas limite
         
-        minHourFilterError.innerHTML =   "Horaires incorrectes";
+        minHourFilterError.innerHTML = "Horaires incorrectes";
     } else {
         minHourFilterError.innerHTML = "";
     }

@@ -21,5 +21,6 @@ new Choices(activityFilterId, {
 });
 
 /* Ajout d'un id à une div de choices */
-choicesDivActivity = document.getElementById("activity-filter").parentElement.parentElement;
+choicesDivActivity
+= document.getElementById("activity-filter").parentElement.parentElement;
 choicesDivActivity.id = "choices-activity-filter";
