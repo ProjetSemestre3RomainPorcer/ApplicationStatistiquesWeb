@@ -128,7 +128,6 @@ class ReservationsService {
      *         inaccessible
      */
     public function getActivites(PDO $pdo): ?PDOStatement {
-        sleep(5);
         $sql = "SELECT id, nomActivite
                 FROM Activite";
         try {
