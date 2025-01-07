@@ -103,7 +103,7 @@ class ReservationsService {
         }
 
         // tri
-        $sql .= " ORDER BY date";
+        $sql .= " ORDER BY date DESC, ir.nom";
 
         try {
             $stmt = $pdo->prepare($sql);
