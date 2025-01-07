@@ -69,13 +69,20 @@ class ReservationsController {
          * Récupération des réservations de tous les utilisateurs
          * ou de celui connecté 
          */
-        // TODO gérer erreur !
-        $vue->setVar("recherche",
-                     $this->reservationsService
-                          ->getReservations($pdo, $userId, 
-                                            $employeeName, $activityName, 
-                                            $roomName, $minDate,
-                                            $maxDate, $minHours, $maxHours));
+        $resultatRecherche = $this->reservationsService->getReservations(
+                          $pdo, $userId, 
+                          $employeeName, $activityName, 
+                          $roomName, $minDate,
+                          $maxDate, $minHours, $maxHours
+        );
+
+        if ($resultatRecherche !== null) {
+            $vue->setVar("recherche", $resultatRecherche);
+        } else {
+            $vue = new View("views/erreur");
+            $vue->setVar("codeErreur", "503");
+            $vue->setVar("nomErreur", "Interaction interrompue");
+        }        
 
         return $vue;
     }
@@ -97,25 +104,36 @@ class ReservationsController {
 
     /* TODO : Modification d'une réservation */
 
+    /**
+     * Tente de supprimer une réservation de la liste des réservations.
+     * Les seules personnes ayant le droit de supprimer une réservation
+     * sont les utilisateurs ayant effectués la réservation
+     * @param \PDO $pdo la connexion à la base de données
+     * @return \yasmf\View la vue à afficher
+     */
     public function delete(PDO $pdo): View {
         /* On renverra la vue de la consultation si tout se déroule bien */
         $view = $this->index($pdo);
 
         /* Récupération de la réservation à supprimer et de l'id de session*/
         $resaId = HttpHelper::getParam("resaId") ?: "";
-        $userId = HttpHelper::getParam("userId") ?: "";
+        $userId = $_SESSION["id"] ?: "";
 
         /* Vérification que la réservation existe et ne soit pas réservée */
-        if ($resaId == "" || !$this->reservationsService->isValidReservationId($pdo, $resaId)) {
+        if ($resaId == "" 
+            || !$this->reservationsService->isValidReservationId($pdo, $resaId)) {
             // Cette réservation n'existe pas dans la BDD ou est érronée
             $view->setVar('toastType', 'error');
             $view->setVar('toastMessage', 
                           "La réservation à supprimer n'existe pas ou plus.");
-        } else if (!$this->reservationsService->isUsersReservation($pdo, $userId, $resaId)) {
+        } else if (!$this->reservationsService->isUsersReservation($pdo, 
+                                                                   $userId, 
+                                                                   $resaId)) {
             // Ce n'est pas une réservation de l'utilisateur
             $view->setVar('toastType', 'error');
             $view->setVar('toastMessage', 
-                          "La réservation à supprimer n'est pas associée à ce compte ! $userId , $resaId");
+                          "La réservation à supprimer n'est pas associée"
+                          . " à ce compte ! $userId , $resaId");
         } else { // La réservation existe et n'est pas réservée 
             $this->reservationsService->deleteReservation($pdo, $resaId);
             $view = $this->index($pdo); // La page a été actualisée
