@@ -124,6 +124,14 @@ input[type="number"] {
     padding: 3px 3px 3.75px!important;
     min-width: 200px;
 }
+@media screen and (min-width: 600px) {
+    .choices__inner {
+        width: auto!important;
+    }
+}
+.choices__input {
+    background-color: var(--secondary)!important;
+}
 
 .date-container {
     display: flex;
