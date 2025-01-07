@@ -30,16 +30,18 @@ checkboxReservationsPersonnelles.addEventListener("input", changeNameFilterState
 /* Vérification des filtres au rechargement de la page */
 dateFiltersCheck();
 hourFiltersCheck();
+changeNameFilterState();
 
 function changeNameFilterState() {
     if (checkboxReservationsPersonnelles.checked) {
         filtreNomEmploye.disabled = true;
-        filtreNomEmploye.style.opacity = 0.5;
         filtreNomEmploye.placeholder = "";
+        filtreNomEmploye.classList.add("filtre-desactive")
     } else {
         filtreNomEmploye.disabled = false;
         filtreNomEmploye.style.opacity = 1;
         filtreNomEmploye.placeholder = "ex: John Doe";
+        filtreNomEmploye.classList.remove("filtre-desactive")
     }
 }
 

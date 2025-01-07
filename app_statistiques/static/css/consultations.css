@@ -43,8 +43,19 @@
     font-weight: bold;
 }
 
+.filtre-desactive {
+    background-color: darkgrey!important;
+    cursor: not-allowed;
+}
+
 #name-filter {
     transition: 0.25s ease-in-out;
+}
+
+.choices__inner {
+    min-height: auto!important;
+    height: 35px!important;
+    padding: 3px 3px 3.75px!important;
 }
 
 .action-column {

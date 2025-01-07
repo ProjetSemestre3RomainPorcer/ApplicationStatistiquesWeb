@@ -19,6 +19,10 @@
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
+        <!-- Choice JS -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css">
+        <script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js"></script>        
+        <script src="/app_statistiques/views/scripts/ListesDeroulantes/consultationResa.js" defer></script>
         <!-- Scripts JS pour la gestion des pop-up -->
         <script src="/app_statistiques/views/scripts/gestionModals.js" defer></script>
         <script src="/app_statistiques/views/scripts/consultationResa.js" defer></script>
@@ -62,7 +66,6 @@
                             <?= isset($_POST["own-reservation"]) ? " checked" : ""?>>
                         </div>
 
-                        <?php if (!isset($_POST["own-reservation"])) { ?>
                         <div class="mb-2 col-md-4 col-sm-12">
                             <label for="name-filter" class="me-2">Employé :</label>
                             <input type="text" name="employeeName" id="name-filter"
@@ -71,22 +74,23 @@
                             <p id="name-filter-error" class="error-message"></p>
 
                         </div>
-                        <?php } ?>
 
-                        <div class="mb-2 col-md-4  col-sm-12">
+                        <div class="mb-2 col-lg-4 col-md-4 col-6 activity-filter-container">
                             <label for="activity-filter" class="me-2">Activité :</label>
-                            <select name="activityName" id="activity-filter">
-                                <option value=''>Sélectionnez une activité</option>
-                                <?php 
-                                while ($activite = $listeActivites->fetch()) {
-                                    echo '<option value='.$activite["nomActivite"];
-                                    if (isset($_POST["activityName"]) && $_POST["activityName"] == $activite["nomActivite"]) {
-                                        echo ' selected ';
+                            <div class="activity-select-container">
+                                <select name="activityName" id="activity-filter">
+                                    <option value=''>Sélectionnez une activité</option>
+                                    <?php 
+                                    while ($activite = $listeActivites->fetch()) {
+                                        echo '<option value='.$activite["nomActivite"];
+                                        if (isset($_POST["activityName"]) && $_POST["activityName"] == $activite["nomActivite"]) {
+                                            echo ' selected ';
+                                        }
+                                        echo '>'.htmlspecialchars($activite["nomActivite"]).'</option>';
                                     }
-                                    echo '>'.htmlspecialchars($activite["nomActivite"]).'</option>';
-                                }
-                                ?>
-                            </select>
+                                    ?>
+                                </select>
+                            </div>
                             <p id="activity-filter-error" class="error-message"></p>
                         </div>
                         
