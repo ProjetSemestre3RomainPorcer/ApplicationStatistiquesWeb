@@ -53,8 +53,9 @@ class SallesController {
 
         $vue = new View("views/gestionSalles/consultationSalles");
 
-        /* Passage des informations des listes */
+        /* Passage des informations */
         $vue->setVar("logiciels", $logiciels);
+        $vue->setVar("isAdmin", AuthentificationController::isUserAdmin());
 
         /* Récupération des filtres */
         $identifiant = HttpHelper::getParam("identifiant") ?: "";
