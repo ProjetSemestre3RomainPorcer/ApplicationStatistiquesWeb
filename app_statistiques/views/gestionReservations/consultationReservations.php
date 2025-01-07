@@ -21,11 +21,12 @@
 
         <!-- Choice JS -->
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css">
-        <script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js"></script>        
-        <script src="/app_statistiques/views/scripts/ListesDeroulantes/consultationResa.js" defer></script>
+        <script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js"></script>  
+
+        <script src="/app_statistiques/views/scripts/listesDeroulantes/consultationReservations.js" defer></script>
         <!-- Scripts JS pour la gestion des pop-up -->
         <script src="/app_statistiques/views/scripts/gestionModals.js" defer></script>
-        <script src="/app_statistiques/views/scripts/consultationResa.js" defer></script>
+        <script src="/app_statistiques/views/scripts/consultationReservations.js" defer></script>
     </head>
 
     <body>
