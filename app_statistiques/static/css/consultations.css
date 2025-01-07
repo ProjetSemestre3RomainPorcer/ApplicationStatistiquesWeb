@@ -86,3 +86,58 @@ input[type="number"] {
 .installedSoftwaresList {
     width: 80%;
 }
+
+/* Consultation des réservations */
+.filtre-desactive {
+    background-color: darkgrey!important;
+    cursor: not-allowed;
+}
+
+#name-filter {
+    transition: 0.25s ease-in-out;
+}
+
+.activity-select-container {
+    width: 65%;
+}
+
+#activity-filter-container {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    flex-wrap: nowrap;
+    flex-direction: row;
+}
+
+#choices-activity-filter {
+    border-radius: 5px;
+}
+
+.choices__placeholder {
+    padding-right: 10px;
+} 
+
+.choices__inner {
+    background-color: var(--secondary)!important;
+    min-height: auto!important;
+    height: 35px!important;
+    padding: 3px 3px 3.75px!important;
+    min-width: 200px;
+}
+
+.date-container {
+    display: flex;
+}
+
+.hour-container {
+    display: flex;
+}
+
+.date-hour-container {
+    display: flex;
+}
+
+.action-column {
+    /* Permet d'eviter de supperposer les boutons d'action */
+    min-width: 100px;
+}

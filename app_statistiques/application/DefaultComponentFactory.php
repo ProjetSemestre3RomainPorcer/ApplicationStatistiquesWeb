@@ -9,6 +9,7 @@ use controllers\SallesController;
 use services\ComptesService;
 use services\ReservationsService;
 use services\SallesService;
+use controllers\ReservationsController;
 use yasmf\ComponentFactory;
 use yasmf\NoControllerAvailableForNameException;
 use yasmf\NoServiceAvailableForNameException;
@@ -33,8 +34,9 @@ class DefaultComponentFactory implements ComponentFactory {
     public function buildControllerByName(string $controller_name): mixed {
         return match ($controller_name) {
             "Home" => $this->buildHomeController(),
-            "Comptes" => $this->buildComptesController(),
             "Authentification" => $this->buildAuthentificationController(),
+            "Comptes" => $this->buildComptesController(),
+            "Reservations" => $this->buildReservationsController(),
             "MentionsLegales" => $this->buildMentionsLegalesController(),
             "Salles" => $this->buildSallesController(),
             default => throw new NoControllerAvailableForNameException($controller_name)
@@ -97,6 +99,11 @@ class DefaultComponentFactory implements ComponentFactory {
     /** @return ComptesController le contrôleur de gestion des comptes */
     private function buildComptesController(): ComptesController {
         return new ComptesController($this->buildComptesService());
+    }
+
+    /** @return ComptesController le contrôleur de gestion des comptes */
+    private function buildReservationsController(): ReservationsController {
+        return new ReservationsController($this->buildReservationsService());
     }
 
     /**

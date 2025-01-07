@@ -18,8 +18,8 @@
 
 html, body {
     width: 100%;
-    /* Affichage en flex pour remplir l'espace autour du pied de page */
     height: 100%;
+    /* Affichage en flex pour remplir l'espace autour du pied de page */
     margin: 0;
     display: flex;
     flex-direction: column;
@@ -93,6 +93,9 @@ table {
 }
 thead {
     --bs-table-bg: var(--secondary-hover);
+}
+thead th {
+    align-content: center;
 }
 tfoot {
     --bs-table-bg: var(--secondary);
@@ -181,6 +184,19 @@ input[type="radio"]:checked {
 }
 input[type="radio"]:focus {
     box-shadow: 0 0 0 .2rem var(--primary-shadow)!important;
+}
+
+.form-check-input:checked { /* cases à cocher */
+    background-color: var(--primary)!important;
+    border-color: var(--primary)!important;
+    box-shadow: none!important;
+}
+
+form .error-message {
+    width: 80%;
+    font-size: 14px;
+    color: var(--danger);
+    font-style: italic;
 }
 
 /* Scrollbar */
@@ -303,7 +319,6 @@ footer {
     padding-top: 20px;
     width: 100%;
     justify-content: space-between;
-    align-items: flex-end;
     background-color: var(--secondary);
 }
 
