@@ -32,4 +32,22 @@ class ReservationsService {
 
         return $stmt;
     }
+
+    /**
+     * Récupère les activités
+     *
+     * @param PDO $pdo l'objet pdo
+     * @return PDOStatement les activités
+     */
+    public function getActivites(PDO $pdo): ?PDOStatement {
+        $sql = "SELECT *
+                FROM Activite";
+
+        try {
+            $stmt = $pdo->query($sql);
+            return $stmt;
+        } catch (PDOException $e) {
+            return null;
+        }
+    }
 }
