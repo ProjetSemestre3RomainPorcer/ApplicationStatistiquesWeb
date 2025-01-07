@@ -242,18 +242,33 @@ class SallesService {
 
     /**
      * Tente de supprimer la salle associée à l'id donné de la BDD
+     * ainsi que les logiciels qui sont installés dans ladite salle
      * @param \PDO $pdo la connexion à la BDD
      * @param int $roomId L'id de la salle à supprimer de la BDD
      * @return bool vrai ssi la salle a bien été supprimée
      */
     public function deleteRoom(PDO $pdo, int $roomId): bool {
         try {
+            /* Transaction pour supprimer la salle puis ses logiciels */
+            $pdo->beginTransaction();
+
+            /* Suppression des logiciels associés à la salle */
+            $sql = "DELETE FROM DetenirLogiciel WHERE idSalle = :idSalle";
+            $stmt = $pdo->prepare($sql);
+            $stmt->bindParam("idSalle", $roomId);
+            $stmt->execute();
+
+            /* Suppression de la salle */
             $sql = "DELETE FROM Salle WHERE id = :roomId";
             $stmt = $pdo->prepare($sql);
             $stmt->bindParam("roomId", $roomId);
             $stmt->execute();
+
+            /* Les requêtes n'ont pas causé d'erreurs */
+            $pdo->commit();
             return true; // Aucune erreur n'est parvenue
-        } catch (PDOException $pdo) {
+        } catch (PDOException $pbBDD) {
+            $pdo->rollBack();
             return false;
         }
     }

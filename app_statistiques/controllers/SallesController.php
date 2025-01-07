@@ -144,17 +144,25 @@ class SallesController {
                           "La salle à supprimer n'existe pas ou plus.");
             
         } else if ($this->sallesService->isRoomReserved($pdo, $roomId)) {
-            // TODO ?? Mettre dans le toast le nom de la salle concernée ??
             $view->setVar('toastType', 'error');
             $view->setVar('toastMessage', 
                           "La salle est réservée et ne peux pas être supprimée !");
         
         } else { // La salle existe et n'est pas réservée 
-            $this->sallesService->deleteRoom($pdo, $roomId);
-            $view = $this->index($pdo); // La page a été actualisée
-            $view->setVar('toastType', 'success');
-            $view->setVar('toastMessage', 
-                          "La salle a été supprimée avec succès !");
+            $hasWorked = $this->sallesService->deleteRoom($pdo, $roomId);
+
+            if ($hasWorked) {
+                $view = $this->index($pdo); // La page a été actualisée
+                $view->setVar('toastType', 'success');
+                $view->setVar('toastMessage', 
+                              "La salle a été supprimée avec succès !");
+            } else {
+                $view = $this->index($pdo); // La page a été actualisée
+                $view->setVar('toastType', 'error');
+                $view->setVar('toastMessage', 
+                              "La suppression n'a pas aboutie");
+            }
+
 
         }
         return $view;
