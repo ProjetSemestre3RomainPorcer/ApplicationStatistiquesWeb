@@ -200,10 +200,10 @@ class SallesController {
                 }
             }
 
-            $view->setVar("nomActuel", $nomActuel);
             $view->setVar("toastType", $toastType);
             $view->setVar("toastMessage", $toastMessage);
         }
+        $view->setVar("nomActuel", $nomActuel);
 
         return $view;
     }
