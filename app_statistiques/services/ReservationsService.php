@@ -155,14 +155,19 @@ class ReservationsService {
      * @return bool vrai ssi l'utilisateur est à l'origine de la réservation
      */
     public function isUsersReservation(PDO $pdo, int $userId, int $resaId): bool {
-        $sql = "SELECT idEmploye FROM Reservation WHERE id = :id";
+        $sql = "SELECT u.id 
+                FROM Reservation r
+                INNER JOIN Utilisateur u
+                ON u.idPersonne = r.idEmploye 
+                WHERE r.id = :id";
         try {
             $stmt = $pdo->prepare($sql);
             $stmt->bindParam("id", $resaId);
             $stmt->execute();
 
             $row = $stmt->fetch();
-            return $row["idEmploye"] == $userId;
+            echo "<script>console.log('".var_dump($row)."');</script>";
+            return $row["id"] == $userId;
         } catch (PDOException $e) { 
             return false;
         }
