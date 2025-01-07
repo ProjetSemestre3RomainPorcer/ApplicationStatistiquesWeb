@@ -5,7 +5,7 @@
 ?>
 
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" style="height:initial;">
     <head>
         <meta charset="UTF-8">
         <title><?= $_ENV["nomApplication"] ?> - Réservations</title>
