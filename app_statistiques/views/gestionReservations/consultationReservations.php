@@ -68,6 +68,8 @@
                             <input type="text" name="employeeName" id="name-filter"
                                    placeholder="ex: John Doe" class="form-control"
                                    value="<?= isset($_POST["employeeName"]) ? $_POST["employeeName"] : ""?>">
+                            <p id="name-filter-error" class="error-message"></p>
+
                         </div>
                         <?php } ?>
 
@@ -85,39 +87,44 @@
                                 }
                                 ?>
                             </select>
+                            <p id="activity-filter-error" class="error-message"></p>
                         </div>
                         
                         <div class="mb-2 col-md-4  col-sm-12">
-                            <label for="name-filter" class="me-2">Salle :</label>
+                            <label for="room-filter" class="me-2">Salle :</label>
                             <input type="text" name="roomName" id="room-filter"
                                    placeholder="ex: A7" class="form-control"
                                    value="<?= isset($_POST["roomName"]) ? $_POST["roomName"] : ""?>">
+                            <p id="room-filter-error"></p>
                         </div>
                         
                         <div class="col-12"></div>
                         <div class="mb-2 col-md-3  col-sm-12">
-                            <label for="name-filter" class="me-2">Entre le :</label>
-                            <input type="date" name="dateMin" id="max-date-filter"
+                            <label for="min-date-filter" class="me-2">Entre le :</label>
+                            <input type="date" name="dateMin" id="min-date-filter"
                                    class="form-control"
                                    value="<?= isset($_POST["dateMin"]) ? htmlspecialchars($_POST["dateMin"]) : ""?>">
+                            <p id="min-date-filter-error" class="error-message"></p>
                         </div>
                         
                         <div class="mb-2 col-md-3 col-sm-12">
-                            <label for="name-filter" class="me-2"> Et le :</label>
-                            <input type="date" name="dateMax" id="min-date-filter"
+                            <label for="max-date-filter" class="me-2"> Et le :</label>
+                            <input type="date" name="dateMax" id="max-date-filter"
                                    class="form-control"
                                    value="<?= isset($_POST["dateMax"]) ? htmlspecialchars($_POST["dateMax"]) : ""?>">
                         </div>
 
                         <div class="mb-2 col-md-3 col-sm-12">
-                            <label for="name-filter" class="me-2">Depuis </label>
+                            <label for="min-hour-filter" class="me-2">Depuis </label>
                             <input type="time" name="hourMin" id="min-hour-filter"
                                    class="form-control"
                                    value="<?= isset($_POST["hourMin"]) ? htmlspecialchars($_POST["hourMin"]) : "" ?>">
+                            <p id="min-hour-filter-error" class="error-message"></p>
+
                         </div>
                     
                         <div class="mb-2 col-md-3 col-sm-12">
-                            <label for="name-filter" class="me-2"> Jusqu'à </label>
+                            <label for="max-hour-filter" class="me-2"> Jusqu'à </label>
                             <input type="time" name="hourMax" id="max-hour-filter"
                                    class="form-control"
                                    value="<?= isset($_POST["hourMax"]) ? htmlspecialchars($_POST["hourMax"]) : "" ?>">
@@ -155,7 +162,7 @@
                         <th>Détail</th>
                         <th>Intervenant</th>
                         <th>Organisme</th>
-                        <th>Actions</th>
+                        <th class="action-column">Actions</th>
                     </tr>
                 </thead>
 
@@ -210,7 +217,7 @@
                                         /* Réservation de l'utilisateur */ ?>
                                         data-bs-toggle="modal"
                                         data-bs-target="#modal"
-                                        data-bs-action="<?= $urlController ?>&action=deleteResa&resaId=<?= $ligne["resaId"] ?>"
+                                        data-bs-action="<?= $urlController ?>&action=deleteResa&resaId=<?= htmlspecialchars($ligne["resaId"]) ?>"
                                         data-bs-title="Êtes-vous sûr de vouloir supprimer cette réservation ?"
                                         data-bs-description="<?=
                                             "Vous êtes sur le point de supprimer la réservation de la salle '"

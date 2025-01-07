@@ -158,6 +158,13 @@ tfoot {
     box-shadow: 0 0 0 .2rem #394eac8a!important;
 }
 
+form .error-message {
+    width: 80%;
+    font-size: 14px;
+    color: var(--danger);
+    font-style: italic;
+}
+
 /* Scrollbar */
 ::-webkit-scrollbar {
     width: 6px;

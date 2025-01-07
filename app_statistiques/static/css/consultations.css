@@ -48,6 +48,6 @@
 }
 
 .action-column {
-    /* Permet d'éviter de supperposer les boutons d'action */
+    /* Permet d'eviter de supperposer les boutons d'action */
     min-width: 100px;
 }
