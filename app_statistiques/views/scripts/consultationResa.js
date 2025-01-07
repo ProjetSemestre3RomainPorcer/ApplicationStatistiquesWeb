@@ -20,10 +20,10 @@ minHourFilterError = document.getElementById("min-hour-filter-error");
 maxHourFilterError = document.getElementById("max-hour-filter-error");
 
 /* Variables pour la vérification */
-let minDateInput;
-let maxDateInput;
-let minHourInput;
-let maxHourInput;
+let minDateInput = undefined;
+let maxDateInput = undefined;
+let minHourInput = undefined;
+let maxHourInput = undefined;
 
 checkboxReservationsPersonnelles.addEventListener("input", changeNameFilterState);
 
@@ -56,8 +56,8 @@ nameFilter.addEventListener("input", () => {
 
 /* Validité de la salle */
 roomFilter.addEventListener("input", () => {
-    if (roomFilter.value.length > 50) {
-        roomFilterError.innerHTML = "Le nom de la salle doit être inférieur à 50 caractères";
+    if (roomFilter.value.length > 150) {
+        roomFilterError.innerHTML = "Le nom de la salle doit être inférieur à 150 caractères";
     } else {
         roomFilterError.innerHTML = "";
     }
@@ -76,20 +76,21 @@ function dateFiltersCheck(event = null) {
     
     /* Récupération des données saisies par l'utilisateur */
     if (event == null) { // la méthode est appelée sans les champs
+
         minDateInput = minDateFilter.value;
         maxDateInput = maxDateFilter.value;
+        console.log(minDateFilter);
     } else if (event.srcElement.name == "dateMin") {
         minDateInput = event.target.value;
     } else if (event.srcElement.name == "dateMax") {
         maxDateInput = event.target.value;
     }
 
-    if (minDateInput != undefined 
-        && maxDateInput != undefined
+    if (minDateInput != undefined && minDateInput != ""
+        && maxDateInput != undefined && maxDateInput != ""
         && minDateInput > maxDateInput) { // Cas limite
         
-        minDateFilterError.innerHTML =   "La date de début ne peut pas être" 
-                                       + " supérieur à celle de fin";
+        minDateFilterError.innerHTML =   "Dates incorrectes";
     } else {
         minDateFilterError.innerHTML = "";
     }
@@ -117,12 +118,11 @@ function hourFiltersCheck(event = null) {
         maxHourInput = event.target.value;
     }
 
-    if (minHourInput != undefined 
-        && maxHourInput != undefined
+    if (minHourInput != undefined && minHourInput != ""
+        && maxHourInput != undefined && maxHourInput != ""
         && minHourInput > maxHourInput) { // Cas limite
         
-        minHourFilterError.innerHTML =   "L'heure de début ne peut pas être" 
-                                       + " supérieur à celle de fin";
+        minHourFilterError.innerHTML =   "Horaires incorrectes";
     } else {
         minHourFilterError.innerHTML = "";
     }

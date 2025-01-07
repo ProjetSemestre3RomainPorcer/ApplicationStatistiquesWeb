@@ -137,4 +137,15 @@ class ReservationsService {
             return null;
         }
     }
+
+    /**
+     * Vérifie si les filtres passés en paramètres dans la consultation
+     * sont valides
+     * @param string $nomEmploye le nom de l'employé recherché
+     * @param string $nomSalle le nom de la salle recherché
+     * @return bool vrai ssi les filtres sont valides
+     */
+    public function areFiltresRechercheOk(string $nomEmploye, string $nomSalle): bool {
+        return strlen($nomEmploye) < 150 && strlen($nomSalle) < 150; 
+    }
 }

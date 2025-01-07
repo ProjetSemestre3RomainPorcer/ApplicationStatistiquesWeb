@@ -91,52 +91,53 @@
                                     ?>
                                 </select>
                             </div>
-                            <p id="activity-filter-error" class="error-message"></p>
+                            <p></p> <!--Zone vide pour espacer les zones de manière homogène-->
                         </div>
                         
-                        <div class="mb-2 col-lg-4 col-md-6  col-sm-12">
+                        <div class="mb-2 col-lg-4 col-md-6 col-sm-12">
                             <label for="room-filter" class="me-2">Salle :</label>
                             <input type="text" name="roomName" id="room-filter"
                                    placeholder="ex: A7" class="form-control"
                                    value="<?= isset($_POST["roomName"]) ? $_POST["roomName"] : ""?>">
-                            <p id="room-filter-error"></p>
+                            <p id="room-filter-error" class="error-message"></p>
                         </div>
                         
-                        <div class="col-12"></div>
-                        <div class="mb-2 col-md-3 col-sm-6 col-12">
-                            <label for="min-date-filter" class="me-2">Entre le :</label>
-                            <br class="d-none d-lg-block"> <!-- Rend la mise en page uniforme -->
-                            <input type="date" name="dateMin" id="min-date-filter"
-                                   class="form-control"
-                                   value="<?= isset($_POST["dateMin"]) ? htmlspecialchars($_POST["dateMin"]) : ""?>">
-                            <p id="min-date-filter-error" class="error-message"></p>
+                        <div class="date-hour-container">
+                            <div class="date-container gap-4">
+                                <div>
+                                    <label for="min-date-filter" class="me-2">Entre le :</label>
+                                    <input type="date" name="dateMin" id="min-date-filter"
+                                        class="form-control"
+                                        value="<?= isset($_POST["dateMin"]) ? htmlspecialchars($_POST["dateMin"]) : ""?>">
+                                    <p id="min-date-filter-error" class="error-message"></p>
+                                </div>
+                                
+                                <div>
+                                    <label for="max-date-filter" class="me-2"> Et le :</label>
+                                    <input type="date" name="dateMax" id="max-date-filter"
+                                        class="form-control"
+                                        value="<?= isset($_POST["dateMax"]) ? htmlspecialchars($_POST["dateMax"]) : ""?>">
+                                </div>
+                            </div>
+                            <div class="hour-container gap-4">
+                                <div>
+                                    <label for="min-hour-filter" class="me-2">Depuis </label>
+                                    <input type="time" name="hourMin" id="min-hour-filter"
+                                        class="form-control"
+                                        value="<?= isset($_POST["hourMin"]) ? htmlspecialchars($_POST["hourMin"]) : "" ?>">
+                                    <p id="min-hour-filter-error" class="error-message"></p>
+
+                                </div>
+                            
+                                <div>
+                                    <label for="max-hour-filter" class="me-2"> Jusqu'à </label>
+                                    <input type="time" name="hourMax" id="max-hour-filter"
+                                        class="form-control"
+                                        value="<?= isset($_POST["hourMax"]) ? htmlspecialchars($_POST["hourMax"]) : "" ?>">
+                                </div>
+                            </div>
                         </div>
                         
-                        <div class="mb-2 col-md-3 col-sm-6 col-12">
-                            <label for="max-date-filter" class="me-2"> Et le :</label>
-                            <br class="d-none d-lg-block"> <!-- Rend la mise en page uniforme -->
-                            <input type="date" name="dateMax" id="max-date-filter"
-                                   class="form-control"
-                                   value="<?= isset($_POST["dateMax"]) ? htmlspecialchars($_POST["dateMax"]) : ""?>">
-                        </div>
-
-                        <div class="mb-2 mt-sm-0 mt-4 col-lg-2 offset-lg-1 offset-0 col-md-3 col-sm-6 col-12">
-                            <label for="min-hour-filter" class="me-2">Depuis </label>
-                            <br class="d-none d-lg-block"> <!-- Rend la mise en page uniforme -->
-                            <input type="time" name="hourMin" id="min-hour-filter"
-                                   class="form-control"
-                                   value="<?= isset($_POST["hourMin"]) ? htmlspecialchars($_POST["hourMin"]) : "" ?>">
-                            <p id="min-hour-filter-error" class="error-message"></p>
-
-                        </div>
-                    
-                        <div class="mb-2 col-md-3 col-sm-6 col-12">
-                            <label for="max-hour-filter" class="me-2"> Jusqu'à </label>
-                            <br class="d-none d-lg-block"> <!-- Rend la mise en page uniforme -->
-                            <input type="time" name="hourMax" id="max-hour-filter"
-                                   class="form-control"
-                                   value="<?= isset($_POST["hourMax"]) ? htmlspecialchars($_POST["hourMax"]) : "" ?>">
-                        </div>
 
                         <!-- Bouton d'actions sur les filtres -->
                         <div class="d-flex flex-row gap-3 align-content-center ml-0 ml-md-2 mt-3 mb-5">

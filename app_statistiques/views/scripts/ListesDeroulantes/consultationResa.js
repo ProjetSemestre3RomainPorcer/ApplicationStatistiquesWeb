@@ -4,9 +4,9 @@ new Choices(activityFilterId, {
     
     removeItemButton: true, // Permet de retirer des éléments sélectionnés
     placeholder: true, // Activer l'espace réservé
-    loadingText: 'Chargement des types de matériel...',
-    noResultsText: 'Aucun type de matériel trouvé',
-    noChoicesText: "Il n'y a aucun type de matériel répertorié",
+    loadingText: 'Chargement des salles...',
+    noResultsText: 'Aucune salle correspondante trouvée',
+    noChoicesText: "Il n'y a aucune salle de répertorié",
     itemSelectText: '',
     addItems: true,
     addChoices: false,
