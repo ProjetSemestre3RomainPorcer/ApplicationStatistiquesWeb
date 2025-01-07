@@ -83,10 +83,6 @@ input[type="number"] {
     width: 100%;
 }
 
-.installedSoftwaresList {
-    width: 80%;
-}
-
 /* Consultation des réservations */
 .filtre-desactive {
     background-color: darkgrey!important;
@@ -123,11 +119,6 @@ input[type="number"] {
     height: 35px!important;
     padding: 3px 3px 3.75px!important;
     min-width: 200px;
-}
-@media screen and (min-width: 600px) {
-    .choices__inner {
-        width: auto!important;
-    }
 }
 .choices__input {
     background-color: var(--secondary)!important;
