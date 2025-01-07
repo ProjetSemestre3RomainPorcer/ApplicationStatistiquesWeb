@@ -52,10 +52,27 @@
     transition: 0.25s ease-in-out;
 }
 
+.activity-select-container {
+    width: 65%;
+}
+
+#activity-filter-container {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    flex-wrap: nowrap;
+    flex-direction: row;
+}
+
+.choices__placeholder {
+    padding-right: 10px;
+} 
+
 .choices__inner {
     min-height: auto!important;
     height: 35px!important;
     padding: 3px 3px 3.75px!important;
+    min-width: 200px;
 }
 
 .action-column {

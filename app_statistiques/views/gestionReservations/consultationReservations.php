@@ -66,7 +66,7 @@
                             <?= isset($_POST["own-reservation"]) ? " checked" : ""?>>
                         </div>
 
-                        <div class="mb-2 col-md-4 col-sm-12">
+                        <div class="mb-2 col-lg-4 col-md-6 col-12">
                             <label for="name-filter" class="me-2">Employé :</label>
                             <input type="text" name="employeeName" id="name-filter"
                                    placeholder="ex: John Doe" class="form-control"
@@ -75,9 +75,9 @@
 
                         </div>
 
-                        <div class="mb-2 col-lg-4 col-md-4 col-6 activity-filter-container">
-                            <label for="activity-filter" class="me-2">Activité :</label>
-                            <div class="activity-select-container">
+                        <div class="mb-2 col-lg-4 col-md-6 col-12">
+                            <div id="activity-filter-container">
+                                <label class="me-2" for="choices-activity-filter">Activité :</label>
                                 <select name="activityName" id="activity-filter">
                                     <option value=''>Sélectionnez une activité</option>
                                     <?php 
@@ -94,7 +94,7 @@
                             <p id="activity-filter-error" class="error-message"></p>
                         </div>
                         
-                        <div class="mb-2 col-md-4  col-sm-12">
+                        <div class="mb-2 col-lg-4 col-md-6  col-sm-12">
                             <label for="room-filter" class="me-2">Salle :</label>
                             <input type="text" name="roomName" id="room-filter"
                                    placeholder="ex: A7" class="form-control"
@@ -103,7 +103,7 @@
                         </div>
                         
                         <div class="col-12"></div>
-                        <div class="mb-2 col-md-3  col-sm-12">
+                        <div class="mb-2 col-md-3 col-sm-6 col-12">
                             <label for="min-date-filter" class="me-2">Entre le :</label>
                             <input type="date" name="dateMin" id="min-date-filter"
                                    class="form-control"
@@ -111,14 +111,14 @@
                             <p id="min-date-filter-error" class="error-message"></p>
                         </div>
                         
-                        <div class="mb-2 col-md-3 col-sm-12">
+                        <div class="mb-2 col-md-3 col-sm-6 col-12">
                             <label for="max-date-filter" class="me-2"> Et le :</label>
                             <input type="date" name="dateMax" id="max-date-filter"
                                    class="form-control"
                                    value="<?= isset($_POST["dateMax"]) ? htmlspecialchars($_POST["dateMax"]) : ""?>">
                         </div>
 
-                        <div class="mb-2 col-md-3 col-sm-12">
+                        <div class="mb-2 mt-sm-0 mt-4 col-md-3 col-sm-6 col-12">
                             <label for="min-hour-filter" class="me-2">Depuis </label>
                             <input type="time" name="hourMin" id="min-hour-filter"
                                    class="form-control"
@@ -127,7 +127,7 @@
 
                         </div>
                     
-                        <div class="mb-2 col-md-3 col-sm-12">
+                        <div class="mb-2 col-md-3 col-sm-6 col-12">
                             <label for="max-hour-filter" class="me-2"> Jusqu'à </label>
                             <input type="time" name="hourMax" id="max-hour-filter"
                                    class="form-control"

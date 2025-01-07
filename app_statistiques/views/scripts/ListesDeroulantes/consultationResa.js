@@ -1,13 +1,15 @@
-/* Type de matériel */
+/* Type d'activité */
 const activityFilterId = document.getElementById("activity-filter");
 new Choices(activityFilterId, {
+    
     removeItemButton: true, // Permet de retirer des éléments sélectionnés
     placeholder: true, // Activer l'espace réservé
     loadingText: 'Chargement des types de matériel...',
     noResultsText: 'Aucun type de matériel trouvé',
     noChoicesText: "Il n'y a aucun type de matériel répertorié",
     itemSelectText: '',
-    addChoices: true,
+    addItems: true,
+    addChoices: false,
     addItemText: (value) => {
         return `Appuyez sur entrer pour ajouter <b>"${value}"</b>`;
     },
@@ -18,3 +20,7 @@ new Choices(activityFilterId, {
     position: 'auto',
     searchEnabled: true // Activer la recherche dans le menu déroulant
 });
+
+/* Ajout d'un id à une div de choices */
+choicesDivActivity = document.getElementById("activity-filter").parentElement.parentElement;
+choicesDivActivity.id = "choices-activity-filter";
