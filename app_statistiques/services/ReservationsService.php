@@ -42,12 +42,13 @@ class ReservationsService {
      * @param PDO $pdo le lien avec la base de données
      * @param int $userId l'id de l'utilisateur connecté ssi on ne veut 
      *                    que ses réservations
-     * @return PDOStatement le résultat de la requête
+     * @return PDOStatement le résultat de la requête, null si un problème
+     *                      est survenu dans la récupération des données
      */
     public function getReservations(PDO $pdo, int $userId = -1,
         $employeeName = null, $activityName = null, $roomName = null, 
         $minDate = null, $maxDate = null,
-        $minHours = null, $maxHours = null): ?PDOStatement {
+        $minHours = null, $maxHours = null): PDOStatement {
 
         $sql = "SELECT ir.id AS resaId, idEmploye, ir.nom AS salle, 
                        identiteEmploye AS employe, nomActivite AS activite,
@@ -106,8 +107,7 @@ class ReservationsService {
         // tri
         $sql .= " ORDER BY date DESC, ir.nom";
 
-        try {
-            $stmt = $pdo->prepare($sql);
+        $stmt = $pdo->prepare($sql);
 
             /* Ajout des éventuels paramètres de la recherche */
             foreach ($parametres as $nomParametre => $valeurParametre) {
