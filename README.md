@@ -31,11 +31,11 @@ L'équipe de développement est composée de :
 
 ### Répartition des rôles
 Puisque dans une SAE, les rôles de Product Owner et de Scrum Master peuvent changer selon les itérations :
-| Itération                      | Product Owner          | Scrum Master           |
+| Itération                       | Product Owner          | Scrum Master           |
 | ------------------------------- | ---------------------- | ---------------------  |
 | IT0 (du 29/11/24 au 05/12/24)   | SOLIGNAC Corentin      | PORCER Romain          |
 | IT1 (du 06/12/24 au 19/12/24)   | PORCER Romain          | SOLIGNAC Corentin      |
-| IT2 (du 20/12/24 au 09/01/25)   | MARESCAUX Antoine      | K�lian GRIFFOUL        |
+| IT2 (du 20/12/24 au 09/01/25)   | MARESCAUX Antoine      | GRIFFOUL Kélian        |
 
 ## Ressources
 Board agile : [https://github.com/orgs/SAE3-01-DeveloppementApplication/projects/4](https://github.com/orgs/SAE3-01-DeveloppementApplication/projects/4)
