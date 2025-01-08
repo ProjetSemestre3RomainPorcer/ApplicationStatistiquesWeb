@@ -1,6 +1,9 @@
+const estSalleInformatique = document.getElementById("isTechRoom");
+estSalleInformatique.addEventListener("change", disableTechChoices);
+
 /* Type de matériel */
 const typeMateriel = document.getElementById("typeMateriel");
-new Choices(typeMateriel, {
+const choixTypeMateriel = new Choices(typeMateriel, {
     removeItemButton: true, // Permet de retirer des éléments sélectionnés
     placeholder: true, // Activer l'espace réservé
     loadingText: 'Chargement des types de matériel...',
@@ -20,9 +23,10 @@ new Choices(typeMateriel, {
     searchEnabled: true // Activer la recherche dans le menu déroulant
 });
 
+
 /* Logiciels installés */
 const logicielsInstalles = document.getElementById('logicielsInstalles');
-new Choices(logicielsInstalles, {
+const choixLogiciels = new Choices(logicielsInstalles, {
     removeItemButton: true, // Permet de retirer des éléments sélectionnés
     placeholder: true, // Activer l'espace réservé
     loadingText: 'Chargement des logiciels installés...',
@@ -40,3 +44,16 @@ new Choices(logicielsInstalles, {
     position: 'auto',
     searchEnabled: true // Activer la recherche dans le menu déroulant
 });
+
+/* On désactive les éléments liés à la création d'une salle informatique */
+disableTechChoices(null);
+
+function disableTechChoices(event) {
+    if (event == null || !event.target.checked) {
+        choixLogiciels.disable();
+        choixTypeMateriel.disable();
+    } else {
+        choixLogiciels.enable();
+        choixTypeMateriel.enable();
+    }
+}

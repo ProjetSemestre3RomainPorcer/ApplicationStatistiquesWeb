@@ -477,31 +477,6 @@ class SallesService {
     }
 
     /**
-     * Récupère les types de matériel possibles pour une salle.
-     * 
-     * @param PDO $pdo l'objet pdo lié à la base de données
-     * @return array la liste des types de matériel avec leur identifiant et
-     *         leur nom, ou null si une erreur est survenue
-     */
-    public function getTypesMateriel(PDO $pdo): array {
-        $typeMateiel = [];
-
-        try {
-            $stmt = $pdo->prepare("SELECT id, nom FROM TypeMateriel");
-            $stmt->execute();
-
-            /* Ajout des types à un tableau */
-            while ($type = $stmt->fetch()) {
-                $typeMateiel[$type["id"]] = $type["nom"];
-            }
-        } catch (PDOException $pbExecution) {
-            $typeMateiel = null;
-        }        
-
-        return $typeMateiel;
-    }
-
-    /**
      * Vérifie si le nom de la salle saisi est déjà utilisé dans la
      * base de données par une salle déjà enregistrée
      * @param \PDO $pdo la connexion à la BDD
@@ -528,26 +503,25 @@ class SallesService {
      * @param string $roomCapacity la capacité de la salle créée
      * @param string $hasProjector si la salle a un projecteur
      * @param string $hasXXLScreen si la salle a un écran XXL
-     * @param int $nbComputer le nombre d'ordinateurs dans la salle
+     * @param string $nbComputer le nombre d'ordinateurs dans la salle
      * @param string $hasPrinter si la salle a une imprimante
-     * @param string $materielSelectionne le type de matériel dans la salle
-     * @param array $logicielSelectionnes les logiciels installés dans la salle
-     * @return bool vrai ssi la salle est créée dans la BDD
+     * @return int -1 ssi la salle n'est pas créée dans la BDD
      */
-    public function createNewRoom(PDO $pdo, string $roomName, string $roomCapacity,string $hasProjector, 
-                                  string $hasXXLScreen, int $nbComputer,string $hasPrinter,
-                                 string $materielSelectionne, Array $logicielSelectionnes): bool {
+    public function createNewRoom(PDO $pdo, string $roomName, string $roomCapacity,
+                                  string $hasProjector, string $hasXXLScreen, 
+                                  string $nbComputer, string $hasPrinter): int {
 
         $projector = $hasProjector == "yes" ? 1 : ($hasProjector == "no" ? 0 : null);
         $xxlScreen = $hasXXLScreen == "yes" ? 1 : ($hasXXLScreen == "no" ? 0 : null);
         $printer = $hasPrinter == "yes" ? 1 : ($hasPrinter == "no" ? 0 : null);
+        $nbComputer = $nbComputer != "" ? $nbComputer : null;
 
         $sql = "INSERT INTO Salle(nom, capacite, videoProjecteur, ecranXXL, 
                 nbOrdinateurs, imprimante, idTypeMateriel) 
                 VALUES (:nom, :capacite, :projecteur, :ecranXXL, :nbComputer, 
-                :imprimante, :idMateriel)";
+                :imprimante, NULL)";
 
-        // try {
+        try {
             $stmt = $pdo->prepare($sql);
             $stmt->bindParam("nom", $roomName); 
             $stmt->bindParam("capacite", $roomCapacity); 
@@ -555,23 +529,14 @@ class SallesService {
             $stmt->bindParam("ecranXXL", $xxlScreen); 
             $stmt->bindParam("nbComputer", $nbComputer); 
             $stmt->bindParam("imprimante", $printer); 
-            $stmt->bindParam("idMateriel", $materielSelectionne);
             $stmt->execute();
 
+            var_dump($printer);
             $idSalle = $pdo->lastInsertId();
 
-            foreach ($logicielSelectionnes as $idLogiciel) {
-                $stmt = $pdo->prepare("INSERT INTO DetenirLogiciel(idLogiciel, idSalle)
-                                       VALUES (:idLogiciel, :idSalle)");
-                
-                $stmt->bindParam("idLogiciel", $idLogiciel);
-                $stmt->bindParam("idSalle", $idSalle);
-                $stmt->execute();
-            }
-
-            return true;
-        // } catch (PDOException $pbInsertion) {
-        //     return false;
-        // }
+            return $idSalle;
+        } catch (PDOException $pbInsertion) {
+            return -1;
+        }
     }
 }

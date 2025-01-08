@@ -1,9 +1,17 @@
 /* Récupération des champs de saisie et les zones d'affichage d'erreurs */
 const roomNameInput = document.getElementById('roomName');
 const roomNameError = document.getElementById('roomNameError');
+const checkboxSalleInformatique = document.getElementById("isTechRoom");
+const champNbOrdi = document.getElementById("nbComputer");
+const radiosImprimante = document.getElementsByName("hasPrinter");
 
 const roomCapacityInput = document.getElementById('roomCapacity');
 const roomCapacityError = document.getElementById('roomCapacityError');
+
+/* On désactive les éléments liés à la création d'une salle informatique */
+switchTechRoomFieldState(null);
+
+checkboxSalleInformatique.addEventListener("change", switchTechRoomFieldState);
 
 roomNameInput.addEventListener("input", () => {
   if (roomNameInput.value.length == 0) {
@@ -46,3 +54,24 @@ roomNameInput.addEventListener("input", () => {
       roomNameError.innerHTML = "";
     }
 });
+
+/**
+ * Active ou désactive les filtres concernant
+ * les salles informatiques
+ * @param event le bouton qui a été cliqué 
+ */
+function switchTechRoomFieldState(event) {
+    if (event == null || !event.target.checked) {
+        champNbOrdi.disabled = true;
+        champNbOrdi.classList.add("filtre-desactive");
+        radiosImprimante.forEach(radioImprimante => {
+            radioImprimante.disabled = true;
+        });
+    } else {
+        champNbOrdi.disabled = false;
+        champNbOrdi.classList.remove("filtre-desactive");
+        radiosImprimante.forEach(radioImprimante => {
+            radioImprimante.disabled = false;
+        });
+    }
+}

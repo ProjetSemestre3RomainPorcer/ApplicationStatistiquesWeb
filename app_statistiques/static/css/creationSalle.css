@@ -18,6 +18,21 @@ label {
     border-color: var(--primary);
 }
 
+.filtre-desactive {
+    opacity: 0.6!important;
+    cursor: not-allowed;
+}
+
+.tech-room-container {
+    display: flex;
+    justify-content: flex-start;
+    align-items: baseline;
+}
+
+.tech-room-container input[type='checkbox'] {
+    width: 20px!important;
+}
+
 .radio-label {
     display: flex;
 }

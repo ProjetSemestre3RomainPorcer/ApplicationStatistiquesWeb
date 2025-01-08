@@ -110,18 +110,49 @@ class SallesController {
      * @param \PDO $pdo la connexion à la BDD
      * @return \yasmf\View la vue à renvoyer au routeur
      */
-    public function creer(PDO $pdo = null): View {
+    public function creer(PDO $pdo = null): View {        
+        /* Affichage d'erreur si base de données innaccessible */
+        if ($pdo == null) {
+            $view = new View("views/erreur");
+            $view->setVar("codeErreur", "503");
+            $view->setVar("nomErreur", "Base de données inaccessible");
+            return $view;
+        }
+
+        session_start();
+        /* Redirection vers la connexion si utilisateur non connecté */
+        if (!AuthentificationController::isUserLoggedIn()) {
+            header("Location: index.php?controller=Authentification");
+            exit();
+        }
+        /* Affichage d'erreur si utilisateur non administrateur */
+        if (!AuthentificationController::isUserAdmin()) {
+            $view = new View("views/erreur");
+            $view->setVar("codeErreur", "403");
+            $view->setVar("nomErreur", "Permissions d'administrateur manquantes");
+            return $view;
+        }
+
         $vue = new View("views/gestionSalles/creationSalle");
 
         /* Récupération des données du formulaire */
+        $isTechRoom = HttpHelper::getParam("isTechRoom") ?: "";
         $roomName = HttpHelper::getParam("roomName") ?: "";
         $roomCapacity = HttpHelper::getParam("roomCapacity") ?: "";
-        $nbComputer = HttpHelper::getParam("nbComputer") ?: "";
         $hasProjector = HttpHelper::getParam("hasProjector") ?: "";
         $hasXXLScreen = HttpHelper::getParam("hasXXLScreen") ?: "";
-        $hasPrinter = HttpHelper::getParam("hasPrinter") ?: "";
-        $typeMaterielSelectionne = HttpHelper::getParam("typeMateriel") ?: "";
-        $logicielsSelectionnes = isset($_POST["logicielsInstalles"]) ? $_POST["logicielsInstalles"] : "";
+
+        if ($isTechRoom == 'on') {
+            $nbComputer = HttpHelper::getParam("nbComputer") ?: "";
+            $hasPrinter = HttpHelper::getParam("hasPrinter") ?: "";
+            $typeMaterielSelectionne = HttpHelper::getParam("typeMateriel") ?: "";
+            $logicielsSelectionnes = isset($_POST["logicielsInstalles"]) ? $_POST["logicielsInstalles"] : [];
+        } else {
+            $nbComputer = "";
+            $hasPrinter =  "";
+            $typeMaterielSelectionne = "";
+            $logicielsSelectionnes = [];
+        }
 
         $typesMaterielPossibles = $this->sallesService->getTypesMateriel($pdo);
         $logicielsPossibles = $this->sallesService->getLogiciels($pdo);
@@ -130,14 +161,20 @@ class SallesController {
 
         if ($roomName != "" 
             && !$isRoomNameTaken
-            && is_numeric($roomCapacity) && $roomCapacity > 0
-            && is_numeric($nbComputer) && $nbComputer > 0) {
-                
-                if ($this->sallesService->createNewRoom($pdo, $roomName, $roomCapacity, 
-                                                        $hasProjector, $hasXXLScreen, 
-                                                        $nbComputer, $hasPrinter, 
-                                                        $typeMaterielSelectionne, 
-                                                        $logicielsSelectionnes)) {
+            && is_numeric($roomCapacity) && $roomCapacity > 0) {
+
+                $idSalle 
+                = $this->sallesService
+                        ->createNewRoom($pdo, $roomName, $roomCapacity, 
+                                        $hasProjector, $hasXXLScreen, 
+                                        $nbComputer, $hasPrinter);
+                                                                
+                if ($idSalle > 0
+                    && $this->sallesService
+                            ->updateRoomSoftware($pdo, $idSalle, $logicielsSelectionnes)
+                    && $this->sallesService
+                            ->updateRoomEquipment($pdo, $idSalle, $typeMaterielSelectionne)) {
+
 
                     $vue->setVar('toastType', 'success');
                     $vue->setVar('toastMessage', 
@@ -154,7 +191,7 @@ class SallesController {
                     $vue->setVar("logicielsPossibles", $logicielsPossibles);
                     $vue->setVar("typesMaterielPossibles", $typesMaterielPossibles);
                     $vue->setVar("logicielsSelectionnes", null);
-                    $vue->setVar("typeMaterielSelectionne", null);
+                    $vue->setVar("typeMaterielSelectionne", -1);
                 } else {
                     $vue->setVar('toastType', 'error');
                     $vue->setVar('toastMessage', 
@@ -373,7 +410,6 @@ class SallesController {
                         . 'veuillez vérifier les champs '
                         . 'ou réessayer plus tard.';
                     }
-
                 }
             }
 
@@ -410,9 +446,9 @@ class SallesController {
         } else if (!is_numeric($capacite) || $capacite < 0) {
             $toastMessage = "La capacité doit être un nombre positif.";
         } else if ($nbOrdinateurs != "" // champ saisi non vide
-                    && (!is_numeric($nbOrdinateurs) || $nbOrdinateurs < 0)) {
+                    && !is_numeric($nbOrdinateurs)) {
             $toastMessage
-            = "Le nombre d'ordinateurs doit être un nombre positif.";
+            = "Le nombre d'ordinateurs doit être référencé.";
         } else if ($typeMateriel != null && ctype_space($typeMateriel)) {
             $toastMessage = "Le type de matériel ne peut pas être vide.";
         } else if ($typeMateriel != null && strlen($typeMateriel) > 150) {
