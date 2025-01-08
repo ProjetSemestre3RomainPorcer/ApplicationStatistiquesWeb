@@ -173,7 +173,7 @@
                         <th>Détail</th>
                         <th>Intervenant</th>
                         <th>Organisme</th>
-                        <th class="action-column">Actions</th>
+                        <th>Actions</th>
                     </tr>
                 </thead>
 
@@ -206,17 +206,6 @@
                             ?>
                             <!-- Actions -->
                             <td class="text-center">
-                                <!-- Modification du compte -->
-                                <a class="<?= "fa-regular fa-pen-to-square"
-                                              . ($ligne["idUser"] == $_SESSION["id"]
-                                                 ? "" : " disable") ?>"
-                                    <?php if ($ligne["idUser"] == $_SESSION["id"]) {
-                                        /* Réservation de l'utilisateur */
-                                        echo 'href="' . $urlController;
-                                        echo '&action=edit&reservationId=' . htmlspecialchars($ligne["resaId"]) . '"';
-                                    } ?>>
-                                </a>
-                                
                                 <!--
                                 Suppression de la réservation avec toutes les informations
                                 pour la pop-up de confirmation

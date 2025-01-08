@@ -135,8 +135,3 @@ input[type="number"] {
 .date-hour-container {
     display: flex;
 }
-
-.action-column {
-    /* Permet d'eviter de supperposer les boutons d'action */
-    min-width: 100px;
-}
