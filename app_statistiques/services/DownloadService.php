@@ -157,7 +157,9 @@ class DownloadService {
                     || $salle['logiciels'] != null
                     || ($salle['imprimante'] != null && $salle['imprimante'] != 'non') ) { // c'est une salle informatique
                     
-                    $chaine .= ($salle['nbOrdinateurs'] != null ? $salle['nbOrdinateurs'] : 'non').';'
+                    $chaine .= ($salle['nbOrdinateurs'] !== null 
+                                    ? ($salle['nbOrdinateurs'] > 0 ? $salle['nbOrdinateurs'] : 1) 
+                                    : '').';'
                               .($salle['type'] != null ? $salle['type'] : 'non').';'
                               .($salle['logiciels'] != null ? $salle['logiciels'] : 'non').';'
                               .($salle['imprimante'] != null ? $salle['imprimante'] : 'non');
