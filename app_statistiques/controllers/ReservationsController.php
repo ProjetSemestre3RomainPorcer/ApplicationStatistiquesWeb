@@ -90,25 +90,28 @@ class ReservationsController {
                 && $heureDebut < $heureFin ) {
                 
                 if($this->reservationsService
-                        ->dejaReserve($pdo, $salle, $date, $heureDebut, $heureFin)) {
-                            
+                        ->dejaReserve($pdo, $salle, $date,
+                                      $heureDebut, $heureFin)) {
+
                     $toastMessage 
                     = "La salle est déjà réservée sur cette plage horaire.";
                 } else {
                     $intervenant = $intervenantExterieur == 'on';
-                    if ($intervenant) { // intervenant sélectionné
-                        if ($nom != "" && strlen($nom) < 50
-                            && $prenom != "" && strlen($prenom) < 50 
-                            && ($telephone == null 
-                                || preg_match('/^[0-9]{10}$/', $telephone))) {
-                        
-                            $inserer = true;
-                        }
-                    }  else {
-                        $inserer = true;
+                    $inserer
+                    = !$intervenant
+                      || (/* $intervenant true */
+                          $nom != "" && strlen($nom) < 50
+                          && $prenom != "" && strlen($prenom) < 50 
+                          && ($telephone == null 
+                              || preg_match('/^[0-9]{10}$/', $telephone)));
+
+                    if (!$inserer) {
+                        $toastMessage 
+                        = "Vous devez saisir le nom et le prénom de l'intervenant.";
                     }
                 }
             }
+
             if ($inserer) {
                 /* Insertion */
                 $succes_creation
@@ -124,7 +127,7 @@ class ReservationsController {
                     = "Création réussie. Votre réservation à bien été enregistrée.";
                 } else {
                     $toastMessage 
-                    = "Echec de la création. Veuillez vérifier les champs.";  
+                    = "Echec de la création. Veuillez vérifier les champs.";
                 }
             }
             
@@ -148,5 +151,4 @@ class ReservationsController {
 
         return $view;
     }
-
 }
