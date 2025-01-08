@@ -168,7 +168,7 @@ class SallesController {
         $isValidRoom = !$this->sallesService->isValidRoomId($pdo, $roomId);
         $isRoomBooked = $this->sallesService->isRoomBooked($pdo, $roomId);
 
-        if ($isValidRoom == null || $isRoomBooked == null) {
+        if ($isValidRoom === null || $isRoomBooked === null) {
             $view = new View("views/erreur");
             $view->setVar("codeErreur", "503");
             $view->setVar("nomErreur", "Connexion à la base de 
