@@ -86,7 +86,7 @@ class ReservationsController {
             /* Vérification de la validité des champs */
             $inserer = false;            
             if ($salle != "" && $activite != "" 
-                && $details != "" && strlen($details) < 255 
+                && ($details == "" || strlen($details) < 255)
                 && $heureDebut < $heureFin ) {
                 
                 if($this->reservationsService

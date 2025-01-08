@@ -74,9 +74,7 @@ endHourInput.addEventListener("input", () => {
 });
 
 detailsInput.addEventListener("input", () => {
-    if (detailsInput.value.length == 0) {
-        detailsError.innerHTML = "Veuillez saisir la raison de la réservation";
-    } else if (firstnameInput.value.length > 50) {
+    if (detailsInput.value.length >= 255) {
         detailsError.innerHTML 
         = "La description doit être inférieure à 255 caractères";
     } else {

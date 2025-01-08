@@ -78,7 +78,7 @@
                             <input class="form-control col-12" type='text'
                                     name="details" id="details"
                                     value='<?= isset($details) ? htmlspecialchars($details) : ""; ?>' 
-                                    maxlength="255" required>
+                                    maxlength="255">
                             <!-- Message d'erreur -->
                             <p class="text-danger text-italic" id="detailsError">
                         </div>
