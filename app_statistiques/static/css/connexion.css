@@ -44,12 +44,28 @@
     font-size: 25px;
 }
 .form-control, .form-control:focus {
-    width: 80%!important;
     background-color: var(--background)!important;
+}
+
+.form-control, .login-input:focus {
+    width: 80%!important;
 }
 
 /* Modification du bouton primaire pour la page de connexion */
 .btn-primary {
     font-size: 20px;
     width: 40%;
+}
+
+/* ======================================== */
+
+/* Gestion des zones de saisies des mdp */
+
+.password-group {
+    display: flex;
+    width: 80%!important;
+}
+
+.password-group input{
+    width: 100%!important;
 }

@@ -42,8 +42,10 @@
     <body>
         <?php include 'views/components/header.php'; ?>
 
-        <!-- Pop-up pour confirmer la suppression d'un utilisateur -->
-        <?php include 'views/components/modal.php'; ?>
+        <?php if (isset($isAdmin) && $isAdmin) {
+            /* Pop-up pour confirmer la suppression d'une salle */
+            include 'views/components/modal.php';
+        } /* else l'utilisateur ne peut pas supprimer de salles */ ?>
 
         <!-- Toaster pour message de succès ou d'erreur -->
         <?php
@@ -57,15 +59,17 @@
             <h1 class="col-12">Consultation des salles</h1>
 
             <!-- Bouton d'accès à l'ajout de comptes -->
-            <div class="col-12 mt-4 mt-sm-5">
-                <a href="<?= $urlController ?>&action=creer"
-                   class="btn btn-primary">
-                    <i class="fa-solid fa-plus"></i>
-                    Créer une salle
-                </a>
-            </div>
+            <?php if (isset($isAdmin) && $isAdmin) { ?>
+                <div class="col-12 mt-4 mt-sm-5">
+                    <a href="<?= $urlController ?>&action=create"
+                    class="btn btn-primary">
+                        <i class="fa-solid fa-plus"></i>
+                        Créer une salle
+                    </a>
+                </div>
+            <?php } ?>
 
-            <form class="row mt-4" action="<?= $urlController ?>" method="POST">
+            <form class="row mt-5" action="<?= $urlController ?>" method="POST">
                 <!-- Formulaire des filtres -->
                 <div class="d-flex flex-column flex-md-row gap-4 gap-md-5">
                     <!-- Filtres constants -->
@@ -93,7 +97,7 @@
                 <!-- Bouton d'actions sur les filtres -->
                 <div class="mt-4 d-flex flex-column flex-sm-row gap-4 ml-0 ml-md-2">
                     <!-- Bouton pour afficher les filtres avancés -->
-                    <div class="btn btn-border-primary me-4<?= $hasFiltreAvanceSelectionne ? "" : " collapsed" ?>"
+                    <div class="btn btn-border-primary btnFiltresAvances me-4<?= $hasFiltreAvanceSelectionne ? "" : " collapsed" ?>"
                          data-bs-toggle="collapse"
                          data-bs-target=".advanced-filters-collapse"
                          aria-expanded="<?= $hasFiltreAvanceSelectionne ?>">
@@ -220,7 +224,7 @@
                                 Logiciels installés :
                             </label>
                             
-                            <div class="dropdown show installedSoftwaresList">
+                            <div class="dropdown show">
                                 <!-- Bouton pour afficher la liste de logiciels -->
 
                                 <!-- Champ de sélection avec un placeholder -->
@@ -291,7 +295,9 @@
                             <th>Type de matériel</th>
                             <th>Logiciels</th>
                             <th>Imprimante</th>
-                            <th>Actions</th>
+                            <?php if (isset($isAdmin) && $isAdmin) { ?>
+                                <th>Actions</th>
+                            <?php } /* else l'utilisateur ne peut pas modifier ou supprimer */ ?>
                         </tr>
                     </thead>
 
@@ -341,25 +347,27 @@
                                     <td><?= $imprimante ?></td>
 
                                     <!-- Actions -->
-                                    <td class="text-center">
-                                        <!-- Modification de la salle -->
-                                        <a class="fa-regular fa-pen-to-square"
-                                           href="<?= $urlController ?>&action=edit&roomId=<?= $salle["id"] ?>">
-                                        </a>
-                                        
-                                        <!--
-                                        Suppression de la salle avec toutes les
-                                        informations pour la pop-up de confirmation
-                                        -->
-                                        <a class="fa-regular fa-trash-can"
-                                           data-bs-toggle="modal"
-                                           data-bs-target="#modal"
-                                           data-bs-action="<?= $urlController ?>&action=delete&roomId=<?= $salle["id"] ?>"
-                                           data-bs-title="Êtes-vous sûr de vouloir supprimer la salle <?= $identifiant ?> ?"
-                                           data-bs-description="<?= "Vous êtes sur le point de supprimer la salle "
-                                                                    . $identifiant . ". Cette action est irreversible." ?>">
-                                        </a>
-                                    </td>
+                                    <?php if (isset($isAdmin) && $isAdmin) { ?>
+                                        <td class="text-center">
+                                            <!-- Modification de la salle -->
+                                            <a class="fa-regular fa-pen-to-square"
+                                            href="<?= $urlController ?>&action=edit&roomId=<?= $salle["id"] ?>">
+                                            </a>
+                                            
+                                            <!--
+                                            Suppression de la salle avec toutes les
+                                            informations pour la pop-up de confirmation
+                                            -->
+                                            <a class="fa-regular fa-trash-can"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#modal"
+                                            data-bs-action="<?= $urlController ?>&action=delete&roomId=<?= $salle["id"] ?>"
+                                            data-bs-title="Êtes-vous sûr de vouloir supprimer la salle <?= $identifiant ?> ?"
+                                            data-bs-description="<?= "Vous êtes sur le point de supprimer la salle "
+                                                                        . $identifiant . ". Cette action est irreversible." ?>">
+                                            </a>
+                                        </td>
+                                    <?php } /* else l'utilisateur ne peut pas modifier ou supprimer */ ?>
                                 </tr>
                             <?php } ?>
                         <?php } catch(PDOException $pbRecuperationDonnees) { ?>

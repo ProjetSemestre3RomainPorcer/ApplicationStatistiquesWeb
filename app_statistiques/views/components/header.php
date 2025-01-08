@@ -78,7 +78,8 @@
                                 </a>
                             </li>
                             <li>
-                                <a class="dropdown-item" href="#">
+                                <a class="dropdown-item"
+                                   href="static/files/NoticeAdministrateur.pdf">
                                     Documentation administrateur
                                 </a>
                             </li>

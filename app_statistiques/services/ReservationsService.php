@@ -18,7 +18,9 @@ class ReservationsService {
      * @param string $idUtilisateur id de l'employé
      * @return PDOStatement les réservations à venir de l'employé
      */
-    public function getReservationsFutures(PDO $pdo, string $idUtilisateur): PDOStatement {
+    public function getReservationsFutures(PDO $pdo,
+                                           string $idUtilisateur): PDOStatement {
+
         $sql = "SELECT *
                 FROM informations_reservations
                 WHERE idEmploye = (SELECT idPersonne
@@ -31,5 +33,108 @@ class ReservationsService {
         $stmt->execute();
 
         return $stmt;
+    }
+
+    /**
+     * Récupère toutes les réservations.
+     * 
+     * @param PDO $pdo le lien avec la base de données
+     * @param int $userId l'id de l'utilisateur connecté ssi on ne veut 
+     *                    que ses réservations
+     * @return PDOStatement le résultat de la requête
+     */
+    public function getReservations(PDO $pdo, int $userId = -1,
+        $employeeName = null, $activityName = null, $roomName = null, 
+        $minDate = null, $maxDate = null,
+        $minHours = null, $maxHours = null): ?PDOStatement {
+
+        $sql = "SELECT ir.id AS resaId, idEmploye, ir.nom AS salle, 
+                       identiteEmploye AS employe, nomActivite AS activite,
+                       DATE_FORMAT(date, '%d/%m/%Y') AS date,
+                       heureDebut, heureFin, detail,
+                       identiteIntervenant AS intervenant, organisme,
+                       Utilisateur.id AS idUser
+                FROM informations_reservations ir
+                INNER JOIN Personne
+                ON Personne.id = ir.idEmploye
+                INNER JOIN Utilisateur
+                ON Personne.id = Utilisateur.idPersonne";
+
+        $conditions = $parametres = [];
+
+        if ($userId > -1 && isset($_SESSION["id"])) {
+            /* L'utilisateur ne veut que ses réservations */
+            $conditions[] = "Utilisateur.id = :idUser";
+            $parametres[':idUser'] = $userId;
+        }  else if ($employeeName != "") { // filtre du nom d'employé
+            $conditions[] = "identiteEmploye LIKE :identiteEmploye";
+            $parametres[':identiteEmploye'] = "%" . $employeeName . "%";
+        }
+
+        /* Récupération des conditions possibles */
+        if ($activityName != "") {
+            $conditions[] = "nomActivite LIKE :activite";
+            $parametres[':activite'] = "%" . $activityName . "%";
+        }
+        if ($roomName != "") {
+            $conditions[] = "ir.nom LIKE :salle";
+            $parametres[':salle'] = "%" . $roomName . "%";
+        }
+        if ($minDate != "") { 
+            $conditions[] = "date >= :minDate";
+            $parametres[':minDate'] = $minDate;
+        }
+        if ($maxDate != "") { 
+            $conditions[] = "date <= :maxDate";
+            $parametres[':maxDate'] = $maxDate;
+        }
+        if ($minHours != "") { 
+            $conditions[] = "heureDebut >= :minHours";
+            $parametres[':minHours'] = $minHours;
+        }
+        if ($maxHours != "") { 
+            $conditions[] = "heureFin <= :maxHours";
+            $parametres[':maxHours'] = $maxHours;
+        }
+
+        // traitement des conditions éventuelles
+        if (count($conditions) > 0) {
+            $sql .= " WHERE " . implode(" AND ", $conditions);
+        }
+
+        // tri
+        $sql .= " ORDER BY date DESC, ir.nom";
+
+        try {
+            $stmt = $pdo->prepare($sql);
+
+            /* Ajout des éventuels paramètres de la recherche */
+            foreach ($parametres as $nomParametre => $valeurParametre) {
+                $stmt->bindValue($nomParametre, $valeurParametre);
+            }
+            
+            $stmt->execute();                
+
+            return $stmt;
+        } catch (PDOException $e) {
+            return null;
+        }
+    }
+
+    /**
+     * Récupère toutes les activités
+     * @param PDO $pdo le lien avec la base de données
+     * @return PDOStatement le résultat de la requête ou null si la base est
+     *         inaccessible
+     */
+    public function getActivites(PDO $pdo): ?PDOStatement {
+        $sql = "SELECT id, nomActivite
+                FROM Activite";
+        try {
+            $stmt = $pdo->query($sql);
+            return $stmt;
+        } catch (PDOException $e) {
+            return null;
+        }
     }
 }

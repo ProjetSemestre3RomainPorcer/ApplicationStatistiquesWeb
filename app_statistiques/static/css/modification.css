@@ -4,20 +4,14 @@
     min-width: 42%; /* pour le confort visuel */
 }
 
-.zoneFormulaire input, .zoneFormulaire input:focus,
+.zoneFormulaire input:not([type="radio"]),
+.zoneFormulaire input:not([type="radio"]):focus,
 .zoneFormulaire select, .zoneFormulaire select:focus { /* champs */
     width: 100%!important;
-    background-color: var(--background)!important;
 }
 
-.zoneFormulaire .btn-primary { /* bouton principal */
+.zoneFormulaire :not(.modal-footer) > .btn-primary { /* bouton principal */
     width: 100%;
-}
-
-/* Champs du formulaire de modification */
-.zoneFormulaire label {
-    font-weight: 500;
-    margin-bottom: 2px;
 }
 
 /* Informations supplémentaires d'un label */

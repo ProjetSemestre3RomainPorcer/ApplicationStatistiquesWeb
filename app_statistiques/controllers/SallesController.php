@@ -37,13 +37,6 @@ class SallesController {
             header("Location: index.php?controller=Authentification");
             exit();
         }
-        /* Affichage d'erreur si utilisateur non administrateur */
-        if (!AuthentificationController::isUserAdmin()) {
-            $view = new View("views/erreur");
-            $view->setVar("codeErreur", "403");
-            $view->setVar("nomErreur", "Permissions d'administrateur manquantes");
-            return $view;
-        }
 
         if ($pdo != null) {
             /* Récupération des logiciels que l'on peut filtrer */
@@ -60,8 +53,9 @@ class SallesController {
 
         $vue = new View("views/gestionSalles/consultationSalles");
 
-        /* Passage des informations des listes */
+        /* Passage des informations */
         $vue->setVar("logiciels", $logiciels);
+        $vue->setVar("isAdmin", AuthentificationController::isUserAdmin());
 
         /* Récupération des filtres */
         $identifiant = HttpHelper::getParam("identifiant") ?: "";
@@ -205,5 +199,229 @@ class SallesController {
 
         /* Récupération de la vue */
         return $this->index($pdo);
+    }
+    
+    /**
+     * Action pour modifier une salle.
+     *
+     * @param PDO $pdo l'objet PDO lié à la base de données
+     * @return View la vue de la page de modification
+     */
+    public function edit(PDO $pdo = null): View {        
+        /* Affichage d'erreur si base de données innaccessible */
+        if ($pdo == null) {
+            $view = new View("views/erreur");
+            $view->setVar("codeErreur", "503");
+            $view->setVar("nomErreur", "Base de données inaccessible");
+            return $view;
+        }
+
+        session_start();
+        /* Redirection vers la connexion si utilisateur non connecté */
+        if (!AuthentificationController::isUserLoggedIn()) {
+            header("Location: index.php?controller=Authentification");
+            exit();
+        }
+        /* Affichage d'erreur si utilisateur non administrateur */
+        if (!AuthentificationController::isUserAdmin()) {
+            $view = new View("views/erreur");
+            $view->setVar("codeErreur", "403");
+            $view->setVar("nomErreur", "Permissions d'administrateur manquantes");
+            return $view;
+        }
+
+        $id = HttpHelper::getParam("roomId") ?: "";
+
+        /* Récupération des informations de la base de données */
+        $salle = $this->sallesService->getSalle($pdo, $id)->fetch();
+        if (!$salle) {
+            $view = new View("views/erreur");
+            $view->setVar("codeErreur", "404");
+            $view->setVar("nomErreur", "Salle introuvable");
+            return $view;
+        }
+
+        $logicielsActuels = $this->sallesService->getLogicielsSalle($pdo, $id);
+        $typesMaterielPossibles = $this->sallesService->getTypesMateriel($pdo);
+        $logicielsPossibles = $this->sallesService->getLogiciels($pdo);
+        $isRoomBooked = $this->sallesService->isRoomBooked($pdo, $id);
+
+        if ($salle == null
+            || $logicielsActuels === null
+            || $typesMaterielPossibles == null
+            || $logicielsPossibles == null || $isRoomBooked === null) {
+                
+            $view = new View("views/erreur");
+            $view->setVar("codeErreur", "503");
+            $view->setVar("nomErreur", "Base de données inaccessible");
+            return $view;
+        }
+
+        $view = new View("views/gestionSalles/modificationSalle");
+
+        $view->setVar("typesMaterielPossibles", $typesMaterielPossibles);
+        $view->setVar("logicielsPossibles", $logicielsPossibles);
+
+        $isModificationEnCours = HttpHelper::getParam("edition") != null;
+
+        /* Récupération des informations courantes ou modifiées de la salle */
+        $nomActuel = $salle["nom"];
+        $nom = HttpHelper::getParam("nom") ?: $nomActuel;
+        $capacite = HttpHelper::getParam("capacite") ?: $salle["capacite"];
+        $nbOrdinateurs = $isModificationEnCours
+                         ? HttpHelper::getParam("nbOrdinateurs")
+                         : $salle["nbOrdinateurs"];
+        $typeMateriel = $isModificationEnCours
+                        ? HttpHelper::getParam("typeMateriel")
+                        : $salle["typeMateriel"];
+
+        /* Mise à null si l'élément par défaut est sélectionné */
+        if ($typeMateriel == "null") {
+            $typeMateriel = null;
+        }
+
+        // informations booléennes
+        $videoProjecteur = HttpHelper::getParam("videoProjecteur")
+                           ?: ($salle["videoProjecteur"] === null
+                               ? "unspecified"
+                               : ($salle["videoProjecteur"] == 1 ? "yes" : "no"));
+        $ecranXXL = HttpHelper::getParam("ecranXXL")
+                    ?: ($salle["ecranXXL"] === null
+                        ? "unspecified"
+                        : ($salle["ecranXXL"] == 1 ? "yes" : "no"));
+        $imprimante = HttpHelper::getParam("imprimante")
+                    ?: ($salle["imprimante"] === null
+                        ? "unspecified"
+                        : ($salle["imprimante"] == 1 ? "yes" : "no"));
+
+        // liste de logiciels
+        $logicielsInstalles = $isModificationEnCours
+                              ? $_POST["logicielsInstalles"]
+                              : $logicielsActuels;
+
+        /* Passage des paramètres à la vue */
+        $view->setVar("roomId", $id);
+        $view->setVar("nom", $nom);
+        $view->setVar("capacite", $capacite);
+        $view->setVar("nbOrdinateurs", $nbOrdinateurs);
+        $view->setVar("typeMateriel", $typeMateriel);
+        $view->setVar("videoProjecteur", $videoProjecteur);
+        $view->setVar("ecranXXL", $ecranXXL);
+        $view->setVar("imprimante", $imprimante);
+        $view->setVar("logicielsInstalles", $logicielsInstalles);
+        $view->setVar("isRoomBooked", $isRoomBooked);
+
+        if ($isModificationEnCours) { // formulaire envoyé
+            $toastType = "error"; // type de toast le plus courant
+    
+            /* Vérification de validité des champs */
+            $toastMessage = null; // pour contrôle d'initialisation
+            if (self::areEditedFieldsValid($toastMessage, $nom, $capacite,
+                                           $nbOrdinateurs, $typeMateriel)) {
+
+                $succesModificationMateriel = true; // contrôle d'initialisation
+                $succesModificationLogiciels = true; // contrôle d'initialisation
+
+                $pdo->beginTransaction(); // début transaction
+
+                /* Modification des informations de la salle */
+                $succesModificationInformations
+                = $this->sallesService
+                       ->updateRoomInformation($pdo, $id, $nom, $capacite,
+                                               $videoProjecteur, $ecranXXL,
+                                               $nbOrdinateurs, $imprimante);
+                
+                /* Modification du type de matériel */
+                if ($succesModificationInformations // succès première requête
+                    && $typeMateriel !== $salle["typeMateriel"]) {
+
+                    $succesModificationMateriel
+                    = $this->sallesService
+                           ->updateRoomEquipment($pdo, $id, $typeMateriel);
+                }
+
+                /* Modification des logiciels installés */
+                if ($succesModificationInformations // succès première requête
+                    && $succesModificationMateriel // succès deuxième requête
+                    && ($logicielsInstalles != $logicielsActuels
+                        || $logicielsInstalles === null)) {
+
+                    $succesModificationLogiciels
+                    = $this->sallesService
+                           ->updateRoomSoftware($pdo, $id, $logicielsInstalles);
+                }
+
+                if ($succesModificationInformations
+                    && $succesModificationMateriel
+                    && $succesModificationLogiciels) { // succès des requêtes
+
+                    $pdo->commit(); // fin de transaction
+
+                    /* Message de succès */                        
+                    $toastType = 'success';
+                    $toastMessage = 'Les modifications ont été enregistrées.';
+
+                    $nomActuel = $nom; // actualisation du nom de la salle
+                } else {
+                    $pdo->rollBack(); // fin de transaction
+
+                    if ($succesModificationInformations === null) {
+                        /* Le nom est déjà utilisé */
+                        $toastMessage = "Ce nom de salle est déjà utilisé.";
+                    } else { // erreur d'insertion autre
+                        $toastMessage = 'Une erreur est survenue, '
+                        . 'veuillez vérifier les champs '
+                        . 'ou réessayer plus tard.';
+                    }
+
+                }
+            }
+
+            $view->setVar("toastType", $toastType);
+            $view->setVar("toastMessage", $toastMessage);
+        }
+        $view->setVar("nomActuel", $nomActuel);
+
+        return $view;
+    }
+
+    /**
+     * Vérifie les champs de la modification d'une salle.
+     * Si les champs sont invalides, le message d'erreur est modifié.
+     * 
+     * @param string $toastMessage message d'erreur à créer
+     * @param string $nom nom de la salle
+     * @param string $capacite capacité de la salle
+     * @param string $nbOrdinateurs le nombre d'ordinateurs de la salle
+     * @param string $typeMateriel type de matériel de la salle
+     * @return bool true si les champs sont valides, false sinon
+     */
+    private function areEditedFieldsValid(?string &$toastMessage, string $nom,
+        string $capacite, ?string $nbOrdinateurs, ?string $typeMateriel): bool {
+
+        $erreur = true; // cas le plus fréquent
+
+        /* Vérification de validité des champs */
+        if (strlen($nom) < 1 || ctype_space($nom)) {
+            $toastMessage = "Le nom de la salle ne peut pas être vide.";
+        } else if (strlen($nom) > 150) {
+            $toastMessage
+            = "Le nom de la salle ne peut pas excéder 150 caractères.";
+        } else if (!is_numeric($capacite) || $capacite < 0) {
+            $toastMessage = "La capacité doit être un nombre positif.";
+        } else if ($nbOrdinateurs != "" // champ saisi non vide
+                    && (!is_numeric($nbOrdinateurs) || $nbOrdinateurs < 0)) {
+            $toastMessage
+            = "Le nombre d'ordinateurs doit être un nombre positif.";
+        } else if ($typeMateriel != null && ctype_space($typeMateriel)) {
+            $toastMessage = "Le type de matériel ne peut pas être vide.";
+        } else if ($typeMateriel != null && strlen($typeMateriel) > 150) {
+            $toastMessage
+            = "Le type de matériel ne peut pas excéder 150 caractères.";
+        } else {
+            $erreur = false;
+        }
+
+        return !$erreur;
     }
 }

@@ -156,6 +156,148 @@ class ComptesService {
     }
 
     /**
+     * Crée un compte utilisateur.
+     * 
+     * @param PDO $pdo l'objet pdo
+     * @param string $login l'identifiant de l'utilisateur
+     * @param string $pwd le mot de passe de l'utilisateur
+     * @param int $role le role de l'utilisateur
+     * @param string $nom le nom de l'utilisateur
+     * @param string $prenom le prénom de l'utilisateur
+     * @param string $tel le numéro de téléphone de l'utilisateur
+     * @param bool $creerPersonne true si l'utilisateur n'a pas de
+     *        personne associée, false s'il en a déjà une
+     * @return bool true si l'insertion à réussi, false sinon
+     */
+    public function creerUtilisateur(PDO $pdo, string $login, string $pwd,
+                                     int $role, string $nom, string $prenom,
+                                     ?string $tel, bool $creerPersonne): bool {
+        
+        $pdo->beginTransaction();
+        $idPersonne = -1;
+
+        /* Récupération de l'identifiant de la "Personne" */
+        $idPersonne
+        = $creerPersonne
+          ? ComptesService::creerPersonne($pdo, $nom, $prenom, $tel, 0)
+          /* Personne déjà présente dans la base de données */
+          : ComptesService::getPersonneId($pdo, $nom, $prenom);
+        
+        if ($idPersonne == -1 || $idPersonne === null) { // erreur
+            $pdo->rollBack();
+            return false;
+        }
+
+        try { // tentative d'insertion de l'utilisateur
+            $sql = "INSERT INTO Utilisateur (login, password,
+                                             roleUtilisateur, idPersonne) 
+                    VALUES (:login, :password, 
+                            (SELECT id FROM RoleUtilisateur WHERE id = :role), 
+                            :idPersonne)";
+
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute([ 'login'      => $login,
+                             'password'   => sha1($pwd),
+                             'role'       => $role,
+                             'idPersonne' => $idPersonne ]);
+            $pdo->commit();
+        } catch (PDOException $e){ // erreur lors de l'insertion
+            $pdo->rollBack();
+            return false;
+        }
+        return true;
+    }
+
+    /** 
+     * Crée une personne.
+     * 
+     * @param PDO $pdo l'objet pdo
+     * @param string $nom le nom de la personne
+     * @param string $prenom le prénom de la personne
+     * @param string $tel le numéro de téléphone de la personne
+     * @param int $estExterne 0 si la personne est interne, 1 si
+     *            la personne est externe
+     * @return string l'id de la personne ou -1 si la création a échouée
+     */
+    private static function creerPersonne(PDO $pdo, string $nom, string $prenom,
+                                          ?string $tel, int $estExterne): string {
+
+        $idPersonne = -1; // pour échec de la création de la personne
+        try { // tentative d'insertion de la personne
+            $sql = "INSERT INTO Personne (nom, prenom, telephone, estExterne) 
+                    VALUES (:nom, :prenom, :telephone, :estExterne)";
+
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute([ 'nom'        => $nom,
+                             'prenom'     => $prenom,
+                             'telephone'  => $tel,
+                             'estExterne' => $estExterne ]);
+            $idPersonne = $pdo->lastInsertId();
+        } catch(PDOException $e) {
+            return $idPersonne; // échec de la création donc -1
+        }
+        return $idPersonne;
+    }
+
+    /**
+     * Vérifie si une personne avec les noms et prénoms fournis 
+     * est déjà présente dans la base de données.
+     * 
+     * @param PDO $pdo la connexion à la BD
+     * @param string $nom le nom de la personne
+     * @param string $prenom le prénom de la personne
+     * @return true si la personne existe déjà, false sinon
+     */
+    public function personneExiste(PDO $pdo, string $nom, string $prenom):bool {
+        $doesPersonExists = false; // pour contrôle d'initialisation
+
+        try {
+            /*
+             * On vérifie si une personne avec le même nom et
+             * le même prénom est enregistré dans la base de données.
+             */
+            $sql = "SELECT nom, prenom 
+                    FROM Personne 
+                    WHERE nom LIKE :nom 
+                    AND prenom LIKE :prenom";
+
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute([ 'nom'    => $nom,
+                             'prenom' => $prenom ]);
+
+            /* Si une personne est trouvée alors la personne existe */
+            $doesPersonExists = $stmt->rowCount() != 0;
+        } catch(PDOException $e) {
+            // erreur de base de données
+        }
+        return $doesPersonExists;
+    }
+
+    /**
+     * Vérifie si un utilisateur avec l'identifiant fournis 
+     * est déjà présent dans la base de données.
+     * 
+     * @param PDO $pdo la connexion à la BD
+     * @param string $login l'identifiant de l'utilisateur
+     * @return true si la personne existe déjà, false sinon
+     */
+    public function utilisateurExiste(PDO $pdo, string $login): bool {
+        $doesUserExists = false; // pour contrôle d'initialisation   
+
+        try {
+            $sql = "SELECT login FROM Utilisateur WHERE login LIKE :login";
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute(['login' => $login ]);
+
+            /* Si un utilisateur est trouvé alors l'utilisateur existe */
+            $doesUserExists = $stmt->rowCount() != 0;
+        } catch(PDOException $e) {
+            // erreur base de données
+        }
+        return $doesUserExists;
+    }
+
+    /**
      * Modifie le nom et/ou prénom et/ou numéro de téléphone
      * d'un utilisateur.
      * 
@@ -291,6 +433,56 @@ class ComptesService {
             $stmt->execute();
 
             return $stmt->rowCount() > 0; // utilisateur trouvé ou non
+        } catch (PDOException $pbRequete) {
+            return null;
+        }
+    }
+
+    /**
+     * Récupère l'identifiant d'une personne.
+     * 
+     * @param PDO $pdo l'objet pdo lié à la base de données
+     * @param string $lastname le nom de famille
+     * @param string $firstname le prénom
+     * @return string l'identifiant de la personne, null si elle n'existe pas
+     */
+    public function getPersonneId(PDO $pdo,
+                                  string $lastname, string $firstname): ?string {
+
+        try {
+            $stmt = $pdo->prepare("SELECT id
+                                   FROM Personne
+                                   WHERE nom = :lastname
+                                   AND prenom = :firstname");
+
+            $stmt->bindParam("lastname", $lastname);
+            $stmt->bindParam("firstname", $firstname);
+            $stmt->execute();
+
+            return $stmt->fetch()['id'];
+        } catch (PDOException $pbRequete) {
+            return null;
+        }
+    }
+
+    /**
+     * Vérifie si une personne possède un compte.
+     * 
+     * @param PDO $pdo l'objet pdo lié à la base de données
+     * @param string $personneId l'identifiant de la personne
+     * @return bool true si la personne a un compte, false sinon,
+     *              null en cas d'erreur
+     */
+    public function hasUserAccount(PDO $pdo, string $personneId): ?bool {
+        try {
+            $stmt = $pdo->prepare("SELECT id
+                                   FROM Utilisateur
+                                   WHERE idPersonne = :id");
+
+            $stmt->bindParam("id", $personneId);
+            $stmt->execute();
+
+            return $stmt->fetch() ? true : false;
         } catch (PDOException $pbRequete) {
             return null;
         }
