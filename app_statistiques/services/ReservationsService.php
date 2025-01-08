@@ -208,4 +208,99 @@ class ReservationsService {
             return false;
         }
     }
+
+    /** 
+     * Crée une personne.
+     * 
+     * @param PDO $pdo l'objet pdo
+     * @param string $nom le nom de la personne
+     * @param string $prenom le prénom de la personne
+     * @param string $tel le numéro de téléphone de la personne
+     * @param int $estExterne 0 si la personne est interne, 1 si
+     *            la personne est externe
+     * @return bool true si la réservation est créée, false sinon
+     */
+    public static function creerReservation(PDO $pdo, string $salle,
+        string $employe, string $activite, string $date, string $heureDebut,
+        string $heureFin, string $details, bool $intervenant, ?string $nom,
+        ?string $prenom, ?string $tel, ?string $organisme): bool {
+
+        $pdo->beginTransaction(); // début de transaction
+
+        $idPersonne = null;
+        if ($intervenant) {
+            $idPersonne = -1;
+
+            /* Récupération de l'identifiant de la "Personne" */
+            $idPersonne = ComptesService::creerPersonne($pdo, $nom, $prenom, 
+                                                        $tel, 1);
+            if ($idPersonne == -1 || $idPersonne === null) { // erreur
+                $pdo->rollBack();
+                return false;
+            }
+        }
+
+        try { // tentative d'insertion de la réservation
+            $sql = "INSERT INTO Reservation(date, heureDebut, heureFin, detail, 
+                                            organisme, idActivite, idSalle, 
+                                            idEmploye, idIntervenant) 
+                    VALUES (STR_TO_DATE(:date, '%Y-%m-%d'),
+                            STR_TO_DATE(:heureDebut, '%H:%i'),
+                            STR_TO_DATE(:heureFin, '%H:%i'),
+                            :details,:organisme,:idActivite,:idSalle,:idEmploye,
+                            :idIntervenant)";
+
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute([ 'date'       => $date,
+                             'heureDebut' => $heureDebut,
+                             'heureFin'       => $heureFin,
+                             'details' => $details,
+                             'organisme' => $organisme,
+                             'idActivite' => $activite,
+                             'idSalle' => $salle,
+                             'idEmploye' => $employe,
+                             'idIntervenant' => $idPersonne
+                           ]);
+            $pdo->commit();
+        } catch (PDOException $e){ // erreur lors de l'insertion
+            $pdo->rollBack();
+            return false;
+        }
+        return true;
+    }
+
+    /**
+     * Vérifie que la salle ne soit pas déja réservé sur une période
+     * donnée
+     * 
+     * @param PDO $pdo l'objet pdo
+     * @param string $salle la salle réservée
+     * @param string $date la date de la réservation
+     * @param string $heureDebut l'heure de début de la réservation
+     * @param string $heureFin, l'heure de fin de la réservation
+     *            la personne est externe
+     * @return bool true si la salle est déjà réservée, false sinon
+     */
+    public static function dejaReserve(PDO $pdo, string $salle,
+                                       string $date, string $heureDebut,
+                                       string $heureFin): bool {
+
+        $sql = "SELECT idSalle, date, heureDebut, heurefin
+                FROM Reservation
+                WHERE idSalle = :salle
+                AND date = STR_TO_DATE(:date, '%Y-%m-%d')
+                AND STR_TO_DATE(:heureDebut, '%H:%i') < heureFin
+                AND STR_TO_DATE(:heureFin, '%H:%i') > heureDebut";
+        
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute(['salle' => $salle,
+                        'date'  => $date,
+                        'heureDebut' => $heureDebut,
+                        'heureFin' => $heureFin     ]);
+        
+        if($stmt->fetch()) {
+            return true; // Salle déjà réservée
+        }
+        return false;
+    }
 }

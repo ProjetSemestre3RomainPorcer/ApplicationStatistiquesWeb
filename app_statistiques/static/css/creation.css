@@ -4,3 +4,10 @@
 .zoneFormulaire select, .zoneFormulaire select:focus { /* champs */
     width: 100%!important;
 }
+
+/* style par défaut sur les checkbox */
+input[type="checkbox"], input[type="checkbox"]:focus {
+    appearance: checkbox;
+    width: auto!important;
+    height: auto!important;
+}

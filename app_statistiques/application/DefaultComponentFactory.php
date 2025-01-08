@@ -7,6 +7,7 @@ use controllers\ComptesController;
 use controllers\DownloadController;
 use controllers\MentionsLegalesController;
 use controllers\SallesController;
+use controllers\ReservationsController;
 use services\ComptesService;
 use services\ReservationsService;
 use services\DownloadService;
@@ -43,6 +44,7 @@ class DefaultComponentFactory implements ComponentFactory {
             "Reservations" => $this->buildReservationsController(),
             "MentionsLegales" => $this->buildMentionsLegalesController(),
             "Salles" => $this->buildSallesController(),
+            "Reservations" => $this->buildReservationsController(),
             default => throw new NoControllerAvailableForNameException($controller_name)
         };
     }
@@ -143,6 +145,13 @@ class DefaultComponentFactory implements ComponentFactory {
      */
     private function buildMentionsLegalesController(): MentionsLegalesController {
         return new MentionsLegalesController();
+    }
+
+    /** @return ReservationsController le contrôleur de gestion des réservations */
+    private function buildReservationsController(): ReservationsController {
+        return new ReservationsController(
+            $this->buildServiceByName("Reservations"),
+            $this->buildServiceByName("Salles"));
     }
 
     /** @return SallesController le contrôleur de la gestion des salles */
