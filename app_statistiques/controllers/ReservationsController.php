@@ -2,7 +2,6 @@
 namespace controllers;
 
 use PDO;
-use PDOException;
 use services\ReservationsService;
 use services\SallesService;
 use yasmf\HttpHelper;
@@ -39,15 +38,6 @@ class ReservationsController {
      * @return View la vue de la création d'une réservation
      */
     public function creer(PDO $pdo): View {
-
-        /* Affichage d'erreur si base de données innaccessible */
-        if ($pdo == null) {
-            $view = new View("views/erreur");
-            $view->setVar("codeErreur", "503");
-            $view->setVar("nomErreur", "Base de données inaccessible");
-            return $view;
-        }
-
         session_start();
         /* Redirection vers la connexion si utilisateur non connecté */
         if (!AuthentificationController::isUserLoggedIn()) {
@@ -55,10 +45,20 @@ class ReservationsController {
             exit();
         }
 
-        $view = new View("views/gestionReservations/creationReservation");
+        if ($pdo != null) {
+            $view = new View("views/gestionReservations/creationReservation");
 
-        $salles = $this->sallesService->getSalles($pdo);
-        $activites = $this->reservationsService->getActivites($pdo);
+            $salles = $this->sallesService->getSalles($pdo);
+            $activites = $this->reservationsService->getActivites($pdo);
+        }
+
+        /* Affichage d'erreur si base de données innaccessible */
+        if ($pdo == null || $salles == null || $activites == null) {
+            $view = new View("views/erreur");
+            $view->setVar("codeErreur", "503");
+            $view->setVar("nomErreur", "Base de données inaccessible");
+            return $view;
+        }
 
         /* Récupération des paramètres HTTP */
         $salle = HttpHelper::getParam("salle");
@@ -81,7 +81,6 @@ class ReservationsController {
             || $nom !== null || $prenom !== null
             || $telephone !== null || $organisme !== null) { // création
             
-            $erreur = false; // pour contrôle d'initialisation
             $toastType = "error"; // type de toast le plus fréquent
 
             /* Vérification de la validité des champs */
@@ -92,6 +91,7 @@ class ReservationsController {
                 
                 if($this->reservationsService
                         ->dejaReserve($pdo, $salle, $date, $heureDebut, $heureFin)) {
+                            
                     $toastMessage 
                     = "La salle est déjà réservée sur cette plage horaire.";
                 } else {
@@ -110,16 +110,19 @@ class ReservationsController {
                 }
             }
             if ($inserer) {
-                $this->reservationsService
-                     ->creerReservation($pdo, $salle, $_SESSION["id"], $activite,
-                                        $date, $heureDebut, $heureFin, $details,
-                                        $intervenant, $nom, $prenom, $telephone, 
-                                        $organisme);
-                $toastType = "success";
-                $toastMessage 
-                = "Création réussie. Votre réservation à bien été enregistrée.";
-            } else {
-                if (!isset($toastMessage)){
+                /* Insertion */
+                $succes_creation
+                = $this->reservationsService
+                       ->creerReservation($pdo, $salle, $_SESSION["id"], $activite,
+                                          $date, $heureDebut, $heureFin, $details,
+                                          $intervenant, $nom, $prenom, $telephone, 
+                                          $organisme);
+
+                if ($succes_creation) {
+                    $toastType = "success";
+                    $toastMessage 
+                    = "Création réussie. Votre réservation à bien été enregistrée.";
+                } else {
                     $toastMessage 
                     = "Echec de la création. Veuillez vérifier les champs.";  
                 }

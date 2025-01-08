@@ -112,7 +112,7 @@
                             <p class="text-danger text-italic" id="endHourError">
                         </div>
                     </div>
-                    <div class="row">
+                    <div class="row ps-3">
                         <div class="col-2">
                             <label for="intervenantExterieur">Intervenant extérieur ?</label>
                         </div>
@@ -201,5 +201,7 @@
                 </form>
             </div>
         </div>
+
+        <?php include "views/components/footer.php"; ?>
     </body>
 </html>

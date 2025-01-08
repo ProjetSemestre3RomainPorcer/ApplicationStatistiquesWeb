@@ -3,6 +3,7 @@ namespace services;
 
 use PDO;
 use PDOStatement;
+use PDOException;
 
 /**
  * Contient les traitements liés aux réservations des salles.
@@ -52,7 +53,7 @@ class ReservationsService {
         }
     }
 
-        /** 
+    /** 
      * Crée une personne.
      * 
      * @param PDO $pdo l'objet pdo
@@ -64,16 +65,12 @@ class ReservationsService {
      * @return bool true si la réservation est créée, false sinon
      */
     public static function creerReservation(PDO $pdo, string $salle,
-                                              string $employe, string $activite,
-                                              string $date, string $heureDebut,
-                                              string $heureFin, string $details,
-                                              bool $intervenant,
-                                              ?string $nom, ?string $prenom,
-                                              ?string $tel, ?string $organisme
-                                              ): bool {
+        string $employe, string $activite, string $date, string $heureDebut,
+        string $heureFin, string $details, bool $intervenant, ?string $nom,
+        ?string $prenom, ?string $tel, ?string $organisme): bool {
 
-                                
-        $pdo->beginTransaction();
+        $pdo->beginTransaction(); // début de transaction
+
         $idPersonne = null;
         if ($intervenant) {
             $idPersonne = -1;
@@ -84,8 +81,6 @@ class ReservationsService {
             if ($idPersonne == -1 || $idPersonne === null) { // erreur
                 $pdo->rollBack();
                 return false;
-            } else {
-                echo '<script>console.log("'.$idPersonne.'")</script>';
             }
         }
 
@@ -109,7 +104,7 @@ class ReservationsService {
                              'idSalle' => $salle,
                              'idEmploye' => $employe,
                              'idIntervenant' => $idPersonne
-                            ]);
+                           ]);
             $pdo->commit();
         } catch (PDOException $e){ // erreur lors de l'insertion
             $pdo->rollBack();
@@ -130,9 +125,9 @@ class ReservationsService {
      *            la personne est externe
      * @return bool true si la salle est déjà réservée, false sinon
      */
-    public static function dejaReserve(PDO $pdo, string $salle, string $date,
-                                       string $heureDebut, string $heureFin
-                                       ): bool {
+    public static function dejaReserve(PDO $pdo, string $salle,
+                                       string $date, string $heureDebut,
+                                       string $heureFin): bool {
 
         $sql = "SELECT idSalle, date, heureDebut, heurefin
                 FROM Reservation
