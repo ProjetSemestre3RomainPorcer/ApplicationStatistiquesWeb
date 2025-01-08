@@ -81,13 +81,14 @@
                             </div>
                             <div class="col-12 mb-4 tech-room-container gap-2">
                                 <label for="isTechRoom">C'est une salle informatique</label>
-                                <input type="checkbox" name="isTechRoom" id="isTechRoom">
+                                <input type="checkbox" name="isTechRoom" id="isTechRoom"
+                                 <?=isset($isTechRoom) && $isTechRoom == 'on' ? " checked" : "";?>>
                             </div>
                             <div class="col-12 col-md-6 col-lg-4 mb-3 mb-md-none">
                                 <label for="nbComputer">Nombre d'ordinateurs</label><br>
                                 <input class="form-control col-12" type="number" 
                                     name="nbComputer" id="nbComputer"
-                                    value="<?=htmlspecialchars(string: $nbComputer);?>" 
+                                    value="<?=htmlspecialchars($nbComputer);?>" 
                                     placeholder="ex: 22"/>
                                 <p class="text-danger text-italic" id="nbComputerError"></p>       
                             </div>   

@@ -159,7 +159,21 @@ class SallesController {
 
         $isRoomNameTaken = $this->sallesService->isRoomNameAlreadyTaken($pdo, $roomName);
 
-        if ($roomName != "" 
+        
+        /* 
+         * Vérification de la cohérence des champs 
+         * si une salle est informatique 
+         */
+        if ($isTechRoom 
+            && ($nbComputer == null || $nbComputer < 1 || $hasPrinter != null)) {
+                /* Les données de la salle sont incohérentes */
+                $vue->setVar('toastType', 'error');
+                $vue->setVar('toastMessage', 
+                              "La salle $roomName est une salle informatique 
+                               et doit compléter les champs sur le nombre 
+                               d'ordinateurs et le type de matériel.");
+
+        } else if ($roomName != "" 
             && !$isRoomNameTaken
             && is_numeric($roomCapacity) && $roomCapacity > 0) {
 
@@ -215,6 +229,7 @@ class SallesController {
         $vue->setVar("typesMaterielPossibles", $typesMaterielPossibles);
         $vue->setVar("logicielsSelectionnes", $logicielsSelectionnes);
         $vue->setVar("typeMaterielSelectionne", $typeMaterielSelectionne);
+        $vue->setVar("isTechRoom", $isTechRoom);
 
         return $vue;
     }
@@ -354,7 +369,7 @@ class SallesController {
             /* Vérification de validité des champs */
             $toastMessage = null; // pour contrôle d'initialisation
             if (self::areEditedFieldsValid($toastMessage, $nom, $capacite,
-                                           $nbOrdinateurs, $typeMateriel)) {
+                                           $nbOrdinateurs, $typeMateriel, )) {
 
                 $succesModificationMateriel = true; // contrôle d'initialisation
                 $succesModificationLogiciels = true; // contrôle d'initialisation
