@@ -35,7 +35,7 @@ Puisque dans une SAE, les r√¥les de Product Owner et de Scrum Master peuvent cha
 | ------------------------------- | ---------------------- | ---------------------  |
 | IT0 (du 29/11/24 au 05/12/24)   | SOLIGNAC Corentin      | PORCER Romain          |
 | IT1 (du 06/12/24 au 19/12/24)   | PORCER Romain          | SOLIGNAC Corentin      |
-| IT2 (du 20/12/24 au 09/01/25)   | MARESCAUX Antoine      | GRIFFOUL K√lian        |
+| IT2 (du 20/12/24 au 09/01/25)   | MARESCAUX Antoine      | K√lian GRIFFOUL        |
 
 ## Ressources
 Board agile : [https://github.com/orgs/SAE3-01-DeveloppementApplication/projects/4](https://github.com/orgs/SAE3-01-DeveloppementApplication/projects/4)
