@@ -119,9 +119,9 @@ class DefaultComponentFactory implements ComponentFactory {
 
     /** @return ReservationsController le contrôleur de gestion des réservations */
     private function buildReservationsController(): ReservationsController {
-        return new ReservationsController($this->buildServiceByName("Reservations"), 
-                                          $this->buildServiceByName("Comptes"),
-                                          $this->buildServiceByName("Salles"));
+        return new ReservationsController(
+            $this->buildServiceByName("Reservations"),
+            $this->buildServiceByName("Salles"));
     }
 
     /** @return SallesController le contrôleur de la gestion des salles */

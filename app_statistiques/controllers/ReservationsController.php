@@ -4,7 +4,6 @@ namespace controllers;
 use PDO;
 use PDOException;
 use services\ReservationsService;
-use services\ComptesService;
 use services\SallesService;
 use yasmf\HttpHelper;
 use yasmf\View;
@@ -18,23 +17,24 @@ use yasmf\View;
 class ReservationsController {
 
     private ReservationsService $reservationsService;
-    private ComptesService $comptesService;
     private SallesService $sallesService;
 
     /**
      * Créé un nouveau contrôleur gérant les réservations.
      * @param ReservationsService $reservationsService le modèle
+     * @param SallesService $sallesService le modèle pour récupérer
+     *                      les salles
      */
-    public function __construct(ReservationsService $reservationsService, 
-                                ComptesService $comptesService,
+    public function __construct(ReservationsService $reservationsService,
                                 SallesService $sallesService) {
+
         $this->reservationsService = $reservationsService;
-        $this->comptesService = $comptesService;
         $this->sallesService = $sallesService;
     }
 
     /**
-     * Action pour afficher la page de création d'une réservation
+     * Action pour afficher la page de création d'une réservation.
+     * 
      * @param PDO $pdo la connexion à la base de données
      * @return View la vue de la création d'une réservation
      */
@@ -54,7 +54,6 @@ class ReservationsController {
             header("Location: index.php?controller=Authentification");
             exit();
         }
-
 
         $view = new View("views/gestionReservations/creationReservation");
 
@@ -85,8 +84,6 @@ class ReservationsController {
             $erreur = false; // pour contrôle d'initialisation
             $toastType = "error"; // type de toast le plus fréquent
 
-            //TODO gestion des erreurs
-            //TODO heureMax > heureMin, longueur champs, ... champs non vides, etc
             /* Vérification de la validité des champs */
             $inserer = false;            
             if ($salle != "" && $activite != "" 
