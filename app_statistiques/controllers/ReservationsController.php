@@ -113,14 +113,6 @@ class ReservationsController {
      * @return View la vue à afficher
      */
     public function delete(PDO $pdo = null): View {
-        /* Affichage d'erreur si base de données inaccessible */
-        if ($pdo == null) {
-            $view = new View("views/erreur");
-            $view->setVar("codeErreur", "503");
-            $view->setVar("nomErreur", "Base de données inaccessible");
-            return $view;
-        }
-
         session_start();
         /* Redirection vers la connexion si utilisateur non connecté */
         if (!AuthentificationController::isUserLoggedIn()) {
@@ -128,39 +120,54 @@ class ReservationsController {
             exit();
         }
 
-        /* On renverra la vue de la consultation si tout se déroule bien */
-        $view = $this->index($pdo);
-
         /* Récupération de la réservation à supprimer et de l'id de session*/
         $resaId = HttpHelper::getParam("resaId") ?: "";
         $userId = $_SESSION["id"] ?: "";
 
-        /* Vérification que la réservation existe et ne soit pas réservée */
-        // TODO erreur BD
-        if ($resaId == "" 
-            || !$this->reservationsService->isValidReservationId($pdo, $resaId)) {
-            // Cette réservation n'existe pas dans la BDD ou est érronée
-            $view->setVar('toastType', 'error');
-            $view->setVar('toastMessage', 
-                          "La réservation à supprimer n'existe pas ou plus.");
-        // TODO erreur BD
-        } else if (!$this->reservationsService
-                         ->isUsersReservation($pdo, $userId, $resaId)) {
+        /* Récupération des informations */
+        if ($pdo != null) {
+            /* On renverra la vue de la consultation si tout se déroule bien */
+            $view = $this->index($pdo);
 
-            // Ce n'est pas une réservation de l'utilisateur
-            $view->setVar('toastType', 'error');
-            $view->setVar('toastMessage', 
-                          "La réservation à supprimer n'est pas associée"
-                          . " à ce compte ! $userId , $resaId");
-
-        } else { // La réservation existe et n'est pas réservée 
-            // TODO erreur BD
-            $this->reservationsService->deleteReservation($pdo, $resaId);
-            $view = $this->index($pdo); // La page a été actualisée
-            $view->setVar('toastType', 'success');
-            $view->setVar('toastMessage', 
-                          "La réservation $resaId a été supprimée avec succès !");
+            $isValidReservationId
+            = $this->reservationsService->isValidReservationId($pdo, $resaId);
+            $isUsersReservation
+            = $this->reservationsService
+                   ->isUsersReservation($pdo, $userId, $resaId);
         }
+
+        /* Affichage d'erreur si base de données inaccessible */
+        if ($pdo == null
+            || $isValidReservationId === null || $isUsersReservation === null) {
+
+            $view = new View("views/erreur");
+            $view->setVar("codeErreur", "503");
+            $view->setVar("nomErreur", "Base de données inaccessible");
+            return $view;
+        }
+
+        $toastType = "error";
+        /* Vérification que la réservation existe et ne soit pas réservée */
+        if ($resaId == "" || !$isValidReservationId) {
+            // Cette réservation n'existe pas dans la BDD ou est érronée
+            $toastMessage = "La réservation à supprimer n'existe pas ou plus.";
+        } else if (!$isUsersReservation) {
+            // Ce n'est pas une réservation de l'utilisateur
+            $toastMessage = "La réservation à supprimer n'est pas associée"
+                            . " à votre compte.";
+
+        // La réservation existe et n'est pas réservée 
+        } else if ($this->reservationsService->deleteReservation($pdo, $resaId)) {
+            $view = $this->index($pdo); // La page a été actualisée
+            $toastType = 'success';
+            $toastMessage
+            = "La réservation a été supprimée avec succès.";
+        } else {
+            $toastMessage = "Une erreur est survenue dans la suppression.";
+        }
+
+        $view->setVar('toastType', $toastType);
+        $view->setVar('toastMessage', $toastMessage);
         return $view;
     }
 }
