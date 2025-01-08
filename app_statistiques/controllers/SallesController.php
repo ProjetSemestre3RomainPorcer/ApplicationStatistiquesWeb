@@ -159,19 +159,27 @@ class SallesController {
             return $view;
         }
 
-        /* On renverra quoi la vue de la consultation si tout se déroule bien */
+        /* On renvoi la vue de la consultation si tout se déroule bien */
         $view = $this->index($pdo);
 
         /* Récupération de la salle à supprimer */
         $roomId = HttpHelper::getParam("roomId") ?: "";
 
-        /* Vérification que la salle existe et ne soit pas réservée */
-        if ($roomId == "" || !$this->sallesService->isValidRoomId($pdo, $roomId)) {
+        $isValidRoom = !$this->sallesService->isValidRoomId($pdo, $roomId);
+        $isRoomBooked = $this->sallesService->isRoomBooked($pdo, $roomId);
+
+        if ($isValidRoom == null || $isRoomBooked == null) {
+            $view = new View("views/erreur");
+            $view->setVar("codeErreur", "503");
+            $view->setVar("nomErreur", "Connexion à la base de 
+                                        données interrompue");
+        } else if ($roomId == "" || !$isValidRoom) {
+            /* Vérification que la salle existe et ne soit pas réservée */
             $view->setVar('toastType', 'error');
             $view->setVar('toastMessage', 
                           "La salle à supprimer n'existe pas ou plus.");
             
-        } else if ($this->sallesService->isRoomBooked($pdo, $roomId)) {
+        } else if ($isRoomBooked) {
             $view->setVar('toastType', 'error');
             $view->setVar('toastMessage', 
                           "La salle est réservée et ne peux pas être supprimée !");
