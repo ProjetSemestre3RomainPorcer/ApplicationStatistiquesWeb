@@ -65,13 +65,9 @@ class DownloadController {
                                             $employes, $activites);
 
         if ($zipFile == null) {
-            $toastType = "error";
-            $toastMessage = "Une erreur est survenue lors de l'exportation.";
+            $vue->setVar("toastType", "error");
+            $vue->setVar("toastMessage", "Une erreur est survenue lors de l'exportation.");
         } else {
-            /* Message de succès */
-            $toastType = "success";
-            $toastMessage = "Les données ont été correctement exportées.";
-
             /* Envoi du fichier à l'utilisateur */
             header('Content-Description: File Transfer');
             header('Content-Type: application/zip');
@@ -87,9 +83,6 @@ class DownloadController {
             unlink($zipFile);
             rmdir("../export/" . session_id()); // suppression du dossier
         }
-
-        $vue->setVar("toastType", $toastType);
-        $vue->setVar("toastMessage", $toastMessage);
                     
         return $vue;
     }
