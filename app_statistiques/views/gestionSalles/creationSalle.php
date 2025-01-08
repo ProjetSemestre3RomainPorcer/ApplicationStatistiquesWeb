@@ -48,10 +48,6 @@
                         <div class="row p-3">
                             <!-- Champs de saisie -->
                             <h2>Informations de la salle</h2>
-                            <div class="col-12 mb-4 tech-room-container gap-2">
-                                <label for="isTechRoom">C'est une salle informatique</label>
-                                <input type="checkbox" name="isTechRoom" id="isTechRoom">
-                            </div>
                             <div class="col-12 col-md-6 col-lg-4 mb-3 mb-md-none">
                                 <label for="name">Nom</label><br>
                                 <input class="form-control col-12" type='text'
@@ -82,6 +78,10 @@
                                         echo 'La capacité d\'une salle est un nombre !'; 
                                     }?>
                                 </p>       
+                            </div>
+                            <div class="col-12 mb-4 tech-room-container gap-2">
+                                <label for="isTechRoom">C'est une salle informatique</label>
+                                <input type="checkbox" name="isTechRoom" id="isTechRoom">
                             </div>
                             <div class="col-12 col-md-6 col-lg-4 mb-3 mb-md-none">
                                 <label for="nbComputer">Nombre d'ordinateurs</label><br>

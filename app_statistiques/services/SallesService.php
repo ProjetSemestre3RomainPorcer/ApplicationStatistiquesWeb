@@ -531,7 +531,6 @@ class SallesService {
             $stmt->bindParam("imprimante", $printer); 
             $stmt->execute();
 
-            var_dump($printer);
             $idSalle = $pdo->lastInsertId();
 
             return $idSalle;
