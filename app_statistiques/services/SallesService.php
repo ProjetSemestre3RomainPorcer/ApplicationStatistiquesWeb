@@ -273,7 +273,6 @@ class SallesService {
         } catch (PDOException $pbExecution) {
             $logiciels = null;
         }
-
         return $logiciels; // renvoie la liste, ou null en cas d'erreur
     }
 

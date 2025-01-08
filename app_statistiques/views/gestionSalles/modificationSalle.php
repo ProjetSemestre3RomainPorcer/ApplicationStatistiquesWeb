@@ -2,6 +2,24 @@
     use yasmf\HttpHelper;
 
     $urlController = "index.php?controller=Salles&action=edit";
+
+    /**
+     * Vérifie si le logiciel passé en paramètres est dans la liste
+     * @param string $logiciel le nom du logiciel à vérifier
+     * @param array $logicielsPossibles la liste des logiciels 
+     * @return bool vrai si le nom du logiciel est dans la liste
+     */
+    function isExistingSoftware(string $logiciel, array $logicielsPossibles): bool {
+        $isInArray = false;
+        for ($index = 0; 
+            !$isInArray && $index < count($logicielsPossibles); 
+             $index++) { 
+            
+            $isInArray = $logiciel == $logicielsPossibles[$index]["nom"];
+        }
+
+        return $isInArray;
+    }
 ?>
 
 <!DOCTYPE html>
@@ -186,7 +204,6 @@
 
                     <div> <!-- Logiciels -->
                         <label for="logicielsInstalles">Logiciels installés</label>
-
                         <!-- Champ de sélection du type de matériel -->
                         <select id="logicielsInstalles"
                                 name="logicielsInstalles[]" multiple>
@@ -194,7 +211,7 @@
                             <?php
                                 /* Cas où un ou plusieurs logiciels viennent d'être ajoutés */
                                 foreach($logicielsInstalles as $logiciel) {
-                                    if (!in_array($logiciel, $logicielsPossibles)) {
+                                    if (!isExistingSoftware($logiciel, $logicielsPossibles)) {
                                         $logicielsPossibles[]["nom"] = $logiciel;
                                     }
                                 }
