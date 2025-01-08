@@ -21,6 +21,13 @@
     <body>
         <?php include 'components/header.php'; ?>
 
+        <!-- Toaster pour message de succès ou d'erreur de l'exportation -->
+        <?php
+            if (isset($toastType) && isset($toastMessage)) {
+                include 'views/components/toaster.php';
+            }
+        ?>
+
         <div class="container">
             <!-- Message de bienvenue -->
             <h1>

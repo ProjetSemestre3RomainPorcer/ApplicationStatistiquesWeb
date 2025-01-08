@@ -2,7 +2,6 @@
 namespace controllers;
 
 use application\DefaultComponentFactory;
-use ZipArchive;
 use PDO;
 use services\DownloadService;
 use yasmf\View;
@@ -56,54 +55,41 @@ class DownloadController {
             return $view;
         }
 
-        $date = date("d_m_y_H_i"); // récupération de la date
-
-        /*
-         * Création d'un dossier temporaire pour stocker les fichiers,
-         * il contient l'ID de session pour éviter la concurrence
-         */
-        $sessionDir = "../export/" . session_id();
-        mkdir("../export");
-        mkdir($sessionDir);
-    
-        /* Création du zip */
-        $zip = new ZipArchive();
-        $zipFile = $sessionDir . "/export_" . $date . ".zip";
-
-        /* Noms des fichiers */
-        $fichierReservations = 'reservations ' .$date. '.csv';
-        $fichierSalles = 'salles ' .$date. '.csv';
-        $fichierEmployes = 'employes ' .$date. '.csv';
-        $fichierActivites = 'activites ' .$date. '.csv';
-        
-        if ($zip->open($zipFile, ZipArchive::CREATE) === TRUE) {
-            /* Création et ajout des fichiers de données au zip */
-            $zip->addFromString($fichierReservations, $reservations);
-            $zip->addFromString($fichierSalles, $salles);
-            $zip->addFromString($fichierEmployes, $employes);
-            $zip->addFromString($fichierActivites, $activites);
-            $zip->close();
-        }
-    
-        /* Envoi du fichier à l'utilisateur */
-        header('Content-Description: File Transfer');
-        header('Content-Type: application/zip');
-        header('Content-Disposition: attachment; filename="'
-               . basename($zipFile) . '"');
-        header('Expires: 0');
-        header('Cache-Control: must-revalidate');
-        header('Pragma: public');
-        header('Content-Length: ' . filesize($zipFile));
-        readfile($zipFile);
-    
-        /* Nettoyage des fichiers temporaires */
-        unlink($zipFile);
-        rmdir($sessionDir);
-
         /* Récupération de la vue de la page d'accueil */
-        $vue = (new HomeController(
-                    (new DefaultComponentFactory())
-                    ->buildControllerByName("Home")))->index();
+        $vue = ((new DefaultComponentFactory())
+                ->buildControllerByName("Home"))->index($pdo);
+
+        /* Création de l'archive .zip */
+        $zipFile = $this->downloadService
+                        ->genererZipDonnees($reservations, $salles,
+                                            $employes, $activites);
+
+        if ($zipFile == null) {
+            $toastType = "error";
+            $toastMessage = "Une erreur est survenue lors de l'exportation.";
+        } else {
+            /* Message de succès */
+            $toastType = "success";
+            $toastMessage = "Les données ont été correctement exportées.";
+
+            /* Envoi du fichier à l'utilisateur */
+            header('Content-Description: File Transfer');
+            header('Content-Type: application/zip');
+            header('Content-Disposition: attachment; filename="'
+                   . basename($zipFile) . '"');
+            header('Expires: 0');
+            header('Cache-Control: must-revalidate');
+            header('Pragma: public');
+            header('Content-Length: ' . filesize($zipFile));
+            readfile($zipFile);
+        
+            /* Nettoyage des fichiers temporaires */
+            unlink($zipFile);
+            rmdir("../export/" . session_id()); // suppression du dossier
+        }
+
+        $vue->setVar("toastType", $toastType);
+        $vue->setVar("toastMessage", $toastMessage);
                     
         return $vue;
     }
