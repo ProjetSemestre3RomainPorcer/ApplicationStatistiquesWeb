@@ -35,7 +35,7 @@ class HomeController {
             $view = new View("views/erreur");
             $view->setVar("codeErreur", "503");
             $view->setVar("nomErreur", "Base de données inaccessible");
-            return $view;
+            return $view;  
         }
 
         session_start();

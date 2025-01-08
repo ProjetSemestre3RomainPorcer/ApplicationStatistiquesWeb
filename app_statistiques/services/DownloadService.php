@@ -2,7 +2,8 @@
 namespace services;
 
 use PDO;
-use PDOStatement;
+use PDOException;
+use ZipArchive;
 
 /**
  * Contient les traitements liés au téléchargement des données en CSV.
@@ -12,6 +13,57 @@ use PDOStatement;
 class DownloadService {
 
     /**
+     * Génère une archive .zip contenant les 4 fichiers exportés.
+     * L'archive est créée dans un dossier temporaire propre à la
+     * session de l'utilisateur en cours.
+     * 
+     * @param string $reservations contenu du fichier de réservations
+     * @param string $salles contenu du fichier de salles
+     * @param string $employes contenu du fichier d'employés
+     * @param string $activites contenu du fichier d'activités
+     * @return string chemin de l'archive créée ou null en cas d'erreur
+     */
+    public function genererZipDonnees(string $reservations, string $salles,
+                                      string $employes, string $activites): ?string {
+
+        $date = date("d_m_y_H_i"); // récupération de la date
+
+        /*
+         * Création d'un dossier temporaire pour stocker les fichiers,
+         * il contient l'ID de session pour éviter la concurrence
+         */
+        $sessionDir = "../export/" . session_id();
+        if (!file_exists('../export')) {
+            mkdir("../export");
+        }
+        mkdir($sessionDir);
+    
+        /* Création du zip */
+        $zip = new ZipArchive();
+        $zipFile = $sessionDir . "/export_$date.zip";
+
+        /* Noms des fichiers */
+        $fichierReservations = "reservations $date.csv";
+        $fichierSalles = "salles $date.csv";
+        $fichierEmployes = "employes $date.csv";
+        $fichierActivites = "activites $date.csv";
+        
+        $hasErreur = false; // pour contrôle d'initialisation
+        if ($zip->open($zipFile, ZipArchive::CREATE) === TRUE) {
+            /* Création et ajout des fichiers de données au zip */
+            $zip->addFromString($fichierReservations, $reservations);
+            $zip->addFromString($fichierSalles, $salles);
+            $zip->addFromString($fichierEmployes, $employes);
+            $zip->addFromString($fichierActivites, $activites);
+            $zip->close();
+        } else {
+            $hasErreur = true;
+        }
+
+        return $hasErreur ? null : $zipFile;
+    }
+
+    /**
      * Récupère les réservations sous la forme de
      * la chaine à écrire dans le fichier
      * @param PDO $pdo l'objet pdo
@@ -19,8 +71,11 @@ class DownloadService {
      */
     public function getReservations(PDO $pdo): ?string {
         $sql = "SELECT Reservation.id, Salle.id as idSalle, employe.id AS idEmploye,
-                       Activite.id idActivite, DATE_FORMAT(Reservation.date, '%d/%m/%Y') as date, TIME_FORMAT(heureDebut, '%Hh%i') as heureDebut, TIME_FORMAT(heureFin, '%Hh%i') as heureFin, 
-                       detail, intervenant.prenom as pIntervenant, intervenant.nom as nIntervenant, intervenant.telephone, organisme
+                       Activite.id idActivite, DATE_FORMAT(Reservation.date, '%d/%m/%Y') as date,
+                       TIME_FORMAT(heureDebut, '%Hh%i') as heureDebut,
+                       TIME_FORMAT(heureFin, '%Hh%i') as heureFin, 
+                       detail, intervenant.prenom as pIntervenant,
+                       intervenant.nom as nIntervenant, intervenant.telephone, organisme
                 FROM Reservation
                 INNER JOIN Salle
                 ON idSalle = Salle.id

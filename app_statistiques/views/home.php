@@ -21,6 +21,13 @@
     <body>
         <?php include 'components/header.php'; ?>
 
+        <!-- Toaster pour message de succès ou d'erreur de l'exportation -->
+        <?php
+            if (isset($toastType) && isset($toastMessage)) {
+                include 'views/components/toaster.php';
+            }
+        ?>
+
         <div class="container">
             <!-- Message de bienvenue -->
             <h1>
@@ -31,15 +38,18 @@
 
             <div class="row mt-3 mt-md-5 pt-md-5">
                 <!-- Bouton d'accès rapide à l'ajout de réservations -->
-                <div class="col-3">
+                <div class="col-5 col-lg-3">
                     <a href="index.php?controller=Reservations&action=ajouter" class="btn btn-primary">
                         <i class="fa-solid fa-plus"></i>
                         Nouvelle réservation
                     </a>
                 </div>
                 <!-- Bouton d'export -->
-                <div class="col-3">
-                    <a target="_blank" href="index.php?controller=Download" class="btn btn-success">Exporter</a>
+                <div class="col-5 col-lg-3">
+                    <a href="index.php?controller=Download"
+                       class="btn btn-secondary">
+                        Exporter les données
+                    </a>
                 </div>
             </div>
 
