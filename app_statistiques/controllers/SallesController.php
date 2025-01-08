@@ -130,6 +130,12 @@ class SallesController {
         return $this->index($pdo);
     }
 
+    /**
+     * Permet de supprimer une salle
+     * 
+     * @param PDO $pdo, l'objet lié à la base de données
+     * @return View la page de consultation des salles
+     */
     public function delete(PDO $pdo): View {
         /* On renverra quoi la vue de la consultation si tout se déroule bien */
         $view = $this->index($pdo);
