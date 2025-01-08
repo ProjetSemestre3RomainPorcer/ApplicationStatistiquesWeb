@@ -2,7 +2,7 @@
 namespace services;
 
 use PDO;
-use PDOStatement;
+use PDOException;
 
 /**
  * Contient les traitements liés au téléchargement des données en CSV.
@@ -19,8 +19,11 @@ class DownloadService {
      */
     public function getReservations(PDO $pdo): ?string {
         $sql = "SELECT Reservation.id, Salle.id as idSalle, employe.id AS idEmploye,
-                       Activite.id idActivite, DATE_FORMAT(Reservation.date, '%d/%m/%Y') as date, TIME_FORMAT(heureDebut, '%Hh%i') as heureDebut, TIME_FORMAT(heureFin, '%Hh%i') as heureFin, 
-                       detail, intervenant.prenom as pIntervenant, intervenant.nom as nIntervenant, intervenant.telephone, organisme
+                       Activite.id idActivite, DATE_FORMAT(Reservation.date, '%d/%m/%Y') as date,
+                       TIME_FORMAT(heureDebut, '%Hh%i') as heureDebut,
+                       TIME_FORMAT(heureFin, '%Hh%i') as heureFin, 
+                       detail, intervenant.prenom as pIntervenant,
+                       intervenant.nom as nIntervenant, intervenant.telephone, organisme
                 FROM Reservation
                 INNER JOIN Salle
                 ON idSalle = Salle.id

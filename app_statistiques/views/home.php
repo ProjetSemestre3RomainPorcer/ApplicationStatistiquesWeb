@@ -39,7 +39,10 @@
                 </div>
                 <!-- Bouton d'export -->
                 <div class="col-3">
-                    <a target="_blank" href="index.php?controller=Download" class="btn btn-success">Exporter</a>
+                    <a href="index.php?controller=Download"
+                       class="btn btn-success">
+                        Exporter
+                    </a>
                 </div>
             </div>
 
