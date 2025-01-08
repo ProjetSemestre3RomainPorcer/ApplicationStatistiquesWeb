@@ -140,36 +140,38 @@ class ReservationsService {
     }
 
     /**
-     * Vérifie si l'id passé en paramètre est celui d'une réservation
-     * @param PDO $pdo la connexion à la BDD
+     * Vérifie si l'id passé en paramètre est celui d'une réservation.
+     * 
+     * @param PDO $pdo la connexion à la base de données
      * @param int $resaId l'id de la réservation à vérifier
-     * @return bool vrai ssi l'id de la réservation est valide
+     * @return bool true si l'id de la réservation est valide, false
+     *              sinon et null en cas d'erreur
      */
-    public function isValidReservationId(PDO $pdo, int $resaId): bool {
-        $isValidResaId = false;
-        $sql = "SELECT DISTINCT id FROM Reservation";
+    public function isValidReservationId(PDO $pdo, int $resaId): bool|null {
+        $sql = "SELECT id FROM Reservation WHERE id = :resaId";
 
         try {
-            $stmt = $pdo->query($sql);
-            while (($row = $stmt->fetch()) && !$isValidResaId) {
-                $isValidResaId = $row['id'] == $resaId;
-            }
-            return $isValidResaId;
-
+            $stmt = $pdo->prepare($sql);
+            $stmt->bindParam("resaId", $resaId);
+            $stmt->execute();
+            
+            return $stmt->rowCount() > 0;
         } catch (PDOException $e) {
-            return false;
+            return null;
         }
     }
 
     /**
      * Vérifie si l'id de l'utilisateur est associé à la réservation 
-     * liée à l'id de réservation donné
-     * @param PDO $pdo la connexion à la BDD
+     * liée à l'id de réservation donné.
+     * 
+     * @param PDO $pdo la connexion à la base de données
      * @param int $userId l'id de l'utilisateur connecté
      * @param int $resaId l'id de la réservation
-     * @return bool vrai ssi l'utilisateur est à l'origine de la réservation
+     * @return bool true si l'utilisateur est à l'origine de la
+     *              réservation, false sinon et null en cas d'erreur
      */
-    public function isUsersReservation(PDO $pdo, int $userId, int $resaId): bool {
+    public function isUsersReservation(PDO $pdo, int $userId, int $resaId): ?bool {
         $sql = "SELECT u.id 
                 FROM Reservation r
                 INNER JOIN Utilisateur u
@@ -183,15 +185,16 @@ class ReservationsService {
             $row = $stmt->fetch();
             return $row["id"] == $userId;
         } catch (PDOException $e) { 
-            return false;
+            return null;
         }
     }
 
     /**
-     * Tente la suppression d'une réservation à l'aide de son id
-     * @param \PDO $pdo la connexion à la BDD
+     * Tente la suppression d'une réservation à l'aide de son id.
+     * 
+     * @param PDO $pdo la connexion à la BDD
      * @param int $resaId l'id de la réservation à supprimer
-     * @return bool vrai ssi la reservation est supprimée
+     * @return bool true si la reservation est supprimée, false sinon
      */
     public function deleteReservation(PDO $pdo, int $resaId): bool {
         $sql = "DELETE FROM Reservation WHERE id = :id";
