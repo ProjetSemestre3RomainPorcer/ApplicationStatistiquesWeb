@@ -4,10 +4,12 @@ namespace application;
 use controllers\HomeController;
 use controllers\AuthentificationController;
 use controllers\ComptesController;
+use controllers\DownloadController;
 use controllers\MentionsLegalesController;
 use controllers\SallesController;
 use services\ComptesService;
 use services\ReservationsService;
+use services\DownloadService;
 use services\SallesService;
 use controllers\ReservationsController;
 use yasmf\ComponentFactory;
@@ -24,6 +26,7 @@ class DefaultComponentFactory implements ComponentFactory {
     private ?ReservationsService $reservationsService = null;
     private ?ComptesService $comptesService = null;
     private ?SallesService $sallesService = null;
+    private ?DownloadService $downloadService = null;
 
     /**
      * @param string $controller_name le nom du contrôleur à instancier
@@ -36,6 +39,7 @@ class DefaultComponentFactory implements ComponentFactory {
             "Home" => $this->buildHomeController(),
             "Authentification" => $this->buildAuthentificationController(),
             "Comptes" => $this->buildComptesController(),
+            "Download" => $this->buildDownloadController(),
             "Reservations" => $this->buildReservationsController(),
             "MentionsLegales" => $this->buildMentionsLegalesController(),
             "Salles" => $this->buildSallesController(),
@@ -53,6 +57,7 @@ class DefaultComponentFactory implements ComponentFactory {
         return match($service_name) {
             "Reservations" => $this->buildReservationsService(),
             "Comptes" => $this->buildComptesService(),
+            "Download" => $this->buildDownloadService(),
             "Salles" => $this->buildSallesService(),
             default => throw new NoServiceAvailableForNameException($service_name)
         };
@@ -67,6 +72,16 @@ class DefaultComponentFactory implements ComponentFactory {
             $this->reservationsService = new ReservationsService();
         }
         return $this->reservationsService;
+    }
+
+    /**
+     * @return DownloadService service contenant les téléchargements
+     */
+    private function buildDownloadService(): DownloadService {
+        if ($this->downloadService == null) {
+            $this->downloadService = new DownloadService();
+        }
+        return $this->downloadService;
     }
 
     /**
@@ -112,6 +127,14 @@ class DefaultComponentFactory implements ComponentFactory {
      */
     private function buildAuthentificationController(): AuthentificationController {
         return new AuthentificationController($this->buildServiceByName("Comptes"));
+    }
+
+    /**
+     * @return DownloadController contrôleur pour la gestion
+     *         d'authentification
+     */
+    private function buildDownloadController(): DownloadController {
+        return new DownloadController($this->buildServiceByName("Download"));
     }
 
     /**
