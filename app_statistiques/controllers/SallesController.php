@@ -165,7 +165,7 @@ class SallesController {
          * si une salle est informatique 
          */
         if ($isTechRoom 
-            && ($nbComputer == null || $nbComputer < 1 || $hasPrinter != null)) {
+            && ($nbComputer == null || $nbComputer < 1)) {
                 /* Les données de la salle sont incohérentes */
                 $vue->setVar('toastType', 'error');
                 $vue->setVar('toastMessage', 
@@ -174,45 +174,53 @@ class SallesController {
                                d'ordinateurs et le type de matériel.");
 
         } else if ($roomName != "" 
-            && !$isRoomNameTaken
-            && is_numeric($roomCapacity) && $roomCapacity > 0) {
+                   && !$isRoomNameTaken
+                   && is_numeric($roomCapacity) && $roomCapacity > 0) {
 
-                $idSalle 
-                = $this->sallesService
-                        ->createNewRoom($pdo, $roomName, $roomCapacity, 
-                                        $hasProjector, $hasXXLScreen, 
-                                        $nbComputer, $hasPrinter);
-                                                                
-                if ($idSalle > 0
-                    && $this->sallesService
-                            ->updateRoomSoftware($pdo, $idSalle, $logicielsSelectionnes)
-                    && $this->sallesService
-                            ->updateRoomEquipment($pdo, $idSalle, $typeMaterielSelectionne)) {
+            /* 
+             * On change l'imprimante en non si elle est null pour 
+             * une salle informatique 
+             */
+            $hasPrinter = ($hasPrinter == null || $hasPrinter == "undefined")
+                          && $isTechRoom 
+                            ? "no" 
+                            : $hasPrinter;
+            
+            $idSalle 
+            = $this->sallesService
+                    ->createNewRoom($pdo, $roomName, $roomCapacity, 
+                                    $hasProjector, $hasXXLScreen, 
+                                    $nbComputer, $hasPrinter);
+            
+            if ($idSalle > 0
+                && $this->sallesService
+                        ->updateRoomSoftware($pdo, $idSalle, $logicielsSelectionnes)
+                && $this->sallesService
+                        ->updateRoomEquipment($pdo, $idSalle, $typeMaterielSelectionne)) {
 
-
-                    $vue->setVar('toastType', 'success');
-                    $vue->setVar('toastMessage', 
-                                    "La salle $roomName a été créée avec succès.");        
-                                    
-                    /* Remise à 0 des paramètres */
-
-                    $vue->setVar("roomName", "");
-                    $vue->setVar("roomCapacity", "undefined");
-                    $vue->setVar( "nbComputer", "");
-                    $vue->setVar("hasProjector", "undefined");
-                    $vue->setVar("hasXXLScreen", "undefined");
-                    $vue->setVar("hasPrinter", "");
-                    $vue->setVar("logicielsPossibles", $logicielsPossibles);
-                    $vue->setVar("typesMaterielPossibles", $typesMaterielPossibles);
-                    $vue->setVar("logicielsSelectionnes", null);
-                    $vue->setVar("typeMaterielSelectionne", -1);
-                } else {
-                    $vue->setVar('toastType', 'error');
-                    $vue->setVar('toastMessage', 
-                                  "La salle $roomName n'a pas pu être créée.");
-                }
                 
-                return $vue;
+                $vue->setVar('toastType', 'success');
+                $vue->setVar('toastMessage', 
+                                "La salle $roomName a été créée avec succès.");        
+                                
+                /* Remise à 0 des paramètres */
+                $vue->setVar("roomName", "");
+                $vue->setVar("roomCapacity", "undefined");
+                $vue->setVar( "nbComputer", "");
+                $vue->setVar("hasProjector", "undefined");
+                $vue->setVar("hasXXLScreen", "undefined");
+                $vue->setVar("hasPrinter", "");
+                $vue->setVar("logicielsPossibles", $logicielsPossibles);
+                $vue->setVar("typesMaterielPossibles", $typesMaterielPossibles);
+                $vue->setVar("logicielsSelectionnes", null);
+                $vue->setVar("typeMaterielSelectionne", -1);
+            } else {
+                $vue->setVar('toastType', 'error');
+                $vue->setVar('toastMessage', 
+                                "La salle $roomName n'a pas pu être créée.");
+            }
+            return $vue;
+
         } else if ($isRoomNameTaken) {
             $vue->setVar('toastType', 'error');
             $vue->setVar('toastMessage', 

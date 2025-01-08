@@ -4,12 +4,15 @@ const roomNameError = document.getElementById('roomNameError');
 const checkboxSalleInformatique = document.getElementById("isTechRoom");
 const champNbOrdi = document.getElementById("nbComputer");
 const radiosImprimante = document.getElementsByName("hasPrinter");
+const listesDeroulantes = document.getElementsByClassName("choices__inner");
 
 const roomCapacityInput = document.getElementById('roomCapacity');
 const roomCapacityError = document.getElementById('roomCapacityError');
 
 /* On désactive les éléments liés à la création d'une salle informatique */
-switchTechRoomFieldState(null);
+if (!checkboxSalleInformatique.checked) {
+  switchTechRoomFieldState(null);
+}
 
 checkboxSalleInformatique.addEventListener("change", switchTechRoomFieldState);
 
@@ -62,16 +65,23 @@ roomNameInput.addEventListener("input", () => {
  */
 function switchTechRoomFieldState(event) {
     if (event == null || !event.target.checked) {
+        console.log(listesDeroulantes);
         champNbOrdi.disabled = true;
         champNbOrdi.classList.add("filtre-desactive");
         radiosImprimante.forEach(radioImprimante => {
             radioImprimante.disabled = true;
+        });
+        Array.prototype.forEach.call(listesDeroulantes, function(listeDeroulante) {
+          listeDeroulante.classList.add("filtre-desactive");
         });
     } else {
         champNbOrdi.disabled = false;
         champNbOrdi.classList.remove("filtre-desactive");
         radiosImprimante.forEach(radioImprimante => {
             radioImprimante.disabled = false;
+        });
+        Array.prototype.forEach.call(listesDeroulantes, function(listeDeroulante) {
+          listeDeroulante.classList.remove("filtre-desactive");
         });
     }
 }

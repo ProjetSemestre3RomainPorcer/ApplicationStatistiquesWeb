@@ -46,7 +46,10 @@ const choixLogiciels = new Choices(logicielsInstalles, {
 });
 
 /* On désactive les éléments liés à la création d'une salle informatique */
-disableTechChoices(null);
+if (!checkboxSalleInformatique.checked) {
+    disableTechChoices(null);
+}
+  
 
 function disableTechChoices(event) {
     if (event == null || !event.target.checked) {
