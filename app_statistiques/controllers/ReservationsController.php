@@ -85,15 +85,49 @@ class ReservationsController {
             $erreur = false; // pour contrôle d'initialisation
             $toastType = "error"; // type de toast le plus fréquent
 
-            //TODO geestion des erreurs
+            //TODO gestion des erreurs
             //TODO heureMax > heureMin, longueur champs, ... champs non vides, etc
             /* Vérification de la validité des champs */
-
-            $intervenant = $intervenantExterieur == 'on';
-            $this->reservationsService->creerReservation($pdo, $salle, $_SESSION["id"], $activite,
-                                                        $date, $heureDebut, $heureFin, $details,
-                                                        $intervenant, $nom, $prenom, $telephone, $organisme);
-
+            $inserer = false;            
+            if ($salle != "" && $activite != "" 
+                && $details != "" && strlen($details) < 255 
+                && $heureDebut < $heureFin ) {
+                
+                if($this->reservationsService
+                        ->dejaReserve($pdo, $salle, $date, $heureDebut, $heureFin)) {
+                    $toastMessage 
+                    = "La salle est déjà réservée sur cette plage horaire.";
+                } else {
+                    $intervenant = $intervenantExterieur == 'on';
+                    if ($intervenant) { // intervenant sélectionné
+                        if ($nom != "" && strlen($nom) < 50
+                            && $prenom != "" && strlen($prenom) < 50 
+                            && ($telephone == null 
+                                || preg_match('/^[0-9]{10}$/', $telephone))) {
+                        
+                            $inserer = true;
+                        }
+                    }  else {
+                        $inserer = true;
+                    }
+                }
+            }
+            if ($inserer) {
+                $this->reservationsService
+                     ->creerReservation($pdo, $salle, $_SESSION["id"], $activite,
+                                        $date, $heureDebut, $heureFin, $details,
+                                        $intervenant, $nom, $prenom, $telephone, 
+                                        $organisme);
+                $toastType = "success";
+                $toastMessage 
+                = "Création réussie. Votre réservation à bien été enregistrée.";
+            } else {
+                if (!isset($toastMessage)){
+                    $toastMessage 
+                    = "Echec de la création. Veuillez vérifier les champs.";  
+                }
+            }
+            
             /* On repasse les champs à la vue */
             $view->setVar('salle', $salle);
             $view->setVar('activite', $activite);

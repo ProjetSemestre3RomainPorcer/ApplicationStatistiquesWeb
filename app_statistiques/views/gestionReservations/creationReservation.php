@@ -78,7 +78,9 @@
                             <input class="form-control col-12" type='text'
                                     name="details" id="details"
                                     value='<?= isset($details) ? htmlspecialchars($details) : ""; ?>' 
-                                    max-length="255" required>
+                                    maxlength="255" required>
+                            <!-- Message d'erreur -->
+                            <p class="text-danger text-italic" id="detailsError">
                         </div>
                     </div>
                     <div class="row p-3"> <!-- Champs de saisie -->
@@ -97,6 +99,8 @@
                                     name="heureDebut" id="heureDebut"
                                     value="<?= isset($heureDebut) ? htmlspecialchars($heureDebut) : ""; ?>" 
                                     required>
+                            <!-- Message d'erreur -->
+                            <p class="text-danger text-italic" id="startHourError">
                         </div>
 
                         <div class="col-12 col-md-6 col-lg-4 mb-5">
@@ -104,6 +108,8 @@
                             <input class="form-control col-12" type="time" 
                                     name="heureFin" id="heureFin"
                                     value="<?= isset($heureFin) ? htmlspecialchars($heureFin) : ""; ?>" >
+                            <!-- Message d'erreur -->
+                            <p class="text-danger text-italic" id="endHourError">
                         </div>
                     </div>
                     <div class="row">

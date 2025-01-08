@@ -18,7 +18,8 @@ class ReservationsService {
      * @param string $idUtilisateur id de l'employé
      * @return PDOStatement les réservations à venir de l'employé
      */
-    public function getReservationsFutures(PDO $pdo, string $idUtilisateur): PDOStatement {
+    public function getReservationsFutures(PDO $pdo, string $idUtilisateur
+                                          ): PDOStatement {
         $sql = "SELECT *
                 FROM informations_reservations
                 WHERE idEmploye = (SELECT idPersonne
@@ -68,7 +69,8 @@ class ReservationsService {
                                               string $heureFin, string $details,
                                               bool $intervenant,
                                               ?string $nom, ?string $prenom,
-                                              ?string $tel, ?string $organisme): bool {
+                                              ?string $tel, ?string $organisme
+                                              ): bool {
 
                                 
         $pdo->beginTransaction();
@@ -77,7 +79,8 @@ class ReservationsService {
             $idPersonne = -1;
 
             /* Récupération de l'identifiant de la "Personne" */
-            $idPersonne = ComptesService::creerPersonne($pdo, $nom, $prenom, $tel, 1);
+            $idPersonne = ComptesService::creerPersonne($pdo, $nom, $prenom, 
+                                                        $tel, 1);
             if ($idPersonne == -1 || $idPersonne === null) { // erreur
                 $pdo->rollBack();
                 return false;
@@ -87,8 +90,14 @@ class ReservationsService {
         }
 
         try { // tentative d'insertion de la réservation
-            $sql = "INSERT INTO Reservation(date, heureDebut, heureFin, detail, organisme, idActivite, idSalle, idEmploye, idIntervenant) 
-                    VALUES (STR_TO_DATE(:date, '%Y-%m-%d'),STR_TO_DATE(:heureDebut, '%H:%i'),STR_TO_DATE(:heureFin, '%H:%i'),:details,:organisme,:idActivite,:idSalle,:idEmploye,:idIntervenant)";
+            $sql = "INSERT INTO Reservation(date, heureDebut, heureFin, detail, 
+                                            organisme, idActivite, idSalle, 
+                                            idEmploye, idIntervenant) 
+                    VALUES (STR_TO_DATE(:date, '%Y-%m-%d'),
+                            STR_TO_DATE(:heureDebut, '%H:%i'),
+                            STR_TO_DATE(:heureFin, '%H:%i'),
+                            :details,:organisme,:idActivite,:idSalle,:idEmploye,
+                            :idIntervenant)";
 
             $stmt = $pdo->prepare($sql);
             $stmt->execute([ 'date'       => $date,
@@ -107,5 +116,40 @@ class ReservationsService {
             return false;
         }
         return true;
+    }
+
+    /**
+     * Vérifie que la salle ne soit pas déja réservé sur une période
+     * donnée
+     * 
+     * @param PDO $pdo l'objet pdo
+     * @param string $salle la salle réservée
+     * @param string $date la date de la réservation
+     * @param string $heureDebut l'heure de début de la réservation
+     * @param string $heureFin, l'heure de fin de la réservation
+     *            la personne est externe
+     * @return bool true si la salle est déjà réservée, false sinon
+     */
+    public static function dejaReserve(PDO $pdo, string $salle, string $date,
+                                       string $heureDebut, string $heureFin
+                                       ): bool {
+
+        $sql = "SELECT idSalle, date, heureDebut, heurefin
+                FROM Reservation
+                WHERE idSalle = :salle
+                AND date = STR_TO_DATE(:date, '%Y-%m-%d')
+                AND STR_TO_DATE(:heureDebut, '%H:%i') < heureFin
+                AND STR_TO_DATE(:heureFin, '%H:%i') > heureDebut";
+        
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute(['salle' => $salle,
+                        'date'  => $date,
+                        'heureDebut' => $heureDebut,
+                        'heureFin' => $heureFin     ]);
+        
+        if($stmt->fetch()) {
+            return true; // Salle déjà réservée
+        }
+        return false;
     }
 }

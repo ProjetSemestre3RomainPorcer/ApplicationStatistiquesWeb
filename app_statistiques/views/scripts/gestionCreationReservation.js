@@ -6,11 +6,18 @@ const lastnameInput = document.getElementById('lastname');
 const firstnameInput = document.getElementById('firstname');
 const phoneInput = document.getElementById('phone');
 const organismeInput = document.getElementById('organisme');
+const startHourInput = document.getElementById('heureDebut');
+const endHourInput = document.getElementById('heureFin');
+const dateInput = document.getElementById('date');
+const detailsInput = document.getElementById('details');
 
 /* Champs des erreurs */
 const lastnameError = document.getElementById('lastnameError');
 const firstnameError = document.getElementById('firstnameError');
 const phoneError = document.getElementById('phoneError');
+const endHourError = document.getElementById('endHourError');
+const dateError = document.getElementById('dateError');
+const detailsError = document.getElementById('detailsError');
 
 /* Gestion des erreurs */
 /* Validité du nom */
@@ -45,6 +52,37 @@ phoneInput.addEventListener("input", () => {
         phoneError.innerHTML = "";
     }
 });
+
+/* Validité de l'heure */
+startHourInput.addEventListener("input", () => {
+    console.log(startHourInput.value)
+    if(startHourInput.value > endHourInput.value) {
+        endHourError.innerHTML 
+        = "L'heure de fin doit être supérieur à l'heure de début";
+    } else {
+        endHourError.innerHTML = "";
+    }
+});
+
+endHourInput.addEventListener("input", () => {
+    if(startHourInput.value >= endHourInput.value) {
+        endHourError.innerHTML 
+        = "L'heure de fin doit être supérieur à l'heure de début";
+    } else {
+        endHourError.innerHTML = "";
+    }
+});
+
+detailsInput.addEventListener("input", () => {
+    if (detailsInput.value.length == 0) {
+        detailsError.innerHTML = "Veuillez saisir la raison de la réservation";
+    } else if (firstnameInput.value.length > 50) {
+        detailsError.innerHTML 
+        = "La description doit être inférieure à 255 caractères";
+    } else {
+        detailsError.innerHTML = "";
+    }
+})
 
 function toggleZone() {
     if (intervenantExterieur.checked) {
