@@ -39,7 +39,7 @@
             <div class="row mt-3 mt-md-5 pt-md-5">
                 <!-- Bouton d'accès rapide à l'ajout de réservations -->
                 <div class="col-5 col-lg-3">
-                    <a href="index.php?controller=Reservations&action=ajouter" class="btn btn-primary">
+                    <a href="index.php?controller=Reservations&action=creer" class="btn btn-primary">
                         <i class="fa-solid fa-plus"></i>
                         Nouvelle réservation
                     </a>

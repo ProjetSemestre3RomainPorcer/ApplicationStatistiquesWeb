@@ -12,7 +12,6 @@ use services\ComptesService;
 use services\ReservationsService;
 use services\DownloadService;
 use services\SallesService;
-use controllers\ReservationsController;
 use yasmf\ComponentFactory;
 use yasmf\NoControllerAvailableForNameException;
 use yasmf\NoServiceAvailableForNameException;
@@ -44,7 +43,6 @@ class DefaultComponentFactory implements ComponentFactory {
             "Reservations" => $this->buildReservationsController(),
             "MentionsLegales" => $this->buildMentionsLegalesController(),
             "Salles" => $this->buildSallesController(),
-            "Reservations" => $this->buildReservationsController(),
             default => throw new NoControllerAvailableForNameException($controller_name)
         };
     }
@@ -116,11 +114,6 @@ class DefaultComponentFactory implements ComponentFactory {
     /** @return ComptesController le contrôleur de gestion des comptes */
     private function buildComptesController(): ComptesController {
         return new ComptesController($this->buildComptesService());
-    }
-
-    /** @return ComptesController le contrôleur de gestion des comptes */
-    private function buildReservationsController(): ReservationsController {
-        return new ReservationsController($this->buildReservationsService());
     }
 
     /**
