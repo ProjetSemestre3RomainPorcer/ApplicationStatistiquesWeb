@@ -173,7 +173,7 @@ class SallesController {
             $view->setVar("codeErreur", "503");
             $view->setVar("nomErreur", "Connexion à la base de 
                                         données interrompue");
-        } else if ($roomId == "" || !$isValidRoom) {
+        } else if ($roomId == "" || $isValidRoom) {
             /* Vérification que la salle existe et ne soit pas réservée */
             $view->setVar('toastType', 'error');
             $view->setVar('toastMessage', 
