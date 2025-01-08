@@ -169,44 +169,29 @@ class SallesService {
 
         return $logiciels; // renvoie la liste, ou null en cas d'erreur
     }
-
+   
     /**
-     * Vérifie si l'id de la salle passée en paramètre est associée
-     * à une salle réservée
-     * @param \PDO $pdo La connexion à la BDD
-     * @param int $roomId l'id de la salle à vérifier
-     * @return bool <p>
-     *                 vrai ssi la salle est réservée au moins 1 fois
-     *                 Cependant, si une erreur se produit, la méthode
-     *                 renvoie null
-     *              </p>
+     * Vérifie si une salle est réservée ou non.
+     * 
+     * @param PDO $pdo l'objet pdo lié à la base de données
+     * @param string $id identifiant de la salle à vérifier
+     * @return bool true si la salle a été reservée, false sinon
      */
-    public function isRoomReserved(PDO $pdo, int $roomId): bool|null {
+    public function isRoomBooked(PDO $pdo, string $id): bool|null {
+        $sql = "SELECT id FROM Reservation WHERE idSalle = :id";
 
-        /* La salle est considérée comme non réservée au départ */
-        $isReserved = false;
-
-        /* Récupération des id de salles réservées */
-        $sql = "SELECT DISTINCT idSalle FROM Reservation";
         try {
-            $stmt = $pdo->query($sql);
-        } catch (PDOException $pdo) { 
+            $stmt = $pdo->prepare($sql);
+
+            /* Ajout du paramètre d'identifiant */
+            $stmt->bindValue("id", $id);
+
+            $stmt->execute();
+
+            return $stmt->rowCount() > 0;
+        } catch (PDOException $pbExecution) {
             return null;
         }
-
-        while (($row = $stmt->fetch()) && !$isReserved) {
-            /* 
-             * Si la salle n'est pas trouvée comme réservée
-             * ou que la liste des salles réservées n'est pas
-             * épuisée
-             */
-
-            if ($row["idSalle"] == $roomId) {
-                $isReserved = true;
-            }
-        }
-
-        return $isReserved;
     }
 
     /**

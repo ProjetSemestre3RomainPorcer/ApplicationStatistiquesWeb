@@ -136,7 +136,7 @@ class SallesController {
      * @param PDO $pdo, l'objet lié à la base de données
      * @return View la page de consultation des salles
      */
-    public function delete(PDO $pdo): View {
+    public function delete(PDO $pdo = null): View {
         session_start();
         /* Redirection vers la connexion si utilisateur non connecté */
         if (!AuthentificationController::isUserLoggedIn()) {
@@ -148,6 +148,14 @@ class SallesController {
             $view = new View("views/erreur");
             $view->setVar("codeErreur", "403");
             $view->setVar("nomErreur", "Permissions d'administrateur manquantes");
+            return $view;
+        }
+
+        /* Affichage d'erreur si base de données inaccessible */
+        if ($pdo == null) {
+            $view = new View("views/erreur");
+            $view->setVar("codeErreur", "503");
+            $view->setVar("nomErreur", "Base de données inaccessible");
             return $view;
         }
 
@@ -163,7 +171,7 @@ class SallesController {
             $view->setVar('toastMessage', 
                           "La salle à supprimer n'existe pas ou plus.");
             
-        } else if ($this->sallesService->isRoomReserved($pdo, $roomId)) {
+        } else if ($this->sallesService->isRoomBooked($pdo, $roomId)) {
             $view->setVar('toastType', 'error');
             $view->setVar('toastMessage', 
                           "La salle est réservée et ne peux pas être supprimée !");
