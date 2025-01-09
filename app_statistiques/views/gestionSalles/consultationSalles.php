@@ -362,9 +362,9 @@
                                             data-bs-toggle="modal"
                                             data-bs-target="#modal"
                                             data-bs-action="<?= $urlController ?>&action=delete&roomId=<?= $salle["id"] ?>"
-                                            data-bs-title="Êtes-vous sûr de vouloir supprimer la salle <?= $identifiant ?> ?"
-                                            data-bs-description="<?= "Vous êtes sur le point de supprimer la salle "
-                                                                        . $identifiant . ". Cette action est irreversible." ?>">
+                                            data-bs-title="Êtes-vous sûr de vouloir supprimer la salle '<?= $identifiant ?>' ?"
+                                            data-bs-description="<?= "Vous êtes sur le point de supprimer la salle '"
+                                                                        . $identifiant . "'. Cette action est irreversible." ?>">
                                             </a>
                                         </td>
                                     <?php } /* else l'utilisateur ne peut pas modifier ou supprimer */ ?>

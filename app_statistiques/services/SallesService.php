@@ -475,4 +475,68 @@ class SallesService {
             return false; // erreur
         }
     }
+
+    /**
+     * Vérifie si l'id saisi correspond à l'id d'une salle
+     * @param \PDO $pdo la connexion à la BDD
+     * @param int $roomId l'id de la salle à vérifier
+     * @return bool <p>
+     *                 vrai ssi l'id saisie est l'id d'une salle
+     *                 Cependant, si une erreur se produit, la méthode
+     *                 renvoie null
+     *              </p>     */
+     public function isValidRoomId(PDO $pdo, int $roomId): bool|null { 
+        
+        /* On part du principe que l'id est érroné */
+        $isValidId = false;
+
+        /* Récupération des id de salles */
+        $sql = "SELECT id FROM Salle";
+        try {
+            $stmt = $pdo->query($sql);
+        } catch (PDOException $pdo) {
+            return null;
+        }
+
+        /* Vérification de l'id */
+        while (($row = $stmt->fetch()) && !$isValidId) {
+            if ($row["id"] == $roomId) {
+                $isValidId = true;
+            }
+        } 
+        return $isValidId;
+    }
+
+    /**
+     * Tente de supprimer la salle associée à l'id donné de la BDD
+     * ainsi que les logiciels qui sont installés dans ladite salle
+     * @param \PDO $pdo la connexion à la BDD
+     * @param int $roomId L'id de la salle à supprimer de la BDD
+     * @return bool vrai ssi la salle a bien été supprimée
+     */
+    public function deleteRoom(PDO $pdo, int $roomId): bool {
+        try {
+            /* Transaction pour supprimer la salle puis ses logiciels */
+            $pdo->beginTransaction();
+
+            /* Suppression des logiciels associés à la salle */
+            $sql = "DELETE FROM DetenirLogiciel WHERE idSalle = :idSalle";
+            $stmt = $pdo->prepare($sql);
+            $stmt->bindParam("idSalle", $roomId);
+            $stmt->execute();
+
+            /* Suppression de la salle */
+            $sql = "DELETE FROM Salle WHERE id = :roomId";
+            $stmt = $pdo->prepare($sql);
+            $stmt->bindParam("roomId", $roomId);
+            $stmt->execute();
+
+            /* Les requêtes n'ont pas causé d'erreurs */
+            $pdo->commit();
+            return true; // Aucune erreur n'est parvenue
+        } catch (PDOException $pbBDD) {
+            $pdo->rollBack();
+            return false;
+        }
+    }
 }
