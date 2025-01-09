@@ -477,34 +477,25 @@ class SallesService {
     }
 
     /**
-     * Vérifie si l'id saisi correspond à l'id d'une salle
-     * @param \PDO $pdo la connexion à la BDD
+     * Vérifie si l'id saisi correspond à l'id d'une salle.
+     * 
+     * @param PDO $pdo la connexion à la base de données
      * @param int $roomId l'id de la salle à vérifier
-     * @return bool <p>
-     *                 vrai ssi l'id saisie est l'id d'une salle
-     *                 Cependant, si une erreur se produit, la méthode
-     *                 renvoie null
-     *              </p>     */
+     * @return bool true si l'id saisie est l'id d'une salle,
+     *              false sinon et null en cas d'erreur
+     */
      public function isValidRoomId(PDO $pdo, int $roomId): bool|null { 
+        $sql = "SELECT id FROM Salle WHERE id = :id";
         
-        /* On part du principe que l'id est érroné */
-        $isValidId = false;
-
-        /* Récupération des id de salles */
-        $sql = "SELECT id FROM Salle";
         try {
-            $stmt = $pdo->query($sql);
+            $stmt = $pdo->prepare($sql);
+            $stmt->bindParam("id", $roomId);
+            $stmt->execute();
+
+            return $stmt->rowCount() > 0;
         } catch (PDOException $pdo) {
             return null;
         }
-
-        /* Vérification de l'id */
-        while (($row = $stmt->fetch()) && !$isValidId) {
-            if ($row["id"] == $roomId) {
-                $isValidId = true;
-            }
-        } 
-        return $isValidId;
     }
 
     /**
