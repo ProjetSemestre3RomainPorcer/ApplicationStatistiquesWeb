@@ -69,7 +69,7 @@
                                 <label for="roomCapacity">Capacité</label><br>
                                 <input class="form-control col-12" type="number" 
                                        name="roomCapacity" id="roomCapacity"
-                                       value="<?=htmlspecialchars(string: $roomCapacity);?>" 
+                                       value="<?= htmlspecialchars($roomCapacity); ?>" 
                                        placeholder="ex: 22" required/>
                                 <p class="text-danger text-italic" id="roomCapacityError">
                                 <?php if (isset($roomCapacity) && $roomCapacity == null) {
@@ -97,15 +97,18 @@
                             <div class="radiobutton-container">
                                 <div class="radio-label">
                                     <label for="hasProjYes">Oui</label>
-                                    <input type="radio" name="hasProjector" id="hasProjYes" value="yes" <?= $hasProjector == 'yes' ? " checked" : ""?>>
+                                    <input type="radio" name="hasProjector" id="hasProjYes"
+                                           value="yes" <?= $hasProjector == 'yes' ? " checked" : ""?>>
                                 </div>
                                 <div class="radio-label">
                                     <label for="hasProjNo">Non</label>
-                                    <input type="radio" name="hasProjector" id="hasProjNo" value="no" <?= $hasProjector == 'no' ? " checked" : ""?>>
+                                    <input type="radio" name="hasProjector" id="hasProjNo"
+                                           value="no" <?= $hasProjector == 'no' ? " checked" : ""?>>
                                 </div>
                                 <div class="radio-label">
                                     <label for="hasProjUnd">Non précisé</label>
-                                    <input type="radio" name="hasProjector" id="hasProjUnd" value="undefined" <?= $hasProjector == "" || $hasProjector == 'undefined' ? " checked" : ""?>>
+                                    <input type="radio" name="hasProjector" id="hasProjUnd"
+                                           value="undefined" <?= $hasProjector == "" || $hasProjector == 'undefined' ? " checked" : ""?>>
                                 </div>
                             </div>    
 
@@ -113,15 +116,18 @@
                             <div class="radiobutton-container">
                                 <div class="radio-label">
                                     <label for="hasXXLScreenYes">Oui</label>
-                                    <input type="radio" name="hasXXLScreen" id="hasXXLScreenYes" value="yes" <?= $hasXXLScreen == 'yes' ? " checked" : ""?>>
+                                    <input type="radio" name="hasXXLScreen" id="hasXXLScreenYes"
+                                           value="yes" <?= $hasXXLScreen == 'yes' ? " checked" : ""?>>
                                 </div>
                                 <div class="radio-label">
                                     <label for="hasXXLScreenNo">Non</label>
-                                    <input type="radio" name="hasXXLScreen" id="hasXXLScreenNo" value="no" <?= $hasXXLScreen == 'no' ? " checked" : ""?>>
+                                    <input type="radio" name="hasXXLScreen" id="hasXXLScreenNo"
+                                           value="no" <?= $hasXXLScreen == 'no' ? " checked" : ""?>>
                                 </div>
                                 <div class="radio-label">
                                     <label for="hasXXLScreenUnd">Non précisé</label>
-                                    <input type="radio" name="hasXXLScreen" id="hasXXLScreenUnd" value="undefined" <?= $hasXXLScreen == "" || $hasXXLScreen == 'undefined' ? " checked" : ""?>>
+                                    <input type="radio" name="hasXXLScreen" id="hasXXLScreenUnd"
+                                           value="undefined" <?= $hasXXLScreen == "" || $hasXXLScreen == 'undefined' ? " checked" : ""?>>
                                 </div>
                             </div>    
 
@@ -129,15 +135,18 @@
                             <div class="radiobutton-container">
                                 <div class="radio-label">
                                     <label for="hasPrinterYes">Oui</label>
-                                    <input type="radio" name="hasPrinter" id="hasPrinterYes" value="yes" <?= $hasPrinter == 'yes' ? " checked" : ""?>>
+                                    <input type="radio" name="hasPrinter" id="hasPrinterYes"
+                                           value="yes" <?= $hasPrinter == 'yes' ? " checked" : ""?>>
                                 </div>
                                 <div class="radio-label">
                                     <label for="hasPrinterNo">Non</label>
-                                    <input type="radio" name="hasPrinter" id="hasPrinterNo" value="no" <?= $hasPrinter == 'no' ? " checked" : ""?>>
+                                    <input type="radio" name="hasPrinter" id="hasPrinterNo"
+                                           value="no" <?= $hasPrinter == 'no' ? " checked" : ""?>>
                                 </div>
                                 <div class="radio-label">
                                     <label for="hasPrinterUnd">Non précisé</label>
-                                    <input type="radio" name="hasPrinter" id="hasPrinterUnd" value="undefined" <?= $hasPrinter == "" || $hasPrinter == 'undefined' ? " checked" : ""?>>
+                                    <input type="radio" name="hasPrinter" id="hasPrinterUnd"
+                                           value="undefined" <?= $hasPrinter == "" || $hasPrinter == 'undefined' ? " checked" : ""?>>
                                 </div>
                             </div>   
                             
@@ -156,7 +165,9 @@
                             </div>
 
                             <div> <!-- Logiciels -->
-                                <label for="logicielsInstalles" class="mt-3 mb-2">Logiciels installés</label>
+                                <label for="logicielsInstalles" class="mt-3 mb-2">
+                                    Logiciels installés
+                                </label>
 
                                 <!-- Champ de sélection du type de matériel -->
                                 <select id="logicielsInstalles"
@@ -184,7 +195,10 @@
 
                             <!-- Bouton de validation/annulation -->
                             <div class="col-12 row d-flex flex-row-reverse mt-5">
-                                <button type="submit" name ="create" class="btn btn-primary order-1 order-md-1 col-12 col-md-4 col-lg-3 text-right">Créer</button>
+                                <button type="submit" name ="create"
+                                        class="btn btn-primary order-1 order-md-1 col-12 col-md-4 col-lg-3 text-right">
+                                    Créer
+                                </button>
                             </div>
                         </div>
                     </form>
