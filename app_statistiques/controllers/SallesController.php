@@ -165,7 +165,7 @@ class SallesController {
         /* Récupération de la salle à supprimer */
         $roomId = HttpHelper::getParam("roomId") ?: "";
 
-        $isValidRoom = !$this->sallesService->isValidRoomId($pdo, $roomId);
+        $isValidRoom = $this->sallesService->isValidRoomId($pdo, $roomId);
         $isRoomBooked = $this->sallesService->isRoomBooked($pdo, $roomId);
 
         if ($isValidRoom === null || $isRoomBooked === null) {
@@ -173,7 +173,7 @@ class SallesController {
             $view->setVar("codeErreur", "503");
             $view->setVar("nomErreur", "Connexion à la base de 
                                         données interrompue");
-        } else if ($roomId == "" || $isValidRoom) {
+        } else if ($roomId == "" || !$isValidRoom) {
             /* Vérification que la salle existe et ne soit pas réservée */
             $view->setVar('toastType', 'error');
             $view->setVar('toastMessage', 
@@ -198,8 +198,6 @@ class SallesController {
                 $view->setVar('toastMessage', 
                               "La suppression n'a pas aboutie");
             }
-
-
         }
         return $view;
     }
