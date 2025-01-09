@@ -140,8 +140,8 @@ class ReservationsService {
                 FROM Reservation
                 WHERE idSalle = :salle
                 AND date = STR_TO_DATE(:date, '%Y-%m-%d')
-                AND STR_TO_DATE(:heureDebut, '%H:%i') < heureFin
-                AND STR_TO_DATE(:heureFin, '%H:%i') > heureDebut";
+                AND (STR_TO_DATE(:heureDebut, '%H:%i') < heureFin
+                AND STR_TO_DATE(:heureFin, '%H:%i') > heureDebut)";
         
         $stmt = $pdo->prepare($sql);
         $stmt->execute(['salle' => $salle,
