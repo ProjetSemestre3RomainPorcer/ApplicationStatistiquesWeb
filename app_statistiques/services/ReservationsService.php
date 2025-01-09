@@ -209,16 +209,24 @@ class ReservationsService {
         }
     }
 
-    /** 
-     * Crée une personne.
+    /**
+     * Crée une réservation dans la base de données
      * 
-     * @param PDO $pdo l'objet pdo
-     * @param string $nom le nom de la personne
-     * @param string $prenom le prénom de la personne
-     * @param string $tel le numéro de téléphone de la personne
-     * @param int $estExterne 0 si la personne est interne, 1 si
-     *            la personne est externe
-     * @return bool true si la réservation est créée, false sinon
+     * @param PDO $pdo la connexion à la base de données
+     * @param string $salle la salle dans laquelle se trouve la réservation
+     * @param string $employe l'employé réservant la salle
+     * @param string $activite l'activité référencé pour la réservation 
+     * @param string $date la date à laquelle la salle est réservée
+     * @param string $heureDebut l'heure débutant la réservation
+     * @param string $heureFin l'heure concluant la réservation
+     * @param string $details les informations complémentaires à la réservation
+     * @param bool $intervenant vrai si il y a un intervenant
+     * @param mixed $nom le nom de l'intervenant, null s'il n'y en a pas
+     * @param mixed $prenom le prenom de l'intervenant, null s'il n'y en a pas
+     * @param mixed $tel le N° de tel de l'intervenant, null s'il n'y en a pas
+     * @param mixed $organisme l'organisme associé à l'intervenant, 
+     *              null s'il n'y en a pas
+     * @return bool vrai si la création s'est bien déroulée
      */
     public static function creerReservation(PDO $pdo, string $salle,
         string $employe, string $activite, string $date, string $heureDebut,
