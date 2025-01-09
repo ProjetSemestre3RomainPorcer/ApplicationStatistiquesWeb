@@ -173,14 +173,14 @@ class SallesController {
          * Vérification de la cohérence des champs 
          * si une salle est informatique 
          */
+        // TODO permettre de saisir un type de matériel vide
         if ($isTechRoom 
             && (($nbComputer == null || $nbComputer < 1) || $typeMaterielSelectionne == "")) {
                 /* Les données de la salle sont incohérentes */
                 $vue->setVar('toastType', 'error');
                 $vue->setVar('toastMessage', 
-                              "La salle $roomName est une salle informatique 
-                               et doit compléter les champs sur le nombre 
-                               d'ordinateurs et le type de matériel.");
+                             "Une salle informatique doit avoir un nombre "
+                             . "d'ordinateurs.");
 
         } else if ($roomName != "" 
                    && !$isRoomNameTaken
