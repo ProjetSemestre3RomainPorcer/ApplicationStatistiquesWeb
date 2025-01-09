@@ -106,19 +106,12 @@ class SallesController {
     }
 
     /**
-     * Gère la vue de la création d'une salle
-     * @param \PDO $pdo la connexion à la BDD
-     * @return \yasmf\View la vue à renvoyer au routeur
+     * Gère la vue de la création d'une salle.
+     * 
+     * @param PDO $pdo la connexion à la base de données
+     * @return View la vue à renvoyer au routeur
      */
-    public function creer(PDO $pdo = null): View {        
-        /* Affichage d'erreur si base de données innaccessible */
-        if ($pdo == null) {
-            $view = new View("views/erreur");
-            $view->setVar("codeErreur", "503");
-            $view->setVar("nomErreur", "Base de données inaccessible");
-            return $view;
-        }
-
+    public function creer(PDO $pdo = null): View {
         session_start();
         /* Redirection vers la connexion si utilisateur non connecté */
         if (!AuthentificationController::isUserLoggedIn()) {
@@ -142,11 +135,12 @@ class SallesController {
         $hasProjector = HttpHelper::getParam("hasProjector") ?: "";
         $hasXXLScreen = HttpHelper::getParam("hasXXLScreen") ?: "";
 
-        if ($isTechRoom == 'on') {
+        if ($isTechRoom == 'on') { // salle informatique
             $nbComputer = HttpHelper::getParam("nbComputer") ?: "";
             $hasPrinter = HttpHelper::getParam("hasPrinter") ?: "";
             $typeMaterielSelectionne = HttpHelper::getParam("typeMateriel") ?: "";
-            $logicielsSelectionnes = isset($_POST["logicielsInstalles"]) ? $_POST["logicielsInstalles"] : [];
+            $logicielsSelectionnes = isset($_POST["logicielsInstalles"])
+                                     ? $_POST["logicielsInstalles"] : [];
         } else {
             $nbComputer = "";
             $hasPrinter =  "";
@@ -154,11 +148,26 @@ class SallesController {
             $logicielsSelectionnes = [];
         }
 
-        $typesMaterielPossibles = $this->sallesService->getTypesMateriel($pdo);
-        $logicielsPossibles = $this->sallesService->getLogiciels($pdo);
+        $isRoomNameTaken = false;
+        if ($pdo != null) {
+            $typesMaterielPossibles = $this->sallesService->getTypesMateriel($pdo);
+            $logicielsPossibles = $this->sallesService->getLogiciels($pdo);
 
-        $isRoomNameTaken = $this->sallesService->isRoomNameAlreadyTaken($pdo, $roomName);
+            if ($roomName != "") {
+                $isRoomNameTaken
+                = $this->sallesService->isRoomNameAlreadyTaken($pdo, $roomName);
+            }
+        }
 
+        /* Affichage d'erreur si base de données innaccessible */
+        if ($pdo == null || $typesMaterielPossibles === null
+            || $logicielsPossibles === null || $isRoomNameTaken === null) {
+
+            $view = new View("views/erreur");
+            $view->setVar("codeErreur", "503");
+            $view->setVar("nomErreur", "Base de données inaccessible");
+            return $view;
+        }
         
         /* 
          * Vérification de la cohérence des champs 
