@@ -165,7 +165,7 @@ class SallesController {
          * si une salle est informatique 
          */
         if ($isTechRoom 
-            && ($nbComputer == null || $nbComputer < 1)) {
+            && (($nbComputer == null || $nbComputer < 1) || $typeMaterielSelectionne == "")) {
                 /* Les données de la salle sont incohérentes */
                 $vue->setVar('toastType', 'error');
                 $vue->setVar('toastMessage', 
@@ -195,8 +195,8 @@ class SallesController {
             if ($idSalle > 0
                 && $this->sallesService
                         ->updateRoomSoftware($pdo, $idSalle, $logicielsSelectionnes)
-                && $this->sallesService
-                        ->updateRoomEquipment($pdo, $idSalle, $typeMaterielSelectionne)) {
+                && (!$isTechRoom || $this->sallesService
+                        ->updateRoomEquipment($pdo, $idSalle, $typeMaterielSelectionne))) {
 
                 
                 $vue->setVar('toastType', 'success');

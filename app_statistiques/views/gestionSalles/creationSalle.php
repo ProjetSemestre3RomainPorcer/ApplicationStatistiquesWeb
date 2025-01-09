@@ -146,8 +146,8 @@
                                 <!-- Champ de sélection du type de matériel -->
                                 <select id="typeMateriel" name="typeMateriel">
                                     <?php foreach($typesMaterielPossibles as $id => $type) {
-                                        echo "<option value='" . $id . "'";
-                                        if ($id == $typeMaterielSelectionne) {
+                                        echo "<option value='" . $type . "'";
+                                        if ($type == $typeMaterielSelectionne) {
                                             echo " selected";
                                         }
                                         echo ">" . $type . "</option>";
