@@ -317,7 +317,7 @@ class SallesService {
     public function updateRoomInformation(PDO $pdo, string $id,
         string $nom, string $capacite,
         string $videoProjecteur, string $ecranXXL,
-        string $nbOrdinateurs, string $imprimante): bool|null {
+        ?string $nbOrdinateurs, string $imprimante): bool|null {
 
         /* Mise à null des champs vides */
         if ($nbOrdinateurs == "") { // champ saisi vide

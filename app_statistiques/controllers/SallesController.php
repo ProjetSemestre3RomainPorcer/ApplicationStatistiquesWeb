@@ -332,6 +332,9 @@ class SallesController {
         $nbOrdinateurs = $isModificationEnCours
                          ? HttpHelper::getParam("nbOrdinateurs")
                          : $salle["nbOrdinateurs"];
+        if ($nbOrdinateurs == 0 || $nbOrdinateurs == "") {
+            $nbOrdinateurs = null;
+        }
         $typeMateriel = $isModificationEnCours
                         ? HttpHelper::getParam("typeMateriel")
                         : $salle["typeMateriel"];
@@ -377,9 +380,12 @@ class SallesController {
     
             /* Vérification de validité des champs */
             $toastMessage = null; // pour contrôle d'initialisation
-            if (self::areEditedFieldsValid($toastMessage, $nom, $capacite,
+            if (!self::champsInformatiqueValide($nbOrdinateurs, $typeMateriel, $logicielsInstalles, $imprimante)) {
+                $toastMessage = 'Une salle informatique doit avoir le nombre d\'ordinateur,'
+                                .' le type de matériel, les logiciels installés et la'
+                                .' présence d\'une imprimante définis.';
+            } else if (self::areEditedFieldsValid($toastMessage, $nom, $capacite,
                                            $nbOrdinateurs, $typeMateriel, )) {
-
                 $succesModificationMateriel = true; // contrôle d'initialisation
                 $succesModificationLogiciels = true; // contrôle d'initialisation
 
@@ -443,6 +449,21 @@ class SallesController {
         $view->setVar("nomActuel", $nomActuel);
 
         return $view;
+    }
+
+    /**
+     * Vérifie si les valeurs des champs informatiques sont corrects
+     * @param string $nbOrdinateurs le nombre d'ordinateurs
+     * @param string $typeMateriel le type de matériel
+     * @param string $logicielsInstalles les logiciels installés
+     * @param string $imprimante la présence d'une imprimante
+     * @return bool true si les champs sont corrects, false sinon
+     */
+    private function champsInformatiqueValide(?string $nbOrdinateurs, ?string $typeMateriel,
+                                             ?array $logicielsInstalles, ?string $imprimante
+                                            ): bool {
+        return (($nbOrdinateurs === null && $typeMateriel === null && $logicielsInstalles === null && $imprimante == "unspecified")
+                || ($nbOrdinateurs !== null && $typeMateriel !== null && $logicielsInstalles !== null && $imprimante != "unspecified"));
     }
 
     /**
