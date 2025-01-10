@@ -75,6 +75,7 @@ function switchTechRoomFieldState(event) {
         champNbOrdi.classList.add("filtre-desactive");
         radiosImprimante.forEach(radioImprimante => {
             radioImprimante.disabled = true;
+            radioImprimante.classList.add("filtre-desactive");
         });
         Array.prototype.forEach.call(listesDeroulantes, function(listeDeroulante) {
           listeDeroulante.classList.add("filtre-desactive");
@@ -84,6 +85,7 @@ function switchTechRoomFieldState(event) {
         champNbOrdi.classList.remove("filtre-desactive");
         radiosImprimante.forEach(radioImprimante => {
             radioImprimante.disabled = false;
+            radioImprimante.classList.remove("filtre-desactive");
         });
         Array.prototype.forEach.call(listesDeroulantes, function(listeDeroulante) {
           listeDeroulante.classList.remove("filtre-desactive");
