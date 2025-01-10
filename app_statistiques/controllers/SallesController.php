@@ -173,27 +173,19 @@ class SallesController {
          * Vérification de la cohérence des champs 
          * si une salle est informatique 
          */
-        // TODO permettre de saisir un type de matériel vide
-        if ($isTechRoom 
-            && (($nbComputer == null || $nbComputer < 1) || $typeMaterielSelectionne == "")) {
+        if ($isTechRoom == 'on'
+            && (($nbComputer == null || $nbComputer < 1 
+                || $typeMaterielSelectionne == "")
+                || count($logicielsSelectionnes) == 0)) {
                 /* Les données de la salle sont incohérentes */
                 $vue->setVar('toastType', 'error');
                 $vue->setVar('toastMessage', 
                              "Une salle informatique doit avoir un nombre "
-                             . "d'ordinateurs.");
+                             . "d'ordinateurs, un type de matériel et des logiciels.");
 
         } else if ($roomName != "" 
                    && !$isRoomNameTaken
                    && is_numeric($roomCapacity) && $roomCapacity > 0) {
-
-            /* 
-             * On change l'imprimante en non si elle est null pour 
-             * une salle informatique 
-             */
-            $hasPrinter = ($hasPrinter == null || $hasPrinter == "undefined")
-                          && $isTechRoom 
-                            ? "no" 
-                            : $hasPrinter;
             
             $idSalle 
             = $this->sallesService

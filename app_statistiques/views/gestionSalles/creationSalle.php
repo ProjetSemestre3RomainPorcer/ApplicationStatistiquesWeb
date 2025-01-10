@@ -141,12 +141,7 @@
                                 <div class="radio-label">
                                     <label for="hasPrinterNo">Non</label>
                                     <input type="radio" name="hasPrinter" id="hasPrinterNo"
-                                           value="no" <?= $hasPrinter == 'no' ? " checked" : ""?>>
-                                </div>
-                                <div class="radio-label">
-                                    <label for="hasPrinterUnd">Non précisé</label>
-                                    <input type="radio" name="hasPrinter" id="hasPrinterUnd"
-                                           value="undefined" <?= $hasPrinter == "" || $hasPrinter == 'undefined' ? " checked" : ""?>>
+                                           value="no" <?= $hasPrinter == "" || $hasPrinter == 'no' ? " checked" : ""?>>
                                 </div>
                             </div>   
                             
@@ -154,11 +149,16 @@
                                 <label for="typeMateriel" class="mt-3 mb-2">Type de matériel</label>
                                 <!-- Champ de sélection du type de matériel -->
                                 <select id="typeMateriel" name="typeMateriel">
-                                    <?php foreach($typesMaterielPossibles as $id => $type) {
+                                    <?php 
+                                    $ordre = 0;
+                                    foreach($typesMaterielPossibles as $id => $type) {
                                         echo "<option value='" . $type . "'";
-                                        if ($type == $typeMaterielSelectionne) {
+                                        if ($type == $typeMaterielSelectionne
+                                            || ($typeMaterielSelectionne == ""
+                                                && $ordre == 0)) {
                                             echo " selected";
                                         }
+                                        $ordre += 1;
                                         echo ">" . $type . "</option>";
                                     } ?>
                                 </select>
@@ -176,15 +176,15 @@
                                     <?php 
                                     if ($logicielsSelectionnes != null) {
                                         foreach($logicielsPossibles as $logiciel) {
-                                            echo "<option value='" . $logiciel["id"] . "'";
-                                            if (in_array($logiciel["id"], $logicielsSelectionnes)) {
+                                            echo "<option value='" . $logiciel["nom"] . "'";
+                                            if (in_array($logiciel["nom"], $logicielsSelectionnes)) {
                                                 echo " selected";
                                             }
                                             echo ">" . $logiciel["nom"] . "</option>";
                                         } 
                                     } else {
                                         foreach($logicielsPossibles as $logiciel) {
-                                            echo "<option value='" . $logiciel["id"] . "'";
+                                            echo "<option value='" . $logiciel["nom"] . "'";
                                             echo ">" . $logiciel["nom"] . "</option>";
                                         } 
                                     } 
