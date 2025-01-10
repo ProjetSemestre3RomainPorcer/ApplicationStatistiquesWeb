@@ -6,6 +6,7 @@
 <html lang="fr">
     <head>
         <meta charset="UTF-8">
+        <link rel="icon" href="static/images/favicon.ico">
         <title><?= $_ENV["nomApplication"] ?> - Accueil</title>
 
         <!-- Feuille CSS -->

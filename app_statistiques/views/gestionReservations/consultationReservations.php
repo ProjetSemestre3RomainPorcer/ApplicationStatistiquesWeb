@@ -8,6 +8,7 @@
 <html lang="fr" style="height:initial;">
     <head>
         <meta charset="UTF-8">
+        <link rel="icon" href="static/images/favicon.ico">
         <title><?= $_ENV["nomApplication"] ?> - Réservations</title>
 
         <!-- Feuilles CSS -->
