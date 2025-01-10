@@ -151,6 +151,8 @@ INSERT INTO DetenirLogiciel VALUES ('2','1');
 INSERT INTO DetenirLogiciel VALUES ('3','1');
 INSERT INTO DetenirLogiciel VALUES ('4','1');
 INSERT INTO DetenirLogiciel VALUES ('5','1');
+INSERT INTO DetenirLogiciel VALUES ('1','2');
+INSERT INTO DetenirLogiciel VALUES ('1','3');
 INSERT INTO DetenirLogiciel VALUES ('5','8');
 INSERT INTO DetenirLogiciel VALUES ('6','8');
 INSERT INTO DetenirLogiciel VALUES ('2','9');
