@@ -9,10 +9,6 @@
     background-color: var(--background)!important;
 }
 
-label {
-    font-size: 18px;
-}
-
 .custom-radio .form-check-input:checked{
     background-color: var(--primary);
     border-color: var(--primary);
