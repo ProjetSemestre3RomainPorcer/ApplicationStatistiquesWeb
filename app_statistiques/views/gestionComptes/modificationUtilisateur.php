@@ -1,6 +1,4 @@
 <?php
-    use yasmf\HttpHelper;
-
     $urlController = "index.php?controller=Comptes&action=edit";
 ?>
 
@@ -8,6 +6,7 @@
 <html lang="fr">
     <head>
         <meta charset="UTF-8">
+        <link rel="icon" href="static/images/favicon.ico">
         <title>
             <?= $_ENV["nomApplication"] ?> - Utilisateurs - Modification
         </title>
@@ -23,6 +22,8 @@
 
         <!-- Scripts JS -->
         <script src="/app_statistiques/views/scripts/gestionModals.js" defer></script> 
+        <script src="/app_statistiques/views/scripts/showHidePassword.js" defer></script>
+
     </head>
 
     <body>
@@ -153,6 +154,9 @@
 
                             <input id="passwordField" type="password" name="password" 
                                    class="form-control" required>
+                            <span class="input-group-btn">
+                                <button class="btn btn-default reveal" type="button" id="password-eye"><i id="eye-icon" class="fa fa-eye-slash" aria-hidden="true"></i></button>
+                            </span>   
                             
                             <!-- Bouton pour afficher la pop-up de confirmation -->
                             <button type="submit" 

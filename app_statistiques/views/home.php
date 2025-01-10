@@ -6,6 +6,7 @@
 <html lang="fr">
     <head>
         <meta charset="UTF-8">
+        <link rel="icon" href="static/images/favicon.ico">
         <title><?= $_ENV["nomApplication"] ?> - Accueil</title>
 
         <!-- Feuille CSS -->
@@ -21,6 +22,13 @@
     <body>
         <?php include 'components/header.php'; ?>
 
+        <!-- Toaster pour message de succès ou d'erreur de l'exportation -->
+        <?php
+            if (isset($toastType) && isset($toastMessage)) {
+                include 'views/components/toaster.php';
+            }
+        ?>
+
         <div class="container">
             <!-- Message de bienvenue -->
             <h1>
@@ -29,12 +37,21 @@
                     <?= $_SESSION["name"] ?> <?= $_SESSION["surname"] ?></span>,
             </h1>
 
-            <!-- Bouton d'accès rapide à l'ajout de réservations -->
-            <div class="mt-3 mt-md-5 pt-md-5">
-                <a href="index.php?controller=Reservations&action=ajouter" class="btn btn-primary">
-                    <i class="fa-solid fa-plus"></i>
-                    Nouvelle réservation
-                </a>
+            <div class="row mt-3 mt-md-5 pt-md-5">
+                <!-- Bouton d'accès rapide à l'ajout de réservations -->
+                <div class="col-5 col-lg-3">
+                    <a href="index.php?controller=Reservations&action=creer" class="btn btn-primary">
+                        <i class="fa-solid fa-plus"></i>
+                        Nouvelle réservation
+                    </a>
+                </div>
+                <!-- Bouton d'export -->
+                <div class="col-5 col-lg-3">
+                    <a href="index.php?controller=Download"
+                       class="btn btn-secondary">
+                        Exporter les données
+                    </a>
+                </div>
             </div>
 
             <!-- Tableau des réservations de l'utilisateur à venir  -->

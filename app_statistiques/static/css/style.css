@@ -18,8 +18,8 @@
 
 html, body {
     width: 100%;
-    /* Affichage en flex pour remplir l'espace autour du pied de page */
     height: 100%;
+    /* Affichage en flex pour remplir l'espace autour du pied de page */
     margin: 0;
     display: flex;
     flex-direction: column;
@@ -70,6 +70,15 @@ h1 {
     }
 }
 
+/* Styles de texte */
+.text-danger {
+    color: var(--danger);
+}
+
+.text-italic {
+    font-style: italic;
+}
+
 /* Tableaux */
 table {
     --bs-table-border-color: var(--text)!important;
@@ -84,6 +93,9 @@ table {
 }
 thead {
     --bs-table-bg: var(--secondary-hover);
+}
+thead th {
+    align-content: center;
 }
 tfoot {
     --bs-table-bg: var(--secondary);
@@ -111,6 +123,15 @@ tfoot {
 }
 .btn-primary:hover {
     background-color: var(--primary-hover)!important;
+}
+.btn-border-primary {
+    background-color: transparent!important;
+    color: var(--text)!important;
+    font-weight: 700!important;
+    border: 2px solid var(--primary)!important;
+}
+.btn-border-primary:hover {
+    background-color: var(--secondary)!important;
 }
 .btn-secondary { /* boutons secondaires */
     background-color: var(--secondary)!important;
@@ -154,6 +175,28 @@ tfoot {
     border-color: var(--primary)!important;
     background-color: var(--secondary)!important;
     box-shadow: 0 0 0 .2rem #394eac8a!important;
+}
+
+input[type="radio"]:checked {
+    background-color: var(--primary)!important;
+    border-color: var(--primary)!important;
+    accent-color: var(--primary)!important;
+}
+input[type="radio"]:focus {
+    box-shadow: 0 0 0 .2rem var(--primary-shadow)!important;
+}
+
+.form-check-input:checked { /* cases à cocher */
+    background-color: var(--primary)!important;
+    border-color: var(--primary)!important;
+    box-shadow: none!important;
+}
+
+form .error-message {
+    width: 80%;
+    font-size: 14px;
+    color: var(--danger);
+    font-style: italic;
 }
 
 /* Scrollbar */
@@ -276,7 +319,6 @@ footer {
     padding-top: 20px;
     width: 100%;
     justify-content: space-between;
-    align-items: flex-end;
     background-color: var(--secondary);
 }
 
@@ -397,6 +439,16 @@ footer .nav-link:hover {
     max-width: fit-content;
 }
 
+/* Champs des formulaire de la zone */
+.zoneFormulaire input, .zoneFormulaire input:focus,
+.zoneFormulaire select, .zoneFormulaire select:focus {
+    background-color: var(--background)!important;
+}
+.zoneFormulaire label {
+    font-weight: 500;
+    margin-bottom: 2px;
+}
+
 /* ======================================== */
 
 /* Toaster */
@@ -445,4 +497,39 @@ footer .nav-link:hover {
 }
 .mentions_legales a:hover {
     color: var(--primary-hover)!important;
+}
+
+/* ======================================== */
+
+/* Listes à choix multiple (choices.js) */
+.choices__list--multiple {
+    display: block!important;
+}
+.choices__inner { /* zone de sélection */
+    padding: .3rem .7rem!important;
+}
+.choices__inner,
+.choices__list--dropdown, .choices__list[aria-expanded] { /* zone de sélection */
+    font-size: 1rem!important;
+    background-color: var(--background)!important;
+    border: var(--bs-border-width) solid var(--bs-border-color)!important;
+    border-radius: var(--bs-border-radius)!important;
+}
+.choices__input,
+.choices__list--dropdown .choices__item,
+.choices__list[aria-expanded] .choices__item {
+    /* Taille des textes */
+    font-size: 1rem!important;
+}
+.choices__list--multiple .choices__item { /* items sélectionnés */
+    background-color: var(--primary)!important;
+    border-color: var(--primary)!important;
+    margin-top: 5px;
+}
+.choices__placeholder, .choices__input::placeholder {
+    opacity: 1!important;
+    color: var(--bs-secondary-color)!important;
+}
+.choices__input {
+    margin-bottom: 0!important;
 }

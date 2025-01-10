@@ -42,3 +42,96 @@
     color: red;
     font-weight: bold;
 }
+
+/* Champs numériques */
+input[type="number"] {
+    width: 120px!important;
+}
+
+/* Bouton de filtres avancés pour la consultation des salles */
+.btnFiltresAvances.collapsed:after,
+.btnFiltresAvances:not(.collapsed):after {
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    content: "\f078";
+    color: var(--text);
+    margin-left: 3px;
+}
+.btnFiltresAvances.collapsed:after {
+    content: "\f078";
+}
+.btnFiltresAvances:not(.collapsed):after {
+    content: "\f077";
+}
+
+/* Filtres avancés */
+.btn-border-primary {
+    width: fit-content;
+}
+.advanced-filters {
+    width: 100%;
+    border: 1px solid var(--secondary);
+    border-radius: 8px;
+    padding: 10px;
+}
+
+/* Sélection de logiciels installés pour la consultation de salles */
+#logicielsInstalles-filter {
+    width: 100%!important;
+}
+.dropdown-menu:has(> #logicielsInstalles-filter) {
+    width: 100%;
+}
+
+/* Consultation des réservations */
+.filtre-desactive {
+    background-color: darkgrey!important;
+    cursor: not-allowed;
+}
+
+#name-filter {
+    transition: 0.25s ease-in-out;
+}
+
+.activity-select-container {
+    width: 65%;
+}
+
+#activity-filter-container {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    flex-wrap: nowrap;
+    flex-direction: row;
+}
+
+#choices-activity-filter {
+    border-radius: 5px;
+}
+
+.choices__placeholder {
+    padding-right: 10px;
+} 
+
+.choices__inner {
+    background-color: var(--secondary)!important;
+    min-height: auto!important;
+    height: 35px!important;
+    padding: 3px 3px 3.75px!important;
+    min-width: 200px;
+}
+.choices__input {
+    background-color: var(--secondary)!important;
+}
+
+.date-container {
+    display: flex;
+}
+
+.hour-container {
+    display: flex;
+}
+
+.date-hour-container {
+    display: flex;
+}

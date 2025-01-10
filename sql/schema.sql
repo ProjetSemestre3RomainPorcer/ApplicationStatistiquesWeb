@@ -7,12 +7,12 @@ CREATE TABLE Activite (
 
 CREATE TABLE Logiciel (
     id INT PRIMARY KEY AUTO_INCREMENT,
-    nom VARCHAR(150) NOT NULL
+    nom VARCHAR(150) NOT NULL UNIQUE
 );
 
 CREATE TABLE TypeMateriel (
     id INT PRIMARY KEY AUTO_INCREMENT,
-    nom VARCHAR(150) NOT NULL
+    nom VARCHAR(150) NOT NULL UNIQUE
 );
 
 CREATE TABLE RoleUtilisateur (
@@ -23,7 +23,7 @@ CREATE TABLE RoleUtilisateur (
 -- Données avec dépendances
 CREATE TABLE Salle (
     id INT PRIMARY KEY AUTO_INCREMENT,
-    nom VARCHAR(150) NOT NULL,
+    nom VARCHAR(150) NOT NULL UNIQUE,
     capacite INT NOT NULL CHECK(capacite >= 0),
     videoProjecteur BOOLEAN DEFAULT FALSE,
     ecranXXL BOOLEAN DEFAULT FALSE,
@@ -121,7 +121,7 @@ INSERT INTO Personne VALUES ('9','Legendre','Noëmie','0600000000','1');
 INSERT INTO Personne VALUES ('10','Leroux','Jacques','0600000001','1');
 INSERT INTO Personne VALUES ('11','Marin','Hector','0666666666','1');
 INSERT INTO Personne VALUES ('12','Tournefeuille','Michel','0655555555','1');
-INSERT INTO Personne VALUES ('13','<h1>balise</h1>','Jean','0755','0');
+INSERT INTO Personne VALUES ('13','Lodikan','Jean','0755','0');
 
 -- Utilisateur
 INSERT INTO Utilisateur VALUES ('1','dupontp',SHA1('dupontp'),'1','1');
@@ -132,12 +132,12 @@ INSERT INTO Utilisateur VALUES ('6','dupontm',SHA1('dupontm'),'2','5');
 INSERT INTO Utilisateur VALUES ('7','martinm',SHA1('martinm'),'2','6');
 INSERT INTO Utilisateur VALUES ('8','legrandjp',SHA1('legrandjp'),'1','7');
 INSERT INTO Utilisateur VALUES ('9','deneuvez',SHA1('deneuvez'),'2','8');
-INSERT INTO Utilisateur VALUES ('10','<p>balisej</p>',SHA1('password'),'1','13');
+INSERT INTO Utilisateur VALUES ('10','lodikanj',SHA1('lodikanj'),'1','13');
 
 -- Salle
 INSERT INTO Salle VALUES ('1','A6','15','1','0','4','0','3');
-INSERT INTO Salle VALUES ('2','salle bleue','18','1','1',NULL,NULL,NULL);
-INSERT INTO Salle VALUES ('3','salle ronde','14','1','0',NULL,NULL,NULL);
+INSERT INTO Salle VALUES ('2','salle bleue','18','1','1','13','1','4');
+INSERT INTO Salle VALUES ('3','salle ronde','14','1','0','10','0','2');
 INSERT INTO Salle VALUES ('4','salle Picasso','15','0','0',NULL,NULL,NULL);
 INSERT INTO Salle VALUES ('5','petite salle','7','1','1',NULL,NULL,NULL);
 INSERT INTO Salle VALUES ('6','A7','4','0','0',NULL,NULL,NULL);
@@ -151,6 +151,8 @@ INSERT INTO DetenirLogiciel VALUES ('2','1');
 INSERT INTO DetenirLogiciel VALUES ('3','1');
 INSERT INTO DetenirLogiciel VALUES ('4','1');
 INSERT INTO DetenirLogiciel VALUES ('5','1');
+INSERT INTO DetenirLogiciel VALUES ('1','2');
+INSERT INTO DetenirLogiciel VALUES ('1','3');
 INSERT INTO DetenirLogiciel VALUES ('5','8');
 INSERT INTO DetenirLogiciel VALUES ('6','8');
 INSERT INTO DetenirLogiciel VALUES ('2','9');

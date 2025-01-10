@@ -15,11 +15,11 @@ use yasmf\View;
  */
 class ComptesController {
 
-    private ComptesService $comptesService;
+    private ?ComptesService $comptesService;
 
     /**
      * Créé un nouveau contrôleur gérant les comptes utilisateurs.
-     * @param ComptesService $comptesService le modèle
+     * @param ComptesService $comptesService le modèle associé au contrôleur 
      */
     public function __construct(ComptesService $comptesService) {
         $this->comptesService = $comptesService;
@@ -388,5 +388,124 @@ class ComptesController {
         $vue->setVar("toastType", $toastType);
         $vue->setVar("toastMessage", $toastMessage);
         return $vue;
+    }
+
+    /**
+     * Action pour afficher la page de création d'un utilisateur
+     * ou créer un utilisateur.
+     * 
+     * @param PDO $pdo la connexion à la base de données
+     * @return View la vue de la création d'un utilisateur
+     */
+    public function creer(PDO $pdo): View {
+        if ($pdo != null) {
+            /* Récupération des rôles */
+            $roles = $this->comptesService->getRolesUtilisateur($pdo);
+        }
+
+        /* Affichage d'erreur si base de données innaccessible */
+        if ($pdo == null || $roles == null) {
+            $view = new View("views/erreur");
+            $view->setVar("codeErreur", "503");
+            $view->setVar("nomErreur", "Base de données inaccessible");
+            return $view;
+        }
+
+        session_start();
+        /* Redirection vers la connexion si utilisateur non connecté */
+        if (!AuthentificationController::isUserLoggedIn()) {
+            header("Location: index.php?controller=Authentification");
+            exit();
+        }
+
+        /* Affichage d'erreur si utilisateur non administrateur */
+        if (!AuthentificationController::isUserAdmin()) {
+            $view = new View("views/erreur");
+            $view->setVar("codeErreur", "403");
+            $view->setVar("nomErreur", "Permissions d'administrateur manquantes");
+            return $view;
+        }
+
+        $view = new View("views/gestionComptes/creationUtilisateur");
+
+        /* Récupération des paramètres HTTP */
+        $nom = HttpHelper::getParam("lastname");
+        $prenom = HttpHelper::getParam("firstname");
+        $telephone = HttpHelper::getParam("phone") ?: null;
+        $login = HttpHelper::getParam("login");
+        $pwd = HttpHelper::getParam("password");
+        $role = HttpHelper::getParam("role");
+
+        if ($nom !== null || $prenom !== null 
+            || $login !== null || $pwd !== null || $role !== null) { // création
+            
+            $erreur = false; // pour contrôle d'initialisation
+            $toastType = "error"; // type de toast le plus fréquent
+
+            /* Vérification de la validité des champs */
+            if (strlen($nom) > 0 && strlen($nom) <= 50
+                && strlen($prenom) > 0 && strlen($prenom) <= 50
+                && ($telephone == null || preg_match('/^[0-9]{4}$/', $telephone))
+                && strlen($login) > 0 && strlen($login) <= 50
+                && strlen($pwd) > 0 && strlen($role) > 0) { // champs corrects
+            
+                /* On vérifie que l'utilisateur n'existe pas déjà */
+                if ($this->comptesService->utilisateurExiste($pdo, $login)) {
+                    $erreur = true;
+                    $toastMessage = "L'utilisateur " . $login . " existe déjà.";
+                }
+
+                $personneExiste
+                = $this->comptesService->personneExiste($pdo, $nom, $prenom);
+                
+                /* Si la personne existe, on vérifie qu'elle n'a pas de compte */
+                if ($personneExiste) {
+                    $personneId
+                    = $this->comptesService->getPersonneId($pdo, $nom, $prenom);
+
+                    if ($this->comptesService
+                             ->hasUserAccount($pdo, $personneId)) {
+
+                        $erreur = true;
+                        $toastMessage = "Cette personne dispose déjà d'un compte.";
+                    }
+                }
+
+                if (!$erreur) { // création de l'utilisateur
+                    if($this->comptesService
+                            ->creerUtilisateur($pdo, $login,
+                                               $pwd, $role, $nom, 
+                                               $prenom, $telephone,
+                                               !$personneExiste)) {
+
+                        // succès de la création
+                        $toastType = "success";
+                        $toastMessage = "L'" . ($role == "1"
+                                                ? "<b>administrateur</b> "
+                                                : "utilisateur ");
+                        $toastMessage .= $nom . " " . $prenom;
+                        $toastMessage .= " a été créé avec succès.";
+                    } else { // échec de la création
+                        $toastMessage
+                        = "Erreur lors de la création de l'utilisateur.";
+                    }
+                }
+            } else {
+                $toastMessage = "Veuillez vérifier les champs.";
+            }
+
+            /* On repasse les champs à la vue */
+            $view->setVar('nom', $nom);
+            $view->setVar('prenom', $prenom);
+            $view->setVar('tel', $telephone);
+            $view->setVar('login', $login);
+            $view->setVar('pwd', $pwd);
+            $view->setVar('role', $role);
+            $view->setVar("toastType", $toastType);
+            $view->setVar("toastMessage", $toastMessage);
+        }
+        $view->setVar('roles', $roles);
+
+        return $view;
     }
 }
