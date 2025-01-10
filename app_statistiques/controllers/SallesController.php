@@ -380,10 +380,23 @@ class SallesController {
     
             /* Vérification de validité des champs */
             $toastMessage = null; // pour contrôle d'initialisation
-            if (!self::champsInformatiqueValide($nbOrdinateurs, $typeMateriel, $logicielsInstalles, $imprimante)) {
-                $toastMessage = 'Une salle informatique doit avoir le nombre d\'ordinateur,'
-                                .' le type de matériel, les logiciels installés et la'
-                                .' présence d\'une imprimante définis.';
+            if ($nbOrdinateurs !== null // salle informatique
+                && ($typeMateriel === null
+                    || $logicielsInstalles === null
+                    || $imprimante == "unspecified") /* champ(s) manquant(s) */) {
+
+                $toastMessage = "Si la salle a un nombre d'ordinateurs, elle "
+                                . "doit aussi avoir un type de matériel, un "
+                                . "ou des logiciels et la présence d'une "
+                                . "imprimante définie";
+
+            } else if (($typeMateriel !== null
+                        || $logicielsInstalles !== null
+                        || $imprimante != "unspecified") // salle informatique
+                       && $nbOrdinateurs === null /* nbOrdinateurs manquant */) {
+
+                $toastMessage = "Une salle informatique doit avoir un "
+                                . "nombre d'ordinateurs";
             } else if (self::areEditedFieldsValid($toastMessage, $nom, $capacite,
                                            $nbOrdinateurs, $typeMateriel, )) {
                 $succesModificationMateriel = true; // contrôle d'initialisation
@@ -452,21 +465,6 @@ class SallesController {
     }
 
     /**
-     * Vérifie si les valeurs des champs informatiques sont corrects
-     * @param string $nbOrdinateurs le nombre d'ordinateurs
-     * @param string $typeMateriel le type de matériel
-     * @param string $logicielsInstalles les logiciels installés
-     * @param string $imprimante la présence d'une imprimante
-     * @return bool true si les champs sont corrects, false sinon
-     */
-    private function champsInformatiqueValide(?string $nbOrdinateurs, ?string $typeMateriel,
-                                             ?array $logicielsInstalles, ?string $imprimante
-                                            ): bool {
-        return (($nbOrdinateurs === null && $typeMateriel === null && $logicielsInstalles === null && $imprimante == "unspecified")
-                || ($nbOrdinateurs !== null && $typeMateriel !== null && $logicielsInstalles !== null && $imprimante != "unspecified"));
-    }
-
-    /**
      * Vérifie les champs de la modification d'une salle.
      * Si les champs sont invalides, le message d'erreur est modifié.
      * 
@@ -491,9 +489,9 @@ class SallesController {
         } else if (!is_numeric($capacite) || $capacite < 0) {
             $toastMessage = "La capacité doit être un nombre positif.";
         } else if ($nbOrdinateurs != "" // champ saisi non vide
-                    && !is_numeric($nbOrdinateurs)) {
+                   && (!is_numeric($nbOrdinateurs) || $nbOrdinateurs < 0)) {
             $toastMessage
-            = "Le nombre d'ordinateurs doit être référencé.";
+            = "Le nombre d'ordinateurs doit être un nombre positif.";
         } else if ($typeMateriel != null && ctype_space($typeMateriel)) {
             $toastMessage = "Le type de matériel ne peut pas être vide.";
         } else if ($typeMateriel != null && strlen($typeMateriel) > 150) {
