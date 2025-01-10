@@ -2,7 +2,8 @@
 <html lang="fr">
     <head>
         <meta charset="UTF-8">
-        <title><?= $_ENV["nomApplication"] ?> - Création Utilisateur</title>
+        <link rel="icon" href="static/images/favicon.ico">
+        <title><?= $_ENV["nomApplication"] ?> - Création Salle</title>
 
         <!-- Feuilles CSS -->
         <link rel="stylesheet" href="/app_statistiques/static/css/style.css">
