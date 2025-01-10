@@ -1,0 +1,52 @@
+.zoneCreation{
+    background-color: rgb(241, 241, 241);
+    border-radius: 20px;
+}
+
+.zoneCreation input, .zoneCreation input:focus,
+.zoneCreation select, .zoneCreation select:focus { /* champs */
+    width: 100%!important;
+    background-color: var(--background)!important;
+}
+
+.custom-radio .form-check-input:checked{
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+.filtre-desactive {
+    opacity: 0.6!important;
+    cursor: not-allowed;
+}
+
+.tech-room-container {
+    display: flex;
+    justify-content: flex-start;
+    align-items: baseline;
+}
+
+.tech-room-container input[type='checkbox'] {
+    width: 20px!important;
+}
+
+.radio-label {
+    display: flex;
+}
+
+.radio-label label {
+    padding-right: 20px;
+}
+
+.radio-label input {
+    width: 20px!important;
+}
+
+.radio-label input:focus {
+    width: 20px!important;
+}
+
+.radiobutton-container {
+    display: flex;
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+}

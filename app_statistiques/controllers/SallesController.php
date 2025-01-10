@@ -106,6 +106,144 @@ class SallesController {
     }
 
     /**
+     * Gère la vue de la création d'une salle.
+     * 
+     * @param PDO $pdo la connexion à la base de données
+     * @return View la vue à renvoyer au routeur
+     */
+    public function creer(PDO $pdo = null): View {
+        session_start();
+        /* Redirection vers la connexion si utilisateur non connecté */
+        if (!AuthentificationController::isUserLoggedIn()) {
+            header("Location: index.php?controller=Authentification");
+            exit();
+        }
+        /* Affichage d'erreur si utilisateur non administrateur */
+        if (!AuthentificationController::isUserAdmin()) {
+            $view = new View("views/erreur");
+            $view->setVar("codeErreur", "403");
+            $view->setVar("nomErreur", "Permissions d'administrateur manquantes");
+            return $view;
+        }
+
+        $vue = new View("views/gestionSalles/creationSalle");
+
+        /* Récupération des données du formulaire */
+        $isTechRoom = HttpHelper::getParam("isTechRoom") ?: "";
+        $roomName = HttpHelper::getParam("roomName") ?: "";
+        $roomCapacity = HttpHelper::getParam("roomCapacity") ?: "";
+        $hasProjector = HttpHelper::getParam("hasProjector") ?: "";
+        $hasXXLScreen = HttpHelper::getParam("hasXXLScreen") ?: "";
+
+        if ($isTechRoom == 'on') { // salle informatique
+            $nbComputer = HttpHelper::getParam("nbComputer") ?: "";
+            $hasPrinter = HttpHelper::getParam("hasPrinter") ?: "";
+            $typeMaterielSelectionne = HttpHelper::getParam("typeMateriel") ?: "";
+            $logicielsSelectionnes = isset($_POST["logicielsInstalles"])
+                                     ? $_POST["logicielsInstalles"] : [];
+        } else {
+            $nbComputer = "";
+            $hasPrinter =  "";
+            $typeMaterielSelectionne = "";
+            $logicielsSelectionnes = [];
+        }
+
+        $isRoomNameTaken = false;
+        if ($pdo != null) {
+            $typesMaterielPossibles = $this->sallesService->getTypesMateriel($pdo);
+            $logicielsPossibles = $this->sallesService->getLogiciels($pdo);
+
+            if ($roomName != "") {
+                $isRoomNameTaken
+                = $this->sallesService->isRoomNameAlreadyTaken($pdo, $roomName);
+            }
+        }
+
+        /* Affichage d'erreur si base de données innaccessible */
+        if ($pdo == null || $typesMaterielPossibles === null
+            || $logicielsPossibles === null || $isRoomNameTaken === null) {
+
+            $view = new View("views/erreur");
+            $view->setVar("codeErreur", "503");
+            $view->setVar("nomErreur", "Base de données inaccessible");
+            return $view;
+        }
+        
+        /* 
+         * Vérification de la cohérence des champs 
+         * si une salle est informatique 
+         */
+        if ($isTechRoom == 'on'
+            && (($nbComputer == null || $nbComputer < 1 
+                || $typeMaterielSelectionne == "")
+                || count($logicielsSelectionnes) == 0)) {
+                /* Les données de la salle sont incohérentes */
+                $vue->setVar('toastType', 'error');
+                $vue->setVar('toastMessage', 
+                             "Une salle informatique doit avoir un nombre "
+                             . "d'ordinateurs, un type de matériel et des logiciels.");
+
+        } else if ($roomName != "" 
+                   && !$isRoomNameTaken
+                   && is_numeric($roomCapacity) && $roomCapacity > 0) {
+            
+            $idSalle 
+            = $this->sallesService
+                    ->createNewRoom($pdo, $roomName, $roomCapacity, 
+                                    $hasProjector, $hasXXLScreen, 
+                                    $nbComputer, $hasPrinter);
+            
+            if ($idSalle > 0
+                && $this->sallesService
+                        ->updateRoomSoftware($pdo, $idSalle, $logicielsSelectionnes)
+                && (!$isTechRoom || $this->sallesService
+                        ->updateRoomEquipment($pdo, $idSalle, $typeMaterielSelectionne))) {
+
+                
+                $vue->setVar('toastType', 'success');
+                $vue->setVar('toastMessage', 
+                                "La salle $roomName a été créée avec succès.");        
+                                
+                /* Remise à 0 des paramètres */
+                $vue->setVar("roomName", "");
+                $vue->setVar("roomCapacity", "undefined");
+                $vue->setVar( "nbComputer", "");
+                $vue->setVar("hasProjector", "undefined");
+                $vue->setVar("hasXXLScreen", "undefined");
+                $vue->setVar("hasPrinter", "");
+                $vue->setVar("logicielsPossibles", $logicielsPossibles);
+                $vue->setVar("typesMaterielPossibles", $typesMaterielPossibles);
+                $vue->setVar("logicielsSelectionnes", null);
+                $vue->setVar("typeMaterielSelectionne", -1);
+            } else {
+                $vue->setVar('toastType', 'error');
+                $vue->setVar('toastMessage', 
+                                "La salle $roomName n'a pas pu être créée.");
+            }
+            return $vue;
+
+        } else if ($isRoomNameTaken) {
+            $vue->setVar('toastType', 'error');
+            $vue->setVar('toastMessage', 
+                          "Une salle existe déjà au nom de $roomName.");
+        }
+
+        $vue->setVar("roomName", $roomName);
+        $vue->setVar("roomCapacity", $roomCapacity);
+        $vue->setVar( "nbComputer", $nbComputer);
+        $vue->setVar("hasProjector", $hasProjector);
+        $vue->setVar("hasXXLScreen", $hasXXLScreen);
+        $vue->setVar("hasPrinter", $hasPrinter);
+        $vue->setVar("logicielsPossibles", $logicielsPossibles);
+        $vue->setVar("typesMaterielPossibles", $typesMaterielPossibles);
+        $vue->setVar("logicielsSelectionnes", $logicielsSelectionnes);
+        $vue->setVar("typeMaterielSelectionne", $typeMaterielSelectionne);
+        $vue->setVar("isTechRoom", $isTechRoom);
+
+        return $vue;
+    }
+
+    /**
      * Suppression des filtres de la consultation des salles.
      * 
      * @param PDO $pdo l'objet PDO lié à la base de données
@@ -194,6 +332,9 @@ class SallesController {
         $nbOrdinateurs = $isModificationEnCours
                          ? HttpHelper::getParam("nbOrdinateurs")
                          : $salle["nbOrdinateurs"];
+        if ($nbOrdinateurs == 0 || $nbOrdinateurs == "") {
+            $nbOrdinateurs = null;
+        }
         $typeMateriel = $isModificationEnCours
                         ? HttpHelper::getParam("typeMateriel")
                         : $salle["typeMateriel"];
@@ -239,9 +380,25 @@ class SallesController {
     
             /* Vérification de validité des champs */
             $toastMessage = null; // pour contrôle d'initialisation
-            if (self::areEditedFieldsValid($toastMessage, $nom, $capacite,
-                                           $nbOrdinateurs, $typeMateriel)) {
+            if ($nbOrdinateurs !== null // salle informatique
+                && ($typeMateriel === null
+                    || $logicielsInstalles === null
+                    || $imprimante == "unspecified") /* champ(s) manquant(s) */) {
 
+                $toastMessage = "Si la salle a un nombre d'ordinateurs, elle "
+                                . "doit aussi avoir un type de matériel, un "
+                                . "ou des logiciels et la présence d'une "
+                                . "imprimante définie";
+
+            } else if (($typeMateriel !== null
+                        || $logicielsInstalles !== null
+                        || $imprimante != "unspecified") // salle informatique
+                       && $nbOrdinateurs === null /* nbOrdinateurs manquant */) {
+
+                $toastMessage = "Une salle informatique doit avoir un "
+                                . "nombre d'ordinateurs";
+            } else if (self::areEditedFieldsValid($toastMessage, $nom, $capacite,
+                                           $nbOrdinateurs, $typeMateriel, )) {
                 $succesModificationMateriel = true; // contrôle d'initialisation
                 $succesModificationLogiciels = true; // contrôle d'initialisation
 
@@ -296,7 +453,6 @@ class SallesController {
                         . 'veuillez vérifier les champs '
                         . 'ou réessayer plus tard.';
                     }
-
                 }
             }
 
@@ -333,7 +489,7 @@ class SallesController {
         } else if (!is_numeric($capacite) || $capacite < 0) {
             $toastMessage = "La capacité doit être un nombre positif.";
         } else if ($nbOrdinateurs != "" // champ saisi non vide
-                    && (!is_numeric($nbOrdinateurs) || $nbOrdinateurs < 0)) {
+                   && (!is_numeric($nbOrdinateurs) || $nbOrdinateurs < 0)) {
             $toastMessage
             = "Le nombre d'ordinateurs doit être un nombre positif.";
         } else if ($typeMateriel != null && ctype_space($typeMateriel)) {

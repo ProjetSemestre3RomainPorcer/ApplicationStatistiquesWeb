@@ -317,7 +317,7 @@ class SallesService {
     public function updateRoomInformation(PDO $pdo, string $id,
         string $nom, string $capacite,
         string $videoProjecteur, string $ecranXXL,
-        string $nbOrdinateurs, string $imprimante): bool|null {
+        ?string $nbOrdinateurs, string $imprimante): bool|null {
 
         /* Mise à null des champs vides */
         if ($nbOrdinateurs == "") { // champ saisi vide
@@ -501,9 +501,9 @@ class SallesService {
     /**
      * Tente de supprimer la salle associée à l'id donné de la BDD
      * ainsi que les logiciels qui sont installés dans ladite salle
-     * @param \PDO $pdo la connexion à la BDD
+     * @param PDO $pdo la connexion à la BDD
      * @param int $roomId L'id de la salle à supprimer de la BDD
-     * @return bool vrai ssi la salle a bien été supprimée
+     * @return bool true si la salle a bien été supprimée, false sinon
      */
     public function deleteRoom(PDO $pdo, int $roomId): bool {
         try {
@@ -528,6 +528,71 @@ class SallesService {
         } catch (PDOException $pbBDD) {
             $pdo->rollBack();
             return false;
+        }
+    }
+
+    /**
+     * Vérifie si le nom de la salle saisi est déjà utilisé dans la
+     * base de données par une salle déjà enregistrée
+     * @param PDO $pdo la connexion à la BDD
+     * @param string $roomName le nom à vérifier
+     * @return bool true si le nom est déjà utilisé par une autre salle
+     */
+    public function isRoomNameAlreadyTaken(PDO $pdo, string $roomName): bool|null {
+        $sql = "SELECT id FROM Salle WHERE nom = :nom";
+
+        try {
+            $stmt = $pdo->prepare($sql);
+            $stmt->bindParam("nom", $roomName);
+            $stmt->execute();
+            return $stmt->rowCount() != 0;
+        } catch (PDOException $pbRecuperationIdSalle) {
+            return null;
+        }
+    }
+
+    /**
+     * Crée une nouvelle salle en fonction des paramètres donnés
+     * @param PDO $pdo le lien à la BDD
+     * @param string $roomName le nom de la salle à creer
+     * @param string $roomCapacity la capacité de la salle créée
+     * @param string $hasProjector si la salle a un projecteur
+     * @param string $hasXXLScreen si la salle a un écran XXL
+     * @param string $nbComputer le nombre d'ordinateurs dans la salle
+     * @param string $hasPrinter si la salle a une imprimante
+     * @return int -1 si la salle n'est pas créée dans la BDD
+     */
+    public function createNewRoom(PDO $pdo, string $roomName, string $roomCapacity,
+                                  string $hasProjector, string $hasXXLScreen, 
+                                  string $nbComputer, string $hasPrinter): int {
+
+        $projector = $hasProjector == "yes"
+                     ? 1 : ($hasProjector == "no" ? 0 : null);
+        $xxlScreen = $hasXXLScreen == "yes"
+                     ? 1 : ($hasXXLScreen == "no" ? 0 : null);
+        $printer = $hasPrinter == "yes" ? 1 : ($hasPrinter == "no" ? 0 : null);
+        $nbComputer = $nbComputer != "" ? $nbComputer : null;
+
+        $sql = "INSERT INTO Salle(nom, capacite, videoProjecteur, ecranXXL, 
+                nbOrdinateurs, imprimante, idTypeMateriel) 
+                VALUES (:nom, :capacite, :projecteur, :ecranXXL, :nbComputer, 
+                :imprimante, NULL)";
+
+        try {
+            $stmt = $pdo->prepare($sql);
+            $stmt->bindParam("nom", $roomName); 
+            $stmt->bindParam("capacite", $roomCapacity); 
+            $stmt->bindParam("projecteur", $projector); 
+            $stmt->bindParam("ecranXXL", $xxlScreen); 
+            $stmt->bindParam("nbComputer", $nbComputer); 
+            $stmt->bindParam("imprimante", $printer); 
+            $stmt->execute();
+
+            $idSalle = $pdo->lastInsertId();
+
+            return $idSalle;
+        } catch (PDOException $pbInsertion) {
+            return -1;
         }
     }
 }
