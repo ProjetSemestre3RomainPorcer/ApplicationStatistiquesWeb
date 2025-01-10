@@ -60,7 +60,7 @@
                 <?php if ($isAdmin) { ?>
                     <li class="nav-item mb-2">
                         <a href="static/files/NoticeAdministrateur.pdf"
-                           class="nav-link p-0 text-body-secondary">
+                           class="nav-link p-0 text-body-secondary" target="_blank">
                             Documentation administrateur
                         </a>
                     </li>
