@@ -174,19 +174,15 @@
                         <!-- Champ de sélection du type de matériel -->
                         <select id="typeMateriel" name="typeMateriel">
                             <?php
-                                /* Element par défaut */
-                                echo "<option value='null'";
-                                if ($typeMateriel == ""
-                                    || $typeMateriel == "null") {
-                                    echo " selected";
-                                }
-                                echo ">Aucun</option>";
-
+                                $ordre = 0;
                                 foreach($typesMaterielPossibles as $type) {
                                     echo "<option value='" . htmlspecialchars($type) . "'";
-                                    if ($type == $typeMateriel) {
-                                        echo " selected";
-                                    }
+                                    if ($type == $typeMaterielSelectionne
+                                            || ($typeMaterielSelectionne == ""
+                                                && $ordre == 0)) {
+                                            echo " selected";
+                                        }
+                                        $ordre += 1;
                                     echo ">" . htmlspecialchars($type) . "</option>";
                                 }
 

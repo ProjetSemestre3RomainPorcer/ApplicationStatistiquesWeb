@@ -159,7 +159,7 @@
                                             echo " selected";
                                         }
                                         $ordre += 1;
-                                        echo ">" . $type . "</option>";
+                                        echo ">" . htmlspecialchars($type) . "</option>";
                                     } ?>
                                 </select>
                             </div>
@@ -180,12 +180,12 @@
                                             if (in_array($logiciel["nom"], $logicielsSelectionnes)) {
                                                 echo " selected";
                                             }
-                                            echo ">" . $logiciel["nom"] . "</option>";
+                                            echo ">" . htmlspecialchars($logiciel["nom"]) . "</option>";
                                         } 
                                     } else {
                                         foreach($logicielsPossibles as $logiciel) {
                                             echo "<option value='" . $logiciel["nom"] . "'";
-                                            echo ">" . $logiciel["nom"] . "</option>";
+                                            echo ">" . htmlspecialchars($logiciel["nom"]) . "</option>";
                                         } 
                                     } 
 
