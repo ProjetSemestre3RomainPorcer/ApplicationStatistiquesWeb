@@ -69,7 +69,7 @@ function switchTechRoomFieldState(event) {
     
     /* On vérifie si le champ du nombre d'ordi est utilisable */
     isComputerNumberNegative();
-    
+
     if (event == null || !event.target.checked) {
         champNbOrdi.disabled = true;
         champNbOrdi.classList.add("filtre-desactive");
@@ -92,7 +92,8 @@ function switchTechRoomFieldState(event) {
 }
 
 function isCapacityNegative() {
-  if (roomCapacityInput.value <= 0) {
+  if (roomCapacityInput.length > 0 
+      && roomCapacityInput.value <= 0) {
       roomCapacityError.innerHTML = "La capacité doit être un entier positif";
   } else {
       roomCapacityError.innerHTML = "";
@@ -100,7 +101,9 @@ function isCapacityNegative() {
 }
 
 function isComputerNumberNegative() {
-  if (champNbOrdi.value <= 0 && checkboxSalleInformatique.checked) {
+  if (champNbOrdi.length > 0 
+      && champNbOrdi.value <= 0 
+      && checkboxSalleInformatique.checked) {
       champNbOrdiError.innerHTML = "Le nombre d'ordinateurs doit être un " 
                                     + "entier positif";
   } else {
