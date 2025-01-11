@@ -19,6 +19,26 @@ const endHourError = document.getElementById('endHourError');
 const dateError = document.getElementById('dateError');
 const detailsError = document.getElementById('detailsError');
 
+/* Liste des activités */
+const listeActivite = document.getElementById('activite');
+
+listeActivite.addEventListener("change", () => {
+    const optionSelectionnee = listeActivite.options[listeActivite.selectedIndex];
+            
+    var option = optionSelectionnee.text;
+    if (option != "Formation" && option != "Prêt" && option != "Location") {
+        intervenantExterieur.disabled = true;
+        clearZone();
+    } else {
+        if (option == "Formation") {
+            organismeInput.disabled = true;
+        } else {
+            organismeInput.disabled = false;
+        }
+        intervenantExterieur.disabled = false;
+    }
+})
+
 /* Gestion des erreurs */
 /* Validité du nom */
 lastnameInput.addEventListener("input", () => {
@@ -55,7 +75,6 @@ phoneInput.addEventListener("input", () => {
 
 /* Validité de l'heure */
 startHourInput.addEventListener("input", () => {
-    console.log(startHourInput.value)
     if(startHourInput.value > endHourInput.value) {
         endHourError.innerHTML 
         = "L'heure de fin doit être supérieur à l'heure de début";
@@ -86,14 +105,19 @@ function toggleZone() {
     if (intervenantExterieur.checked) {
         zone.style.display = 'flex';
     } else {
-        zone.style.display = 'none';
-        lastnameInput.value = '';
-        firstnameInput.value = '';
-        phoneInput.value = '';
-        organismeInput.value = '';
+        clearZone();
     }
 }
 
-intervenantExterieur.addEventListener("click", toggleZone);
+function clearZone() {
+    intervenantExterieur.checked = false;
+    zone.style.display = 'none';
+    lastnameInput.value = '';
+    firstnameInput.value = '';
+    phoneInput.value = '';
+    organismeInput.value = '';
+}
 
+intervenantExterieur.addEventListener("click", toggleZone);
+intervenantExterieur.disabled = true;
 toggleZone();
