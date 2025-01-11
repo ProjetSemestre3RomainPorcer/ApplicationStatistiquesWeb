@@ -19,6 +19,27 @@ const endHourError = document.getElementById('endHourError');
 const dateError = document.getElementById('dateError');
 const detailsError = document.getElementById('detailsError');
 
+/* Liste des activités */
+const listeActivite = document.getElementById('activite');
+
+listeActivite.addEventListener("change", () => { // activité sélectionnée
+    const optionSelectionnee = listeActivite.options[listeActivite.selectedIndex];
+            
+    let option = optionSelectionnee.text;
+    if (option != "Formation" && option != "Prêt" && option != "Location") {
+        intervenantExterieur.disabled = true;
+        clearZoneIntervenant();
+    } else { // possibilité de saisir un intervenant extérieur
+        if (option == "Formation") {
+            organismeInput.disabled = true;
+            organismeInput.value = "";
+        } else { // posibilité de saisir un organisme
+            organismeInput.disabled = false;
+        }
+        intervenantExterieur.disabled = false;
+    }
+});
+
 /* Gestion des erreurs */
 /* Validité du nom */
 lastnameInput.addEventListener("input", () => {
@@ -55,7 +76,6 @@ phoneInput.addEventListener("input", () => {
 
 /* Validité de l'heure */
 startHourInput.addEventListener("input", () => {
-    console.log(startHourInput.value)
     if(startHourInput.value > endHourInput.value) {
         endHourError.innerHTML 
         = "L'heure de fin doit être supérieur à l'heure de début";
@@ -86,14 +106,19 @@ function toggleZone() {
     if (intervenantExterieur.checked) {
         zone.style.display = 'flex';
     } else {
-        zone.style.display = 'none';
-        lastnameInput.value = '';
-        firstnameInput.value = '';
-        phoneInput.value = '';
-        organismeInput.value = '';
+        clearZoneIntervenant();
     }
 }
 
-intervenantExterieur.addEventListener("click", toggleZone);
+function clearZoneIntervenant() {
+    intervenantExterieur.checked = false;
+    zone.style.display = 'none';
+    lastnameInput.value = '';
+    firstnameInput.value = '';
+    phoneInput.value = '';
+    organismeInput.value = '';
+}
 
+intervenantExterieur.addEventListener("click", toggleZone);
+intervenantExterieur.disabled = true;
 toggleZone();
