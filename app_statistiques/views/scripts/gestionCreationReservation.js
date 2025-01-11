@@ -22,23 +22,23 @@ const detailsError = document.getElementById('detailsError');
 /* Liste des activités */
 const listeActivite = document.getElementById('activite');
 
-listeActivite.addEventListener("change", () => {
+listeActivite.addEventListener("change", () => { // activité sélectionnée
     const optionSelectionnee = listeActivite.options[listeActivite.selectedIndex];
             
-    var option = optionSelectionnee.text;
+    let option = optionSelectionnee.text;
     if (option != "Formation" && option != "Prêt" && option != "Location") {
         intervenantExterieur.disabled = true;
-        clearZone();
-    } else {
+        clearZoneIntervenant();
+    } else { // possibilité de saisir un intervenant extérieur
         if (option == "Formation") {
             organismeInput.disabled = true;
             organismeInput.value = "";
-        } else {
+        } else { // posibilité de saisir un organisme
             organismeInput.disabled = false;
         }
         intervenantExterieur.disabled = false;
     }
-})
+});
 
 /* Gestion des erreurs */
 /* Validité du nom */
@@ -106,11 +106,11 @@ function toggleZone() {
     if (intervenantExterieur.checked) {
         zone.style.display = 'flex';
     } else {
-        clearZone();
+        clearZoneIntervenant();
     }
 }
 
-function clearZone() {
+function clearZoneIntervenant() {
     intervenantExterieur.checked = false;
     zone.style.display = 'none';
     lastnameInput.value = '';
