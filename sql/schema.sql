@@ -132,7 +132,7 @@ INSERT INTO Utilisateur VALUES ('6','dupontm',SHA1('dupontm'),'2','5');
 INSERT INTO Utilisateur VALUES ('7','martinm',SHA1('martinm'),'2','6');
 INSERT INTO Utilisateur VALUES ('8','legrandjp',SHA1('legrandjp'),'1','7');
 INSERT INTO Utilisateur VALUES ('9','deneuvez',SHA1('deneuvez'),'2','8');
-INSERT INTO Utilisateur VALUES ('10','<p>balisej</p>',SHA1('password'),'1','13');
+INSERT INTO Utilisateur VALUES ('10','lodikanj',SHA1('lodikanj'),'1','13');
 
 -- Salle
 INSERT INTO Salle VALUES ('1','A6','15','1','0','4','0','3');
