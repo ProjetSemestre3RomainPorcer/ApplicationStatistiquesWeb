@@ -195,16 +195,19 @@ class ReservationsController {
 
             if ($inserer) {
                 /* Insertion */
-                if ($activite == "Réunion" || $activite == "Entretien de la salle"
-                    || $activite == "Autre") {
-                        $intervenant = false;
-                        $nom = null;
-                        $prenom = null;
-                        $telephone = null;
-                        $organisme = null;
-                } else if ($activite == "Formatiion") {
+                if ($activite == "Réunion"
+                    || $activite == "Entretien de la salle"
+                    || $activite == "Autre") { // pas d'intervenant possible
+
+                    $intervenant = false;
+                    $nom = null;
+                    $prenom = null;
+                    $telephone = null;
+                    $organisme = null;
+                } else if ($activite == "Formatiion") { // pas d'organisme
                     $organisme = null;
                 }
+                
                 $succes_creation
                 = $this->reservationsService
                        ->creerReservation($pdo, $salle, $_SESSION["id"], $activite,
