@@ -174,7 +174,10 @@ class ReservationsController {
                     $toastMessage 
                     = "La salle est déjà réservée sur cette plage horaire.";
                 } else {
-                    $intervenant = $intervenantExterieur == 'on';
+                    $intervenant = $intervenantExterieur == 'on' 
+                                   && ($activite == "Formation" 
+                                       || $activite == "Prêt" 
+                                       || $activite == "Location");
                     $inserer
                     = !$intervenant
                       || (/* $intervenant true */
@@ -192,6 +195,16 @@ class ReservationsController {
 
             if ($inserer) {
                 /* Insertion */
+                if ($activite == "Réunion" || $activite == "Entretien de la salle"
+                    || $activite == "Autre") {
+                        $intervenant = false;
+                        $nom = null;
+                        $prenom = null;
+                        $telephone = null;
+                        $organisme = null;
+                } else if ($activite == "Formatiion") {
+                    $organisme = null;
+                }
                 $succes_creation
                 = $this->reservationsService
                        ->creerReservation($pdo, $salle, $_SESSION["id"], $activite,

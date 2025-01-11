@@ -32,6 +32,7 @@ listeActivite.addEventListener("change", () => {
     } else {
         if (option == "Formation") {
             organismeInput.disabled = true;
+            organismeInput.value = "";
         } else {
             organismeInput.disabled = false;
         }
