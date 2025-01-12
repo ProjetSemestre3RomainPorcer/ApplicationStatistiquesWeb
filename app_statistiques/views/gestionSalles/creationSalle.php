@@ -55,7 +55,7 @@
                                        name="roomName" id="roomName"
                                        value='<?=htmlspecialchars($roomName);?>' 
                                        placeholder='ex: A9'
-                                       maxlength="50" required/>
+                                       maxlength="50" required>
                                 <p class="text-danger text-italic" id="roomNameError">
                                     <?php if (isset($roomName) && $roomName == null) {
                                         echo 'Le nom de la salle est obligatoire'; 
@@ -71,7 +71,7 @@
                                 <input class="form-control col-12" type="number" 
                                        name="roomCapacity" id="roomCapacity"
                                        value="<?= htmlspecialchars($roomCapacity); ?>" 
-                                       placeholder="ex: 22" required/>
+                                       placeholder="ex: 22" required>
                                 <p class="text-danger text-italic" id="roomCapacityError">
                                 <?php if (isset($roomCapacity) && $roomCapacity == null) {
                                         echo 'La capacité doit être référencé'; 
