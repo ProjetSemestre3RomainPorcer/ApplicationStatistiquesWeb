@@ -2,7 +2,8 @@
 <html lang="fr">
     <head>
         <meta charset="UTF-8">
-        <title><?= $_ENV["nomApplication"] ?> - Création Utilisateur</title>
+        <link rel="icon" href="static/images/favicon.ico">
+        <title><?= $_ENV["nomApplication"] ?> - Création Salle</title>
 
         <!-- Feuilles CSS -->
         <link rel="stylesheet" href="/app_statistiques/static/css/style.css">
@@ -33,9 +34,12 @@
             }
         ?>
         
-        <div class="container">
+        <div class="container mb-3">
             <div class="row">
-                <div class="col-12">
+                <!-- Espacement pour page de taille moyenne et supérieure -->
+                <div class="col-lg-2"></div>
+
+                <div class="col-12 col-lg-8">
                     <h1 class="mb-3">Création d'une salle</h1>
                     <!-- Zone de création d'une salle -->
                     <form class="zoneCreation" method="post" action="index.php?controller=Salles&action=creer">
@@ -48,13 +52,13 @@
                         <div class="row p-3">
                             <!-- Champs de saisie -->
                             <h2>Informations de la salle</h2>
-                            <div class="col-12 col-md-6 col-lg-4 mb-3 mb-md-none">
+                            <div class="col-12 col-lg-6 mb-3 mb-md-none">
                                 <label for="name">Nom</label><br>
                                 <input class="form-control col-12" type='text'
                                        name="roomName" id="roomName"
                                        value='<?=htmlspecialchars($roomName);?>' 
                                        placeholder='ex: A9'
-                                       maxlength="50" required/>
+                                       maxlength="50" required>
                                 <p class="text-danger text-italic" id="roomNameError">
                                     <?php if (isset($roomName) && $roomName == null) {
                                         echo 'Le nom de la salle est obligatoire'; 
@@ -65,12 +69,12 @@
                                     }?>
                                 </p>
                             </div>
-                            <div class="col-12 col-md-6 col-lg-4 mb-3 mb-md-none">
+                            <div class="col-12 col-lg-6 mb-3 mb-md-none">
                                 <label for="roomCapacity">Capacité</label><br>
                                 <input class="form-control col-12" type="number" 
                                        name="roomCapacity" id="roomCapacity"
                                        value="<?= htmlspecialchars($roomCapacity); ?>" 
-                                       placeholder="ex: 22" required/>
+                                       placeholder="ex: 22" required>
                                 <p class="text-danger text-italic" id="roomCapacityError">
                                 <?php if (isset($roomCapacity) && $roomCapacity == null) {
                                         echo 'La capacité doit être référencé'; 
@@ -84,7 +88,7 @@
                                 <input type="checkbox" name="isTechRoom" id="isTechRoom"
                                  <?=isset($isTechRoom) && $isTechRoom == 'on' ? " checked" : "";?>>
                             </div>
-                            <div class="col-12 col-md-6 col-lg-4 mb-3 mb-md-none">
+                            <div class="col-12 col-lg-6 mb-3 mb-md-none">
                                 <label for="nbComputer">Nombre d'ordinateurs</label><br>
                                 <input class="form-control col-12" type="number" 
                                     name="nbComputer" id="nbComputer"
@@ -132,7 +136,7 @@
                             </div>    
 
                             <label for="hasPrinter" class="mt-4 mb-2">Présence d'une imprimante ?</label><br>
-                            <div class="radiobutton-container">
+                            <div class="radiobutton-yn">
                                 <div class="radio-label">
                                     <label for="hasPrinterYes">Oui</label>
                                     <input type="radio" name="hasPrinter" id="hasPrinterYes"
@@ -145,7 +149,7 @@
                                 </div>
                             </div>   
                             
-                            <div>
+                            <div class="col-lg-7">
                                 <label for="typeMateriel" class="mt-3 mb-2">Type de matériel</label>
                                 <!-- Champ de sélection du type de matériel -->
                                 <select id="typeMateriel" name="typeMateriel">
@@ -164,7 +168,7 @@
                                 </select>
                             </div>
 
-                            <div> <!-- Logiciels -->
+                            <div class="col-lg-7"> <!-- Logiciels -->
                                 <label for="logicielsInstalles" class="mt-3 mb-2">
                                     Logiciels installés
                                 </label>
@@ -196,7 +200,7 @@
                             <!-- Bouton de validation/annulation -->
                             <div class="col-12 row d-flex flex-row-reverse mt-5">
                                 <button type="submit" name ="create"
-                                        class="btn btn-primary order-1 order-md-1 col-12 col-md-4 col-lg-3 text-right">
+                                        class="btn btn-primary order-1 order-md-1 col-12 col-lg-5 col-lg-4 text-right">
                                     Créer
                                 </button>
                             </div>
@@ -205,5 +209,7 @@
                 </div>
             </div>
         </div>
+
+        <?php include "views/components/footer.php"; ?>
     </body>
 </html>

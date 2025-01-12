@@ -229,7 +229,7 @@ class ReservationsService {
      * @return bool vrai si la création s'est bien déroulée
      */
     public static function creerReservation(PDO $pdo, string $salle,
-        string $employe, string $activite, string $date, string $heureDebut,
+        string $userId, string $activite, string $date, string $heureDebut,
         string $heureFin, string $details, bool $intervenant, ?string $nom,
         ?string $prenom, ?string $tel, ?string $organisme): bool {
 
@@ -255,7 +255,10 @@ class ReservationsService {
                     VALUES (STR_TO_DATE(:date, '%Y-%m-%d'),
                             STR_TO_DATE(:heureDebut, '%H:%i'),
                             STR_TO_DATE(:heureFin, '%H:%i'),
-                            :details,:organisme,:idActivite,:idSalle,:idEmploye,
+                            :details,:organisme,:idActivite,:idSalle,
+                            (SELECT Utilisateur.idPersonne 
+                             FROM Utilisateur
+                             WHERE Utilisateur.id = :userId),
                             :idIntervenant)";
 
             $stmt = $pdo->prepare($sql);
@@ -266,7 +269,7 @@ class ReservationsService {
                              'organisme' => $organisme,
                              'idActivite' => $activite,
                              'idSalle' => $salle,
-                             'idEmploye' => $employe,
+                             'userId' => $userId,
                              'idIntervenant' => $idPersonne
                            ]);
             $pdo->commit();
