@@ -47,6 +47,11 @@
 
 .radiobutton-container {
     display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+.radiobutton-yn {
+    display: flex;
     justify-content: space-evenly;
     flex-wrap: wrap;
 }
