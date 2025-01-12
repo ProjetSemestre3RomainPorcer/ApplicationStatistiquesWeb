@@ -189,7 +189,7 @@ class SallesController {
             $vue->setVar('toastType', 'error');
             $vue->setVar('toastMessage', 
                          "Une salle doit avoir une capacité positive.");
-        } else if ($roomCapacity === "") {
+        } else if ($roomName != "" && $roomCapacity === "") {
             /* La capacité de la salle est érronée */
             $vue->setVar('toastType', 'error');
             $vue->setVar('toastMessage', 
