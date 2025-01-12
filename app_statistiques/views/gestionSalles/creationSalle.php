@@ -34,7 +34,7 @@
             }
         ?>
         
-        <div class="container">
+        <div class="container mb-3">
             <div class="row">
                 <!-- Espacement pour page de taille moyenne et supérieure -->
                 <div class="col-lg-2"></div>
@@ -209,5 +209,7 @@
                 </div>
             </div>
         </div>
+
+        <?php include "views/components/footer.php"; ?>
     </body>
 </html>
