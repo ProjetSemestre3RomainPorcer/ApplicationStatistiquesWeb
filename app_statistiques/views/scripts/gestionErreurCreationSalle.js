@@ -6,18 +6,15 @@ const champNbOrdi = document.getElementById("nbComputer");
 const champNbOrdiError = document.getElementById("nbComputerError");
 const radiosImprimante = document.getElementsByName("hasPrinter");
 const listesDeroulantes = document.getElementsByClassName("choices__inner");
+
 const roomCapacityInput = document.getElementById('roomCapacity');
 const roomCapacityError = document.getElementById('roomCapacityError');
-
-
 
 /* Vérifie si le champ de la capacité de la salle contient des négatifs */
 isCapacityNegative();
 
 /* Vérifie si le champ de le nombre d'ordinateur est négatif   */
 isComputerNumberNegative();
-
-
 
 /* On désactive les éléments liés à la création d'une salle informatique */
 if (!checkboxSalleInformatique.checked) {

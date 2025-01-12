@@ -177,22 +177,23 @@ class SallesController {
             && (($nbComputer == null || $nbComputer < 1 
                 || $typeMaterielSelectionne == "")
                 || count($logicielsSelectionnes) == 0)) {
-                /* Les données de la salle sont incohérentes */
-                $vue->setVar('toastType', 'error');
-                $vue->setVar('toastMessage', 
-                             "Une salle informatique doit avoir un nombre "
-                             . "d'ordinateurs, un type de matériel et des logiciels.");
+
+            /* Les données de la salle sont incohérentes */
+            $vue->setVar('toastType', 'error');
+            $vue->setVar('toastMessage', 
+                         "Une salle informatique doit avoir un nombre "
+                         . "d'ordinateurs, un type de matériel et des logiciels.");
 
         } else if ($roomCapacity !== "" & $roomCapacity < 1) {
-                /* La capacité de la salle est érronée */
-                $vue->setVar('toastType', 'error');
-                $vue->setVar('toastMessage', 
-                             "Une salle doit avoir une capacité positive.");
+            /* La capacité de la salle est érronée */
+            $vue->setVar('toastType', 'error');
+            $vue->setVar('toastMessage', 
+                         "Une salle doit avoir une capacité positive.");
         } else if ($roomCapacity === "") {
             /* La capacité de la salle est érronée */
-                $vue->setVar('toastType', 'error');
-                $vue->setVar('toastMessage', 
-                             "Une salle doit avoir de renseigné une capacité.");
+            $vue->setVar('toastType', 'error');
+            $vue->setVar('toastMessage', 
+                         "Une salle doit avoir de renseigné une capacité.");
         } else if ($roomName != "" 
                    && !$isRoomNameTaken
                    && is_numeric($roomCapacity) && $roomCapacity > 0) {
