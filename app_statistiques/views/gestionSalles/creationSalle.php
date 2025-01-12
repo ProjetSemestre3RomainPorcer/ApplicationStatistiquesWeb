@@ -36,7 +36,9 @@
         
         <div class="container">
             <div class="row">
+                <!-- Espacement pour page de taille moyenne et supérieure -->
                 <div class="col-md-2"></div>
+
                 <div class="col-12 col-md-8">
                     <h1 class="mb-3">Création d'une salle</h1>
                     <!-- Zone de création d'une salle -->
@@ -165,6 +167,7 @@
                                     } ?>
                                 </select>
                             </div>
+
                             <div class="col-lg-7"> <!-- Logiciels -->
                                 <label for="logicielsInstalles" class="mt-3 mb-2">
                                     Logiciels installés
