@@ -37,9 +37,9 @@
         <div class="container">
             <div class="row">
                 <!-- Espacement pour page de taille moyenne et supérieure -->
-                <div class="col-md-2"></div>
+                <div class="col-lg-2"></div>
 
-                <div class="col-12 col-md-8">
+                <div class="col-12 col-lg-8">
                     <h1 class="mb-3">Création d'une salle</h1>
                     <!-- Zone de création d'une salle -->
                     <form class="zoneCreation" method="post" action="index.php?controller=Salles&action=creer">
@@ -52,7 +52,7 @@
                         <div class="row p-3">
                             <!-- Champs de saisie -->
                             <h2>Informations de la salle</h2>
-                            <div class="col-12 col-md-6 mb-3 mb-md-none">
+                            <div class="col-12 col-lg-6 mb-3 mb-md-none">
                                 <label for="name">Nom</label><br>
                                 <input class="form-control col-12" type='text'
                                        name="roomName" id="roomName"
@@ -69,7 +69,7 @@
                                     }?>
                                 </p>
                             </div>
-                            <div class="col-12 col-md-6 mb-3 mb-md-none">
+                            <div class="col-12 col-lg-6 mb-3 mb-md-none">
                                 <label for="roomCapacity">Capacité</label><br>
                                 <input class="form-control col-12" type="number" 
                                        name="roomCapacity" id="roomCapacity"
@@ -88,7 +88,7 @@
                                 <input type="checkbox" name="isTechRoom" id="isTechRoom"
                                  <?=isset($isTechRoom) && $isTechRoom == 'on' ? " checked" : "";?>>
                             </div>
-                            <div class="col-12 col-md-6 mb-3 mb-md-none">
+                            <div class="col-12 col-lg-6 mb-3 mb-md-none">
                                 <label for="nbComputer">Nombre d'ordinateurs</label><br>
                                 <input class="form-control col-12" type="number" 
                                     name="nbComputer" id="nbComputer"
@@ -200,7 +200,7 @@
                             <!-- Bouton de validation/annulation -->
                             <div class="col-12 row d-flex flex-row-reverse mt-5">
                                 <button type="submit" name ="create"
-                                        class="btn btn-primary order-1 order-md-1 col-12 col-md-5 col-lg-4 text-right">
+                                        class="btn btn-primary order-1 order-md-1 col-12 col-lg-5 col-lg-4 text-right">
                                     Créer
                                 </button>
                             </div>
